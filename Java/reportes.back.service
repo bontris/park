@@ -1,0 +1,17 @@
+[Unit]
+Description=Servicio reportes
+
+[Service]
+WorkingDirectory=/var/hosts/park/back
+ExecStart=/usr/bin/java -jar -Dspring.profiles.active=local,nossl /var/hosts/park/back/smpa-reportes-core-1.0.0.SMND.jar
+Restart=always
+RestartSec=10
+KillSignal=SIGINT
+SyslogIdentifier=java-reportes-back
+User=ubuntu
+StandardOutput=journal
+StandardError=journal
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=multi-user.target

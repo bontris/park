@@ -1,0 +1,428 @@
+package com.ospinternational.sm.smpa.core.business.impl;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.web.multipart.MultipartFile;
+import com.ospinternational.sm.SmFileSystemMng;
+import java.nio.file.Path;
+
+import liquibase.exception.LiquibaseException;
+import liquibase.integration.spring.SpringLiquibase;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.scheduling.annotation.EnableAsync;
+import org.springframework.scheduling.annotation.Async;
+
+import com.ospinternational.sm.api.parameter.DataParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.SmBaseParameter;
+import com.ospinternational.sm.api.parameter.StringParameter;
+import com.ospinternational.sm.api.response.IntegerResponse;
+import com.ospinternational.sm.api.response.CountResponse;
+import com.ospinternational.sm.api.response.DataListResponse;
+import com.ospinternational.sm.api.response.DataResponse;
+import com.ospinternational.sm.api.response.IdResponse;
+import com.ospinternational.sm.api.response.SmBaseResponse;
+import com.ospinternational.sm.api.parameter.manager.SmDataSetParameter;
+import com.ospinternational.sm.api.response.manager.SmDataSetResponse;
+import com.ospinternational.sm.api.util.ResponseValues;
+import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
+import com.ospinternational.sm.api.data.ValidationField;
+import com.ospinternational.sm.api.response.ValidationFieldResponse;
+import com.ospinternational.sm.api.parameter.ReorderParameter;
+
+import com.ospinternational.sm.api.data.ApiHeader;
+
+import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
+import com.ospinternational.sm.api.enums.manager.ManagerGetOptions;
+import com.ospinternational.sm.api.enums.manager.ManagerSetOptions;
+
+import com.ospinternational.sm.json.common.JsonUtil;
+import com.ospinternational.sm.core.business.common.SmBaseCoreBusiness;
+import com.ospinternational.sm.core.config.multitenant.async.TenantContext;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.exception.codes.SmExceptionCodes;
+import com.ospinternational.sm.smpa.api.util.entidades.EntidadesModelApiUtil;
+import com.ospinternational.sm.smpa.core.business.EntidadesCoreBusiness;
+import com.ospinternational.sm.smpa.core.config.EntidadesCoreConfig;
+import com.ospinternational.sm.smpa.service.bean.entidades.EntidadesService;
+import com.ospinternational.sm.smpa.api.data.entidades.SmpaentEntidadApi;
+import com.ospinternational.sm.smpa.api.response.entidades.SmpaentEntidadResponse;
+import com.ospinternational.sm.smpa.api.response.entidades.SmpaentEntidadListResponse;
+import com.ospinternational.sm.smpa.service.domain.entidades.SmpaentEntidad;
+import com.ospinternational.sm.smpa.service.repository.entidades.SmpaentEntidadRepository;
+import com.ospinternational.sm.smpa.api.parameter.entidades.SmpaentEntidadCreateParameter;
+
+import com.ospinternational.sm.smpa.api.data.entidades.SmpaentVehiculoApi;
+import com.ospinternational.sm.smpa.api.response.entidades.SmpaentVehiculoResponse;
+import com.ospinternational.sm.smpa.api.response.entidades.SmpaentVehiculoListResponse;
+import com.ospinternational.sm.smpa.service.domain.entidades.SmpaentVehiculo;
+import com.ospinternational.sm.smpa.service.repository.entidades.SmpaentVehiculoRepository;
+import com.ospinternational.sm.api.parameter.StringParameter;
+//*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
+//*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
+
+import com.ospinternational.sm.smpa.api.client.seguridad.SeguridadClient;
+
+//*** SM-APPBUILDER:USER-CONTENT:END ******************************************
+@Component("entidadesCoreBusiness")
+@EnableAsync
+public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements EntidadesCoreBusiness {
+	
+	@Autowired
+	private EntidadesService entidadesService;	
+	
+	@Autowired
+	private EntidadesCoreConfig entidadesCoreConfig;	
+	
+	@Autowired
+	private SpringLiquibase liquibase;	
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
+	
+	@Autowired
+	private SeguridadClient seguridadClient;	
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+	
+	/* **********************************************************************
+	 * Metodos Entidad
+	 * ******************************************************************* */
+
+	@Autowired
+	private SmpaentEntidadRepository entidadRepository;		
+	
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+	@Override
+	public DataResponse<SmpaentEntidadApi> findEntidad(LongParameter parameter) throws SmException  {
+		if(isDebug) logger.debug("findEntidad:"+parameter);
+		
+		SmpaentEntidad entidad = entidadesService.getEntidadById(parameter.getData());		
+		SmpaentEntidadApi value = EntidadesModelApiUtil.bindSmpaentEntidadDb2Api(entidad);		
+	
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:findEntidad: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+		return new DataResponse(value, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}	
+	
+	@Override
+	public CountResponse countEntidad(ListPageParameter parameter) throws SmException  {
+		if(isDebug) logger.debug("countEntidad:"+parameter);
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:countEntidad: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		Integer count = entidadesService.countEntidad(parameter.getFilterList());
+		return new CountResponse(count, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}	
+
+   	@SuppressWarnings({ "unchecked", "rawtypes" })
+	@Override
+	public DataListResponse<SmpaentEntidadApi> findEntriesEntidad(ListPageParameter parameter) throws SmException  {
+		if(isDebug) logger.debug("findEntriesEntidad:"+parameter);
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesEntidad: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		List<SmpaentEntidad> list = entidadesService.findEntriesEntidad(parameter.getFilterList(), parameter.getPagination());
+		
+		//Agrega canDelete a POJO
+		List<SmpaentEntidadApi> listApi = new ArrayList<SmpaentEntidadApi>();
+		for (SmpaentEntidad itemDb : list) {
+			SmpaentEntidadApi itemApi = EntidadesModelApiUtil.bindSmpaentEntidadDb2Api(itemDb);
+			if(!parameter.getFastQuery()) {
+				itemApi.setCanDelete(entidadesService.canDeleteEntidad(itemApi.getId()));
+			}			
+			listApi.add(itemApi);
+		}
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:findEntriesEntidad: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+		return new DataListResponse(listApi, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}
+	
+	
+	@Override
+	public IdResponse saveEntidad(DataParameter<SmpaentEntidadApi> parameter) throws SmException  {
+		if(isDebug) logger.debug("saveEntidad:"+parameter);
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:save_Entidad: ***
+
+
+		SmpaentEntidad entidad = EntidadesModelApiUtil.bindSmpaentEntidadApi2Db(parameter.getData());
+		entidadesService.saveEntidad(entidad);			
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+		return new IdResponse(entidad.getId(), ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}
+		
+
+	
+	@Override
+	public SmBaseResponse deleteEntidad(LongParameter parameter) throws SmException {
+		if(isDebug) logger.debug("deleteEntidad:"+parameter);
+	
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:deleteEntidad: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		entidadesService.deleteEntidad(parameter.getData());
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:postDeleteEntidad: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		
+		return new SmBaseResponse(ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}	
+		
+
+	@Override
+	public IdResponse createEntidad(SmpaentEntidadCreateParameter parameter) throws SmException {
+		if(isDebug) logger.debug("createEntidad:"+parameter);
+		
+	
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:create_Entidad: ***
+
+		Long id = entidadesService.createEntidad(
+			parameter.getCodigo()
+			, parameter.getNombre()
+		);
+		return new IdResponse(id, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+	}
+	
+	/* **********************************************************************
+	 * Metodos Vehiculo
+	 * ******************************************************************* */
+
+	@Autowired
+	private SmpaentVehiculoRepository vehiculoRepository;		
+	
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+	@Override
+	public DataResponse<SmpaentVehiculoApi> findVehiculo(LongParameter parameter) throws SmException  {
+		if(isDebug) logger.debug("findVehiculo:"+parameter);
+		
+		SmpaentVehiculo vehiculo = entidadesService.getVehiculoById(parameter.getData());		
+		SmpaentVehiculoApi value = EntidadesModelApiUtil.bindSmpaentVehiculoDb2Api(vehiculo);		
+	
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:findVehiculo: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+		return new DataResponse(value, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}	
+	
+	@Override
+	public CountResponse countVehiculo(ListPageParameter parameter) throws SmException  {
+		if(isDebug) logger.debug("countVehiculo:"+parameter);
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:countVehiculo: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		Integer count = entidadesService.countVehiculo(parameter.getFilterList());
+		return new CountResponse(count, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}	
+
+   	@SuppressWarnings({ "unchecked", "rawtypes" })
+	@Override
+	public DataListResponse<SmpaentVehiculoApi> findEntriesVehiculo(ListPageParameter parameter) throws SmException  {
+		if(isDebug) logger.debug("findEntriesVehiculo:"+parameter);
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesVehiculo: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		List<SmpaentVehiculo> list = entidadesService.findEntriesVehiculo(parameter.getFilterList(), parameter.getPagination());
+		
+		//Agrega canDelete a POJO
+		List<SmpaentVehiculoApi> listApi = new ArrayList<SmpaentVehiculoApi>();
+		for (SmpaentVehiculo itemDb : list) {
+			SmpaentVehiculoApi itemApi = EntidadesModelApiUtil.bindSmpaentVehiculoDb2Api(itemDb);
+			if(!parameter.getFastQuery()) {
+				itemApi.setCanDelete(entidadesService.canDeleteVehiculo(itemApi.getId()));
+			}			
+			listApi.add(itemApi);
+		}
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:findEntriesVehiculo: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+		return new DataListResponse(listApi, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}
+	
+	
+	@Override
+	public IdResponse saveVehiculo(DataParameter<SmpaentVehiculoApi> parameter) throws SmException  {
+		if(isDebug) logger.debug("saveVehiculo:"+parameter);
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:save_Vehiculo: ***
+
+
+		SmpaentVehiculo vehiculo = EntidadesModelApiUtil.bindSmpaentVehiculoApi2Db(parameter.getData());
+		entidadesService.saveVehiculo(vehiculo);			
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+		return new IdResponse(vehiculo.getId(), ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}
+		
+
+	
+	@Override
+	public SmBaseResponse deleteVehiculo(LongParameter parameter) throws SmException {
+		if(isDebug) logger.debug("deleteVehiculo:"+parameter);
+	
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:deleteVehiculo: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		entidadesService.deleteVehiculo(parameter.getData());
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:postDeleteVehiculo: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		
+		return new SmBaseResponse(ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}	
+		
+	@Override
+	public SmpaentVehiculoResponse getVehiculoPorPlaca(StringParameter parameter) throws SmException {
+		if(isDebug) logger.debug("getVehiculoPorPlaca:"+parameter);
+		
+	
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:func_getVehiculoPorPlaca: ***
+		
+		SmpaentVehiculo vehiculo = vehiculoRepository.findByPlaca(parameter.getData());
+		SmpaentVehiculoApi value = EntidadesModelApiUtil.bindSmpaentVehiculoDb2Api(vehiculo);			
+
+		return new SmpaentVehiculoResponse(value, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+	}
+	
+
+	@Async
+	@Override
+	public SmBaseResponse loadInitData(StringParameter parameter)  throws SmException, Exception{
+		if(isDebug) logger.debug("loadInitData:"+parameter);
+		
+		if( ! entidadesCoreConfig.getTenantSmForced()) TenantContext.setCurrentTenant(parameter.getHeader().getTenantId());		
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:loadInitData: ***
+
+		//TODO
+		return new SmBaseResponse(ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+	}
+
+	@Async
+	@Override
+	public SmBaseResponse processTask(StringParameter parameter)  throws SmException, Exception{
+		if(isDebug) logger.debug("processTask:"+parameter);
+		
+		if( ! entidadesCoreConfig.getTenantSmForced()) TenantContext.setCurrentTenant(parameter.getHeader().getTenantId());
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:processTask: ***
+
+		//TODO
+		return new SmBaseResponse(ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+	}
+
+	@Override
+	public SmDataSetResponse saveEtlData(SmDataSetParameter parameter) throws SmException, Exception {
+		if(isDebug) logger.debug("saveEtlData:"+parameter);
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:sendSmDataSet: ***
+
+		//TODO
+		return new SmDataSetResponse(null, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+	}
+	@Override
+	public String smManagerGet(String option) throws SmException {
+		if(isDebug) logger.debug("smManagerGet:"+option);
+		
+		Map<String, Object> map = new LinkedHashMap<String, Object>();
+		
+		if(ManagerGetOptions.CONFIG.name().equals(option)) {			
+			map.put("coreName", entidadesCoreConfig.getCoreName());
+			map.put("coreVersion", entidadesCoreConfig.getCoreVersion());
+			map.put("loadTestData", entidadesCoreConfig.getLoadTestData());
+			map.put("systemUserId", entidadesCoreConfig.getSystemUserId());
+			map.put("systemUserName", entidadesCoreConfig.getSystemUserName());
+			map.put("multitenantMode", entidadesCoreConfig.getMultiTenantMode());			
+			map.put("tenantId", entidadesCoreConfig.getTenantId());
+			map.put("tenantSmForced", entidadesCoreConfig.getTenantSmForced());	
+		}else
+		if(ManagerGetOptions.STATUS.name().equals(option)) {			
+			map.put("coreName", entidadesCoreConfig.getCoreName());
+			map.put("enable", entidadesCoreConfig.getCoreEnable());
+			map.put("dataRepoEnable", entidadesCoreConfig.getDatarepoEnable());	
+		}	
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:smManagerGet: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		return JsonUtil.mapObjects2Json(map);
+	}
+
+	@Override
+	public void smManagerSet(ManagerParameter parameter) throws SmException, Exception {
+		if(isDebug) logger.debug("smManagerSet:"+parameter.getAction());
+
+		if(ManagerSetOptions.SET_VAL.name().equals(parameter.getAction())) {				
+			entidadesCoreConfig.setMultiTenantMode(Boolean.valueOf(parameter.getParameters().getOrDefault("multiTenantMode", entidadesCoreConfig.getMultiTenantMode().toString())));		
+			entidadesCoreConfig.setTenantId(parameter.getParameters().getOrDefault("tenantId", entidadesCoreConfig.getTenantId()));
+			entidadesCoreConfig.setTenantSmForced(Boolean.valueOf(parameter.getParameters().getOrDefault("tenantSmForced", entidadesCoreConfig.getTenantSmForced().toString())));
+			entidadesCoreConfig.setSystemUserName(parameter.getParameters().getOrDefault("systemUserName", entidadesCoreConfig.getSystemUserName()));
+			entidadesCoreConfig.setSystemUserId(Long.valueOf(parameter.getParameters().getOrDefault("systemUserId", entidadesCoreConfig.getSystemUserId().toString())));
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:smManagerSet: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+		}
+
+	}
+
+	@Override
+	public SmBaseResponse updateSchema(StringParameter parameter)  throws SmException, Exception{
+		if(isDebug) logger.debug("updateSchema:"+parameter);
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:updateSchema1: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		liquibase.setShouldRun(true);
+		try {
+			//Se reemplazan las variables
+			
+			Map<String, String> parameters = new HashMap<>();
+			parameters.put("smAuthor", parameter.getHeader().getSource());
+			parameters.put("smId", parameter.getHeader().getApiTraceId());
+			parameters.put("smSchema", parameter.getHeader().getTenantId()); 
+			
+			liquibase.setChangeLogParameters(parameters);
+			
+			liquibase.afterPropertiesSet();
+		} catch (LiquibaseException e) {
+			logger.error("Error updateSchema:" + e);
+			String failedSchema = "sm";
+			if(parameter.getHeader() != null)
+				failedSchema = parameter.getHeader().getTenantId();			
+			throw new SmException(SmExceptionCodes.DATA_ERROR, "Fail Update of schema " + failedSchema + ":"+e);
+		}
+		return new SmBaseResponse(ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+
+
+	}
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:endBussinesImpl: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+}

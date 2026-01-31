@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.ospinternational.sm</groupId>
+		<artifactId>smpa-parametros-core-pom</artifactId>
+		<version>1.0.0</version>
+		<relativePath>../smpa-parametros-pom/sm-core-pom.xml</relativePath>
+	</parent>
+
+	<groupId>com.ospinternational.sm.smpa</groupId>
+	<artifactId>smpa-parametros-core</artifactId>
+	<version>1.0.0.SMND</version>
+	<packaging>jar</packaging>
+	<name>smpa-parametros-core</name>
+	
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-orm</artifactId>
+				<version>${spring.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-expression</artifactId>
+				<version>${spring.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-beans</artifactId>
+				<version>${spring.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-web</artifactId>
+				<version>${spring.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-aop</artifactId>
+				<version>${spring.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-context</artifactId>
+				<version>${spring.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-webmvc</artifactId>
+				<version>${spring.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-core</artifactId>
+				<version>${spring.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.fasterxml.jackson.core</groupId>
+				<artifactId>jackson-databind</artifactId>
+				<version>${jackson-databind.version}</version>
+			</dependency>
+
+			<dependency>
+				<groupId>org.apache.httpcomponents</groupId>
+				<artifactId>httpclient</artifactId>
+				<version>${httpclient.version}</version>
+			</dependency>	
+						
+			<dependency>
+				<groupId>com.google.code.gson</groupId>
+				<artifactId>gson</artifactId>
+				<version>${gson.version}</version>
+			</dependency>
+			
+			<!-- Clientes API -->
+			
+			<dependency>
+				<groupId>com.ospinternational.sm</groupId>
+				<artifactId>sm-api-common</artifactId>
+				<version>${sm-api-common.version}</version>
+			</dependency>	
+			
+			<dependency>
+				<groupId>com.ospinternational.sm</groupId>
+				<artifactId>sm-api-rest-impl-common</artifactId>
+				<version>${sm-api-rest-impl-common.version}</version>
+			</dependency>			
+			
+			<dependency>
+				<groupId>com.ospinternational.sm</groupId>
+				<artifactId>sm-datarepo-api</artifactId>
+				<version>${sm-datarepo-api.version}</version>
+			</dependency>			
+			
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:2: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+		</dependencies>
+	</dependencyManagement>
+	<dependencies>
+
+		<dependency>
+		    <groupId>org.apache.httpcomponents</groupId>
+		    <artifactId>httpclient</artifactId>
+		    <version>${httpclient.version}</version>
+		</dependency>	
+
+		<!-- Base Microservicios -->
+		<dependency>
+			<groupId>com.ospinternational.sm</groupId>
+			<artifactId>sm-core-common</artifactId>
+			<version>${sm-core-common.version}</version>
+		</dependency>			
+		
+		<dependency>
+		  	<groupId>com.ospinternational.sm</groupId>
+		  	<artifactId>sm-manager-api</artifactId>
+		  	<version>${sm-manager-api.version}</version>
+		</dependency>	
+
+		<!-- Servicio a DB Microservicio -->
+		<dependency>
+			<groupId>com.ospinternational.sm.smpa</groupId>
+			<artifactId>smpa-parametros-service</artifactId>
+			<version>${smpa-parametros-service.version}</version>
+		</dependency>
+
+		<!-- Especificacion API Microservicio -->
+		<dependency>
+			<groupId>com.ospinternational.sm.smpa</groupId>
+			<artifactId>smpa-parametros-api</artifactId>
+			<version>${smpa-parametros-api.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.ospinternational.sm.smpa</groupId>
+			<artifactId>smpa-parametros-db-api-util</artifactId>
+			<version>${smpa-parametros-db-api-util.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.ospinternational.sm.smpa</groupId>
+			<artifactId>smpa-parametros-api-impl</artifactId>
+			<version>${smpa-parametros-api-impl.version}</version>
+		</dependency>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:dependencies: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+	</dependencies>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:3: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+</project>

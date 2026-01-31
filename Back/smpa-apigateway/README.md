@@ -1,0 +1,2 @@
+# smpa-apigateway
+

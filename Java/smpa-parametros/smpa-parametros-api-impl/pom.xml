@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.ospinternational.sm</groupId>
+		<artifactId>smpa-parametros-pom</artifactId>
+		<version>1.0.0</version>
+		<relativePath>../smpa-parametros-pom/pom.xml</relativePath>
+	</parent>
+
+	<groupId>com.ospinternational.sm.smpa</groupId>
+	<artifactId>smpa-parametros-api-impl</artifactId>
+	<version>1.0.0</version>
+	<packaging>jar</packaging>	
+	<name>smpa-parametros-api-impl</name>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:info: ******************************** -->
+
+
+	<url>http://www.ospinternational.com</url>
+	<description></description>
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+	<dependencies>
+
+		<!-- COMMON APLICACIONES SM -->
+		<dependency>
+			<groupId>com.ospinternational.sm</groupId>
+			<artifactId>sm-application-common</artifactId>
+			<version>${sm-application-common.version}</version>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- BASE IMPLEMENTACION REST DEL API -->
+		<dependency>
+			<groupId>com.ospinternational.sm</groupId>
+			<artifactId>sm-api-rest-impl-common</artifactId>
+			<version>${sm-api-rest-impl-common.version}</version>
+		</dependency>
+
+		<!-- INTERFAZ API -->
+		<dependency>
+			<groupId>com.ospinternational.sm.smpa</groupId>
+			<artifactId>smpa-parametros-api</artifactId>
+			<version>${smpa-parametros-api.version}</version>
+		</dependency>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:dependencies: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+	</dependencies>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:2: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>com.ospinternational.sm</groupId>
+				<artifactId>sm-api-common</artifactId>
+				<version>${sm-api-common.version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+	
+</project>

@@ -1,0 +1,164 @@
+package com.ospinternational.sm.smpa.service.domain.repuestos;
+
+import java.io.Serializable;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.SequenceGenerator;
+import javax.persistence.Table;
+
+import com.ospinternational.sm.util.date.DateTimeUtils;
+import com.ospinternational.sm.util.date.DateUtils;
+import org.hibernate.annotations.Where;
+
+//*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
+//*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
+
+
+//*** SM-APPBUILDER:USER-CONTENT:END ******************************************
+/** 
+* Marca Vehiculo
+*/
+@Entity
+@Table( name = "smparep_marca"
+)
+@SequenceGenerator(name = "seq_id", sequenceName = "smparep_marca_seq", allocationSize = 1)
+@Where(clause="b_deleted='false'")
+public class SmparepMarca implements Serializable {
+
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+	private static final long serialVersionUID = 1L;
+	
+	/** Id unico del registro */
+	@Id
+	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_id")
+	@Column(name = "n_id", nullable = false)
+	private Long id;
+
+	/** Nombre */
+	@Column (name="s_nombre", nullable = true)
+	private String nombre;
+
+	/** Codigo unico */
+	@Column (name="s_codigo", nullable = true)
+	private String codigo;
+
+	/** Borrado logico. Si es verdadero el registro fue borrado */
+	@Column(name = "b_deleted")
+	private Boolean deleted;
+
+	public SmparepMarca() {
+		super();
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:constructor: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		deleted = false;
+	}
+
+	@Override
+	public String toString() {
+		StringBuilder builder = new StringBuilder();
+		builder.append("Marca [id=").append(id)
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:toString: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		.append("]");
+		return builder.toString();
+	}
+
+	@Override
+	public int hashCode() {
+		final int prime = 31;
+		int result = 1;
+		result = prime * result + ((id == null) ? 0 : id.hashCode());
+		return result;
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		SmparepMarca other = (SmparepMarca) obj;
+		if (id == null) {
+			if (other.id != null)
+				return false;
+		} else if (!id.equals(other.id))
+			return false;
+		return true;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmparepMarca#id}
+	 */
+	public Long getId() {
+		return id;
+	}
+
+	/**
+	 * Set Value
+	 * @param id {@link SmparepMarca#id}
+	 */
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmparepMarca#nombre}
+	 */
+	public String getNombre() {
+		return nombre;
+	}
+
+	/**
+	 * Set Value
+	 * @param nombre {@link SmparepMarca#nombre}
+	 */
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmparepMarca#codigo}
+	 */
+	public String getCodigo() {
+		return codigo;
+	}
+
+	/**
+	 * Set Value
+	 * @param codigo {@link SmparepMarca#codigo}
+	 */
+	public void setCodigo(String codigo) {
+		this.codigo = codigo;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmparepMarca#deleted}
+	 */
+	public Boolean getDeleted() {
+		return deleted;
+	}
+
+	/**
+	 * Set Value
+	 * @param deleted {@link SmparepMarca#deleted}
+	 */
+	public void setDeleted(Boolean deleted) {
+		this.deleted = deleted;
+	}
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:end: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+}

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration status="OFF">
+
+	<Properties>
+		<Property name="BASE_FILENAME">entidades-core-debug</Property>
+		<Property name="LOG_PATH">/sm/log</Property>
+	</Properties>
+
+	<appenders>
+		<Console name="Console" target="SYSTEM_OUT" ignoreExceptions="false">
+			<PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n" />
+		</Console>
+		
+		<RollingFile  name="FileDebug" fileName="${LOG_PATH}/${BASE_FILENAME}.debug.log" 
+					  filePattern="${LOG_PATH}/${BASE_FILENAME}.debug-%i.log"  
+					  append="true" >
+			<PatternLayout pattern="%d{yyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+			<Policies>
+				<SizeBasedTriggeringPolicy size="20000 KB" />
+			</Policies>
+			<DefaultRolloverStrategy max="10"/>
+		</RollingFile >
+		
+		<RollingFile  name="FileInfo" fileName="${LOG_PATH}/${BASE_FILENAME}.info.log" 
+					  filePattern="${LOG_PATH}/${BASE_FILENAME}.info-%i.log"  
+					  append="true" >
+			<PatternLayout pattern="%d{yyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+			<Policies>
+				<SizeBasedTriggeringPolicy size="20000 KB" />
+			</Policies>
+			<DefaultRolloverStrategy max="10"/>
+		</RollingFile >
+		
+		<RollingFile  name="FileError" fileName="${LOG_PATH}/${BASE_FILENAME}.error.log" 
+					  filePattern="${LOG_PATH}/${BASE_FILENAME}.error-%i.log"  
+					  append="true" >
+			<PatternLayout pattern="%d{yyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+			<Policies>
+				<SizeBasedTriggeringPolicy size="10000 KB" />
+			</Policies>
+			<DefaultRolloverStrategy max="10"/>
+		</RollingFile >					
+		
+	</appenders>
+	
+	<Loggers>
+		
+		<Root level="debug" additivity="false">
+			<AppenderRef ref="Console" />
+			<AppenderRef ref="FileDebug" level="debug"/>
+			<AppenderRef ref="FileError" level="error"/>			
+			<AppenderRef ref="FileInfo"  level="info"/>			
+		</Root>
+		  
+		 
+	</Loggers>
+	
+ </configuration>

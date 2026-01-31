@@ -1,0 +1,67 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  
+	<parent>
+	    <groupId>com.ospinternational.sm</groupId>
+	    <artifactId>smpa-ot-pom</artifactId>
+	    <version>1.0.0</version>
+    	<relativePath>../smpa-ot-pom/pom.xml</relativePath>
+ 	</parent>  
+
+  <artifactId>smpa-ot-core-pom</artifactId>
+  <packaging>pom</packaging>
+
+  <name>smpa-ot-core-pom</name>
+  <description>SUPER-POM PROCESOS TIPO CORE SIPLEX MANAGEMENT</description>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+  
+  <dependencies> 
+
+  </dependencies>
+ 
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:custom: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+  
+	<build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+<!--         configuracion para tomar la variable project.version y otras variables de maven -->
+        <resources>
+			<resource>
+				<directory>src/main/resources</directory>
+				<filtering>true</filtering>
+				<includes>
+					<include>**/core.properties</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src/main/resources</directory>
+				<filtering>false</filtering>
+				<excludes>
+					<exclude>**/core.properties</exclude>
+				</excludes>
+			</resource>
+		</resources>   
+    </build> 
+ 	  
+</project>
