@@ -1,0 +1,10 @@
+//Cuando la pantalla sea menor o igual a 960px se agrega la clase .table-custom
+@media screen and (min-width: 960px) {
+    .table-custom {
+        flex: 0 0 0px;
+    }
+}
+
+.table-custom {
+    flex: 0 0 100px;
+}

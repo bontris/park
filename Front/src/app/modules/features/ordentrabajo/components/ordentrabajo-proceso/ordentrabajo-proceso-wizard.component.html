@@ -1,0 +1,157 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+            <div class="w-full grid rounded-xl ">
+                <!-- Contenedor del formulario tipo wizard -->
+                <mat-stepper [linear]="true" [orientation]="'vertical'" #inspeccionForm #stepper
+                    class="w-full grid">
+                    <!-- Paso 1 Tomar foto placa -->
+                    <mat-step [stepControl]="tomarFotoPlacaForm" >
+                        <form [formGroup]="tomarFotoPlacaForm" enctype="multipart/form-data">
+                            <ng-template matStepLabel>Placa del vehiculo</ng-template>
+                            
+                            <!-- Placa -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                                <mat-form-field class="w-full">
+                                    <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                        {{'INSPECCION.PLACA' | transloco}}
+                                    </mat-label>
+                                    <input class="w-full text-black rounded" matInput
+                                        placeholder="Placa" formControlName="placa">
+                                </mat-form-field>
+                            </div>
+
+                            <!-- Foto -->
+                            <div class="w-full relative z-0 px-1  inline-flex">
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2">
+                                    {{'INSPECCION.FOTO' | transloco}}*
+                                </mat-label>
+                            </div>
+                            <div class="w-full relative z-0 mb-6 px-1 group inline-flex">
+                                <app-webcam-snapshot class="w-full" (onSendPhoto)="onSendPhoto($event)" ></app-webcam-snapshot>
+                            </div>
+
+                             <!-- descripcion -->
+                            <div class="w-full relative z-0 mb-6 px-1 group inline-flex ">
+                                <mat-form-field class="w-full">
+                                    <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                        {{'INSPECCION.DESCRIPCION' | transloco}}
+                                    </mat-label>
+                                    <textarea class="w-full text-black rounded" matInput formControlName="descripcion"></textarea>
+                                </mat-form-field>
+                            </div>     
+                     
+                            <div>
+                                <button class="bg-green-500 text-white rounded-full py-2 px-4 mr-4 w-28 my-2 text-black"
+                                    mat-raised-button button [disabled]="tomarFotoPlacaForm.invalid" 
+                                    matStepperNext (click)="onSaveStep1()">Siguiente</button>
+                            </div>
+                        </form>
+                    </mat-step>
+
+                    <!-- Paso 2 Tomar foto vehiculo -->
+                    <mat-step [stepControl]="tomarFotoVehiculoForm" >
+                        <form [formGroup]="tomarFotoVehiculoForm" enctype="multipart/form-data">
+                            <ng-template matStepLabel>Vehiculo</ng-template>
+                         
+                            <!-- Foto del vehiculo -->
+                            <div class="w-full relative z-0 px-1  inline-flex">
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2">
+                                    {{'INSPECCION.FOTO' | transloco}}*
+                                </mat-label>
+                            </div>
+                            <div class="w-full relative z-0 mb-6 px-1 group inline-flex">
+                                <app-webcam-snapshot class="w-full" (onSendPhoto)="onSendPhoto($event)" ></app-webcam-snapshot>
+                            </div>
+
+                             <!-- descripcion -->
+                            <div class="w-full relative z-0 mb-6 px-1 group inline-flex ">
+                                <mat-form-field class="w-full">
+                                    <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                        {{'INSPECCION.DESCRIPCION' | transloco}}
+                                    </mat-label>
+                                    <textarea class="w-full text-black rounded" matInput formControlName="descripcion"></textarea>
+                                </mat-form-field>
+                            </div>     
+                     
+                            <div>
+                                <button class="bg-green-500 text-white rounded-full py-2 px-4 mr-4 w-28 my-2"
+                                    mat-raised-button button matStepperPrevious >Anterior</button>
+
+                                <button class="bg-green-500 text-white rounded-full py-2 px-4 mr-4 w-28 my-2"
+                                    mat-raised-button button [disabled]="tomarFotoVehiculoForm.invalid" color="primary"
+                                    matStepperNext (click)="onSaveStep2()">Siguiente</button>
+                            </div>
+                        </form>
+                    </mat-step>
+
+                    <!-- Step 1 -->
+                    <mat-step [stepControl]="datosVehiculoIniciaizacionForm">
+                        <form [formGroup]="datosVehiculoIniciaizacionForm" enctype="multipart/form-data">
+                            <ng-template matStepLabel>Datos del vehiculo</ng-template>
+                            
+                            <div class="w-full relative z-0 px-1  inline-flex">
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2">
+                                    {{'INSPECCION.FIRMA' | transloco}}*
+                                </mat-label>
+                                <input type="hidden" formControlName="firma" />
+                            </div>
+                            <div class=" relative z-0 mb-6 px-1 group inline-flex">
+                                <app-signature class="w-full" [isUploadSignature]="isUploadSignature" (onSaveSignature)="onSaveSignature($event)" required></app-signature>
+                            </div>
+
+
+                            
+
+
+                            <div>
+                                <button mat-raised-button button [disabled]="datosVehiculoIniciaizacionForm.invalid" color="primary"
+                                    matStepperNext (click)="onSaveFirma()">Siguiente</button>
+                            </div>
+                        </form>
+                    </mat-step>
+
+
+                    <!-- Datos del vehiculo -->
+                    <!-- <mat-step [stepControl]="datosVehiculoForm">
+                        <form [formGroup]="datosVehiculoForm">
+                            <ng-template matStepLabel>Datos del vehiculo</ng-template>
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex"> -->
+                                <!-- <mat-form-field class="w-full">
+                                    <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                        {{'INSPECCION.PLACA' | transloco}}
+                                    </mat-label>
+                                    <mat-select class="w-100" *ngIf="placaList" style="width: 100%"
+                                        formControlName="placa" [(ngModel)]="placaSelectValue" required>
+                                        <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                        <mat-option *ngFor="let item of placaList" [value]="item">
+                                            {{item.placa}}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field> -->
+                            <!-- </div>
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                                <mat-form-field class="w-full">
+                                    <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                        {{'INSPECCION.KILOMETRAJE' | transloco}}
+                                    </mat-label>
+                                    <input type="number" matInput placeholder="Kilometraje"
+                                        formControlName="kilometraje" required>
+                                </mat-form-field>
+                            </div>
+
+                            <div>
+                                <button mat-raised-button button [disabled]="datosVehiculoForm.invalid" color="primary"
+                                    matStepperNext>Siguiente</button>
+                            </div>
+                        </form>
+                    </mat-step> -->
+
+
+                </mat-stepper>
+            </div>
+        </div>
+    </div>
+</div>

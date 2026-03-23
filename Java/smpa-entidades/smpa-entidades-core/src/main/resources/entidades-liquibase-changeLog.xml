@@ -1,0 +1,138 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd
+        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+   
+
+    <changeSet id="${smId}" author="${smAuthor}">
+         <sql >
+         
+			CREATE SCHEMA ${smSchema};
+			SET search_path = ${smSchema}, pg_catalog;
+			SET client_encoding = 'UTF8';
+	
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+
+
+
+
+
+
+ALTER SCHEMA sm OWNER TO sm;
+
+
+
+
+CREATE TABLE ${smSchema}.smpaent_entidad (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255),
+    b_deleted boolean,
+    s_nombre character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smpaent_entidad OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaent_entidad_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaent_entidad_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaent_vehiculo (
+    n_id bigint NOT NULL,
+    b_activo boolean,
+    s_alias character varying(255),
+    s_clasevehiculo character varying(255),
+    d_creacion timestamp without time zone,
+    b_deleted boolean,
+    n_entidad_id bigint,
+    d_finservicio timestamp without time zone,
+    d_inicioservicio timestamp without time zone,
+    s_marca character varying(255),
+    n_modelo integer,
+    s_observaciones character varying(255),
+    s_placa character varying(255),
+    s_serie character varying(255),
+    s_tipocombustible character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smpaent_vehiculo OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaent_vehiculo_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaent_vehiculo_seq OWNER TO sm;
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:data: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+ALTER TABLE ONLY ${smSchema}.smpaent_entidad
+    ADD CONSTRAINT smpaent_entidad_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaent_vehiculo
+    ADD CONSTRAINT smpaent_vehiculo_pkey PRIMARY KEY (n_id);
+
+
+
+CREATE INDEX smpaent_vehiculo_alias ON ${smSchema}.smpaent_vehiculo USING btree (s_alias);
+
+
+
+CREATE INDEX smpaent_vehiculo_clasevehiculo ON ${smSchema}.smpaent_vehiculo USING btree (s_clasevehiculo);
+
+
+
+CREATE INDEX smpaent_vehiculo_entidad ON ${smSchema}.smpaent_vehiculo USING btree (n_entidad_id);
+
+
+
+CREATE INDEX smpaent_vehiculo_marca ON ${smSchema}.smpaent_vehiculo USING btree (s_marca);
+
+
+
+CREATE INDEX smpaent_vehiculo_placa ON ${smSchema}.smpaent_vehiculo USING btree (s_placa);
+
+
+
+CREATE INDEX smpaent_vehiculo_serie ON ${smSchema}.smpaent_vehiculo USING btree (s_serie);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaent_vehiculo
+    ADD CONSTRAINT fk7us8jrthexnly1sbvl4fl892x FOREIGN KEY (n_entidad_id) REFERENCES ${smSchema}.smpaent_entidad(n_id);
+
+
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:extra: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+		</sql>
+    </changeSet>
+</databaseChangeLog>

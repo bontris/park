@@ -1,0 +1,19 @@
+
+<div>
+    <div class="container" *ngIf="!finalizoTiempo">
+        <h1 id="headline">Tiempo Restante para atención:</h1>
+        <div id="countdown">
+          <ul>
+            <li><span id="days">{{ dias }}</span>Dias</li>
+            <li><span id="hours">{{ horas }}</span>Horas</li>
+            <li><span id="minutes">{{ minutos }}</span>Minutos</li>
+            <li><span id="seconds">{{ segundos }}</span>Segundos</li>
+          </ul>
+        </div>       
+      </div>
+
+      <div class="container" *ngIf="finalizoTiempo">
+        <h1 id="headline" class="alerta">{{mensaje}}</h1>
+      </div>
+
+</div>

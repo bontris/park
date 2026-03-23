@@ -1,0 +1,22 @@
+.table-custom {
+    flex: 0 0 300px;
+}
+
+.table-custom-actions {
+    flex: 0 0 100px;
+}
+
+//Cuando la pantalla sea menor o igual a 960px se agrega la clase .table-custom
+@media screen and (max-width: 960px) {
+    .table-custom {
+        flex: 0 0 0px;
+    }
+
+    .table-custom-actions {
+        flex: 0 0 0px;
+    }
+
+    mat-header-row.mat-header-row.cdk-header-row.ng-star-inserted{
+        display: none;
+    }
+}

@@ -1,0 +1,259 @@
+<mat-dialog-title class="uppercase tracking-wide text-black text-xs font-bold mb-2">Selección Repuestos</mat-dialog-title>
+<mat-dialog-content>
+ <!-- listado de permisos -->
+ <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1">
+
+    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+      <mat-form-field appearance="standard">
+        <mat-label>Filtro</mat-label>
+        <!--<input matInput (keyup)="applyFilter($event)" placeholder="Filtro" #input>-->
+        <input matInput (keyup.enter)="applyFilterNormal($event)" (keyup)="onFilterValue($event)" placeholder="Filtro" #input>
+    </mat-form-field>
+    </div>
+    <mat-accordion class="example-headers-align" multi *ngIf="!filtroxDefault">
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Filtros adicionales <mat-icon>filter_list</mat-icon>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <!-- selecccion de filtros -->
+        <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1">
+          <div class="md:w-1/2 w-full relative relative z-0 mb-6 px-1 group inline-flex">
+            <mat-form-field class="w-full">
+              <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                {{'SISTEMA.SISTEMA_LISTA' | transloco}}
+              </mat-label>
+              <mat-select [(ngModel)]="selectSistema" class="w-full" *ngIf="sistemaList" style="width: 100%">
+                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                <mat-option *ngFor="let item of sistemaList" [value]="item">
+                  {{item.nombre}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex">
+            <mat-form-field class="w-full">
+              <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                {{'SUBSISTEMA.SUBSISTEMA_LISTA' | transloco}}
+              </mat-label>
+              <mat-select [(ngModel)]="selectSubSistema" class="w-full" *ngIf="subsistemaList" style="width: 100%">
+                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                <mat-option *ngFor="let item of subsistemaList" [value]="item">
+                  {{item.nombre}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex">
+            <mat-form-field class="w-full">
+              <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                {{'MARCA.MARCA_LISTA' | transloco}}
+              </mat-label>
+              <mat-select [(ngModel)]="selectMarca" class="w-full" *ngIf="marcaList" style="width: 100%">
+                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                <mat-option *ngFor="let item of marcaList" [value]="item">
+                  {{item.nombre}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex">
+            <mat-form-field class="w-full">
+              <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                {{'SERIE.SERIE_LISTA' | transloco}}
+              </mat-label>
+              <mat-select [(ngModel)]="selectSerie" class="w-full" *ngIf="serieList" style="width: 100%">
+                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                <mat-option *ngFor="let item of serieList" [value]="item">
+                  {{item.nombre}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <!-- clase -->
+                <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex">
+                    <mat-form-field class="w-full">
+                        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                            {{'TIPO_VEHICULO.CLASE' | transloco}}
+                        </mat-label>
+                        <mat-select [(ngModel)]="selectClase" class="w-full"*ngIf="claseVehiculoEnum" style="width: 100%" >
+                            <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                            <mat-option *ngFor="let item of claseVehiculoEnum | enumsPipe" [value]="item.key">
+                                {{ item.value | transloco }}
+                            </mat-option>
+                        </mat-select>
+
+                    </mat-form-field>
+                </div>
+                <!-- tipoCombustible -->
+                <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex">
+                  <mat-form-field class="w-full">
+                      <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                          {{'TIPO_VEHICULO.TIPOCOMBUSTIBLE' | transloco}}
+                      </mat-label>
+                      <mat-select [(ngModel)]="selectCombustible" class="w-full"*ngIf="tipoCombustibleEnum" style="width: 100%" >
+                          <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                          <mat-option *ngFor="let item of tipoCombustibleEnum | enumsPipe" [value]="item.key">
+                              {{ item.value | transloco }}
+                          </mat-option>
+                      </mat-select>
+                  </mat-form-field>
+              </div>
+          <button class="text-white bg-teal-700 hover:bg-teal-800 focus:ring-4 focus:ring-teal-300
+          font-medium rounded-full text-sm p-2.5 text-center inline-flex items-center mr-2 dark:hover:bg-teal-700
+          dark:focus:ring-teal-800 mat-mini-fab mat-raised-button" data-label="Search" (click)="searchFilters()">
+          <mat-icon>search</mat-icon>
+          </button>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <mat-accordion class="example-headers-align" multi *ngIf="filtroxDefault">
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Filtros adicionales --- Filtro activo para: <b> {{ dataOt?.marca }}-{{ dataOt?.serie }} </b><mat-icon>filter_list</mat-icon>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <!-- selecccion de filtros -->
+        <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1">
+          <div class="md:w-1/2 w-full relative relative z-0 mb-6 px-1 group inline-flex">
+            <mat-form-field class="w-full">
+              <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                {{'SISTEMA.SISTEMA_LISTA' | transloco}}
+              </mat-label>
+              <mat-select [(ngModel)]="selectSistema" class="w-full" *ngIf="sistemaList" style="width: 100%">
+                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                <mat-option *ngFor="let item of sistemaList" [value]="item">
+                  {{item.nombre}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex">
+            <mat-form-field class="w-full">
+              <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                {{'SUBSISTEMA.SUBSISTEMA_LISTA' | transloco}}
+              </mat-label>
+              <mat-select [(ngModel)]="selectSubSistema" class="w-full" *ngIf="subsistemaList" style="width: 100%">
+                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                <mat-option *ngFor="let item of subsistemaList" [value]="item">
+                  {{item.nombre}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <button class="text-white bg-teal-700 hover:bg-teal-800 focus:ring-4 focus:ring-teal-300
+          font-medium rounded-full text-sm p-2.5 text-center inline-flex items-center mr-2 dark:hover:bg-teal-700
+          dark:focus:ring-teal-800 mat-mini-fab mat-raised-button" data-label="Search" (click)="searchFiltersDefault()">
+          <mat-icon>search</mat-icon>
+          </button>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group">
+
+        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+            {{'REPUESTO.REPUESTO_LISTA' | transloco}}
+        </mat-label>
+       <!-- <mat-select class="w-100"*ngIf="marcaList" style="width: 100%" formControlName="marcas" (selectionChange)="applyEmpFilter($event)">
+            <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+            <mat-option *ngFor="let item of marcaList" [value]="item">
+                {{item.nombre}}
+            </mat-option>
+        </mat-select>-->
+
+    </div>
+
+
+      <div class=" mat-elevation-z8">
+      <mat-table [dataSource]="dataSource" class="mat-elevation-z8 w-full">
+
+        <!-- Nombre -->
+        <ng-container matColumnDef="nombre">
+          <mat-header-cell *matHeaderCellDef> {{'REPUESTO.NOMBRE' | transloco}} </mat-header-cell>
+          <mat-cell *matCellDef="let element" data-label="Nombre" (click)="edit(element)"> {{element.codigo}}:{{element.nombre}} </mat-cell>
+      </ng-container>
+
+        <!-- Tipo Unidad -->
+        <ng-container matColumnDef="unidad">
+          <mat-header-cell *matHeaderCellDef > {{'REPUESTO.UNIDAD' | transloco}} </mat-header-cell>
+          <mat-cell *matCellDef="let element" data-label="Tipo Unidad" (click)="edit(element)"> {{ element.unidad }} </mat-cell>
+      </ng-container>
+
+      <!-- Precio Unidad -->
+      <ng-container matColumnDef="preciounidad">
+        <mat-header-cell *matHeaderCellDef > {{'REPUESTO.PRECIOUNIDAD' | transloco}} </mat-header-cell>
+        <mat-cell *matCellDef="let element" data-label="Precio Unidad" (click)="edit(element)"> {{ element.precioUnidad | currency: 'USD' }} </mat-cell>
+    </ng-container>
+
+    <!-- adicional -->
+    <ng-container matColumnDef="adicional">
+      <mat-header-cell *matHeaderCellDef > {{'REPUESTOS_OT.ADICIONAL' | transloco}} </mat-header-cell>
+      <mat-cell  matTooltip="Click para editar el Valor" matTooltipPosition="after" *matCellDef="let element" data-label="adicional" (click)="edit(element)">
+        <span *ngIf="!element.editable; else editPlace">
+          {{ element.adicional ? "Si":"No" }}
+        </span>
+
+      <ng-template #editPlace>
+        <mat-checkbox  (change)="onChange($event)">
+        </mat-checkbox>
+          <span> </span>
+       </ng-template>
+      </mat-cell>
+    </ng-container>
+
+     <!-- cantidad -->
+
+     <ng-container  matColumnDef="cantidad">
+         <mat-header-cell *matHeaderCellDef> {{'REPUESTO.CANTIDAD' | transloco}} </mat-header-cell>
+        <mat-cell  matTooltipPosition="after" *matCellDef="let element" data-label="cantidad"  >
+           <span *ngIf="!element.editable; else editPlace">
+             {{ element.cantidad }}
+         </span>
+         <span *ngIf="element.cantidad && !element.editable">
+          <mat-icon class="action-table px-2" matTooltip="Añadido a la lista"> check
+          </mat-icon>
+          <mat-icon class="action-table px-2" matTooltip="Eliminar de la lista"  (click)="deleteRepuestoArray(element)"> delete_forever
+          </mat-icon>
+        </span>
+
+
+         <ng-template #editPlace>
+             <input   class="w-full text-black border-2 border-dashed border-gray-300 rounded-2xl" matInput
+             placeholder="Cantidad" [(ngModel)]="element.cantidad" (keyup.enter)="saveRepuestoArray(element)" >
+             <span> <mat-icon class="action-table" matTooltip="{{'BASE.ADD' | transloco}}" (click)="saveRepuestoArray(element)"> check_circle
+            </mat-icon></span>
+          </ng-template>
+     </mat-cell>
+     </ng-container>
+
+
+
+        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns;">
+        </mat-row>
+        <!-- No existe datos -->
+        <div class="text-center font-medium py-1" *matNoDataRow>{{'BASE.NOT_FOUND_DATA' | transloco}}</div>
+      </mat-table>
+      <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" [pageSize]="pageSize"
+      [length]="totalRecords" (page)="pageChange($event)" showFirstLastButtons #paginator
+      [pageIndex]="pageIndex"></mat-paginator>
+</div>
+</div>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <div class="flex justify-between">
+  <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+                    (click)="onCerrar()">
+
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+  </button>
+  <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full place-items-end"
+                    (click)="saveAllArrayRepuesto()">
+                    <span class="text-white"> Añadir Repuestos </span>
+                    <mat-icon class="text-white">library_add
+                    </mat-icon>
+  </button>
+</div>
+</mat-dialog-actions>

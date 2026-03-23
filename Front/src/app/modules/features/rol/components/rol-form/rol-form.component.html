@@ -1,0 +1,167 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+
+            <div class="w-full rounded bg-gray-100 mx-auto bg-white py-15 px-12 lg:px-24 shadow-xl mb-15">
+                <!-- boton para regresar -->
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+                    (click)="goBack()">
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+                </button>
+                <form *ngIf="dataForm" [formGroup]="dataForm" (ngSubmit)="onSubmit()">
+                    <!-- <div class=" px-3 mb-3 md:mb-0"> -->
+                    <h2 class="text-5xl font-bold text-blue-600 text-center">
+                        {{isAddMode ? 'Crear Rol' : 'Editar Rol'}}
+                    </h2>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+                        
+                    <!-- codigo -->
+                    <div class="md:w-1/2 w-full relative  z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'ROL.CODIGO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput
+                                placeholder="codigo" formControlName="codigo">
+
+                            <mat-error *ngIf="dataForm.get('codigo').hasError('required')">
+                                {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+                 
+                        
+                    <!-- nombre -->
+                    <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'ROL.NOMBRE' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput
+                                placeholder="nombre" formControlName="nombre">
+                                <mat-error *ngIf="dataForm.get('nombre').hasError('required')">
+                                    {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                                </mat-error>
+                        </mat-form-field>
+                    </div>
+                        
+                    <!-- nivel -->
+                    <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'ROL.NIVEL' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput
+                                placeholder="nivel" formControlName="nivel">
+                            <mat-error *ngIf="dataForm.get('nivel').hasError('required')">
+                                {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- Categoria -->
+                    <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ROL.CATEGORIA' | transloco}}
+                            </mat-label>
+                            <mat-select class="w-full" *ngIf="categoriaRolEnum" style="width: 100%" formControlName="categoria"
+                                >
+                                <!-- *ngIf="roleList" [(ngModel)]="roleSelectValue" -->
+                                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                <mat-option *ngFor="let item of categoriaRolEnum | enumsPipe" [value]="item.key">
+                                    {{ item.value | transloco }}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="dataForm.get('categoria').hasError('required')">
+                                {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+
+                    <!-- descripcion -->
+                    <div class="w-full w-full relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'ROL.DESCRIPCION' | transloco}}
+                            </mat-label>
+                            <textarea  class="w-full text-black rounded" matInput
+                                placeholder="descripcion" formControlName="descripcion"></textarea>
+                        </mat-form-field>
+                    </div>
+                     
+                    <mat-accordion class="example-headers-align" multi *ngIf="!isAddMode">
+                        <mat-expansion-panel>
+                          <mat-expansion-panel-header>
+                            <mat-panel-title>Agregar Permisos <mat-icon>account_circle</mat-icon> </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          <!-- lista de permisos -->
+                            <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1 ">
+                                <div>
+                                    <mat-form-field appearance="standard">
+                                      <mat-label>Buscar:</mat-label>
+                                      <input matInput (keyup)="applyFilter($event)" placeholder="Ejemplo: Usuario" #input>
+                                    </mat-form-field>
+                                  </div>
+                                <div>
+                                    <mat-table matSort [dataSource]="dataSource" (matSortChange)="handleSort($event)" class="mat-elevation-z8 w-full">
+                                        <!-- Descripcion -->
+                                        <ng-container matColumnDef="descripcion">
+                                            <mat-header-cell *matHeaderCellDef mat-sort-header matSortStart="desc"> Descripcion
+                                            </mat-header-cell>
+                                            <mat-cell *matCellDef="let element" data-label="descripcion"> {{ element.descripcion }} </mat-cell>
+                                        </ng-container>
+                                        <!-- Codigo -->
+                                        <ng-container matColumnDef="codigo">
+                                            <mat-header-cell *matHeaderCellDef mat-sort-header matSortStart="desc"> Codigo
+                                            </mat-header-cell>
+                                            <mat-cell *matCellDef="let element" data-label="codigo"> {{ element.codigo }} </mat-cell>
+                                        </ng-container>
+                                        <!-- Acciones -->
+                                        <ng-container matColumnDef="action">
+                                            <mat-header-cell *matHeaderCellDef> {{'BASE.ACTIONS_TITLE' | transloco}} </mat-header-cell>
+                                            <mat-cell *matCellDef="let element" data-label="Acciones">
+                                                <mat-icon class="action-table" matTooltip="Cambiar Estado" (click)="cambiarEstado(element)"> 
+                                                     {{ element.estado === '1' ? 'done':'cancel'}}
+                                                </mat-icon>
+                                            </mat-cell>
+                                        </ng-container>
+            
+                                        
+                                        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                                        <mat-row *matRowDef="let row; columns: displayedColumns;">
+                                            
+                                        </mat-row>
+                                        <div class="text-center font-medium py-1" *matNoDataRow>{{'BASE.NOT_FOUND_DATA' | transloco}}</div>
+                                    </mat-table>
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                    <br><br>
+
+                    <!-- Botón para enviar el formulario -->
+                    <button mat-flat-button type="submit"
+                        class="md:w-full w-full bg-gray-900 text-white font-bold py-2 px-4 border-b-4 hover:border-b-2 border-gray-500 hover:border-gray-100 rounded-full">
+                        <span *ngIf="!dataForm.disabled">
+                            {{'BASE.SAVE' | transloco}}
+                        </span>
+
+                        <mat-progress-spinner *ngIf="dataForm.disabled" [diameter]="24" [mode]="'indeterminate'">
+                        </mat-progress-spinner>
+                    </button>
+
+                    <!-- </div> -->
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

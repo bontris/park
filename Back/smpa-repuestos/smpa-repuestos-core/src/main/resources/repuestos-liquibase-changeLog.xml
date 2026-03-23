@@ -1,0 +1,499 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd
+        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+   
+
+    <changeSet id="${smId}" author="${smAuthor}">
+         <sql >
+         
+			CREATE SCHEMA ${smSchema};
+			SET search_path = ${smSchema}, pg_catalog;
+			SET client_encoding = 'UTF8';
+	
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+
+
+
+
+
+
+ALTER SCHEMA sm OWNER TO sm;
+
+
+
+
+CREATE TABLE ${smSchema}.smparep_categoriataller (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255),
+    s_descripcion character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smparep_categoriataller OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smparep_categoriataller_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smparep_categoriataller_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smparep_marca (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255),
+    b_deleted boolean,
+    s_nombre character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smparep_marca OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smparep_marca_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smparep_marca_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smparep_repuesto (
+    n_id bigint NOT NULL,
+    b_aprobado boolean,
+    n_categoriataller_id bigint,
+    s_codigo character varying(255),
+    b_deleted boolean,
+    s_nombre character varying(255),
+    s_notas character varying(255),
+    n_periodogarantia integer,
+    n_porcentajeiva double precision,
+    n_preciounidad double precision,
+    n_sistema_id bigint,
+    n_subsistema_id bigint,
+    n_tipo_id bigint,
+    e_unidad character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smparep_repuesto OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smparep_repuesto_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smparep_repuesto_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smparep_repuestosportipovehiculo (
+    n_id bigint NOT NULL,
+    n_repuesto_id bigint,
+    n_tipovehiculo_id bigint
+);
+
+
+ALTER TABLE ${smSchema}.smparep_repuestosportipovehiculo OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smparep_repuestosportipovehiculo_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smparep_repuestosportipovehiculo_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smparep_serie (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255),
+    b_deleted boolean,
+    n_marca_id bigint,
+    s_nombre character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smparep_serie OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smparep_serie_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smparep_serie_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smparep_servicio (
+    n_id bigint NOT NULL,
+    b_aprobado boolean,
+    n_categoriataller_id bigint,
+    s_codigo character varying(255),
+    b_deleted boolean,
+    s_nombre character varying(255),
+    s_notas character varying(255),
+    n_porcentajeiva double precision,
+    n_precio double precision,
+    n_sistema_id bigint,
+    n_subsistema_id bigint
+);
+
+
+ALTER TABLE ${smSchema}.smparep_servicio OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smparep_servicio_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smparep_servicio_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smparep_serviciosportipovehiculo (
+    n_id bigint NOT NULL,
+    n_servicio_id bigint,
+    n_tipovehiculo_id bigint
+);
+
+
+ALTER TABLE ${smSchema}.smparep_serviciosportipovehiculo OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smparep_serviciosportipovehiculo_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smparep_serviciosportipovehiculo_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smparep_sistema (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255),
+    s_nombre character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smparep_sistema OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smparep_sistema_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smparep_sistema_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smparep_subsistema (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255),
+    s_nombre character varying(255),
+    n_sistema_id bigint
+);
+
+
+ALTER TABLE ${smSchema}.smparep_subsistema OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smparep_subsistema_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smparep_subsistema_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smparep_tiporepuesto (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255),
+    b_deleted boolean,
+    s_nombre character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smparep_tiporepuesto OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smparep_tiporepuesto_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smparep_tiporepuesto_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smparep_tipovehiculo (
+    n_id bigint NOT NULL,
+    n_cilindraje integer,
+    e_clase character varying(255),
+    s_codigo character varying(255),
+    b_deleted boolean,
+    n_marca_id bigint,
+    n_modelo integer,
+    n_serie_id bigint,
+    e_tipocombustible character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smparep_tipovehiculo OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smparep_tipovehiculo_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smparep_tipovehiculo_seq OWNER TO sm;
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:data: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+ALTER TABLE ONLY ${smSchema}.smparep_categoriataller
+    ADD CONSTRAINT smparep_categoriataller_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_marca
+    ADD CONSTRAINT smparep_marca_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_repuesto
+    ADD CONSTRAINT smparep_repuesto_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_repuestosportipovehiculo
+    ADD CONSTRAINT smparep_repuestosportipovehiculo_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_serie
+    ADD CONSTRAINT smparep_serie_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_servicio
+    ADD CONSTRAINT smparep_servicio_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_serviciosportipovehiculo
+    ADD CONSTRAINT smparep_serviciosportipovehiculo_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_sistema
+    ADD CONSTRAINT smparep_sistema_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_subsistema
+    ADD CONSTRAINT smparep_subsistema_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_tiporepuesto
+    ADD CONSTRAINT smparep_tiporepuesto_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_tipovehiculo
+    ADD CONSTRAINT smparep_tipovehiculo_pkey PRIMARY KEY (n_id);
+
+
+
+CREATE INDEX smparep_repuesto_categoriataller ON ${smSchema}.smparep_repuesto USING btree (n_categoriataller_id);
+
+
+
+CREATE INDEX smparep_repuesto_codigo ON ${smSchema}.smparep_repuesto USING btree (s_codigo);
+
+
+
+CREATE INDEX smparep_repuesto_sistema ON ${smSchema}.smparep_repuesto USING btree (n_sistema_id);
+
+
+
+CREATE INDEX smparep_repuesto_subsistema ON ${smSchema}.smparep_repuesto USING btree (n_subsistema_id);
+
+
+
+CREATE INDEX smparep_repuesto_tipo ON ${smSchema}.smparep_repuesto USING btree (n_tipo_id);
+
+
+
+CREATE INDEX smparep_repuestosportipovehiculo_repuesto ON ${smSchema}.smparep_repuestosportipovehiculo USING btree (n_repuesto_id);
+
+
+
+CREATE INDEX smparep_repuestosportipovehiculo_tipovehiculo ON ${smSchema}.smparep_repuestosportipovehiculo USING btree (n_tipovehiculo_id);
+
+
+
+CREATE INDEX smparep_servicio_categoriataller ON ${smSchema}.smparep_servicio USING btree (n_categoriataller_id);
+
+
+
+CREATE INDEX smparep_servicio_codigo ON ${smSchema}.smparep_servicio USING btree (s_codigo);
+
+
+
+CREATE INDEX smparep_servicio_sistema ON ${smSchema}.smparep_servicio USING btree (n_sistema_id);
+
+
+
+CREATE INDEX smparep_servicio_subsistema ON ${smSchema}.smparep_servicio USING btree (n_subsistema_id);
+
+
+
+CREATE INDEX smparep_serviciosportipovehiculo_servicio ON ${smSchema}.smparep_serviciosportipovehiculo USING btree (n_servicio_id);
+
+
+
+CREATE INDEX smparep_serviciosportipovehiculo_tipovehiculo ON ${smSchema}.smparep_serviciosportipovehiculo USING btree (n_tipovehiculo_id);
+
+
+
+CREATE INDEX smparep_tipovehiculo_codigo ON ${smSchema}.smparep_tipovehiculo USING btree (s_codigo);
+
+
+
+CREATE INDEX smparep_tipovehiculo_marca ON ${smSchema}.smparep_tipovehiculo USING btree (n_marca_id);
+
+
+
+CREATE INDEX smparep_tipovehiculo_serie ON ${smSchema}.smparep_tipovehiculo USING btree (n_serie_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_serviciosportipovehiculo
+    ADD CONSTRAINT fk233wct7l0o9rr5mmf2ntfbkdu FOREIGN KEY (n_tipovehiculo_id) REFERENCES ${smSchema}.smparep_tipovehiculo(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_servicio
+    ADD CONSTRAINT fk3h261vd81oayg7mqdk0j6odfb FOREIGN KEY (n_sistema_id) REFERENCES ${smSchema}.smparep_sistema(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_repuesto
+    ADD CONSTRAINT fk5b0w5uknw8nmafdts8g8uwg9k FOREIGN KEY (n_sistema_id) REFERENCES ${smSchema}.smparep_sistema(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_repuesto
+    ADD CONSTRAINT fk6jvjeqr5qvjy0l0920tmfr3h1 FOREIGN KEY (n_categoriataller_id) REFERENCES ${smSchema}.smparep_categoriataller(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_subsistema
+    ADD CONSTRAINT fka29rji6xpy6n6ycnqbfjjb2ui FOREIGN KEY (n_sistema_id) REFERENCES ${smSchema}.smparep_sistema(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_serviciosportipovehiculo
+    ADD CONSTRAINT fkdvb816si36s78673kevbaxtl7 FOREIGN KEY (n_servicio_id) REFERENCES ${smSchema}.smparep_servicio(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_tipovehiculo
+    ADD CONSTRAINT fkh448q0agh9memey1429hr7iiv FOREIGN KEY (n_serie_id) REFERENCES ${smSchema}.smparep_serie(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_repuestosportipovehiculo
+    ADD CONSTRAINT fkj02ti3xc9bhsj1g69b2vruejl FOREIGN KEY (n_tipovehiculo_id) REFERENCES ${smSchema}.smparep_tipovehiculo(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_repuesto
+    ADD CONSTRAINT fkjbhhgp5b0gola0jdyxxokb57b FOREIGN KEY (n_tipo_id) REFERENCES ${smSchema}.smparep_tiporepuesto(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_repuestosportipovehiculo
+    ADD CONSTRAINT fkjjbsye2njtlqislqr3a7gaw6t FOREIGN KEY (n_repuesto_id) REFERENCES ${smSchema}.smparep_repuesto(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_tipovehiculo
+    ADD CONSTRAINT fkmc433c4tv2e42inqgquqphm2l FOREIGN KEY (n_marca_id) REFERENCES ${smSchema}.smparep_marca(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_repuesto
+    ADD CONSTRAINT fkn6rf7a15uhyi8a8pgio8tt604 FOREIGN KEY (n_subsistema_id) REFERENCES ${smSchema}.smparep_subsistema(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_serie
+    ADD CONSTRAINT fkoltbnhe99f0u4w3oad1m3vot4 FOREIGN KEY (n_marca_id) REFERENCES ${smSchema}.smparep_marca(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_servicio
+    ADD CONSTRAINT fkr4e16uphd47i2v6fs09p9pbol FOREIGN KEY (n_subsistema_id) REFERENCES ${smSchema}.smparep_subsistema(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_servicio
+    ADD CONSTRAINT fkrhyt70tu38jjlop0qa8u08gf6 FOREIGN KEY (n_categoriataller_id) REFERENCES ${smSchema}.smparep_categoriataller(n_id);
+
+
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:extra: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+		</sql>
+    </changeSet>
+</databaseChangeLog>

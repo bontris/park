@@ -1,0 +1,196 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+
+            <div class="w-full rounded bg-gray-100 mx-auto max-w-6xl bg-white py-15 px-12 lg:px-24 shadow-xl mb-15">
+                <!-- boton para regresar -->
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full  group inline-flex"
+                    (click)="goBack()">
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+                </button>
+                <button  type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full group inline-flex" (click)="irEditar()"  >
+                    <mat-icon class="text-white" matTooltip="Editar Contrato">edit</mat-icon>
+                </button>
+
+                <form *ngIf="dataForm" [formGroup]="dataForm" >
+                    <!-- <div class=" px-3 mb-3 md:mb-0"> -->
+                    <h2 class="text-5xl font-bold text-blue-600 text-center">
+                        {{'CONTRATOS.CONTRATO_DETAIL' | transloco}}
+                    </h2>
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+                        
+                    <!-- codigo -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'CONTRATOS.CODIGO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="codigo" readonly>
+                        </mat-form-field>
+                    </div>                        
+                        
+                    <!-- nombre -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'CONTRATOS.DESCRIPCION' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="descripcion" readonly>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- fechaInicio -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'CONTRATOS.FECHAINICIO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="fechaInicio" readonly>
+                        </mat-form-field>
+                    </div>                        
+                        
+                    <!-- fechaFin -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'CONTRATOS.FECHAFIN' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="fechaFin" readonly>
+                        </mat-form-field>
+                    </div>  
+
+                    <!-- correoNotificacion -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'CONTRATOS.EMAILNOTIFICACION'| transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="correosNotificacion" readonly>
+                        </mat-form-field>
+                    </div>
+
+                     <!-- habilitar -->
+                  <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                    <section class=" w-full ">
+                        <mat-checkbox formControlName="activo" readonly disabled
+                            class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                            {{'CONTRATOS.ACTIVO' | transloco}}
+                        </mat-checkbox>
+                    </section>
+                </div>
+
+                    <div class="md:w-full sm:w-full w-100  relative z-0 mb-6 px-1 group" >
+                        <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex" >
+                        <h2 class="font-bold text-gray-800">
+                            Presupuestos relacionados al contrato
+                        </h2>
+                        </div>
+                        <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex" >
+
+                           
+                            <button type="button" mat-button (click)="recalcularPresupuesto()"
+                                class="w-full bg-gray-900 text-white font-bold py-2 px-4 border-b-4 hover:border-b-2 border-gray-500 hover:border-gray-100 rounded-full" >
+                                Recalcular Presupuesto
+                                <mat-icon class="ml-2">currency_exchange</mat-icon>
+                            </button>
+                        </div>
+
+                        <div class="md:w-full">
+                            <div>
+                            <mat-label class="md:w-full uppercase tracking-wide text-black text-sm font-bold mb-2"> Total Presupuesto: {{totalPresu|currency: USD }} </mat-label>
+                            </div>
+                            <div>    
+                            <mat-label class=" md:w-full uppercase tracking-wide text-black text-sm font-bold mb-2"> Total Reservado: {{totalReservado|currency: USD }} </mat-label>
+                            </div>
+                            <div>
+                            <mat-label class="md: w-full uppercase tracking-wide text-black text-sm font-bold mb-2"> Total Cerrado: {{totalCerrado|currency: USD }}  </mat-label>
+                            </div>                   
+                        </div>
+                        
+                        <!-- Encabezado de la tabla -->
+                        <app-filter [filters]="filters" [title]="'Presupuestos'" 
+                        (onSearch)="search( true )" (onExcel)="exportAsExcel()" (onFilterValue)="onFilterValue($event)" [isExportData]="true"  [isFilterDinamic]="false" 
+                         >
+                        </app-filter>
+                        <!-- Cargar presupuesto -->
+                     
+                        <div class="table-container mat-elevation-z8">
+                            
+                            <mat-table matSort [dataSource]="dataSourcePre" (matSortChange)="handleSort($event)">
+                                <!-- Campo id del registro -->
+                                <ng-container matColumnDef="id">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header matSortStart="desc"> {{'BASE.ID' | transloco}}
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="id"> {{ element.id }} </mat-cell>
+                                </ng-container>
+        <!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+        <!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+        
+        
+        <!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+                                <!-- Categoria -->
+                                <ng-container matColumnDef="categoria">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header> {{'PRESUPUESTO.CATEGORIA' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Categoria" > {{ element.categoria | enumsPipe:categoriaPresupuestoEnum | transloco }} </mat-cell>
+                                </ng-container>
+                                <!-- Taller -->
+                                <ng-container matColumnDef="taller">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header> {{'PRESUPUESTO.TALLER' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Taller" > {{ element.taller?.nombre }} </mat-cell>
+                                </ng-container>
+                                <!-- Entidad -->
+                                <ng-container matColumnDef="entidad">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header> {{'PRESUPUESTO.ENTIDAD' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Entidad" > {{ element.entidad?.nombre }} </mat-cell>
+                                </ng-container>
+                                <!-- Valor presupuesto -->
+                                <ng-container matColumnDef="valorPresupuesto">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header> {{'PRESUPUESTO.VALORPRESUPUESTO' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Valor presupuesto"> {{ element.valorPresupuesto | currency: USD}} </mat-cell>
+                                </ng-container>
+                                <!-- Valor reservado -->
+                                <ng-container matColumnDef="valorReservado">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header> {{'PRESUPUESTO.DISPONIBLERESERVADO' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Disponible reservado"> {{ element.valorPresupuesto - element.valorReservado | currency: USD}} </mat-cell>
+                                </ng-container>
+                                <!-- Valor cerrado -->
+                                <ng-container matColumnDef="valorCerrado">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header> {{'PRESUPUESTO.DISPONIBLECERRADO' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Disponible cerrado"> {{ element.valorPresupuesto - element.valorCerrado | currency: USD}} </mat-cell>
+                                </ng-container>
+                                <!-- Fecha Inicio -->
+                               
+                                <!-- Estado 
+                                <ng-container matColumnDef="estado">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header> {{'PRESUPUESTO.ESTADO' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Estado"> {{ element.estado | enumsPipe:estadoPresupuestoEnum | transloco }} </mat-cell>
+                                </ng-container>-->
+        
+                                
+        
+                                <mat-header-row *matHeaderRowDef="displayedColumnsPre"></mat-header-row>
+                                <mat-row *matRowDef="let row; columns: displayedColumnsPre;" >
+        
+                                </mat-row>
+                                <!-- Muestra mensaje si tiene datos en la tabla -->
+                                <div class="text-center font-medium py-1" *matNoDataRow>{{'BASE.NOT_FOUND_DATA' | transloco}}</div>
+        
+                            </mat-table>
+                        </div>
+                    </div>
+                    
+                       
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+<div class="w-full rounded bg-gray-100 mx-auto max-w-6xl bg-white py-20 px-12 lg:px-24 shadow-xl mb-24">
+    <h2 class="text-5xl font-bold text-blue-600 text-center">
+        {{createMode === 'save' ? 'Crear Rol' : createMode === 'edit' ? 'Editar Rol' : 'Mostrar Rol'}}
+    </h2>
+    <form *ngIf="dataForm1" [formGroup]="dataForm1" (ngSubmit)="onSubmit()">
+        <div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4 flex flex-col">
+            <div class="mx-3 md:flex mb-6 w-full">
+
+                <mat-form-field class="md:w-full px-3 mb-6 md:mb-0">
+                    <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">Código</mat-label>
+                    <input class="w-full text-black rounded " *ngIf="createMode !== 'show'" matInput
+                        placeholder="Código" formControlName="code">
+                    <input class="w-full text-black rounded " *ngIf="createMode === 'show'" matInput
+                        placeholder="Código" formControlName="code" readonly>
+                </mat-form-field>
+
+
+                <mat-form-field class="md:w-full px-3 mb-6 md:mb-0 ">
+                    <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">Nombre</mat-label>
+                    <input class="w-full text-black rounded" *ngIf="createMode !== 'show'" matInput placeholder="Nombre"
+                        formControlName="name" >
+                    <input class="w-full text-black rounded" *ngIf="createMode === 'show'" matInput placeholder="Nombre"
+                        formControlName="name" readonly>
+                </mat-form-field>
+
+            </div>
+
+  
+
+            createMode {{ createMode }}
+            <!-- Botón para enviar el formulario -->
+            <button mat-flat-button type="submit"
+                class="md:w-full bg-gray-900 text-white font-bold py-2 px-4 border-b-4 hover:border-b-2 border-gray-500 hover:border-gray-100 rounded-full">
+                <!-- <span *ngIf="!dataForm1.disabled"> -->
+                    Guardar
+                <!-- </span> -->
+
+                <!-- <mat-progress-spinner *ngIf="dataForm1.disabled" [diameter]="24" [mode]="'indeterminate'">
+                </mat-progress-spinner> -->
+            </button>
+
+
+
+            <!-- </div>
+        </div> -->
+        </div>
+    </form>
+</div>

@@ -1,0 +1,241 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { UserService } from 'app/core/user/user.service';
+import { Base, CustomError, LoggingLevel } from 'app/shared/common/common-service.common';
+import { ListPageParameter } from 'app/shared/lazydatamodel/models/filter.model';
+import { DataReponse, DataResponseCount } from 'app/shared/models/data-response.model';
+import { environment } from 'environments/environment';
+import { map, catchError, retry } from 'rxjs';
+import { Tipomantenimiento } from '../../tipomantenimiento/models/tipomantenimiento.model';
+import { Diasfestivos } from '../models/diasfestivos.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class DiasfestivosService extends Base {
+
+  constructor(
+    private _httpClient: HttpClient,
+    private _userService : UserService
+  ) {
+	  super();
+  }
+  private apiUrl = environment.API_URL_SMPAPARAMETROS;
+
+
+  //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
+  
+        /** Consulta todos los datos de la entidad y los exporta en un archivo CSV */
+      async getExportAllCsv(totalRecords: number, sortColumn, filters) {
+          this.log(
+              'getExportAllCsv: ' +
+                  totalRecords +
+                  ' sortColumn: ' +
+                  sortColumn +
+                  ' filters: ' +
+                  filters
+          );
+      }
+  
+      /** Consulta todos los datos de la entidad y los exporta en un archivo  */
+      async getExportAll(
+          totalRecords: number,
+          sortColumn,
+          filters
+      ): Promise<Diasfestivos[]> {
+          this.log(
+              'getExportAll: ' +
+                  totalRecords +
+                  ' sortColumn: ' +
+                  sortColumn +
+                  ' filters: ' +
+                  filters
+          );
+  
+          let limitExporter: string = '100';
+          let dataExporter: Diasfestivos[] = [];
+  
+          if (totalRecords > Number(limitExporter)) {
+              let maxRecordPerPage: number = Math.ceil(
+                  totalRecords / Number(limitExporter)
+              );
+              for (let index = 0; index < maxRecordPerPage; index++) {
+                  let resp = await this.findEntriesDiasfestivosAsync(
+                      String(index),
+                      limitExporter,
+                      sortColumn,
+                      filters
+                  );
+                  resp.forEach((element) => {
+                      dataExporter.push(element);
+                  });
+              }
+          } else {
+              let resp = await this.findEntriesDiasfestivosAsync(
+                  String(0),
+                  limitExporter,
+                  sortColumn,
+                  filters
+              );
+              resp.forEach((element) => {
+                  dataExporter.push(element);
+              });
+          }
+          return dataExporter;
+      }
+  
+      async findEntriesDiasfestivosAsync(
+          pageIndex: string,
+          pageSize: string,
+          sortColumn,
+          filters
+      ) {
+          let listPageParameter = this.searchData(
+              filters,
+              this.getPagination(String(pageIndex), String(pageSize), sortColumn),
+              this._userService.getHeader(),
+              null
+          );
+  
+          let response = await this._httpClient
+              .post(
+                  `${this.apiUrl}/findEntriesFestivos`,
+                  listPageParameter
+              )
+              .pipe(
+                  map((response: DataReponse) => {
+                      return response.data;
+                  })
+              )
+              .toPromise();
+          return response;
+      }
+  
+  //*** SM-APPBUILDER:USER-CONTENT:END ***
+  
+    /* **********************************************************************
+     * Metodos CRUD Categoriataller
+     * ******************************************************************* */
+  
+    /**
+     * Busca (a traves del API) un registro de la Entidad Categoriataller
+     * parameter Parametro API de entrada con el id del registro a consultar
+     */
+    findFestivos(id: number){
+        return this._httpClient.post<Tipomantenimiento>(`${this.apiUrl}/findFestivos`, {
+            data: id,
+            header: this._userService.getHeader()
+          })
+        .pipe(
+        catchError((error) => {
+          console.error('error', error);
+          if (error.status === 200) return error.errorDescription;
+          throw new CustomError( error.status, error.message );
+        }),
+        retry(3),
+        map((data: DataReponse) => {
+          if (data.response === 'OK') return data.data;
+          throw new CustomError( data.errorCode, data.errorDescription );
+        })
+        );
+    }
+  
+    /**
+     * Consulta el numero de registros (a traves del API) de una lista de registros de la entidad Categoriataller. La lista corresponde a una lista de filtros y a una configuracion de paginacion
+     * parameter Parametro API con los filtros. Los datos d epaginacion no son necesarios. {@link ListPageParameter}
+     */
+    countFestivos(listPageParameter: ListPageParameter){
+        return this._httpClient.post(`${this.apiUrl}/countFestivos`, listPageParameter)
+          .pipe(
+            retry(3),
+                  catchError((error) => {
+                      this.log(`Error: ${JSON.stringify(error)}`, LoggingLevel.error);
+                      this.error(error.message)
+                      if (error.status === 200) return error.errorDescription;
+                      throw new CustomError(error.status, error.message);
+                  }),
+                  map((data: DataResponseCount) => {
+                      this.log(data);
+                      if (data.response === 'OK') return String(data.count);
+                      throw new CustomError( data.errorCode, data.errorDescription );
+                })
+        );
+    }
+  
+    /**
+     * Busca (a traves del API) una lista de registros de la entidad Categoriataller. La lista corresponde a una lista de filtros y a una configuracion de paginacion
+     * parameter Parametro API con los filtros y los datos de paginacion necesarios para la consulta{@link ListPageParameter}
+     */
+    findEntriesFestivos(listPageParameter: ListPageParameter){
+        console.log(JSON.stringify(listPageParameter) + 'listPageParameter' + 'paginacion' + JSON.stringify(listPageParameter.pagination)) ;
+        return this._httpClient.post(`${this.apiUrl}/findEntriesFestivos`, listPageParameter)
+        .pipe(
+        catchError((error) => {
+          console.error('error', error);
+          if (error.status === 200) return error.errorDescription;
+          throw new CustomError( error.status, error.message );
+        }),
+        retry(3),
+        map((data: DataReponse) => {
+          if (data.response === 'OK') return data.data;
+          throw new CustomError( data.errorCode, data.errorDescription );
+        })
+        );
+    }
+  
+  
+  
+    /**
+     * Guarda (INSERT O UPDATE) un registro de la Entidad Categoriataller.
+     */
+    saveFestivos( parameter: Diasfestivos){
+        return this._httpClient.post(`${this.apiUrl}/saveFestivos`, {
+            data: parameter,
+          header: this._userService.getHeader() })
+        .pipe(
+        catchError((error) => {
+          console.error('error', error);
+          if (error.status === 200) return error.errorDescription;
+          throw new CustomError( error.status, error.message );
+        }),
+        retry(3),
+        map((data: DataReponse) => {
+          if (data.response === 'OK') return data.data;
+          throw new CustomError( data.errorCode, data.errorDescription );
+        })
+        );
+      }
+  
+     updateDiasFestivos(id: number, diasfestivos: Diasfestivos) {
+      diasfestivos.id = id;
+          return this.saveFestivos(diasfestivos);
+      }
+  
+    /**
+     * Elimina (a traves del API) un registro de la Entidad Categoriataller
+     */
+    deleteFestivos( id: number ) {
+        return this._httpClient.post(`${this.apiUrl}/deleteFestivos`, {
+          data: id,
+          header: this._userService.getHeader()
+        })
+        .pipe(
+        catchError((error) => {
+          console.error('error', error);
+          if (error.status === 200) return error.errorDescription;
+          throw new CustomError( error.status, error.message );
+        }),
+        retry(3),
+        map((data: DataReponse) => {
+          if (data.response === 'OK') return data.data;
+          throw new CustomError( data.errorCode, data.errorDescription );
+        })
+        );
+      }
+    
+  
+  //*** SM-APPBUILDER:USER-CONTENT:START:BODY:otherMethods: ***
+  
+  //*** SM-APPBUILDER:USER-CONTENT:END ***
+
+}

@@ -1,0 +1,60 @@
+<mat-dialog-title class="uppercase tracking-wide text-black text-xs font-bold mb-2">Selección Servicios</mat-dialog-title>
+<mat-dialog-content>
+ <!-- listado de permisos -->
+ <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1">
+    <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+        <mat-form-field appearance="standard">
+              <mat-label>Filtro</mat-label>
+              <!--<input matInput (keyup)="applyFilter($event)" placeholder="Filtro" #input>-->
+              <input matInput (keyup.enter)="applyFilter($event)" placeholder="Filtro" >
+        </mat-form-field >
+    </div>
+    
+    <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+            {{'SERVICIO.SERVICIO_LISTA' | transloco}}
+        </mat-label>
+       
+    
+    </div>
+   
+
+      <div class=" mat-elevation-z8">
+      <mat-table [dataSource]="dataSource" class="mat-elevation-z8 w-full">
+      
+        <!-- Codigo Column -->
+        <ng-container matColumnDef="codigo">
+          <mat-header-cell *matHeaderCellDef> Código </mat-header-cell>
+          <mat-cell *matCellDef="let element"  (click)="selectRow(element)"> {{element?.codigo}} </mat-cell>
+        </ng-container>
+      
+        <!-- Repuesto Column -->
+        <ng-container matColumnDef="nombre">
+          <mat-header-cell *matHeaderCellDef> Nombre </mat-header-cell>
+          <mat-cell *matCellDef="let element" (click)="selectRow(element)"> {{element?.nombre}} </mat-cell>
+        </ng-container>
+
+       
+      
+        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns;"
+            (click)="selection.toggle(row)">
+        </mat-row>
+        <!-- No existe datos -->
+        <div class="text-center font-medium py-1" *matNoDataRow>{{'BASE.NOT_FOUND_DATA' | transloco}}</div>
+      </mat-table>
+      <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" [pageSize]="pageSize"
+      [length]="totalRecords" (page)="pageChange($event)" showFirstLastButtons #paginator
+      [pageIndex]="pageIndex"></mat-paginator>
+</div>
+</div>
+
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+                    (click)="onCerrar()">
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+  </button>
+  
+  
+</mat-dialog-actions>

@@ -1,0 +1,259 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl bg-white">
+            <div class="w-full rounded-xl ">
+                <!-- Contenedor del formulario tipo wizard -->
+                <mat-stepper [linear]="true" [orientation]="'vertical'" #inspeccionForm #stepper class="w-full ">
+                    <!-- Paso 1 Datos responsable y el vehiculo  -->
+                    <mat-step [stepControl]="vehiculoForm">
+                        <ng-template matStepLabel> {{ 'ORDEN_TRABAJO.ORDENTRABAJO_DETALLE' | transloco }} </ng-template>
+                        <form [formGroup]="vehiculoForm" enctype="multipart/form-data">
+                            <!-- <ng-template matStepLabel>Placa del vehiculo</ng-template> -->
+
+                            <!-- Detalle de la orden de trabajo -->
+                            <div class="w-full relative z-0 mb-6 px-1 group inline-flex mt-3">
+                                <fieldset class="w-full border-solid border-2 border-gray-300 p-5">
+                                    <legend>
+                                        Detalle Orden de Trabajo
+                                    </legend>
+                                    <!-- Placa -->
+                                    <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex">
+                                        <mat-label
+                                            class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-2">
+                                            {{'INSPECCION.PLACA' | transloco}}
+                                        </mat-label>
+                                        <mat-label class="tracking-wide text-lg mb-2">
+                                            {{ vehiculoForm.get('placa').value }}
+                                        </mat-label>
+                                    </div>
+
+                                    <!-- Marca -->
+                                    <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex">
+                                        <mat-label
+                                            class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                            {{'INSPECCION.MARCA' | transloco}}
+                                        </mat-label>
+                                        <mat-label class="tracking-wide text-lg mb-2">
+                                            {{ vehiculoForm.get('marca').value }}
+                                        </mat-label>
+                                    </div>
+
+                                    <!-- Serie -->
+                                    <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex">
+                                        <mat-label
+                                            class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                            {{'INSPECCION.SERIE' | transloco}}
+                                        </mat-label>
+                                        <mat-label class="tracking-wide text-lg mb-2">
+                                            {{ vehiculoForm.get('serie').value }}
+                                        </mat-label>
+                                    </div>
+
+                                    <!-- Estado -->
+                                    <!-- <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                        <mat-label
+                                            class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                            {{'ORDEN_TRABAJO.ESTADO' | transloco}}
+                                        </mat-label>
+                                        <mat-label class="tracking-wide text-lg mb-2">
+                                            {{ vehiculoForm.get('estado').value }}
+                                        </mat-label>
+                                    </div> -->
+
+                                    <!-- Fecha -->
+                                    <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex">
+                                        <mat-label
+                                            class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                            {{'INSPECCION.FECHA_OT' | transloco}}
+                                        </mat-label>
+                                        <mat-label class="tracking-wide text-lg mb-2">
+                                            {{ vehiculoForm.get('fecha').value | date: 'dd/MM/yyyy' }}
+                                        </mat-label>
+                                    </div>
+                                </fieldset>
+                            </div>
+
+                            <div class="w-full relative z-0 mb-6 px-1 group flex flex-wrap mt-3">
+                                <!-- Responsable -->
+                                <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                    <mat-form-field class="w-full">
+                                        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                            {{'INSPECCION.RESPONSABLE' | transloco}}
+                                        </mat-label>
+                                        <input class="w-full text-black rounded" matInput placeholder="Responsable"
+                                            formControlName="responsable">
+                                    </mat-form-field>
+                                </div>
+
+
+                                <!-- Cedula responsable -->
+                                <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                    <mat-form-field class="w-full">
+                                        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                            {{'INSPECCION.CEDULA_RESPONSABLE' | transloco}}
+                                        </mat-label>
+                                        <input type="number" class="w-full text-black rounded" matInput
+                                            placeholder="Celular Responsable" formControlName="celularResponsable">
+                                    </mat-form-field>
+                                </div>
+
+                                <!-- Email responsable -->
+                                <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                    <mat-form-field class="w-full">
+                                        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                            {{'INSPECCION.EMAIL_RESPONSABLE' | transloco}}
+                                        </mat-label>
+                                        <input type="email" class="w-full text-black rounded" matInput
+                                            placeholder="Email Responsable" formControlName="emailResponsable">
+                                    </mat-form-field>
+                                </div>
+
+
+                                <!-- Kilometraje -->
+                                <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                    <mat-form-field class="w-full">
+                                        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                            {{'INSPECCION.KILOMETRAJE' | transloco}}
+                                        </mat-label>
+                                        <input type="number" class="w-full text-black rounded" matInput
+                                            placeholder="Kilometraje" formControlName="kilometraje">
+                                    </mat-form-field>
+                                </div>
+
+
+                                <!-- Tiene herramientas -->
+                                <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                                    <section class=" w-full ">
+                                        <mat-checkbox formControlName="tieneHerramientas"
+                                            class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                            {{'INSPECCION.TIENE_HERRAMIENTAS' | transloco}}
+                                        </mat-checkbox>
+                                    </section>
+                                </div>
+
+                                <!-- Notas -->
+                                <div class="w-full relative z-0 mb-6 px-1 group inline-flex">
+                                    <mat-form-field class="w-full">
+                                        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                            {{'INSPECCION.NOTA' | transloco}}
+                                        </mat-label>
+                                        <textarea class="w-full text-black rounded" matInput placeholder="Notas"
+                                            formControlName="notas" maxlength="250">
+                                        </textarea>
+                                        <mat-error class="mat-error" *ngIf="vehiculoForm.controls['notas'].errors?.['maxlength']">{{'USER.maxlength' | transloco}}</mat-error>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <div>
+                                <button class="bg-green-500 text-white rounded-full py-2 px-4 mr-4 w-28 my-2"
+                                    mat-raised-button button [disabled]="vehiculoForm.invalid"
+                                    (click)="saveFormulario()">{{'BASE.NEXT' | transloco}}</button>
+                            </div>
+                        </form>
+                    </mat-step>
+
+                    <!-- Paso 2 Tomar foto placa -->
+                    <mat-step [stepControl]="tomarFotoPlacaVehiculoForm">
+                        <ng-template matStepLabel> {{ 'ORDEN_TRABAJO.FOTOPLACA' | transloco }} </ng-template>
+                        <form [formGroup]="tomarFotoPlacaVehiculoForm" enctype="multipart/form-data">
+                            <!-- Foto -->
+                            <div class="w-full relative z-0 px-1  inline-flex">
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2">
+                                    {{'INSPECCION.FOTO_PLACA' | transloco}}*
+                                </mat-label>
+                            </div>
+                            <!-- <div class="w-full relative z-0 mb-6 px-1 group inline-flex"
+                                *ngIf="!tomarFotoPlacaVehiculoForm.get('fotoPlaca').value">
+                                <app-webcam-snapshot class="w-full" (onSendPhoto)="onSendPhoto($event)"
+                                    *ngIf="!tomarFotoPlacaVehiculoForm.get('fotoPlaca').value">
+                                </app-webcam-snapshot>
+                            </div> -->
+
+                            <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full group inline-flex" (click)="dialogcamaraPlaca()"  >
+                                <mat-icon class="text-white">add_a_photo</mat-icon>
+                            </button>
+                            <div class="w-full relative z-0 mb-6 px-1 group inline-flex"
+                                *ngIf="tomarFotoPlacaVehiculoForm.get('fotoPlaca').value" >
+                                <img [src]="fotoPlaca | safeUrl" alt="Imagen de la placa">
+                            </div>
+                            <div>
+                                <button class="bg-green-500 text-white rounded-full py-2 px-4 mr-4 w-28 my-2"
+                                    mat-raised-button button matStepperPrevious>Anterior</button>
+                                <button class="bg-green-500 text-white rounded-full py-2 px-4 mr-4 w-28 my-2"
+                                    mat-raised-button button [disabled]="vehiculoForm.invalid" matStepperNext
+                                    (click)="onSavePhotos('fotoPlaca')">{{'BASE.NEXT' | transloco}}</button>
+                            </div>
+                        </form>
+
+                    </mat-step>
+
+                    <!-- Paso 3 Tomar foto kilometraje -->
+                    <mat-step [stepControl]="tomarFotoKilometrajeForm">
+                        <ng-template matStepLabel> {{ 'ORDEN_TRABAJO.FOTOKILOMETRAJE' | transloco }} </ng-template>
+                        <form [formGroup]="tomarFotoKilometrajeForm" enctype="multipart/form-data">
+                            <div class="w-full relative z-0 px-1  inline-flex">
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2">
+                                    {{'INSPECCION.FOTO_KILOMETRAJE' | transloco}}*
+                                </mat-label>
+                            </div>
+                            <!-- <div class="w-full relative z-0 mb-6 px-1 group inline-flex"
+                                *ngIf="!tomarFotoKilometrajeForm.get('fotoKilometraje').value">
+                                <app-webcam-snapshot class="w-full" (onSendPhoto)="onSendPhoto($event)" 
+                                    *ngIf="!tomarFotoKilometrajeForm.get('fotoKilometraje').value">
+                                </app-webcam-snapshot>
+                            </div> -->
+                            <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full group inline-flex" (click)="dialogcamaraKilometraje()"  >
+                                <mat-icon class="text-white">add_a_photo</mat-icon>
+                            </button>
+                            <div class="w-full relative z-0 mb-6 px-1 group inline-flex"
+                                *ngIf="tomarFotoKilometrajeForm.get('fotoKilometraje').value">
+                                <img [src]="fotoKilometraje | safeUrl" alt="Imagen de la placa">
+                            </div>
+
+                            <div>
+                                <button class="bg-green-500 text-white rounded-full py-2 px-4 mr-4 w-28 my-2"
+                                    mat-raised-button button matStepperPrevious>Anterior</button>
+                                <button class="bg-green-500 text-white rounded-full py-2 px-4 mr-4 w-28 my-2"
+                                    mat-raised-button button [disabled]="vehiculoForm.invalid" matStepperNext
+                                    (click)="onSavePhotos('fotoKilometraje')">{{'BASE.NEXT' | transloco}}</button>
+                            </div>
+
+                            
+
+                        </form>
+                    </mat-step>
+
+                    <!-- Paso 4 Firma -->
+                    <mat-step [stepControl]="firmaForm">
+                        <ng-template matStepLabel> {{ 'ORDEN_TRABAJO.FIRMAR' | transloco }} </ng-template>
+                        <form [formGroup]="firmaForm" enctype="multipart/form-data">
+                            <div class="w-full relative z-0 px-1  inline-flex">
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2">
+                                    {{'INSPECCION.FIRMA' | transloco}}*
+                                </mat-label>
+                                <input type="hidden" formControlName="firma" />
+                            </div>
+                            <div class="relative z-0 mb-6 px-1 group inline-flex">
+                                <app-signature class="w-full" [isUploadSignature]="isUploadSignature"
+                                    (onSaveSignature)="onSaveSignature($event)" required></app-signature>
+                            </div>
+
+
+                            <div>
+                                <button class="bg-green-500 text-white rounded-full py-2 px-4 mr-4 w-28 my-2"
+                                    mat-raised-button button [disabled]="vehiculoForm.invalid"
+                                    (click)="onSaveFormularioIngreso()">{{'BASE.SAVE' | transloco}}</button>
+                            </div>
+                        </form>
+                    </mat-step>
+
+
+
+                </mat-stepper>
+            </div>
+        </div>
+    </div>
+</div>

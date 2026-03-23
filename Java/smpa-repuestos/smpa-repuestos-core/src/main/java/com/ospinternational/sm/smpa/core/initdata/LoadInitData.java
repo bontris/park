@@ -1,0 +1,64 @@
+package com.ospinternational.sm.smpa.core.initdata;
+
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import com.ospinternational.sm.exception.SmException;
+
+import com.ospinternational.sm.smpa.core.config.RepuestosCoreConfig;
+import com.ospinternational.sm.core.business.common.SmBaseCoreBusiness;
+import com.ospinternational.sm.smpa.api.client.repuestos.RepuestosClient;
+
+import com.ospinternational.sm.api.data.ApiHeader;
+import com.ospinternational.sm.api.parameter.StringParameter;
+import com.ospinternational.sm.api.client.manager.ManagerClient;
+import com.ospinternational.sm.api.client.impl.manager.ManagerClientImpl;
+import com.ospinternational.sm.core.util.common.SmBaseCoreConstants;
+import com.ospinternational.sm.api.exception.SmApiException;
+import com.ospinternational.sm.api.parameter.SmBaseParameter;
+//*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
+//*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
+
+
+//*** SM-APPBUILDER:USER-CONTENT:END ******************************************
+/**
+ * Componente para cargar los datos por defecto del CORE
+ * @author OSP International
+ */
+@Component
+public class LoadInitData extends SmBaseCoreBusiness {
+	
+	@Autowired
+	private RepuestosCoreConfig repuestosCoreConfig;	
+	
+	@Autowired
+	private ManagerClient selfManagerClient;	
+		
+
+	private void callLoadInitDataFunction(ApiHeader header) throws SmApiException, SmException{
+		logger.debug("callLoadInitDataFunction:"+header);
+		
+		StringParameter stringParameter = new StringParameter();
+		stringParameter.setHeader(header);
+		selfManagerClient.loadInitData(stringParameter );
+	}
+
+	/**
+	 * Carga Datos Por defecto	
+	 * @param includeDevData true: crea registros de prueba para desarrollo
+	 */
+	public void loadInitData(boolean includeDevData){
+		if(isInfo)logger.info("loadInitData:"+includeDevData);
+		
+		try {
+			callLoadInitDataFunction(new ApiHeader(repuestosCoreConfig.getCoreName(), repuestosCoreConfig.getSystemUserId()));
+		} catch (Exception e) {
+			logger.error("Error loadInitData:"+e);
+			return;
+		}	
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		}
+	}

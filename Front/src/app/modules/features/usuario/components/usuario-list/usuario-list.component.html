@@ -1,0 +1,142 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+
+            <div class="w-full grid rounded-xl ">
+                <!-- Encabezado de la tabla -->
+                <app-filter [filters]="filters" [title]="title" [isCAnBeCreated]="isCAnBeCreated" (onCreate)="create()"
+                    (onSearch)="search(true)" (onExcel)="exportAsExcel()" (onPFD)="exportAsPdf()" (onFilterValue)="onFilterValue($event)"
+                    (onCsv)="exportAsCsv()" [isExportData]="isExportData">
+                </app-filter>
+
+                <!-- Tabla de datos -->
+                <div class="table-container mat-elevation-z8">
+                    <mat-table matSort [dataSource]="dataSource" (matSortChange)="handleSort($event)">
+                        <!-- Campo id del registro -->
+                        <ng-container matColumnDef="id">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header matSortStart="desc"> {{'BASE.ID' |
+                                transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="id"> {{ element.id }} </mat-cell>
+                        </ng-container>
+
+                        <!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+                        <!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+                        <!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+                        <!-- Correo Electronico -->
+                        <ng-container matColumnDef="email" >
+                            <mat-header-cell *matHeaderCellDef mat-sort-header [ngClass]="'table-custom'"> {{'USUARIO.EMAIL' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Correo Electronico" [ngClass]="'table-custom'" > {{ element.email }}
+                            </mat-cell>
+                        </ng-container>
+                        <!-- Nombre -->
+                        <ng-container matColumnDef="nombre">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'USUARIO.NOMBRE' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Nombre"> {{ element.nombre }} </mat-cell>
+                        </ng-container>
+
+                         <!-- Apellidos -->
+                         <ng-container matColumnDef="apellidos">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'USUARIO.APELLIDOS' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Apellidos"> {{ element.apellidos }}
+                            </mat-cell>
+                        </ng-container>
+
+                        <!-- Rol -->
+                        <ng-container matColumnDef="rol">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'USUARIO.ROL' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Rol"> {{ element.rol.nombre }} </mat-cell>
+                        </ng-container>
+
+                        <!-- Organizacion -->
+                        <ng-container matColumnDef="organizacion">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'USUARIO.ORGANIZACION' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Organizacion"> {{ element.organizacion.codigo }}
+                            </mat-cell>
+                        </ng-container>
+
+                         <!-- habilitar -->
+                         <ng-container matColumnDef="habilitar">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'USUARIO.HABILITAR' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="habilitar"> {{ element.habilitar ? 'Si' : 'No' }}
+                            </mat-cell>
+                        </ng-container>
+                        <!-- Celular -->
+                        <!-- <ng-container matColumnDef="celular">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'USUARIO.CELULAR' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Celular"> {{ element.celular }} </mat-cell>
+                        </ng-container> -->
+
+                        <!-- Fecha de Actualizacion -->
+                        <!-- <ng-container matColumnDef="fechaActualizacion">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'USUARIO.FECHAACTUALIZACION' |
+                                transloco}} </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Fecha de Actualizacion"> {{
+                                element.fechaActualizacion | date:'yyyy/MM/dd'}} </mat-cell>
+                        </ng-container> -->
+                        <!-- Fecha Expiracion Password -->
+                        <!-- <ng-container matColumnDef="expiraPassword">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'USUARIO.EXPIRAPASSWORD' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Fecha Expiracion Password"> {{
+                                element.expiraPassword | date:'yyyy/MM/dd' }} </mat-cell>
+                        </ng-container> -->
+                        <!-- Fecha de creacion -->
+                        <ng-container matColumnDef="fechaCreacion">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'USUARIO.FECHACREACION' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Fecha de creacion"> {{ element.fechaCreacion
+                                | date:'yyyy/MM/dd' }} </mat-cell>
+                        </ng-container>
+
+                        <!-- Acciones -->
+                        <ng-container matColumnDef="action">
+                            <mat-header-cell *matHeaderCellDef [ngClass]="'table-custom-actions'"> {{'BASE.ACTIONS_TITLE' | transloco}} </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Acciones" [ngClass]="'table-custom-actions'">
+                                <a routerLink="edit/{{element.id}}">
+                                    <mat-icon class="action-table" matTooltip="{{'BASE.EDIT_TITLE' | transloco}}"> edit
+                                    </mat-icon>
+                                </a>
+                                <a routerLink="show/{{element.id}}">
+                                    <mat-icon class="action-table" matTooltip="{{'BASE.VIEW_DETAILS' | transloco}}">
+                                        visibility</mat-icon>
+                                </a>
+                                <mat-icon class="action-table" matTooltip="{{'BASE.DELETE_TITLE' | transloco}}"
+                                    (click)="delete(element)" *ngIf="element.canDelete"> delete
+                                </mat-icon>
+                            </mat-cell>
+                        </ng-container>
+
+                        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                        <mat-row *matRowDef="let row; columns: displayedColumns;">
+
+                        </mat-row>
+                    </mat-table>
+                    <!-- Muestra mensaje si tiene datos en la tabla -->
+                    <div class="text-center font-medium py-1"
+                        *ngIf="dataSource.data === null || dataSource.data?.length === 0">{{'BASE.NOT_FOUND_DATA' |
+                        transloco}}</div>
+
+                    <!-- Paginación de la tabla -->
+                    <mat-paginator *ngIf="dataSource" [pageSizeOptions]="[5, 10, 25, 50, 75, 100]" [pageSize]="pageSize"
+                        [length]="totalRecords" (page)="pageChange($event)" showFirstLastButtons #paginator
+                        [pageIndex]="pageIndex">
+                    </mat-paginator>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

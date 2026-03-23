@@ -1,0 +1,363 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd
+        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+   
+
+    <changeSet id="${smId}" author="${smAuthor}">
+         <sql >
+         
+			CREATE SCHEMA ${smSchema};
+			SET search_path = ${smSchema}, pg_catalog;
+			SET client_encoding = 'UTF8';
+	
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+
+
+
+
+
+
+ALTER SCHEMA sm OWNER TO sm;
+
+
+
+
+CREATE TABLE ${smSchema}.smpaseg_auditoriausuarios (
+    n_id bigint NOT NULL,
+    e_accion character varying(255) NOT NULL,
+    b_deleted boolean,
+    s_detalle text,
+    d_fecha timestamp without time zone NOT NULL,
+    n_usuario_id bigint
+);
+
+
+ALTER TABLE ${smSchema}.smpaseg_auditoriausuarios OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaseg_auditoriausuarios_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaseg_auditoriausuarios_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaseg_categoriataller (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255),
+    b_deleted boolean,
+    s_descripcion character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smpaseg_categoriataller OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaseg_categoriataller_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaseg_categoriataller_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaseg_dominio (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255),
+    b_habilitado boolean,
+    s_nombre character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smpaseg_dominio OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaseg_dominio_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaseg_dominio_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaseg_organizacion (
+    n_id bigint NOT NULL,
+    e_categoria character varying(255),
+    n_categoriataller_id bigint,
+    s_codigo character varying(255),
+    s_correosnotificacion character varying(255),
+    b_deleted boolean,
+    s_direccion character varying(255),
+    s_email character varying(255),
+    s_logo character varying(255),
+    s_nit character varying(255),
+    s_nombre character varying(255),
+    s_observaciones character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smpaseg_organizacion OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaseg_organizacion_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaseg_organizacion_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaseg_permiso (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255) NOT NULL,
+    s_descripcion character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smpaseg_permiso OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaseg_permiso_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaseg_permiso_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaseg_permisorol (
+    n_id bigint NOT NULL,
+    d_fechacreacion timestamp without time zone,
+    n_permiso_id bigint,
+    n_rol_id bigint
+);
+
+
+ALTER TABLE ${smSchema}.smpaseg_permisorol OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaseg_permisorol_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaseg_permisorol_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaseg_rol (
+    n_id bigint NOT NULL,
+    e_categoria character varying(255),
+    s_codigo character varying(255) NOT NULL,
+    d_creacion timestamp without time zone,
+    b_deleted boolean,
+    s_descripcion character varying(255),
+    n_nivel integer,
+    s_nombre character varying(255) NOT NULL,
+    d_ultimocambio timestamp without time zone
+);
+
+
+ALTER TABLE ${smSchema}.smpaseg_rol OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaseg_rol_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaseg_rol_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaseg_usuario (
+    n_id bigint NOT NULL,
+    s_apellidos character varying(255),
+    s_area character varying(255),
+    s_celular character varying(255),
+    b_deleted boolean,
+    n_dominio_id bigint,
+    s_email character varying(255) NOT NULL,
+    d_expirapassword timestamp without time zone,
+    d_fechaactualizacion timestamp without time zone,
+    d_fechacreacion timestamp without time zone NOT NULL,
+    b_habilitar boolean,
+    s_nombre character varying(255),
+    n_organizacion_id bigint,
+    s_password character varying(255) NOT NULL,
+    s_pushkey text,
+    n_rol_id bigint NOT NULL
+);
+
+
+ALTER TABLE ${smSchema}.smpaseg_usuario OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaseg_usuario_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaseg_usuario_seq OWNER TO sm;
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:data: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_auditoriausuarios
+    ADD CONSTRAINT smpaseg_auditoriausuarios_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_categoriataller
+    ADD CONSTRAINT smpaseg_categoriataller_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_dominio
+    ADD CONSTRAINT smpaseg_dominio_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_organizacion
+    ADD CONSTRAINT smpaseg_organizacion_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_permiso
+    ADD CONSTRAINT smpaseg_permiso_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_permisorol
+    ADD CONSTRAINT smpaseg_permisorol_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_rol
+    ADD CONSTRAINT smpaseg_rol_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_usuario
+    ADD CONSTRAINT smpaseg_usuario_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_rol
+    ADD CONSTRAINT uk_7ssre220yonkbrmjv7njqt9ow UNIQUE (s_codigo);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_permiso
+    ADD CONSTRAINT uk_mr0b3ae30wer1qpiah4px4n1k UNIQUE (s_codigo);
+
+
+
+CREATE INDEX smpaseg_auditoriausuarios_fecha ON ${smSchema}.smpaseg_auditoriausuarios USING btree (d_fecha);
+
+
+
+CREATE INDEX smpaseg_permiso_codigo ON ${smSchema}.smpaseg_permiso USING btree (s_codigo);
+
+
+
+CREATE INDEX smpaseg_permisorol_permiso ON ${smSchema}.smpaseg_permisorol USING btree (n_permiso_id);
+
+
+
+CREATE INDEX smpaseg_permisorol_rol ON ${smSchema}.smpaseg_permisorol USING btree (n_rol_id);
+
+
+
+CREATE INDEX smpaseg_rol_codigo ON ${smSchema}.smpaseg_rol USING btree (s_codigo);
+
+
+
+CREATE INDEX smpaseg_usuario_email ON ${smSchema}.smpaseg_usuario USING btree (s_email);
+
+
+
+CREATE INDEX smpaseg_usuario_organizacion ON ${smSchema}.smpaseg_usuario USING btree (n_organizacion_id);
+
+
+
+CREATE INDEX smpaseg_usuario_rol ON ${smSchema}.smpaseg_usuario USING btree (n_rol_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_usuario
+    ADD CONSTRAINT fkagjekmf8vaslco5fg4gx2c49 FOREIGN KEY (n_rol_id) REFERENCES ${smSchema}.smpaseg_rol(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_permisorol
+    ADD CONSTRAINT fkawnxyd89la5q9faqos63ahnf3 FOREIGN KEY (n_permiso_id) REFERENCES ${smSchema}.smpaseg_permiso(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_auditoriausuarios
+    ADD CONSTRAINT fkb2yacnlbwa6kxo9mma58a6v85 FOREIGN KEY (n_usuario_id) REFERENCES ${smSchema}.smpaseg_usuario(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_permisorol
+    ADD CONSTRAINT fkh38t6mrc0yv1smjxv1bgjaf0k FOREIGN KEY (n_rol_id) REFERENCES ${smSchema}.smpaseg_rol(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_usuario
+    ADD CONSTRAINT fkksauvlokuoe9h82jc7j4mhyyq FOREIGN KEY (n_dominio_id) REFERENCES ${smSchema}.smpaseg_dominio(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_organizacion
+    ADD CONSTRAINT fkldjd018kso0bu07nuylxlgswp FOREIGN KEY (n_categoriataller_id) REFERENCES ${smSchema}.smpaseg_categoriataller(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaseg_usuario
+    ADD CONSTRAINT fkpyas1b0wkmhfxs8ug0vg373q1 FOREIGN KEY (n_organizacion_id) REFERENCES ${smSchema}.smpaseg_organizacion(n_id);
+
+
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:extra: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+		</sql>
+    </changeSet>
+</databaseChangeLog>

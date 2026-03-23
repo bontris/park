@@ -1,0 +1,116 @@
+<mat-dialog-title class="uppercase tracking-wide text-black text-xs font-bold mb-2">Selección Servicios
+</mat-dialog-title>
+<mat-dialog-content>
+    <!--  -->
+    <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1">
+
+        <!-- <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+            <mat-form-field appearance="standard">
+                <mat-label>Filtro</mat-label>
+                <input matInput (keyup.enter)="applyFilterNormal($event)" placeholder="Filtro" #input>
+            </mat-form-field>
+        </div> -->
+        <mat-accordion class="example-headers-align" multi>
+            <mat-expansion-panel [expanded]="true">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>Filtros adicionales <mat-icon>filter_list</mat-icon>
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <!-- selecccion de filtros -->
+
+                <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1">
+                    <form *ngIf="dataForm" [formGroup]="dataForm">
+                        <!-- Tipo -->
+                        <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-form-field class="w-full">
+                                <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                    {{'TIPOREPORTEOT.TIPO' | transloco}}
+                                </mat-label>
+                                <mat-select class="w-full" style="width: 100%" formControlName="estadoReporte">
+                                    <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                    <mat-option *ngFor="let item of estadoReporteOTEnum | enumsPipe" [value]="item.key">
+                                        {{ item.value | transloco }}
+                                    </mat-option>
+                                </mat-select>
+
+                            </mat-form-field>
+                        </div>
+
+                        <!-- Entidad -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-form-field class="w-full">
+                                <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                    {{'TIPOREPORTEOT.ENTIDAD' | transloco}}
+                                </mat-label>
+                                <mat-select [(ngModel)]="selectEntidad" class="w-full" *ngIf="entidadFilterList"
+                                    style="width: 100%" formControlName="entidad">
+                                    <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                    <mat-option *ngFor="let item of entidadFilterList" [value]="item.code">
+                                        {{item.message}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+
+                        <!-- Fecha inicial -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-form-field class="w-full">
+                                <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                    {{'TIPOREPORTEOT.FECHA_INICIAL' | transloco}}
+                                </mat-label>
+                                <input matInput [matDatepicker]="picker1" formControlName="fechaInicio" [max]="maxDate"
+                                    [min]="minDate">
+                                <!-- (dateChange)="handleValue()" -->
+                                <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                                <mat-datepicker #picker1></mat-datepicker>
+                            </mat-form-field>
+                        </div>
+
+                        <!-- Fecha final -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-form-field class="w-full">
+                                <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                    {{'TIPOREPORTEOT.FECHA_FINAL' | transloco}}
+                                </mat-label>
+                                <input matInput [matDatepicker]="picker2" formControlName="fechaFin" [max]="maxDate"
+                                    [min]="minDate">
+                                <!-- (dateChange)="handleValue()" -->
+                                <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+                                <mat-datepicker #picker2></mat-datepicker>
+                            </mat-form-field>
+                        </div>
+
+                        <!-- Sobreescribir verdadero o falso -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-checkbox formControlName="sobreescribir"
+                                class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'TIPOREPORTEOT.SOBREESCRIBE' | transloco}}
+                            </mat-checkbox>
+                        </div>
+
+
+
+                        <button class="text-white bg-teal-700 hover:bg-teal-800 focus:ring-4 focus:ring-teal-300 
+      font-medium rounded-full text-sm p-2.5 text-center inline-flex items-center mr-2 dark:hover:bg-teal-700 
+      dark:focus:ring-teal-800 mat-mini-fab mat-raised-button" data-label="Search" (click)="search()" type="submit">
+                            <mat-icon>search</mat-icon>
+                        </button>
+                    </form>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+
+
+
+
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+        (click)="onCerrar()">
+        <mat-icon class="text-white">arrow_back</mat-icon>
+    </button>
+
+
+</mat-dialog-actions>

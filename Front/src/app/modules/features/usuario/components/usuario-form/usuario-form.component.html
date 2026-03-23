@@ -1,0 +1,292 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+
+            <div class="w-full rounded bg-gray-100 mx-auto bg-white py-15 px-12 lg:px-24 shadow-xl mb-15">
+                <!-- boton para regresar -->
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+                    (click)="goBack()">
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+                </button>
+                <form *ngIf="dataForm" [formGroup]="dataForm" (ngSubmit)="onSubmit()">
+                    <!-- <div class=" px-3 mb-3 md:mb-0"> -->
+                    <h2 class="text-5xl font-bold text-blue-600 text-center">
+                        {{isAddMode ? 'Crear Usuario' : 'Editar Usuario'}}
+                    </h2>
+
+                    <!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+                    <!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+                    <!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+                    <!-- email -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.EMAIL' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput placeholder="email"
+                                formControlName="email">
+
+                            <mat-error *ngIf="dataForm.get('email').hasError('email')">
+                                {{'BASE.EMAIL_INVALID' | transloco }}
+                            </mat-error>
+                            <mat-error *ngIf="dataForm.get('email').hasError('required')">
+                                {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- rol -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USER.USER_ROLE' | transloco}}
+                            </mat-label>
+                            <mat-select class="w-full" *ngIf="roleList" style="width: 100%" formControlName="rol"
+                                [(ngModel)]="roleSelectValue">
+                                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                <mat-option *ngFor="let item of roleList" [value]="item">
+                                    {{item.nombre}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="dataForm.get('rol').hasError('required')">
+                                {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- organizacion -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USER.USER_ORGANIZACION' | transloco}}
+                            </mat-label>
+                            <mat-select class="w-full"*ngIf="organizacioneList" style="width: 100%" formControlName="organizacion"  [(ngModel)]="organizacioneSelectValue">
+                                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                <mat-option *ngFor="let item2 of organizacioneList" [value]="item2">
+                                    {{item2.nombre}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="dataForm.get('organizacion').hasError('required')">
+                                {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- habilitar -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                        <section class=" w-full ">
+                            <mat-checkbox formControlName="habilitar" 
+                                class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USER.USER_ENABLE' | transloco}}
+                            </mat-checkbox>
+                        </section>
+                    </div>
+
+
+                    <!-- nombre -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.NOMBRE' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput placeholder="nombre"
+                                formControlName="nombre">
+                            <mat-error *ngIf="dataForm.get('nombre').hasError('required')">
+                                {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- apellidos -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.APELLIDOS' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput placeholder="apellidos"
+                                formControlName="apellidos">
+                        </mat-form-field>
+                    </div>
+
+                    
+
+			        
+                    <!-- celular -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.CELULAR' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput placeholder="celular"
+                                formControlName="celular">
+                        </mat-form-field>
+                    </div>
+
+                    <!-- area -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.AREA' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput placeholder="Area" formControlName="area">
+                        </mat-form-field>
+                    </div>
+
+                    <!-- dominio -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex" *ngIf="getRoleCategory() === 'ADMIN_DOMINIO'">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USER.USER_DOMINIO' | transloco}}
+                            </mat-label>
+                            <mat-select class="w-full"*ngIf="dominioList" style="width: 100%" formControlName="dominio" >
+                                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                <mat-option *ngFor="let item2 of dominioList" [value]="item2">
+                                    {{item2.nombre}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    
+
+                    <!-- expiraPassword -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.EXPIRAPASSWORD' | transloco}}</mat-label>
+                            <input class="w-full text-black rounded" matInput [matDatepicker]="expiraPassword"
+                                formControlName="expiraPassword">
+                            <mat-datepicker-toggle matSuffix [for]="expiraPassword"></mat-datepicker-toggle>
+                            <mat-datepicker #expiraPassword></mat-datepicker>
+                            <mat-error *ngIf="dataForm.get('expiraPassword').hasError('required')">
+                                {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- Contraseña nueva -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex " *ngIf="isAddMode">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USER.USER_PASSWORD' | transloco}}
+                            </mat-label>
+                            <input type="password" class="w-full text-black rounded " matInput
+                                placeholder="Introduce tu nueva contraseña" formControlName="password" required
+                                #passwordField>
+                            <button mat-icon-button type="button"
+                                (click)="passwordField.type === 'password' ? passwordField.type = 'text' : passwordField.type = 'password'"
+                                matSuffix>
+                                <mat-icon class="icon-size-5" *ngIf="passwordField.type === 'password'"
+                                    [svgIcon]="'heroicons_solid:eye'"></mat-icon>
+                                <mat-icon class="icon-size-5" *ngIf="passwordField.type === 'text'"
+                                    [svgIcon]="'heroicons_solid:eye-off'"></mat-icon>
+                            </button>
+                            <mat-error class="mat-error" *ngIf="dataForm.controls['password'].errors?.['required']">
+                                {{'USER.password_obligatorio' | transloco}} </mat-error>
+                            <mat-error class="mat-error" *ngIf="dataForm.controls['password'].errors?.['minlength']">
+                                {{'USER.password_min' | transloco: {value: 8} }}</mat-error>
+                            <mat-error class="mat-error" *ngIf="dataForm.controls['password'].hasError('hasNumberT')">
+                                {{'USER.password_constains_number' | transloco}}</mat-error>
+                            <mat-error class="mat-error"
+                                *ngIf="dataForm.controls['password'].hasError('hasCapitalCase')">
+                                {{'USER.password_constains_upper' | transloco}}</mat-error>
+                            <mat-error class="mat-error"
+                                *ngIf="dataForm.controls['password'].hasError('password_constains_lower')">
+                                {{'USER.password_min' | transloco}}</mat-error>
+                            <mat-error class="mat-error"
+                                *ngIf="dataForm.controls['password'].hasError('hasSpecialCharacters')">
+                                {{'USER.password_constains_special' | transloco}}</mat-error>
+                            <mat-error class="mat-error" *ngIf="dataForm.get('password').hasError('hasSmallCase')">
+                                {{'USER.password_constains_lower' | transloco}}</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- fechaActualizacion 
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.FECHAACTUALIZACION' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput
+                                [value]="dataForm.controls['fechaActualizacion'].value | date:'short'"
+                                placeholder="fechaActualizacion" formControlName="fechaActualizacion">
+                        </mat-form-field>
+                    </div>-->
+
+                    <!-- Cambiar contraseña -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex" *ngIf="!isAddMode">
+                        <a routerLink="/usuario/usuario/change-password/{{id}}">
+                            <button mat-button
+                                class="w-full bg-gray-900 text-white font-bold py-2 px-4 border-b-4 hover:border-b-2 border-gray-500 hover:border-gray-100 rounded-full">
+                                {{'USER.USER_CHANGE_PASSWORD' | transloco}}
+                                <mat-icon class="ml-2">vpn_key</mat-icon>
+                            </button>
+                        </a>
+
+                    </div>
+
+                    <!-- Agregar notificaciones -->
+                    <mat-accordion class="example-headers-align" multi *ngIf="!isAddMode">
+                        <mat-expansion-panel>
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>Agregar Notificaciones <mat-icon>chat</mat-icon>
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                    
+                            <div>
+                                <mat-form-field appearance="standard" class="w-full">
+                                    <mat-label>Buscar:</mat-label>
+                                    <input class="w-full" matInput (keyup)="applySuscriptionNotificationFilter($event)" placeholder="Ingrese el dato a consultar" #input>
+                                </mat-form-field>
+                            </div>
+                            <div>
+                                <mat-table matSort [dataSource]="dataNotificactionSource" (matSortChange)="handleSort($event)" class="mat-elevation-z8 w-full">
+                                    <!-- Nombre -->
+                                    <ng-container matColumnDef="nombre">
+                                        <mat-header-cell *matHeaderCellDef mat-sort-header matSortStart="desc"> Nombre
+                                        </mat-header-cell>
+                                        <mat-cell *matCellDef="let element" data-label="nombre"> {{ element.nombre }} </mat-cell>
+                                    </ng-container>
+
+                                        <!-- Acciones -->
+                                        <ng-container matColumnDef="action">
+                                        <mat-header-cell *matHeaderCellDef> {{'BASE.ACTIONS_TITLE' | transloco}} </mat-header-cell>
+                                        <mat-cell *matCellDef="let element" data-label="Acciones">
+                                            <mat-icon class="action-table" matTooltip="Cambiar Estado" (click)="cambiarEstadoNotificacion(element)"> 
+                                                    {{ element.activa !== true ? 'cancel':'done'}}
+                                            </mat-icon>
+                                        </mat-cell>
+                                    </ng-container>
+
+                                    <mat-header-row *matHeaderRowDef="displayedNotificactionColumns"></mat-header-row>
+                                        <mat-row *matRowDef="let row; columns: displayedNotificactionColumns;">
+                                        </mat-row>
+                                </mat-table>
+                            </div>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+
+
+
+                    <!-- Botón para enviar el formulario -->
+                    <button mat-flat-button type="submit"
+                        class="md:w-full w-full bg-gray-900 text-white font-bold py-2 px-4 border-b-4 hover:border-b-2 border-gray-500 hover:border-gray-100 rounded-full">
+                        <span *ngIf="!dataForm.disabled">
+                            {{'BASE.SAVE' | transloco}}
+                        </span>
+
+                        <mat-progress-spinner *ngIf="dataForm.disabled" [diameter]="24" [mode]="'indeterminate'">
+                        </mat-progress-spinner>
+                    </button>
+
+                    <!-- </div> -->
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

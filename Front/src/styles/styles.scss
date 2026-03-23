@@ -1,0 +1,128 @@
+/* ----------------------------------------------------------------------------------------------------- */
+/*  @ Import/write your custom styles here.
+/*  @ Styles from this file will override 'vendors.scss' and Fuse's base styles.
+/* ----------------------------------------------------------------------------------------------------- */
+
+/** CSS TABLAS */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.mat-icon {
+    cursor: pointer;
+    margin: 0 5px;
+}
+
+.card-container {
+    display: flex;
+    width: 100%;
+}
+
+mat-cell:first-of-type, mat-header-cell:first-of-type, mat-footer-cell:first-of-type {
+    padding-left: 0;
+}
+
+@media screen and (max-width: 960px) {
+    .mat-table {
+        border: 0;
+        vertical-align: middle
+    }
+
+    .mat-cell:first-of-type, .mat-header-cell:first-of-type, .mat-footer-cell:first-of-type {
+        padding-left: 0;
+    }
+
+    .mat-table caption {
+        font-size: 1em;
+    }
+
+    .mat-table .mat-row {
+        border-bottom: 5px solid #ddd;
+        display: block;
+    }
+
+    .mat-table .mat-cell {
+        border-bottom: 1px solid #ddd;
+        display: block;
+        font-size: 1em;
+        text-align: right;
+        height:30px;
+        padding-right: 0.5em;
+        margin-bottom: 4%;
+    }
+
+    .mat-table .mat-cell:before {
+        content: attr(data-label);
+        float: left;
+        text-transform: uppercase;
+        font-weight: bold;
+        padding-left: 0.5em;
+        font-size: .85em;
+        // text-align: center;
+    }
+
+    .mat-table .mat-cell:last-child {
+        border-bottom: 0;
+    }
+
+    .mat-table .mat-cell:first-child {
+        margin-top: 4%;
+    }
+    
+}
+
+
+@media (max-width: 640px) { 
+    mat-header-row.mat-header-row.cdk-header-row.ng-star-inserted{
+        display: none;
+    }
+}
+
+@media (max-width: 535px) { 
+    mat-stepper, mat-step-header {
+        width: calc(100% / 1.2);
+    }
+}
+
+
+
+
+/** COLORES DE ESU */
+
+.bg-esu-medium-turquoise {
+    background-color: #40BFB4;
+}
+
+.bg-esu-pacific-blue {
+    background-color: #009CD7;
+}
+
+.bg-esu-dark-cerulean {
+    background-color: #014976;
+}
+
+.bg-esu-yellow-green {
+    background-color: #9CB92D;
+}
+
+.bg-esu-fiji-green {
+    background-color: #637724;
+}
+
+.bg-esu-alizarin {
+    background-color: #EE202E;
+}
+
+// fuse-vertical-navigation-basic-item {
+//     color: #000;
+//     .fuse-vertical-navigation-item-wrapper {
+//         a {
+//             font-weight: bold;
+//             background-color: #fff;
+//         }
+//     }
+    
+    // background-color: #fff;
+// }

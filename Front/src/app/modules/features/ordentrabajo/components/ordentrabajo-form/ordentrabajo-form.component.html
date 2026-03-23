@@ -1,0 +1,244 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+
+            <div class="w-full rounded bg-gray-100 mx-auto bg-white py-15 px-12 lg:px-24 shadow-xl mb-15">
+                <!-- boton para regresar -->
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+                    (click)="goBack()">
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+                </button>
+                <form *ngIf="dataForm" [formGroup]="dataForm" (ngSubmit)="onSubmit()">
+                    <!-- <div class=" px-3 mb-3 md:mb-0"> -->
+                    <h2 class="text-5xl font-bold text-blue-600 text-center">
+                        {{isAddMode ? 'Crear Orden Trabajo' : 'Editar Orden Trabajo'}}
+                    </h2>
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+                        
+                    <!-- placa -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'ORDEN_TRABAJO.PLACA' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput (click)="seleccionarVehiculo()"
+                                placeholder="placa" formControlName="placa" readonly>
+                        </mat-form-field>
+                    </div>
+
+                     <!-- descripcion Column -->
+
+                     <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex " 
+                        *ngIf="dataForm.get('placa').value">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'VEHICULO.MARCA' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput 
+                                placeholder="marca" formControlName="marca" readonly>
+                        </mat-form-field>
+                     </div>
+
+                    <!-- descripcion Column -->
+                    <div class="md:w-1/2 sm:w-full w-100  relative z-0 mb-6 px-1 group inline-flex"
+                        *ngIf="dataForm.get('placa').value">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'VEHICULO.MODELO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput 
+                                placeholder="modelo" formControlName="modelo" readonly>
+                        </mat-form-field>
+                        
+                    </div>
+                 
+                        
+                    <!-- creacion -->
+                    <!-- <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> {{'ORDEN_TRABAJO.CREACION' | transloco}}</mat-label>
+                            <input class="w-full text-black rounded" matInput [matDatepicker]="creacion" formControlName="creacion">
+                            <mat-datepicker-toggle matSuffix [for]="creacion"></mat-datepicker-toggle>
+                            <mat-datepicker #creacion></mat-datepicker>
+                        </mat-form-field>
+                    </div>  -->
+                 
+                        
+                    <!-- usuarioCreacion -->
+                    <!-- <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'ORDEN_TRABAJO.USUARIOCREACION' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput
+                                placeholder="usuarioCreacion" formControlName="usuarioCreacion">
+                        </mat-form-field>
+                    </div> -->
+                 
+                        
+                    <!-- estado -->
+                    <!-- <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ORDEN_TRABAJO.ESTADO' | transloco}}
+                            </mat-label>
+                            <mat-select class="w-100"*ngIf="estadoOtEnum" style="width: 100%" formControlName="estado" >
+                                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                <mat-option *ngFor="let item of estadoOtEnum | enumsPipe" [value]="item.key">
+                                    {{ item.value | transloco }}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="dataForm.get('estado').hasError('required')">
+                                {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                            </mat-error>                            
+                        </mat-form-field>
+                    </div>                     -->
+                    
+                    
+                   
+                 
+                        
+                    <!-- descripcion -->
+                    <div class="w-full relative z-0 mb-6 px-1 group inline-flex">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ORDEN_TRABAJO.DESCRIPCION' | transloco}}
+                            </mat-label>
+                            <textarea class="w-full text-black rounded" matInput placeholder="Descripción"
+                                formControlName="descripcion">
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+                 
+                        
+                    <!-- taller -->
+                    <!-- <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ORDEN_TRABAJO.TALLER' | transloco}}
+                            </mat-label>
+                            <mat-select class="w-100"*ngIf="tallerList" style="width: 100%" formControlName="taller"  [(ngModel)]="tallerSelectValue">
+                                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                <mat-option *ngFor="let item of tallerList" [value]="item">
+                                    {{item.nombre}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>                     -->
+                    
+                    
+                   
+                 
+                        
+                    <!-- formularioIngreso -->
+                    <!-- <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ORDEN_TRABAJO.FORMULARIOINGRESO' | transloco}}
+                            </mat-label>
+                            <mat-select class="w-100"*ngIf="formularioIngresoList" style="width: 100%" formControlName="formularioIngreso"  [(ngModel)]="formularioIngresoSelectValue">
+                                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                <mat-option *ngFor="let item of formularioIngresoList" [value]="item">
+                                    {{item.nombre}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>                     -->
+                    
+                    
+                   
+                 
+                        
+                    <!-- formularioSalida -->
+                    <!-- <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ORDEN_TRABAJO.FORMULARIOSALIDA' | transloco}}
+                            </mat-label>
+                            <mat-select class="w-100"*ngIf="formularioSalidaList" style="width: 100%" formControlName="formularioSalida"  [(ngModel)]="formularioSalidaSelectValue">
+                                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                <mat-option *ngFor="let item of formularioSalidaList" [value]="item">
+                                    {{item.nombre}}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>                     -->
+                    
+                    
+                   
+                 
+                        
+                    <!-- cierre -->
+                    <!-- <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> {{'ORDEN_TRABAJO.CIERRE' | transloco}}</mat-label>
+                            <input class="w-full text-black rounded" matInput [matDatepicker]="cierre" formControlName="cierre">
+                            <mat-datepicker-toggle matSuffix [for]="cierre"></mat-datepicker-toggle>
+                            <mat-datepicker #cierre></mat-datepicker>
+                        </mat-form-field>
+                    </div>  -->
+                 
+                        
+                    <!-- notas -->
+                    <!-- <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'ORDEN_TRABAJO.NOTAS' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput
+                                placeholder="notas" formControlName="notas">
+                        </mat-form-field>
+                    </div> -->
+                 
+                        
+                    <!-- totalCotizado -->
+                    <!-- <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'ORDEN_TRABAJO.TOTALCOTIZADO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput
+                                placeholder="totalCotizado" formControlName="totalCotizado">
+                        </mat-form-field>
+                    </div> -->
+                 
+                        
+                    <!-- totalCerrado -->
+                    <!-- <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'ORDEN_TRABAJO.TOTALCERRADO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput
+                                placeholder="totalCerrado" formControlName="totalCerrado">
+                        </mat-form-field>
+                    </div> -->
+                 
+
+                    <!-- Botón para enviar el formulario -->
+                    <button mat-flat-button type="submit" *ngIf="activarBotonSave"
+                        class="md:w-full w-full bg-gray-900 text-white font-bold py-2 px-4 border-b-4 hover:border-b-2 border-gray-500 hover:border-gray-100 rounded-full">
+                        <span *ngIf="!dataForm.disabled">
+                            {{'BASE.SAVE' | transloco}}
+                        </span>
+
+                        <mat-progress-spinner *ngIf="dataForm.disabled" [diameter]="24" [mode]="'indeterminate'">
+                        </mat-progress-spinner>
+                    </button>
+
+                    <!-- </div> -->
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

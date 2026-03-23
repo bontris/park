@@ -1,0 +1,24 @@
+<div class="flex justify-between items-baseline px-3 w-full">
+
+  <span class="font-bold text-xl text-black underline decoration-sky-500 uppercase mr-5"> {{ filterName }} </span> 
+
+  <mat-form-field class=" md:w-2/5 sm:w-full mr-1">
+    <!-- {{ optionSelected | json }} -->
+    <mat-select *ngIf="optionSelected" name="filters" placeholder="Seleccione un valor"
+      (selectionChange)="handleValue()" [formControl]="toppings" [(ngModel)]="filterSelected">
+      <mat-option *ngFor="let item of optionSelected.filterOptions | keyvalue" [value]="item">{{item.value}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field class="w-2/5 md:w-full sm:w-full mr-2" appearance="fill" *ngIf="isVisibleValue" >
+    <mat-label>{{ filterName }}</mat-label>
+    <input class="w-full" matInput *ngIf="!filterIsNumeric" [(ngModel)]="value" (change)="handleValue()" >
+    <input class="w-full" matInput *ngIf="filterIsNumeric" type="number" [(ngModel)]="value" (change)="handleValue()" >
+  </mat-form-field>
+
+  <mat-form-field class="w-2/5 md:w-full" appearance="fill" *ngIf="isVisibleValue && filterIsNumeric && isVisibleValueTwo" >
+    <mat-label>{{ filterName }}</mat-label>
+    <input class="w-full" matInput [(ngModel)]="value2" (change)="handleValue()" type="number" *ngIf="isVisibleValue && filterIsNumeric && isVisibleValueTwo">
+  </mat-form-field>
+</div>

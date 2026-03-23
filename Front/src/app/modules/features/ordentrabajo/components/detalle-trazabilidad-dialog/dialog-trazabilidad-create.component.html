@@ -1,0 +1,96 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+
+            <div class="w-full rounded bg-gray-100 mx-auto max-w-6xl bg-white py-15 px-12 lg:px-24 shadow-xl mb-15">
+                <!-- boton para regresar -->
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+                    (click)="onCerrar()">
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+                </button>
+
+                <form *ngIf="dataForm" [formGroup]="dataForm" >
+                    <!-- <div class=" px-3 mb-3 md:mb-0"> -->
+                    <h2 class="text-5xl font-bold text-blue-600 text-center">
+                        {{'TRAZABILIDAD_OT.TRAZABILIDAD_DETALLE' | transloco}}
+                    </h2>
+
+                    <!-- ot -->
+                <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                    <mat-form-field class="w-full">
+                        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                            {{'TRAZABILIDAD_OT.OT' | transloco}}
+                        </mat-label>
+                        <input class="w-full text-black rounded" matInput formControlName="otId" readonly>
+                    </mat-form-field>
+                </div>
+
+                <!-- fecha -->
+                <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                    <mat-form-field class="w-full">
+                        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                            {{'TRAZABILIDAD_OT.FECHA' | transloco}}
+                        </mat-label>
+                        <input class="w-full text-black rounded" matInput [value]="dataForm.get('fecha').value | date: 'dd/MM/yyyy h:mm a' "  readonly>
+                    </mat-form-field>
+                </div>
+
+                <!-- usuario -->
+                <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                    <mat-form-field class="w-full">
+                        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                            {{'TRAZABILIDAD_OT.USUARIO' | transloco}}
+                        </mat-label>
+                        <input class="w-full text-black rounded" matInput formControlName="usuario" readonly>
+                    </mat-form-field>
+                </div>
+
+                <!-- descripcion -->
+                <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                    <mat-form-field class="w-full">
+                        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                            {{'TRAZABILIDAD_OT.DESCRIPCION' | transloco}}
+                        </mat-label>
+                        <textarea class="w-full text-black rounded" matInput formControlName="descripcion" readonly>{{dataTrazabilidad.descripcion}}</textarea>
+                    </mat-form-field>
+                </div>
+
+                <!-- fecha Fin-->
+                <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                    <mat-form-field class="w-full">
+                        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                            {{'TRAZABILIDAD_OT.FECHA_FIN' | transloco}}
+                        </mat-label>
+                        <input class="w-full text-black rounded" matInput [value]="dataForm.get('fechaFin').value | date: 'short'" readonly>
+                    </mat-form-field>
+                </div>
+
+                <!-- fecha Limite -->
+                <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                    <mat-form-field class="w-full">
+                        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                            {{'TRAZABILIDAD_OT.FECHA_LIMITE' | transloco}}
+                        </mat-label>
+                        <input class="w-full text-black rounded" matInput [value]="dataForm.get('fechaLimite').value | date: 'short'" readonly>
+                    </mat-form-field>
+                </div>
+
+                <!-- Notas -->
+                <div class="w-full relative z-0 mb-6 px-1 group inline-flex">
+                    <mat-form-field class="w-full">
+                        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                            {{'TRAZABILIDAD_OT.NOTAS' | transloco}}
+                        </mat-label>
+                        <textarea class="w-full text-black rounded" matInput formControlName="notas" readonly>{{dataTrazabilidad.notas}}</textarea>
+                    </mat-form-field>
+                </div>
+
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

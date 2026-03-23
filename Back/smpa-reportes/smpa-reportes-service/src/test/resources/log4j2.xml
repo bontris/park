@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE project>
+
+<configuration status="OFF">
+
+	 <appenders>
+		  <Console name="Console" target="SYSTEM_OUT">
+		   <PatternLayout pattern="%d{HH:mm:ss} [%t] %-5level %logger{36} %L - %msg%n" />
+		  </Console>
+	 </appenders>
+	 
+	 <Loggers>
+		  <Root level="debug">
+		   <AppenderRef ref="Console" />
+		  </Root>
+		  <Logger name="org.springframework" level="info" additivity="false">
+		   <AppenderRef ref="Console" />
+		  </Logger>  
+	 </Loggers>
+ 
+</configuration>

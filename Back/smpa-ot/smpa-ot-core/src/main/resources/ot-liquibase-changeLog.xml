@@ -1,0 +1,557 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd
+        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+   
+
+    <changeSet id="${smId}" author="${smAuthor}">
+         <sql >
+         
+			CREATE SCHEMA ${smSchema};
+			SET search_path = ${smSchema}, pg_catalog;
+			SET client_encoding = 'UTF8';
+	
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+
+
+
+
+
+
+ALTER SCHEMA sm OWNER TO sm;
+
+
+
+
+CREATE TABLE ${smSchema}.smpaot_contrato (
+    n_id bigint NOT NULL,
+    b_activo boolean,
+    s_codigo character varying(255),
+    s_correosnotificacion character varying(255),
+    b_deleted boolean,
+    s_descripcion character varying(255),
+    d_fechafin timestamp without time zone,
+    d_fechainicio timestamp without time zone
+);
+
+
+ALTER TABLE ${smSchema}.smpaot_contrato OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaot_contrato_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaot_contrato_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaot_entidad (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255),
+    b_deleted boolean,
+    s_nombre character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smpaot_entidad OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaot_entidad_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaot_entidad_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaot_formularioingreso (
+    n_id bigint NOT NULL,
+    s_celularresponsable character varying(255),
+    s_clasevehiculo character varying(255),
+    s_emailresponsable character varying(255),
+    d_fecha timestamp without time zone,
+    s_firma character varying(255),
+    s_fotokilometraje character varying(255),
+    s_fotoplaca character varying(255),
+    n_kilometraje integer,
+    s_marca character varying(255),
+    s_notas text,
+    n_otid bigint,
+    s_placa character varying(255),
+    s_responsable character varying(255),
+    s_serie character varying(255),
+    b_tieneherramientas boolean,
+    s_tipocombustible character varying(255),
+    s_usuario character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smpaot_formularioingreso OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaot_formularioingreso_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaot_formularioingreso_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaot_formulariosalida (
+    n_id bigint NOT NULL,
+    d_fecha timestamp without time zone,
+    s_firma character varying(255),
+    n_formularioingreso_id bigint,
+    s_notas character varying(255),
+    n_otid bigint,
+    b_recibeasatisfaccion boolean,
+    s_usuario character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smpaot_formulariosalida OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaot_formulariosalida_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaot_formulariosalida_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaot_ordentrabajo (
+    n_id bigint NOT NULL,
+    b_alarma boolean,
+    s_alias character varying(255),
+    d_cierre timestamp without time zone,
+    s_clasevehiculo character varying(255),
+    s_codigounico character varying(255),
+    n_contrato_id bigint,
+    d_creacion timestamp without time zone NOT NULL,
+    s_datosextravehiculo character varying(255),
+    s_descripcion text,
+    n_entidad_id bigint,
+    e_estado character varying(255),
+    s_facturarepuestos character varying(255),
+    s_facturaservicios character varying(255),
+    n_formularioingresoid bigint,
+    n_formulariosalidaid bigint,
+    s_marca character varying(255),
+    s_notas text,
+    s_placa character varying(255) NOT NULL,
+    e_prioridad character varying(255),
+    n_reincidente integer,
+    s_serie character varying(255),
+    n_subtotalrepuestos double precision,
+    n_subtotalservicios double precision,
+    n_taller_id bigint,
+    n_tipomantenimiento_id bigint,
+    n_totalcerrado double precision,
+    n_totalcotizado double precision,
+    n_totalsumadoapresupuesto double precision,
+    n_totalsumadoapresupuestocerrado double precision,
+    s_usuariocreacion character varying(255),
+    d_fechaansestado timestamp without time zone,    
+    d_fechaanscancelacion timestamp without time zone
+);
+
+
+ALTER TABLE ${smSchema}.smpaot_ordentrabajo OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaot_ordentrabajo_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaot_ordentrabajo_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaot_presupuesto (
+    n_id bigint NOT NULL,
+    b_alarmagenerada boolean,
+    e_categoria character varying(255),
+    n_contrato_id bigint,
+    b_deleted boolean,
+    n_entidad_id bigint,
+    e_estado character varying(255),
+    s_mensajessistema text,
+    s_notas text,
+    n_taller_id bigint,
+    d_ultimaactualizacion timestamp without time zone,
+    n_valorcerrado double precision,
+    n_valorpresupuesto double precision,
+    n_valorreservado double precision
+);
+
+
+ALTER TABLE ${smSchema}.smpaot_presupuesto OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaot_presupuesto_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaot_presupuesto_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaot_repuestosot (
+    n_id bigint NOT NULL,
+    b_adicional boolean,
+    b_aprobado boolean,
+    s_codigorepuesto character varying(255),
+    b_deleted boolean,
+    s_evidencia character varying(255),
+    d_fecha timestamp without time zone,
+    d_fechafingarantia timestamp without time zone,
+    s_nombrerepuesto character varying(255),
+    s_notas text,
+    n_otid bigint,
+    n_unidades integer,
+    s_usuario character varying(255),
+    n_valoriva double precision,
+    n_valorsiniva double precision
+);
+
+
+ALTER TABLE ${smSchema}.smpaot_repuestosot OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaot_repuestosot_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaot_repuestosot_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaot_serviciosot (
+    n_id bigint NOT NULL,
+    b_adicional boolean,
+    b_aprobado boolean,
+    s_codigoservicio character varying(255),
+    b_deleted boolean,
+    s_evidencia character varying(255),
+    d_fecha timestamp without time zone,
+    s_nombreservicio character varying(255),
+    s_notas text,
+    n_otid bigint,
+    n_unidades integer,
+    s_usuario character varying(255),
+    n_valoriva double precision,
+    n_valorsiniva double precision
+);
+
+
+ALTER TABLE ${smSchema}.smpaot_serviciosot OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaot_serviciosot_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaot_serviciosot_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaot_taller (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255),
+    b_deleted boolean,
+    s_nombre character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smpaot_taller OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaot_taller_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaot_taller_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaot_tipomantenimiento (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255),
+    b_deleted boolean,
+    s_nombre character varying(255),
+    n_ansenproceso integer
+);
+
+
+ALTER TABLE ${smSchema}.smpaot_tipomantenimiento OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaot_tipomantenimiento_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaot_tipomantenimiento_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpaot_trazabilidadot (
+    n_id bigint NOT NULL,
+    s_descripcion character varying(255),
+    d_fecha timestamp without time zone,
+    d_fechafin timestamp without time zone,
+    d_fechalimite timestamp without time zone,
+    s_notas text,
+    n_otid bigint NOT NULL,
+    s_usuario character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smpaot_trazabilidadot OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpaot_trazabilidadot_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpaot_trazabilidadot_seq OWNER TO sm;
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:data: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+ALTER TABLE ONLY ${smSchema}.smpaot_contrato
+    ADD CONSTRAINT smpaot_contrato_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_entidad
+    ADD CONSTRAINT smpaot_entidad_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_formularioingreso
+    ADD CONSTRAINT smpaot_formularioingreso_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_formulariosalida
+    ADD CONSTRAINT smpaot_formulariosalida_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_ordentrabajo
+    ADD CONSTRAINT smpaot_ordentrabajo_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_presupuesto
+    ADD CONSTRAINT smpaot_presupuesto_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_repuestosot
+    ADD CONSTRAINT smpaot_repuestosot_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_serviciosot
+    ADD CONSTRAINT smpaot_serviciosot_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_taller
+    ADD CONSTRAINT smpaot_taller_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_tipomantenimiento
+    ADD CONSTRAINT smpaot_tipomantenimiento_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_trazabilidadot
+    ADD CONSTRAINT smpaot_trazabilidadot_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_ordentrabajo
+    ADD CONSTRAINT uk_duf52eqlhiwen8twoo2bgs9eh UNIQUE (s_codigounico);
+
+
+
+CREATE INDEX smpaot_contrato_codigo ON ${smSchema}.smpaot_contrato USING btree (s_codigo);
+
+
+
+CREATE INDEX smpaot_entidad_codigo ON ${smSchema}.smpaot_entidad USING btree (s_codigo);
+
+
+
+CREATE INDEX smpaot_formularioingreso_fecha ON ${smSchema}.smpaot_formularioingreso USING btree (d_fecha);
+
+
+
+CREATE INDEX smpaot_formularioingreso_placa ON ${smSchema}.smpaot_formularioingreso USING btree (s_placa);
+
+
+
+CREATE INDEX smpaot_ordentrabajo_alias ON ${smSchema}.smpaot_ordentrabajo USING btree (s_alias);
+
+
+
+CREATE INDEX smpaot_ordentrabajo_cierre ON ${smSchema}.smpaot_ordentrabajo USING btree (d_cierre);
+
+
+
+CREATE INDEX smpaot_ordentrabajo_clasevehiculo ON ${smSchema}.smpaot_ordentrabajo USING btree (s_clasevehiculo);
+
+
+
+CREATE INDEX smpaot_ordentrabajo_contrato ON ${smSchema}.smpaot_ordentrabajo USING btree (n_contrato_id);
+
+
+
+CREATE INDEX smpaot_ordentrabajo_creacion ON ${smSchema}.smpaot_ordentrabajo USING btree (d_creacion);
+
+
+
+CREATE INDEX smpaot_ordentrabajo_entidad ON ${smSchema}.smpaot_ordentrabajo USING btree (n_entidad_id);
+
+
+
+CREATE INDEX smpaot_ordentrabajo_estado ON ${smSchema}.smpaot_ordentrabajo USING btree (e_estado);
+
+
+
+CREATE INDEX smpaot_ordentrabajo_facturarepuestos ON ${smSchema}.smpaot_ordentrabajo USING btree (s_facturarepuestos);
+
+
+
+CREATE INDEX smpaot_ordentrabajo_facturaservicios ON ${smSchema}.smpaot_ordentrabajo USING btree (s_facturaservicios);
+
+
+
+CREATE INDEX smpaot_ordentrabajo_fechaansestado ON ${smSchema}.smpaot_ordentrabajo USING btree (d_fechaansestado);
+
+
+
+CREATE INDEX smpaot_ordentrabajo_placa ON ${smSchema}.smpaot_ordentrabajo USING btree (s_placa);
+
+
+
+CREATE INDEX smpaot_ordentrabajo_taller ON ${smSchema}.smpaot_ordentrabajo USING btree (n_taller_id);
+
+
+
+CREATE INDEX smpaot_ordentrabajo_tipomantenimiento ON ${smSchema}.smpaot_ordentrabajo USING btree (n_tipomantenimiento_id);
+
+
+
+CREATE INDEX smpaot_presupuesto_contrato ON ${smSchema}.smpaot_presupuesto USING btree (n_contrato_id);
+
+
+
+CREATE INDEX smpaot_repuestosot_otid ON ${smSchema}.smpaot_repuestosot USING btree (n_otid);
+
+
+
+CREATE INDEX smpaot_serviciosot_otid ON ${smSchema}.smpaot_serviciosot USING btree (n_otid);
+
+
+
+CREATE INDEX smpaot_tipomantenimiento_codigo ON ${smSchema}.smpaot_tipomantenimiento USING btree (s_codigo);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_presupuesto
+    ADD CONSTRAINT fk2iilhx22s8oicyljm0ic8l6ye FOREIGN KEY (n_entidad_id) REFERENCES ${smSchema}.smpaot_entidad(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_presupuesto
+    ADD CONSTRAINT fk2nq1brj3efyak2a41prt9638 FOREIGN KEY (n_taller_id) REFERENCES ${smSchema}.smpaot_taller(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_presupuesto
+    ADD CONSTRAINT fk3qggdn8bl30kyl3y5ambq2t84 FOREIGN KEY (n_contrato_id) REFERENCES ${smSchema}.smpaot_contrato(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_ordentrabajo
+    ADD CONSTRAINT fk6ugqln3ouayhhptwo7ksuhbeb FOREIGN KEY (n_contrato_id) REFERENCES ${smSchema}.smpaot_contrato(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_formulariosalida
+    ADD CONSTRAINT fka16mo6eymmiq9m78xmayo2fe4 FOREIGN KEY (n_formularioingreso_id) REFERENCES ${smSchema}.smpaot_formularioingreso(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_ordentrabajo
+    ADD CONSTRAINT fkex5c3k3420yw0ymhvhfujtrlf FOREIGN KEY (n_tipomantenimiento_id) REFERENCES ${smSchema}.smpaot_tipomantenimiento(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_ordentrabajo
+    ADD CONSTRAINT fkgm4p23matyu0wxcmd1w8xs5by FOREIGN KEY (n_entidad_id) REFERENCES ${smSchema}.smpaot_entidad(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpaot_ordentrabajo
+    ADD CONSTRAINT fkjrub1a048kw71jd6bmlnark3a FOREIGN KEY (n_taller_id) REFERENCES ${smSchema}.smpaot_taller(n_id);
+
+
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:extra: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+		</sql>
+    </changeSet>
+</databaseChangeLog>

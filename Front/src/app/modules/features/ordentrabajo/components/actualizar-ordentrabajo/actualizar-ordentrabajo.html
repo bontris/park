@@ -1,0 +1,220 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+            <div class="w-full rounded bg-gray-100 mx-auto bg-white py-15 px-12 lg:px-24 shadow-xl mb-15">
+                <!-- boton para regresar -->
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+                    (click)="goBack()">
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+                </button>
+
+                <!-- Encabezado del formulario -->
+                <h2 class="text-5xl font-bold text-blue-600 text-center">
+                    {{isAddMode ? 'Crear Orden Trabajo' : 'Actualizar Orden de Trabajo'}}
+                </h2>
+
+                <!-- Detalle de la orden de trabajo -->
+                <div class="w-full relative z-0 mb-6 px-1 group inline-flex mt-3">
+                    <fieldset class="w-full border-solid border-2 border-gray-300 p-5">
+                        <legend>
+                            Detalle Orden de Trabajo
+                        </legend>
+
+                        <!-- id -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex"  >
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5"  >
+                                {{ "ORDEN_TRABAJO.ID" | transloco }}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ ordenTrabajo?.id }}
+                            </mat-label>
+                        </div>
+                        <!-- Placa -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'ORDEN_TRABAJO.PLACA' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ ordenTrabajo?.placa }}
+                            </mat-label>
+                        </div>
+
+                        <!-- Entidad nombre -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'ENTIDAD.NOMBRE' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ ordenTrabajo?.entidad?.nombre }}
+                            </mat-label>
+                        </div>
+
+                        <!-- Estado -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'ORDEN_TRABAJO.ESTADO' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ ordenTrabajo?.estado }}
+                            </mat-label>
+                        </div>
+
+                        <!-- Creación -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'ORDEN_TRABAJO.CREACION' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ ordenTrabajo?.creacion | date: 'dd/MM/yyyy' }}
+                            </mat-label>
+                        </div>
+
+
+                    </fieldset>
+                </div>
+                <form *ngIf="dataForm" [formGroup]="dataForm" (ngSubmit)="onSubmit()">
+
+                    <!-- Estados -->
+                    <div class="w-full relative z-0 mb-6 px-1 group inline-flex">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ORDEN_TRABAJO.ESTADO' | transloco}}
+                            </mat-label>
+                            <mat-select class="w-full" *ngIf="estadoList" style="width: 100%"
+                                (ngModelChange)="getSelectEstados()" formControlName="nuevoEstado">
+                                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                <mat-option *ngFor="let item of estadoList" [value]="item.value">
+                                    {{item.label}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="dataForm.get('nuevoEstado').hasError('required')">
+                                {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- Codigo taller -->
+                    <div class="w-full relative z-0 mb-6 px-1 group inline-flex "
+                        *ngIf="dataForm.get('nuevoEstado').value === 'ASIGNADA'">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ORDEN_TRABAJO.TALLER' | transloco}}
+                            </mat-label>
+                            <mat-select class="w-full" *ngIf="tallerList" style="width: 100%"
+                                formControlName="parametro1">
+                                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                <mat-option *ngFor="let item of tallerList" [value]="item.codigo">
+                                    {{item.nombre}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="dataForm.get('parametro1').hasError('required')">
+                                {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- Codigo Contrato -->
+                    <div class="w-full relative z-0 mb-6 px-1 group inline-flex "
+                        *ngIf="dataForm.get('nuevoEstado').value === 'ASIGNADA'">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ORDEN_TRABAJO.CONTRATO' | transloco}}
+                            </mat-label>
+                            <mat-select class="w-full" *ngIf="contratosList" style="width: 100%"
+                                formControlName="parametro2">
+                                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                <mat-option *ngFor="let item of contratosList" [value]="item.codigo">
+                                    {{item.descripcion}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="dataForm.get('parametro2').hasError('required')">
+                                {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- Tipo Mantenimiento  -->
+                    <div class="w-full relative z-0 mb-6 px-1 group inline-flex "
+                        *ngIf="dataForm.get('nuevoEstado').value === 'ASIGNADA'">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ORDEN_TRABAJO.TIPOMANTENIMIENTO' | transloco}}
+                            </mat-label>
+                            <mat-select class="w-full" *ngIf="tipoMantenimientoList" style="width: 100%"
+                                formControlName="parametro3">
+                                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                <mat-option *ngFor="let item of tipoMantenimientoList" [value]="item.codigo">
+                                    {{item.nombre}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="dataForm.get('parametro3').hasError('required')">
+                                {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- Factura repuestos -->
+                    <div class="w-full relative z-0 mb-6 px-1 group inline-flex "
+                        *ngIf="dataForm.get('nuevoEstado').value === 'FACTURADA'">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ORDEN_TRABAJO.FACTURA_REPUESTOS' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput placeholder="Factura Repuestos"
+                                formControlName="facturaRepuestos">
+                            <mat-error *ngIf="dataForm.get('facturaRepuestos').hasError('required')">
+                                {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- Factura servicios -->
+                    <div class="w-full relative z-0 mb-6 px-1 group inline-flex "
+                        *ngIf="dataForm.get('nuevoEstado').value === 'FACTURADA'">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ORDEN_TRABAJO.FACTURA_SERVICIOS' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput placeholder="Factura Servicios"
+                                formControlName="facturaServicios">
+                            <mat-error *ngIf="dataForm.get('facturaServicios').hasError('required')">
+                                {{'BASE.INPUT_IS_EMPTY' | transloco }}
+                            </mat-error>
+                        </mat-form-field>
+                    </div>
+
+
+                    <!-- Notas -->
+                    <div class="w-full relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ORDEN_TRABAJO.NOTAS' | transloco}}
+                            </mat-label>
+                            <textarea class="w-full text-black rounded" matInput placeholder="Notas"
+                                formControlName="notas">
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+
+
+
+                    <!-- Botón para enviar el formulario -->
+                    <button mat-flat-button type="submit"
+                        class="md:w-full w-full bg-gray-900 text-white font-bold py-2 px-4 border-b-4 hover:border-b-2 border-gray-500 hover:border-gray-100 rounded-full">
+                        <span *ngIf="!dataForm.disabled">
+                            {{'BASE.UPDATE' | transloco}}
+                        </span>
+
+                        <mat-progress-spinner *ngIf="dataForm.disabled" [diameter]="24" [mode]="'indeterminate'">
+                        </mat-progress-spinner>
+                    </button>
+
+
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

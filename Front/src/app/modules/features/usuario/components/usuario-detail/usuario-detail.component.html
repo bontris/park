@@ -1,0 +1,206 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+
+            <div class="w-full rounded bg-gray-100 mx-auto max-w-6xl bg-white py-15 px-12 lg:px-24 shadow-xl mb-15">
+                <!-- boton para regresar -->
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+                    (click)="goBack()">
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+                </button>
+
+                <form *ngIf="dataForm" [formGroup]="dataForm" >
+                    <!-- <div class=" px-3 mb-3 md:mb-0"> -->
+                    <h2 class="text-5xl font-bold text-blue-600 text-center">
+                        {{'USUARIO.USUARIO_DETALLE' | transloco}}
+                    </h2>
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+                        
+                    <!-- email -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.EMAIL' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="email" readonly>
+                        </mat-form-field>
+                    </div>  
+                    
+                    <!-- rol -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.ROL' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="rol" readonly>
+                        </mat-form-field>
+                    </div> 
+
+                    <!-- organizacion -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.ORGANIZACION' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="organizacion" readonly>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- habilitar -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                        <section class=" w-full ">
+                            <mat-checkbox formControlName="habilitar" readonly
+                                class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USER.USER_ENABLE' | transloco}} 
+                            </mat-checkbox>
+                        </section>
+                    </div> 
+                    
+                    <!-- nombre -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.NOMBRE' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="nombre" readonly>
+                        </mat-form-field>
+                    </div>            
+                    
+                     <!-- apellidos -->
+                     <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.APELLIDOS' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="apellidos" readonly>
+                        </mat-form-field>
+                    </div> 
+
+
+                    <!-- Dominio -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.DOMINIO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="dominio" readonly>
+                        </mat-form-field>
+                    </div> 
+			   
+ 
+                    <!-- area -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.AREA' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="area" readonly>
+                        </mat-form-field>
+                    </div>                 
+                     
+                    <!-- celular -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.CELULAR' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="celular" readonly>
+                        </mat-form-field>
+                    </div>                        
+                        
+                    <!-- fechaActualizacion -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.FECHAACTUALIZACION' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput [value]="dataForm.get(['fechaActualizacion']).value | date:'short'"
+                                formControlName="fechaActualizacion" readonly>
+                        </mat-form-field>
+                    </div>                        
+                        
+                    <!-- expiraPassword -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.EXPIRAPASSWORD' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput [value]="dataForm.get(['expiraPassword']).value | date:'short'"
+                                formControlName="expiraPassword" readonly>
+                        </mat-form-field>
+                    </div>                        
+                        
+                    <!-- fechaCreacion -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'USUARIO.FECHACREACION' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput [value]="dataForm.get(['expiraPassword']).value | date:'short'"
+                                formControlName="fechaCreacion" readonly>
+                        </mat-form-field>
+                    </div>            
+                    
+                    
+                    <!-- Agregar notificaciones -->
+                    <mat-accordion class="example-headers-align" multi *ngIf="!isAddMode">
+                    <mat-expansion-panel>
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>Agregar Notificaciones <mat-icon>chat</mat-icon>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                
+                        <div>
+                            <mat-form-field appearance="standard" class="w-full">
+                                <mat-label>Buscar:</mat-label>
+                                <input class="w-full" matInput (keyup)="applySuscriptionNotificationFilter($event)" placeholder="Ingrese el dato a consultar" #input>
+                            </mat-form-field>
+                        </div>
+                        <div>
+                            <mat-table matSort [dataSource]="dataNotificactionSource" (matSortChange)="handleSort($event)" class="mat-elevation-z8 w-full">
+                                <!-- Nombre -->
+                                <ng-container matColumnDef="nombre">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header matSortStart="desc"> Nombre
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="nombre"> {{ element.nombre }} </mat-cell>
+                                </ng-container>
+
+                                    <!-- Acciones -->
+                                    <ng-container matColumnDef="action">
+                                    <mat-header-cell *matHeaderCellDef> {{'BASE.ACTIONS_TITLE' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Acciones">
+                                        <mat-icon class="action-table" matTooltip="Cambiar Estado"> 
+                                                {{ element.activa === true ? 'cancel':'done'}}
+                                        </mat-icon>
+                                    </mat-cell>
+                                </ng-container>
+
+                                <mat-header-row *matHeaderRowDef="displayedNotificactionColumns"></mat-header-row>
+                                    <mat-row *matRowDef="let row; columns: displayedNotificactionColumns;">
+                                    </mat-row>
+                            </mat-table>
+                        </div>
+                    </mat-expansion-panel>
+                </mat-accordion>
+                
+
+                    <!-- Botón para regresar al formulario principal 
+                    <a routerLink="/usuario/usuario">
+                        <button mat-flat-button type="submit"
+                            class="md:w-full w-full bg-gray-900 text-white font-bold py-2 px-4 border-b-4 hover:border-b-2 border-gray-500 hover:border-gray-100 rounded-full">
+                            {{'BASE.CANCEL' | transloco}}
+                        </button>
+                    </a>-->
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

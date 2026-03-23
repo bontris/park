@@ -1,0 +1,702 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+            <div class="w-full rounded bg-gray-100 mx-auto  bg-white pt-15 px-12 lg:px-24 shadow-xl justify-between flex" >
+               <div>
+                <!-- boton para regresar -->
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full group inline-flex" (click)="goBack()"  >
+                    <mat-icon class="text-white" matTooltip="Volver">arrow_back</mat-icon>
+                </button>
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full group inline-flex"
+                    (click)="printPDF()"  >
+                    <mat-icon class="text-white" matTooltip="Generar PDF">picture_as_pdf</mat-icon>
+                </button>
+                <button  type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full group inline-flex"
+                    *ngIf="isVisible( url + '/edit') && (ordenTrabajo?.estado === 'EN_PROCESO' || ordenTrabajo?.estado ==='DIAGNOSTICO' || ordenTrabajo?.estado === 'PENDIENTE_APROBAR') " (click)="irEditar()"  >
+                    <mat-icon class="text-white" matTooltip="Editar OT">edit</mat-icon>
+                </button>
+                <button  type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full group inline-flex" (click)="irActualizarOT()" *ngIf="isVisible( url + '/actualizarot')" >
+                    <mat-icon class="text-white" matTooltip="Cambiar Estado OT">autorenew</mat-icon>
+                </button>
+                </div>
+                <div class=" relative z-0 px-1 group inline-flex text-justify-end">
+                    <app-countdowntimer [fecha1]="fechaI" [fecha2]="fechaAns"  [contadorInicial]="contadorini" ></app-countdowntimer>
+                </div>
+               </div> 
+                <div class="w-full rounded bg-gray-100 mx-auto bg-white pb-15 pt-2 px-12 lg:px-24 shadow-xl mb-15">
+                <form *ngIf="dataForm" [formGroup]="dataForm"  (ngSubmit)="onSubmit()" >
+                    <!-- <div class=" px-3 mb-3 md:mb-0"> -->
+                  <div id="pdf">
+                    <h2 class="text-5xl font-bold text-blue-600 text-center">
+                        Detalle Orden Trabajo
+                    </h2>
+                    <!-- Detalle de la orden de trabajo -->
+                    <div class="w-full relative z-0 mb-6 px-1 group inline-flex mt-3" >
+                        <fieldset  class="w-full border-solid border-2 border-gray-300 p-5" >
+                            <!-- <legend>Detalle Orden de Trabajo</legend>
+                            <div class="w-full relative z-0 mb-6 px-1 group inline-flex" [align]="rigth">
+                                <mat-button-toggle-group name="fontStyle" aria-label="Font Style">
+                                    <mat-button-toggle value="bold">Formulario de Ingreso <mat-icon>my_library_add</mat-icon></mat-button-toggle>
+                                    <mat-button-toggle value="italic">Formulario de Salida <mat-icon>reorder</mat-icon></mat-button-toggle>
+                                </mat-button-toggle-group>
+                            </div>-->
+                            <!-- id -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex"  >
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5"  >
+                                    {{ "ORDEN_TRABAJO.ID" | transloco }}:
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                    {{ ordenTrabajo?.id }}
+                                </mat-label>
+                            </div>
+
+                            <!-- Placa -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex"  >
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5"  >
+                                    {{ "ORDEN_TRABAJO.PLACA" | transloco }} / {{ "ORDEN_TRABAJO.ALIAS" | transloco }}:
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                    {{ ordenTrabajo?.placa }} / {{ ordenTrabajo?.alias }}
+                                </mat-label>
+                            </div>
+
+                            <!-- Estado -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex" [ngClass]="{'bg-red-300': ordenTrabajo?.alarma === true}" >
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5" >
+                                    {{ "ORDEN_TRABAJO.ESTADO" | transloco }}:
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                    {{ ordenTrabajo?.estado }}
+                                </mat-label>
+                            </div>
+
+                            <!-- Marca-Serie -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex"  >
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5"  >
+                                    {{ "ORDEN_TRABAJO.MARCA" | transloco }} - {{ "ORDEN_TRABAJO.SERIE" | transloco }}:
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                    {{ ordenTrabajo?.marca }}-{{ ordenTrabajo?.serie }}
+                                </mat-label>
+                            </div>
+
+                            <!-- entidad -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex" >
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5"  >
+                                    {{ "ORDEN_TRABAJO.ENTIDAD" | transloco }}:
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                    {{ ordenTrabajo?.entidad?.nombre }}
+                                </mat-label>
+                            </div>
+
+                            <!-- taller -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex" >
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5"  >
+                                    {{'ORDEN_TRABAJO.TALLER' | transloco}}:
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                    {{ ordenTrabajo?.taller?.nombre }}
+                                </mat-label>
+                            </div>
+
+                            <!-- usuario creación -->
+                            <!-- <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex" >
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5" >
+                                    {{ "ORDEN_TRABAJO.USUARIOCREACION" | transloco }}
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                    {{ ordenTrabajo?.usuarioCreacion }}
+                                </mat-label>
+                            </div>-->
+
+                            <!-- Creación -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex" >
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5" >
+                                    {{ "ORDEN_TRABAJO.CREACION" | transloco }}:
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                    {{ ordenTrabajo?.creacion | date: 'dd/MM/yyyy' }}
+                                </mat-label>
+                            </div>
+
+                            <!-- cierre -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex" >
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5" >
+                                    {{ "ORDEN_TRABAJO.CIERRE" | transloco }}:
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                    {{ ordenTrabajo?.cierre | date: 'dd/MM/yyyy' }}
+                                </mat-label>
+                            </div>
+
+                            <!-- reincidente -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex"  >
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5"  >
+                                    {{ "ORDEN_TRABAJO.REINCIDENTE" | transloco }} :
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                    {{ ordenTrabajo?.reincidente }}
+                                </mat-label>
+                            </div>
+
+                            <!-- contrato codigo -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex"  >
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5"  >
+                                    {{ "ORDEN_TRABAJO.CONTRATO" | transloco }} :
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                    {{ ordenTrabajo?.contrato?.codigo }} 
+                                </mat-label>
+                            </div>
+
+                            <!-- Tipo mantenimiento -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex"  >
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5"  >
+                                    {{ "ORDEN_TRABAJO.TIPOMANTENIMIENTO" | transloco }} :
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                 {{ ordenTrabajo?.tipoMantenimiento?.nombre }}
+                                </mat-label>
+                            </div>
+
+                            <!-- Modelo -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex"  >
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5"  >
+                                    {{ "ORDEN_TRABAJO.MODELO" | transloco }} :
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                 {{ ordenTrabajo?.modelo }}
+                                </mat-label>
+                            </div>
+
+                            <!-- descripcion -->
+                            <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1 " >
+                                <mat-label  class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5" >
+                                    {{'ORDEN_TRABAJO.DESCRIPCION' | transloco}}:
+                                </mat-label>
+                                <div class="text-justify">
+                                 {{ ordenTrabajo?.descripcion }}
+
+                                </div>
+
+                            </div>
+
+                            <!-- SubTotal repuestos -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                <mat-label  class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5" >
+                                    {{ "ORDEN_TRABAJO.SUBTOTALREPUESTOS" | transloco }}:
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                   {{ subtotalRep | currency: 'USD'}}
+                                </mat-label>
+                            </div>
+
+                            <!-- SubTotal Servicios -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                <mat-label  class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5" >
+                                    {{ "ORDEN_TRABAJO.SUBTOTALSERVICIOS" | transloco }}:
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                   {{ subtotalServ | currency: 'USD'}}
+                                </mat-label>
+                            </div>
+
+                            <!-- Total cotizado -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                <mat-label  class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5" >
+                                    {{ "ORDEN_TRABAJO.TOTALCOTIZADO" | transloco }}:
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                   {{ ordenTrabajo?.totalCotizado | currency: 'USD'}}
+                                </mat-label>
+                            </div>
+
+                            <!-- Total cerrado -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex" >
+                                <mat-label  class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5" >
+                                    {{ "ORDEN_TRABAJO.TOTALCERRADO" | transloco }}:
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                    {{ ordenTrabajo?.totalCerrado | currency: 'USD' }}
+                                </mat-label>
+                            </div>
+
+                            <!-- notas
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                <mat-label  class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5" >
+                                    {{'ORDEN_TRABAJO.NOTAS' | transloco}}
+                                </mat-label>
+                                <mat-label class="tracking-wide text-lg mb-2">
+                                    {{ ordenTrabajo?.notas }}
+                                </mat-label>
+                            </div>-->
+
+                            <!-- Formulario Ingreso -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex"  *ngIf="ordenTrabajo?.formularioIngresoId">
+                                <button type="button" mat-button (click)="findFormularioIngreso()"
+                                    class="w-full bg-gray-900 text-white font-bold py-2 px-4 border-b-4 hover:border-b-2 border-gray-500 hover:border-gray-100 rounded-full">
+                                    Formulario Ingreso
+                                    <mat-icon class="ml-2">chevron_right</mat-icon>
+                                </button>
+                            </div>
+
+                            <!-- Formulario salida -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex" *ngIf="ordenTrabajo?.formularioSalidaId" >
+                                <button type="button" mat-button (click)="findFormularioSalida()"
+                                    class="w-full bg-gray-900 text-white font-bold py-2 px-4 border-b-4 hover:border-b-2 border-gray-500 hover:border-gray-100 rounded-full">
+                                    Formulario Salida
+                                    <mat-icon class="ml-2">chevron_left</mat-icon>
+                                </button>
+                            </div>
+
+                        </fieldset>
+                    </div>
+
+                    <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1 group" >
+                        <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex" >
+                            <h2 class="font-bold text-gray-800"><mat-icon>handyman</mat-icon> Lista de Repuestos OT </h2>
+                        </div>
+                        <!-- Cargar REPUESTOS -->
+                        <div class="table-container mat-elevation-z8">
+                            <mat-table matSort  [dataSource]="dataSourceR" >
+                                <!-- Campo id del registro -->
+                                <ng-container matColumnDef="id" >
+                                    <mat-header-cell  *matHeaderCellDef mat-sort-header  matSortStart="desc" >
+                                        {{ "BASE.ID" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell  *matCellDef="let element" data-label="id"  >
+                                      {{ element.id }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- Nombre -->
+                                <ng-container matColumnDef="repuesto" >
+                                    <mat-header-cell  *matHeaderCellDef  mat-sort-header >
+                                        {{ "REPUESTO.NOMBRE" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Nombre" >
+                                       {{ element.codigoRepuesto }}:{{ element.nombreRepuesto }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- Cantidad -->
+                                <ng-container  matColumnDef="cantidad" >
+                                    <mat-header-cell class="text-center justify-center " *matHeaderCellDef  mat-sort-header >
+                                        {{ "REPUESTO.CANTIDAD" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell class="text-center justify-center " *matCellDef="let element" data-label="Cantidad"  >
+                                        {{ element.unidades }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- valor sin Iva -->
+                                <ng-container matColumnDef="valor" >
+                                    <mat-header-cell *matHeaderCellDef  mat-sort-header >
+                                        {{ "REPUESTO.VALOR" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell  *matCellDef="let element" data-label="valor" >
+                                        {{ element.valorSinIva + element.valorIva | currency: 'USD' }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- valor con Iva -->
+                                <ng-container matColumnDef="valoriva">
+                                    <mat-header-cell  *matHeaderCellDef mat-sort-header >
+                                        {{ "REPUESTO.VALORIVA" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element"  data-label="Valor IVA" >
+                                        {{ element.valorIva }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                 <!-- Aprobado -->
+                                 <ng-container matColumnDef="aprobado">
+                                    <mat-header-cell  *matHeaderCellDef  mat-sort-header  >
+                                        {{ "REPUESTO.APROBADO" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell  *matCellDef="let element"  data-label="Aprobado"  >
+                                        {{ element.aprobado ? 'Aprobado' : 'No Aprobado' }}
+                                    </mat-cell>
+                                </ng-container>
+
+
+                                <!-- fechaFinGarantiaa -->
+                                <ng-container matColumnDef="fechaFinGarantia">
+                                    <mat-header-cell  *matHeaderCellDef mat-sort-header >
+                                        {{ "REPUESTO.FECHAGARANTIA" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element"  data-label="Fecha Fin Garantia" >
+                                        {{ element.fechaFinGarantia }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <ng-container matColumnDef="action">
+                                    <mat-header-cell *matHeaderCellDef> {{'BASE.ACTIONS_TITLE' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Acciones">
+                                            <mat-icon class="action-table" matTooltip="{{'BASE.VIEW_DETAILS' | transloco}}" (click)="showRepuestoOTDialog(element)">visibility</mat-icon>
+                                            <mat-icon class="action-table" matTooltip="{{'BASE.DOWNLOAD' | transloco}}" (click)="download(element.evidencia)"
+                                            *ngIf="element.evidencia !==null" > cloud_download
+                                            </mat-icon>
+                                        </mat-cell>
+                                </ng-container>
+
+                                <mat-header-row
+                                    *matHeaderRowDef="displayedColumnsR"
+                                ></mat-header-row>
+                                <mat-row  *matRowDef=" let row; columns: displayedColumnsR " >
+                                </mat-row>
+                                <!-- Muestra mensaje si tiene datos en la tabla -->
+                                <div class="text-center font-medium py-1" *matNoDataRow >
+                                    {{ "BASE.NOT_FOUND_DATA" | transloco }}
+                                </div>
+                            </mat-table>
+                        </div>
+                    </div>
+                    <br>
+
+                    <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1 group" >
+                        <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex" >
+                            <h2 class="font-bold text-gray-800"><mat-icon>handyman</mat-icon> <mat-icon>add_circle</mat-icon> Lista de Repuestos OT-Adicionales </h2>
+                        </div>
+                        <!-- Cargar REPUESTOS -->
+                        <div class="table-container mat-elevation-z8">
+                            <mat-table matSort  [dataSource]="dataSourceRA" >
+                                <!-- Campo id del registro -->
+                                <ng-container matColumnDef="id" >
+                                    <mat-header-cell  *matHeaderCellDef mat-sort-header  matSortStart="desc" >
+                                        {{ "BASE.ID" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell  *matCellDef="let element" data-label="id"  >
+                                      {{ element.id }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- Nombre -->
+                                <ng-container matColumnDef="repuesto" >
+                                    <mat-header-cell  *matHeaderCellDef  mat-sort-header >
+                                        {{ "REPUESTO.NOMBRE" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Nombre">
+                                        {{ element.codigoRepuesto }}:{{ element.nombreRepuesto }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- Cantidad -->
+                                <ng-container matColumnDef="cantidad" >
+                                    <mat-header-cell *matHeaderCellDef  mat-sort-header >
+                                        {{ "REPUESTO.CANTIDAD" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Cantidad" >
+                                        {{ element.unidades }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- valor sin Iva -->
+                                <ng-container matColumnDef="valor" >
+                                    <mat-header-cell *matHeaderCellDef  mat-sort-header >
+                                        {{ "REPUESTO.VALOR" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell  *matCellDef="let element" data-label="valor" >
+                                        {{ element.valorSinIva + element.valorIva | currency: 'USD' }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- valor con Iva -->
+                                <ng-container matColumnDef="valoriva">
+                                    <mat-header-cell  *matHeaderCellDef mat-sort-header >
+                                        {{ "REPUESTO.VALORIVA" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element"  data-label="Valor IVA" >
+                                        {{ element.valorIva }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                 <!-- Aprobado -->
+                                 <ng-container matColumnDef="aprobado">
+                                    <mat-header-cell  *matHeaderCellDef  mat-sort-header  >
+                                        {{ "REPUESTO.APROBADO" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell  *matCellDef="let element"  data-label="Aprobado"  >
+                                        {{ element.aprobado ? 'Aprobado' : 'No Aprobado' }}
+                                    </mat-cell>
+                                </ng-container>
+
+
+                                <!-- fechaFinGarantiaa -->
+                                <ng-container matColumnDef="fechaFinGarantia">
+                                    <mat-header-cell  *matHeaderCellDef mat-sort-header >
+                                        {{ "REPUESTO.FECHAGARANTIA" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element"  data-label="Fecha Fin Garantia" >
+                                        {{ element.fechaFinGarantia }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <ng-container matColumnDef="action">
+                                    <mat-header-cell *matHeaderCellDef> {{'BASE.ACTIONS_TITLE' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Acciones">
+                                            <mat-icon class="action-table" matTooltip="{{'BASE.VIEW_DETAILS' | transloco}}" (click)="showRepuestoOTDialog(element)">visibility</mat-icon>
+                                            <mat-icon class="action-table" matTooltip="{{'BASE.DOWNLOAD' | transloco}}" (click)="download(element.evidencia)"
+                                            *ngIf="element.evidencia !==null" > cloud_download
+                                            </mat-icon>
+                                        </mat-cell>
+
+                                </ng-container>
+
+
+                                <mat-header-row
+                                    *matHeaderRowDef="displayedColumnsR"
+                                ></mat-header-row>
+                                <mat-row  *matRowDef=" let row; columns: displayedColumnsR " >
+                                </mat-row>
+                                <!-- Muestra mensaje si tiene datos en la tabla -->
+                                <div class="text-center font-medium py-1" *matNoDataRow >
+                                    {{ "BASE.NOT_FOUND_DATA" | transloco }}
+                                </div>
+                            </mat-table>
+                        </div>
+                    </div>
+
+                    <br>
+                    <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1 group"  >
+                        <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex" >
+                            <h2 class="font-bold text-gray-800"><mat-icon>car_repair</mat-icon>  Lista de Servicios OT </h2>
+                        </div>
+                        <!-- Cargar SERVICIOS -->
+                        <div class="table-container mat-elevation-z8">
+                            <mat-table matSort [dataSource]="dataSourceS">
+                                <!-- Campo id del registro -->
+                                <ng-container matColumnDef="id">
+                                    <mat-header-cell  *matHeaderCellDef  mat-sort-header  matSortStart="desc"  >
+                                        {{ "BASE.ID" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell  *matCellDef="let element"  data-label="id" >
+                                        {{ element.id }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- Nombre -->
+                                <ng-container matColumnDef="servicio">
+                                    <mat-header-cell  *matHeaderCellDef  mat-sort-header  >
+                                        {{ "SERVICIO.NOMBRE" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell  *matCellDef="let element"  data-label="Nombre"  >
+                                        {{element.codigoServicio}}:{{element.nombreServicio}}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- Cantidad -->
+                                <ng-container  matColumnDef="cantidad" >
+                                    <mat-header-cell class="text-center justify-center " *matHeaderCellDef  mat-sort-header >
+                                        {{ "REPUESTO.CANTIDAD" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell class="text-center justify-center " *matCellDef="let element" data-label="Cantidad" >
+                                        {{ element.unidades }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- Valor sin iva -->
+                                <ng-container matColumnDef="valor">
+                                    <mat-header-cell  *matHeaderCellDef  mat-sort-header  >
+                                        {{ "SERVICIOS_OT.VALOR" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element"  data-label="Valor"  >
+                                        {{ element.valorSinIva + element.valorIva | currency: 'USD' }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- Valor iva -->
+                                <ng-container matColumnDef="valoriva">
+                                    <mat-header-cell *matHeaderCellDef  mat-sort-header  >
+                                        {{ "SERVICIOS_OT.VALORIVA" | transloco  }}
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Valor Iva" >
+                                        {{ element.valorIva }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- Aprobado -->
+                                <ng-container matColumnDef="aprobado">
+                                    <mat-header-cell  *matHeaderCellDef  mat-sort-header  >
+                                        {{ "REPUESTO.APROBADO" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell  *matCellDef="let element"  data-label="Aprobado"  >
+                                        {{ element.aprobado  ? 'Aprobado' : 'No Aprobado' }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <ng-container matColumnDef="action">
+                                    <mat-header-cell *matHeaderCellDef> {{'BASE.ACTIONS_TITLE' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Acciones">
+                                            <mat-icon class="action-table" matTooltip="{{'BASE.VIEW_DETAILS' | transloco}}" (click)="showServicioOTDialog(element)">visibility</mat-icon>
+                                            <mat-icon class="action-table" matTooltip="{{'BASE.DOWNLOAD' | transloco}}" (click)="download(element.evidencia)"
+                                            *ngIf="element.evidencia !==null" > cloud_download
+                                            </mat-icon>
+                                        </mat-cell>
+                                </ng-container>
+
+                                <mat-header-row  *matHeaderRowDef="displayedColumnsS"  ></mat-header-row>
+                                <mat-row *matRowDef=" let row;  columns: displayedColumnsS  " >
+                                </mat-row>
+                                <div class="text-center font-medium py-1"  *matNoDataRow >
+                                    {{ "BASE.NOT_FOUND_DATA" | transloco }}
+                                </div>
+                            </mat-table>
+                            <!-- Muestra mensaje si tiene datos en la tabla -->
+                        </div>
+                    </div>
+                    <br>
+                    <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1 group"  >
+                        <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex" >
+                            <h2 class="font-bold text-gray-800"><mat-icon>car_repair</mat-icon> <mat-icon>add_circle</mat-icon> Lista de Servicios OT-Adicionales </h2>
+                        </div>
+                        <!-- Cargar SERVICIOS -->
+                        <div class="table-container mat-elevation-z8">
+                            <mat-table matSort [dataSource]="dataSourceSA">
+                                <!-- Campo id del registro -->
+                                <ng-container matColumnDef="id">
+                                    <mat-header-cell  *matHeaderCellDef  mat-sort-header  matSortStart="desc"  >
+                                        {{ "BASE.ID" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell  *matCellDef="let element"  data-label="id" >
+                                        {{ element.id }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- Nombre -->
+                                <ng-container matColumnDef="servicio">
+                                    <mat-header-cell  *matHeaderCellDef  mat-sort-header  >
+                                        {{ "SERVICIO.NOMBRE" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell  *matCellDef="let element"  data-label="Nombre"  >
+                                        {{element.codigoServicio}}:{{element.nombreServicio}}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- Cantidad -->
+                                <ng-container  matColumnDef="cantidad" >
+                                    <mat-header-cell class="text-center justify-center " *matHeaderCellDef  mat-sort-header >
+                                        {{ "REPUESTO.CANTIDAD" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell class="text-center justify-center " *matCellDef="let element" data-label="Cantidad" >
+                                        {{ element.unidades }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- Valor sin iva -->
+                                <ng-container matColumnDef="valor">
+                                    <mat-header-cell  *matHeaderCellDef  mat-sort-header  >
+                                        {{ "SERVICIOS_OT.VALOR" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element"  data-label="Valor"  >
+                                        {{ element.valorSinIva + element.valorIva | currency: 'USD' }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- Valor iva -->
+                                <ng-container matColumnDef="valoriva">
+                                    <mat-header-cell *matHeaderCellDef  mat-sort-header  >
+                                        {{ "SERVICIOS_OT.VALORIVA" | transloco  }}
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Valor Iva" >
+                                        {{ element.valorIva }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <!-- Aprobado -->
+                                <ng-container matColumnDef="aprobado">
+                                    <mat-header-cell  *matHeaderCellDef  mat-sort-header  >
+                                        {{ "SERVICIO.APROBADO" | transloco }}
+                                    </mat-header-cell>
+                                    <mat-cell  *matCellDef="let element"  data-label="Aprobado"  >
+                                        {{ element.aprobado  ? 'Aprobado' : 'No Aprobado' }}
+                                    </mat-cell>
+                                </ng-container>
+
+                                <ng-container matColumnDef="action">
+                                    <mat-header-cell *matHeaderCellDef> {{'BASE.ACTIONS_TITLE' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Acciones">
+                                            <mat-icon class="action-table" matTooltip="{{'BASE.VIEW_DETAILS' | transloco}}" (click)="showServicioOTDialog(element)">visibility</mat-icon>
+                                            <mat-icon class="action-table" matTooltip="{{'BASE.DOWNLOAD' | transloco}}" (click)="download(element.evidencia)"
+                                            *ngIf="element.evidencia !==null" > cloud_download
+                                            </mat-icon>
+                                        </mat-cell>
+                                </ng-container>
+
+                                <mat-header-row  *matHeaderRowDef="displayedColumnsS"  ></mat-header-row>
+                                <mat-row *matRowDef=" let row;  columns: displayedColumnsS  " >
+                                </mat-row>
+                                <div class="text-center font-medium py-1"  *matNoDataRow >
+                                    {{ "BASE.NOT_FOUND_DATA" | transloco }}
+                                </div>
+                            </mat-table>
+                            <!-- Muestra mensaje si tiene datos en la tabla -->
+                        </div>
+                    </div>
+                  </div>
+                    <br>
+                    <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1 group"  >
+                        <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex" >
+                            <h2 class="font-bold text-gray-800"><mat-icon>reorder</mat-icon>  Trazabilidad OT </h2>
+                        </div>
+                        <div class="table-container mat-elevation-z8">
+                            <mat-table matSort [dataSource]="dataSourceT">
+                                <!-- Campo id del registro -->
+                                <ng-container matColumnDef="id">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header matSortStart="desc"> {{'BASE.ID' | transloco}}
+                                    </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="id"> {{ element.id }} </mat-cell>
+                                </ng-container>
+
+                                <!-- Fecha -->
+                                <ng-container matColumnDef="fecha">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header> {{'TRAZABILIDAD_OT.FECHA' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Fecha"> {{ element?.fecha | date: 'dd/MM/yyyy h:mm a' }} </mat-cell>
+                                </ng-container>
+
+                                <!-- usuario
+                                <ng-container matColumnDef="usuario">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header> {{'TRAZABILIDAD_OT.USUARIO' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Usuario"> {{ element.usuario }} </mat-cell>
+                                </ng-container>-->
+
+                                <!-- descripcion -->
+                                <ng-container matColumnDef="descripcion">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header> {{'TRAZABILIDAD_OT.DESCRIPCION' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Descripcion"> {{ element.descripcion }} </mat-cell>
+                                </ng-container>
+
+                                <!-- notas
+                                <ng-container matColumnDef="notas">
+                                    <mat-header-cell *matHeaderCellDef mat-sort-header> {{'TRAZABILIDAD_OT.NOTAS' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Notas"> {{ element.notas }} </mat-cell>
+                                </ng-container>-->
+
+                                <!-- Acciones -->
+                                <ng-container matColumnDef="action">
+                                    <mat-header-cell *matHeaderCellDef> {{'BASE.ACTIONS_TITLE' | transloco}} </mat-header-cell>
+                                    <mat-cell *matCellDef="let element" data-label="Acciones">
+                                        <mat-icon class="action-table" matTooltip="{{'BASE.VIEW_DETAILS' | transloco}}" (click)="verTrazabilidad(element)">
+                                            visibility
+                                        </mat-icon>
+                                    </mat-cell>
+                                </ng-container>
+
+                                <mat-header-row *matHeaderRowDef="displayedColumnsT"></mat-header-row>
+                                <mat-row *matRowDef="let row; columns: displayedColumnsT;">
+
+                                </mat-row>
+                                <div class="text-center font-medium py-1" *matNoDataRow>{{'BASE.NOT_FOUND_DATA' | transloco}}</div>
+                            </mat-table>
+                        </div>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

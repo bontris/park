@@ -1,0 +1,21 @@
+<div class="d-flex justify-content-between align-items-baseline">
+
+    <span class="font-weight-bold font" style="font-size: large;"> {{ filterName }} </span>
+
+    <mat-form-field class="w-2/5 ">
+        <mat-select *ngIf="optionSelected" name="filters" placeholder="Seleccione un valor"
+            (selectionChange)="handleValue()" [(ngModel)]="filterSelected">
+            <mat-option *ngFor="let item of optionSelected.filterOptions | keyvalue" [value]="item">{{item.value}}
+            </mat-option>
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="w-2/5" *ngIf="isVisibleValue">
+        <mat-select *ngIf="data" name="filters" placeholder="Seleccione un valor" (selectionChange)="handleValue()"
+            [(ngModel)]="optionSelectedValue">
+            <mat-select-filter [placeholder]="'Buscar...'" [array]="data"  [displayMember]="'message'" (filteredReturn)="filteredList=$event"></mat-select-filter>
+            <mat-option *ngFor="let item of filteredList  " [value]="item">{{item.message}}</mat-option>
+        </mat-select>
+    </mat-form-field>
+
+</div>

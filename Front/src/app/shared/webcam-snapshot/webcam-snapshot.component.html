@@ -1,0 +1,45 @@
+<div>
+	<button class="bg-esu-medium-turquoise text-white rounded-full py-2 px-4 mr-4 w-28 my-2"
+		*ngIf="!isCaptured && captures.length === 0" (click)="capture()">Tomar foto</button>
+	<!-- <button class="bg-esu-medium-turquoise text-white rounded-full py-2 px-4 mr-4 w-28 my-2"
+		*ngIf="isCaptured && captures.length === 0" (click)="removeCurrent()">Tomar otra foto</button> -->
+	<button class="bg-esu-medium-turquoise text-white rounded-full py-2 px-4 mr-4 w-28 my-2" *ngIf="isChangeFacingMode && !isCaptured"
+		(click)="facingModeStatus()"> 
+		<mat-icon>cached</mat-icon>
+	</button>
+</div>
+
+<div class="video-container" *ngIf="!error">
+	<video *ngIf="captures.length === 0 && !isCaptured" [class.show]="!isCaptured" [class.hide]="isCaptured" #video id="video"
+		autoplay>
+	</video>
+	<div class="">
+		<canvas [class.show]="isCaptured" [class.hide]="!isCaptured" #canvas id="canvas" class=""  style="height: 300px; width:500px" [width]="800"
+			[height]="600">
+		</canvas>
+		<!-- <canvas [class.show]="!isVisibleCanvas" [class.hide]="isCaptured" #canvas id="canvas" class="" [width]="50"
+			[height]="50" *ngIf="!isVisibleCanvas">
+		</canvas> --> 
+		<button class="bg-esu-alizarin text-white rounded-full py-2 px-4 mr-4 w-28 my-2" *ngIf="isCaptured"
+			(click)="removePhoto(0)">Eliminar</button>
+	</div>
+
+</div>
+
+<div class="snap-container">
+	<div *ngIf="error" class="text-danger mt-4">
+		{{ error }}. No tiene permisos para acceder a la cámara.
+		<div class="mt-5">
+			<p class="text-danger mt-4"> No tiene permisos para acceder a la cámara</p>
+		</div>
+	</div>
+</div>
+
+<!-- <ul class="list-unstyled">
+	<li *ngFor="let src of captures; let idx = index" (click)="setPhoto(idx)">
+		<img [src]="src.dataURL" style="width: 20%;" />
+		<button class="bg-esu-alizarin text-white rounded-full py-2 px-4 mr-4 w-28 my-2" *ngIf="isCaptured"
+			(click)="removePhoto(idx)">Eliminar</button>
+
+	</li>
+</ul> -->

@@ -1,0 +1,23 @@
+<div class="flex justify-between items-baseline px-3 w-full">
+
+    <span class="font-bold text-xl text-black underline decoration-sky-500 uppercase"> {{ filterName }} </span>
+
+    <mat-form-field class="w-2/5">
+        <mat-select *ngIf="optionSelected" name="filters" placeholder="Seleccione un valor"
+            (selectionChange)="handleValue()" [(ngModel)]="filterSelected">
+            <mat-option *ngFor="let item of optionSelected.filterOptions | keyvalue" [value]="item">{{item.value}}
+            </mat-option>
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="w-2/5">
+        <mat-select class="w-full" *ngIf="data" style="width: 100%" [(ngModel)]="optionSelectedValue"
+            (selectionChange)="handleValue()" multiple>
+            <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+            <mat-option *ngFor="let item of data" [value]="item">
+                {{item.message}}
+            </mat-option>
+        </mat-select>
+    </mat-form-field>
+
+</div>

@@ -1,0 +1,77 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+
+            <div class="w-full grid rounded-xl ">
+            
+                <!-- Encabezado de la tabla -->
+                <app-filter [filters]="filters" [title]="title" [isCAnBeCreated]="isCAnBeCreated && isVisible( url + '/add')" (onCreate)="create()"
+                    (onSearch)="search( true )" (onExcel)="exportAsExcel()" (onPFD)="exportAsPdf()" (onFilterValue)="onFilterValue($event)" 
+                    (onCsv)="exportAsCsv()" [isExportData]="isExportData" >
+                </app-filter>
+
+                <!-- Tabla de datos -->
+                <div class="table-container mat-elevation-z8">
+                    <mat-table matSort [dataSource]="dataSource" (matSortChange)="handleSort($event)">
+                        <!-- Campo id del registro -->
+                        <ng-container matColumnDef="id">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header matSortStart="desc"> {{'BASE.ID' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="id"> {{ element.id }} </mat-cell>
+                        </ng-container>
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+                        <!-- Código -->
+                        <ng-container matColumnDef="codigo">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'CATEGORIATALLER.CODIGO' | transloco}} </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Código"> {{ element.codigo }} </mat-cell>
+                        </ng-container>
+                        <!-- Nombre -->
+                        <ng-container matColumnDef="descripcion">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'CATEGORIATALLER.DESCRIPCION' | transloco}} </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Nombre"> {{ element.descripcion }} </mat-cell>
+                        </ng-container>
+
+                        <!-- Acciones -->
+                        <ng-container matColumnDef="action">
+                            <mat-header-cell *matHeaderCellDef> {{'BASE.ACTIONS_TITLE' | transloco}} </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Acciones">
+                                <a routerLink="edit/{{element.id}}" *ngIf="isVisible( url + '/edit')">
+                                    <mat-icon class="action-table" matTooltip="{{'BASE.EDIT_TITLE' | transloco}}"> edit
+                                    </mat-icon>
+                                </a>
+                                <a routerLink="show/{{element.id}}">
+                                    <mat-icon class="action-table" matTooltip="{{'BASE.VIEW_DETAILS' | transloco}}">visibility</mat-icon>
+                                </a>
+                                <mat-icon class="action-table" matTooltip="{{'BASE.DELETE_TITLE' | transloco}}" (click)="delete(element)" 
+                                    *ngIf="element.canDelete && isVisible( url + '/edit')"> delete
+                                </mat-icon>
+                            </mat-cell>
+                        </ng-container>
+
+                        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                        <mat-row *matRowDef="let row; columns: displayedColumns;">
+                            
+                        </mat-row>
+                    </mat-table>
+                    <!-- Muestra mensaje si tiene datos en la tabla -->
+                    <div class="text-center font-medium py-1" *ngIf="dataSource.data === null || dataSource.data?.length === 0">{{'BASE.NOT_FOUND_DATA' | transloco}}</div>
+
+                    <!-- Paginación de la tabla -->
+                    <mat-paginator *ngIf="dataSource" [pageSizeOptions]="[10, 25, 50, 75, 100]" [pageSize]="pageSize"
+                        [length]="totalRecords" (page)="pageChange($event)" showFirstLastButtons #paginator
+                        [pageIndex]="pageIndex">
+                    </mat-paginator>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

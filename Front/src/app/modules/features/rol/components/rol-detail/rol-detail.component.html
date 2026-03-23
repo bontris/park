@@ -1,0 +1,141 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+
+            <div class="w-full rounded bg-gray-100 mx-auto max-w-6xl bg-white py-15 px-12 lg:px-24 shadow-xl mb-15">
+                <!-- boton para regresar -->
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+                    (click)="goBack()">
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+                </button>
+
+                <form *ngIf="dataForm" [formGroup]="dataForm" >
+                    <!-- <div class=" px-3 mb-3 md:mb-0"> -->
+                    <h2 class="text-5xl font-bold text-blue-600 text-center">
+                        {{'ROL.ROL_DETALLE' | transloco}}
+                    </h2>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+                        
+                    <!-- codigo -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ROL.CODIGO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="codigo" readonly>
+                        </mat-form-field>
+                    </div>                        
+                        
+                    <!-- nombre -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ROL.NOMBRE' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="nombre" readonly>
+                        </mat-form-field>
+                    </div>                        
+                        
+                    <!-- nivel -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ROL.NIVEL' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="nivel" readonly>
+                        </mat-form-field>
+                    </div>                     
+                    
+                    <!-- Categoria -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ROL.NIVEL' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="categoria" 
+                                value="{{ categoria | enumsPipe:categoriaRolEnum | transloco }}" readonly>
+                        </mat-form-field>
+                    </div>
+                        
+                    <!-- ultimoCambio -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ROL.ULTIMOCAMBIO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput [value]="dataForm.get('ultimoCambio').value | date:'short'"
+                                formControlName="ultimoCambio" readonly>
+                        </mat-form-field>
+                    </div>                        
+                        
+                    <!-- creacion -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ROL.CREACION' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput [value]="dataForm.get('creacion').value | date:'short'"
+                                formControlName="creacion" readonly>
+                        </mat-form-field>
+                    </div>        
+                    
+                    <!-- descripcion -->
+                    <div class="w-full relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ROL.DESCRIPCION' | transloco}}
+                            </mat-label>
+                            <textarea class="w-full text-black rounded" matInput formControlName="descripcion" readonly></textarea>
+                        </mat-form-field>
+                    </div>  
+                    
+
+                    <mat-accordion class="example-headers-align" multi>
+                        <mat-expansion-panel>
+                          <mat-expansion-panel-header>
+                            <mat-panel-title>Ver Permisos <mat-icon>account_circle</mat-icon> </mat-panel-title>
+                          </mat-expansion-panel-header>
+                          
+                          <!-- listado de permisos -->
+                    <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1 ">
+                        <div class="mat-elevation-z8">
+                          <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 w-full">
+                            <!-- Codigo Column -->
+                            <ng-container matColumnDef="codigo">
+                              <th mat-header-cell *matHeaderCellDef> Codigo </th>
+                              <td mat-cell *matCellDef="let element"> {{element.codigo}} </td>
+                            </ng-container>
+                          
+                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                            <tr mat-row *matRowDef="let row; columns: displayedColumns;">
+                            </tr>
+                            <div class="text-center font-medium py-1" *matNoDataRow>{{'BASE.NOT_FOUND_DATA' | transloco}}</div>
+                          </table>
+                          <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" [pageSize]="pageSize"
+                          [length]="totalRecords" aria-label="Select page of users"></mat-paginator>
+                        </div>
+                    </div>
+
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                    <br><br>
+
+                    <!-- Botón para regresar al formulario principal -->
+                    <!--<a routerLink="/rol/rol">
+                        <button mat-flat-button type="submit"
+                            class="md:w-full w-full bg-gray-900 text-white font-bold py-2 px-4 border-b-4 hover:border-b-2 border-gray-500 hover:border-gray-100 rounded-full">
+                            {{'BASE.CANCEL' | transloco}}
+                        </button>
+                    </a>-->
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

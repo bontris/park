@@ -1,0 +1,28 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  
+	<parent>
+	    <groupId>com.ospinternational.sm</groupId>
+	    <artifactId>smpa-ot-pom</artifactId>
+	    <version>1.2.0</version>
+    	<relativePath>../smpa-ot-pom/pom.xml</relativePath>
+ 	</parent>  
+
+  <artifactId>smpa-ot-web-pom</artifactId>
+  <packaging>pom</packaging>
+
+  <name>smpa-ot-web-pom</name>
+  <description>SUPER-POM PROCESOS TIPO WEB SIPLEX MANAGEMENT</description>
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:custom: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+</project>

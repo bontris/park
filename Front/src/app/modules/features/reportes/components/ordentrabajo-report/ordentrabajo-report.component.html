@@ -1,0 +1,109 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+
+            <div class="w-full grid rounded-xl ">
+
+                <!-- Encabezado de la tabla -->
+                <app-filter [filters]="filters" [title]="title" [isCAnBeCreated]="isCAnBeCreated" (onCreate)="create()"
+                    (onSearch)="search(true)" (onExcel)="exportAsExcel()" (onPFD)="exportAsPdf()"
+                    (onFilterValue)="onFilterValue($event)" [isExportData]="isExportData">
+                </app-filter>
+
+                <!-- Tabla de datos -->
+                <div class="table-container mat-elevation-z8">
+                    <mat-table matSort [dataSource]="dataSource" (matSortChange)="handleSort($event)">
+                        <!-- Campo id del registro -->
+                        <ng-container matColumnDef="id">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header matSortStart="desc"> {{'ORDEN_TRABAJO.ID' |
+                                transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="id"> {{ element.id }} </mat-cell>
+                        </ng-container>
+
+                        <!-- Placa -->
+                        <ng-container matColumnDef="placa">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'ORDEN_TRABAJO.PLACA' | transloco}} / {{ "ORDEN_TRABAJO.ALIAS" | transloco }}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Placa"> {{ element.placa }} / {{ element.alias}}  </mat-cell>
+                        </ng-container>
+                        <!-- Creación -->
+                        <ng-container matColumnDef="creacion">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'ORDEN_TRABAJO.CREACION' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Creación"> {{ element.creacion |
+                                date:'dd/MM/yyyy' }} </mat-cell>
+                        </ng-container>
+                        <!-- Estado -->
+                        <ng-container matColumnDef="estado">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'ORDEN_TRABAJO.ESTADO' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Estado"> {{ element.estado |
+                                enumsPipe:estadoOtEnum | transloco }} </mat-cell>
+                        </ng-container>
+                        <!-- Taller -->
+                        <ng-container matColumnDef="taller">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'ORDEN_TRABAJO.TALLER' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Taller"> {{ element.taller?.nombre }}
+                            </mat-cell>
+                        </ng-container>
+                        <!-- Entidad -->
+                        <ng-container matColumnDef="entidad">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'ORDEN_TRABAJO.ENTIDAD' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Entidad"> {{ element.entidad?.nombre }}
+                            </mat-cell>
+                        </ng-container>
+                        <!-- Marca -->
+                        <ng-container matColumnDef="marca">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'TIPO_VEHICULO.MARCA' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Marca"> {{ element?.marca }} </mat-cell>
+                        </ng-container>
+                        <!-- Clase vehiculo -->
+                        <ng-container matColumnDef="claseVehiculo">
+                            <mat-header-cell *matHeaderCellDef mat-sort-header> {{'VEHICULO.CLASEVEHICULO' | transloco}}
+                            </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Clase Vehiculo"> {{ element?.claseVehiculo }} </mat-cell>
+                        </ng-container>
+
+                        <!-- Acciones -->
+                        <ng-container matColumnDef="action">
+                            <mat-header-cell *matHeaderCellDef> {{'BASE.ACTIONS_TITLE' | transloco}} </mat-header-cell>
+                            <mat-cell *matCellDef="let element" data-label="Acciones">
+                                <a routerLink="show/{{element.id}}">
+                                    <mat-icon class="action-table" matTooltip="{{'BASE.VIEW_DETAILS' | transloco}}">
+                                        visibility</mat-icon>
+                                </a>
+                                <a routerLink="vehiculo/{{element.placa}}">
+                                    <mat-icon class="action-table" matTooltip="Detalles Vehículo">
+                                        directions_car</mat-icon>
+                                </a>
+                            </mat-cell>
+                        </ng-container>
+
+                        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                        <mat-row *matRowDef="let row; columns: displayedColumns;">
+
+                        </mat-row>
+                    </mat-table>
+                    <!-- Muestra mensaje si tiene datos en la tabla -->
+                    <div class="text-center font-medium py-1"
+                        *ngIf="dataSource.data === null || dataSource.data?.length === 0">{{'BASE.NOT_FOUND_DATA' |
+                        transloco}}</div>
+
+                    <!-- Paginación de la tabla -->
+                    <mat-paginator *ngIf="dataSource" [pageSizeOptions]="[10, 25, 50, 75, 100]" [pageSize]="pageSize"
+                        [length]="totalRecords" (page)="pageChange($event)" showFirstLastButtons #paginator
+                        [pageIndex]="pageIndex">
+                    </mat-paginator>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

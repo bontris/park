@@ -1,0 +1,187 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+
+            <div class="w-full rounded bg-gray-100 mx-auto bg-white py-15 px-12 lg:px-24 shadow-xl mb-15">
+                <!-- boton para regresar -->
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+                    (click)="goBack()">
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+                </button>
+                <form *ngIf="dataForm" [formGroup]="dataForm" (ngSubmit)="onSubmit()">
+                    <!-- <div class=" px-3 mb-3 md:mb-0"> -->
+                    <h2 class="text-5xl font-bold text-blue-600 text-center">
+                        {{isAddMode ? 'Crear Vehiculo' : 'Editar Vehiculo'}}
+                    </h2>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+                        
+                    <!-- placa -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'VEHICULO.PLACA' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput  placeholder="placa" formControlName="placa">
+                            <mat-error *ngIf="dataForm.get('placa').hasError('required')">{{'BASE.INPUT_IS_EMPTY' | transloco }}</mat-error>
+                        </mat-form-field>
+                    </div>
+                 
+                        
+                    <!-- entidad -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'VEHICULO.ENTIDAD' | transloco}}
+                            </mat-label>
+                            <mat-select class="w-full" *ngIf="entidadList && isSelectedVehiculo" style="width: 100%" formControlName="entidad"  [(ngModel)]="entidadSelectValue">
+                                <mat-option>{{'BASE.COMBO_SELECT_OPTION' | transloco}}</mat-option>
+                                <mat-option *ngFor="let item of entidadList" [value]="item">
+                                    {{item.nombre}}
+                                </mat-option>
+                            </mat-select>
+                            <input *ngIf="!isSelectedVehiculo" class="w-full text-black rounded" matInput placeholder="Entidad" formControlName="entidad"
+                                [value]="dataForm.get('entidad').value?.nombre" readonly>
+                            <mat-error *ngIf="dataForm.get('entidad').hasError('required')">{{'BASE.INPUT_IS_EMPTY' | transloco }}</mat-error>
+                        </mat-form-field>
+                    </div>                    
+                    
+                    
+                   <!-- alias -->
+                   <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                    <mat-form-field class="w-full">
+                        <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                            {{'VEHICULO.ALIAS' | transloco}}
+                        </mat-label>
+                        <input class="w-full text-black rounded" matInput
+                            placeholder="alias" formControlName="alias">
+                    </mat-form-field>
+                    </div>
+                 
+                        
+                    <!-- marca -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'VEHICULO.MARCA' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput
+                                placeholder="marca" formControlName="marca" (click)="listTipoVehiculo()" readonly >
+                        </mat-form-field>
+                    </div>
+                 
+                        
+                    <!-- serie -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'VEHICULO.SERIE' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput
+                                placeholder="serie" formControlName="serie"  (click)="listTipoVehiculo()" readonly>
+                        </mat-form-field>
+                    </div>
+                 
+                        
+                    <!-- modelo -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'VEHICULO.MODELO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput
+                                placeholder="modelo" formControlName="modelo" >
+                        </mat-form-field>
+                    </div>
+                    <!-- claseVehiculo -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'VEHICULO.CLASEVEHICULO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput
+                                placeholder="claseVehiculo" formControlName="claseVehiculo">
+                        </mat-form-field>
+                    </div>
+                 
+                        
+                    <!-- tipoCombustible -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'VEHICULO.TIPOCOMBUSTIBLE' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput
+                                placeholder="tipoCombustible" formControlName="tipoCombustible">
+                        </mat-form-field>
+                    </div>
+                 
+                                       
+                    <!-- inicioServicio -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> {{'VEHICULO.INICIOSERVICIO' | transloco}}</mat-label>
+                            <input class="w-full text-black rounded" matInput [matDatepicker]="inicioServicio" formControlName="inicioServicio">
+                            <mat-datepicker-toggle matSuffix [for]="inicioServicio"></mat-datepicker-toggle>
+                            <mat-datepicker #inicioServicio></mat-datepicker>
+                        </mat-form-field>
+                    </div> 
+                 
+                        
+                    <!-- finServicio -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> {{'VEHICULO.FINSERVICIO' | transloco}}</mat-label>
+                            <input class="w-full text-black rounded" matInput [matDatepicker]="finServicio" formControlName="finServicio">
+                            <mat-datepicker-toggle matSuffix [for]="finServicio"></mat-datepicker-toggle>
+                            <mat-datepicker #finServicio></mat-datepicker>
+                        </mat-form-field>
+                    </div> 
+                     <!-- activo -->
+                     <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <section class=" w-full ">
+                            <mat-checkbox formControlName="activo"
+                                class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'VEHICULO.ACTIVO' | transloco}}
+                            </mat-checkbox>
+                        </section>                    
+                    </div>
+                 
+                        
+                    <!-- observaciones -->
+                    <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'VEHICULO.OBSERVACIONES' | transloco}}
+                            </mat-label>
+                            <textarea class="w-full text-black rounded" matInput
+                                placeholder="observaciones" formControlName="observaciones"></textarea>
+                        </mat-form-field>
+                    </div>
+                 
+
+                    <!-- Boton para enviar el formulario -->
+                    <button mat-flat-button type="submit"
+                        class="md:w-full w-full bg-gray-900 text-white font-bold py-2 px-4 border-b-4 hover:border-b-2 border-gray-500 hover:border-gray-100 rounded-full">
+                        <span *ngIf="!dataForm.disabled">
+                            {{'BASE.SAVE' | transloco}}
+                        </span>
+
+                        <mat-progress-spinner *ngIf="dataForm.disabled" [diameter]="24" [mode]="'indeterminate'">
+                        </mat-progress-spinner>
+                    </button>
+
+                    <!-- </div> -->
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,604 @@
+{
+    "BASE": {
+        "FILTER": "Buscar",
+        "ACTIONS": "Acciones",
+        "NOT_FOUND_DATA": "No se encontraron resultados",
+        "SAVE": "Guardar",
+        "CANCEL": "Cancelar",
+        "YES": "Si",
+        "NO": "No",
+        "ACTIONS_TITLE": "Acciones",
+        "DELETE_TITLE": "Eliminar",
+        "EDIT_TITLE": "Editar",
+        "VIEW_DETAILS": "Ver detalles",
+        "HEADER_TABLE_CREATE": "Crear {{value}}",
+		"HEADER_TABLE_IMPORT": "Importar {{value}}",
+        "COMBO_SELECT_OPTION": "Seleccione una opción",
+		"EMAIL_INVALID": "El correo electrónico no es válido",
+		"INPUT_IS_EMPTY": "El campo no puede estar vacío",
+		"CLEAR": "Limpiar",
+		"UNDO": "Deshacer",
+		"SIGNATURE_IS_EMPTY": "La firma no puede estar vacía",
+		"SIGNATURE_IS_INVALID_UPLOAD": "La firma debe cargarse",
+		"SIGNATURE_IS_UPLOAD": "La firma se cargo con éxito",
+		"UPLOAD_SIGNATURE": "Cargar",
+		"DOWNLOAD": "Descargar",
+		"BACK": "Atras"
+		,"UPDATE": "Actualizar"
+		,"NEXT": "Siguiente"
+		,"PREVIOUS": "Anterior"
+		,"ADD": "Agregar"
+		,"SEND": "Enviar"
+		,"CAMBIAR_CONTRASEÑA_TITLE": "Cambiar contraseña"
+		,"EXECUTE": "Ejecutar"
+    },
+    "USER": {
+        "USER_LIST": "Usuarios",
+        "USER_DETAIL_TITLE": "Detalle Usuario",
+        "USER_CHANGE_PASSWORD": "Cambiar Contraseña",
+        "USER_PASSWORD_CURRENT": "Contraseña Actual",
+        "USER_PASSWORD_NEW": "Nueva Contraseña",
+        "USER_PASSWORD_CONFIRM": "Confirmar Contraseña",
+        "USER_ID": "ID",
+        "USER_NAME": "Nombre Usuario",
+        "USER_LASTNAME": "Apellido Usuario",
+        "USER_EMAIL": "Correo Electrónico",
+        "USER_PASSWORD": "Contraseña",
+        "USER_PHONE": "Teléfono",
+        "USER_ENABLE": "Habilitado",
+        "USER_ADDRESS": "",
+        "USER_IMAGE": "",
+        "USER_ROLE": "Rol",
+		"USER_ORGANIZACION": "Organización",
+		"USER_DOMINIO": "Dominio",
+        "USER_STATUS": "Estado",
+        "USER_CREATED_AT": "",
+        "USER_UPDATED_AT": "",
+        "USER_FORCE_PASSWORD": "Forzar Cambio de Contraseña",
+        "password_obligatorio": "La contraseña es obligatoria",
+        "password_min": "La contraseña debe tener al menos {{value}} caracteres",
+        "password_match": "Las contraseñas no coinciden",
+        "password_constains_number": "La contraseña debe contener al menos un número",
+        "password_constains_letter": "La contraseña debe contener al menos una letra",
+        "password_constains_special": "La contraseña debe contener al menos un carácter especial",
+        "password_constains_upper": "La contraseña debe contener al menos una letra mayúscula",
+        "password_constains_lower": "La contraseña debe contener al menos una letra minúscula",
+		"maxlength": "La cantidad máxima de caracteres es 200"
+    }
+	,"TRAZABILIDAD_OT": {
+		"TRAZABILIDADOT_LISTA": "Trazabilidad OT"
+		,"TRAZABILIDADOT_DETALLE": "Detalle Trazabilidad OT"
+		,"OT": "Orden de Trabajo"
+		,"FECHA": "Fecha"
+		,"FECHA_LIMITE": "Fecha Límite"
+		,"FECHA_FIN": "Fecha Fin"
+		,"USUARIO": "Usuario"
+		,"DESCRIPCION": "Descripción"
+		,"NOTAS": "Notas"
+		,"TRAZABILIDAD_DETALLE": "Detalle Trazabilidad"
+	}
+	,"ORDEN_TRABAJO": {
+		"ID": "OT",
+		"ORDENTRABAJO_LISTA": "Orden de Trabajo"
+		,"ORDENTRABAJO_DETALLE": "Detalle Orden de Trabajo"
+		,"PLACA": "Placa"
+		,"ALIAS": "Sigla"
+		,"MARCA": "Marca"
+		,"SERIE": "Serie"
+		,"MODELO": "Modelo"
+		,"CREACION": "Creación"
+		,"USUARIOCREACION": "Usuario Creación"
+		,"ESTADO": "Estado"
+		,"DESCRIPCION": "Descripción"
+		,"TALLER": "Taller"
+		,"ENTIDAD": "Organismo"
+		,"FORMULARIOINGRESO": "Formulario Ingreso"
+		,"FORMULARIOSALIDA": "Formulario Salida"
+		,"CIERRE": "Cierre"
+		,"NOTAS": "Notas"
+		,"TOTALCOTIZADO": "Total Cotizado"
+		,"SUBTOTALREPUESTOS": "SubTotal Repuestos"
+		,"SUBTOTALSERVICIOS": "SubTotal Servicios"
+		,"TOTALCERRADO": "Total Cerrado"
+		,"PROCESO": "Proceso"
+		,"CREAR_INGRESO": "Crear Ingreso"
+		,"REPUESTOS": "Añadir Repuestos"
+		,"SERVICIOS": "Añadir Servicios"
+		,"ACTUALIZAR": "Actualizar Orden de Trabajo"
+		,"PARAMETROS": "Parámetros"
+		,"FIRMAR": "Firma Digital"
+		,"FOTOPLACA": "Capturar Placa Vehículo"
+		,"FOTOKILOMETRAJE": "Capturar Kilometraje del Vehículo"
+		,"FACTURA_REPUESTOS": "Factura Repuestos"
+		,"FACTURA_SERVICIOS": "Factura Servicios"
+		,"FACTURAS": "Facturas" 
+		,"FACTURAS_LOG": "Detalle Log Factura Masiva"
+		,"REINCIDENTE": "Numero Reincidencia"
+		,"CONTRATO":"Contrato"
+		,"TIPOMANTENIMIENTO":"Tipo de Mantenimiento"
+	}
+	,"TALLER": {
+		"TALLER_LISTA": "Taller"
+		,"TALLER_DETALLE": "Detalle Taller"
+		,"CODIGO": "Código"
+		,"NOMBRE": "Nombre"
+	}
+	,"REPUESTOS_OT": {
+		"REPUESTOSOT_LISTA": "Repuestos OT"
+		,"REPUESTOSOT_DETALLE": "Detalle Repuestos OT"
+		,"OT": "Orden de Trabajo"
+		,"FECHA": "Fecha"
+		,"USUARIO": "Usuario"
+		,"NOTAS": "Notas"
+		,"CANTIDAD": "Cantidad"
+		,"NOMBRE_REPUESTO": "Nommbre del Repuesto"
+		,"CODIGO_REPUESTO": "Código del Repuesto"
+		,"VALOR": "Valor"
+		,"VALOR_IVA": "Valor IVA"
+		,"APROBADO":"Aprobado"
+		,"ADICIONAL":"Adicional"
+		,"EVIDENCIA":"Evidencia"
+	}
+	,"SERVICIOS_OT": {
+		"SERVICIOSOT_LISTA": "Servicios OT"
+		,"SERVICIOSOT_DETALLE": "Detalle Servicios OT"
+		,"OT": "Orden de Trabajo"
+		,"FECHA": "Fecha"
+		,"USUARIO": "Usuario"
+		,"NOTAS": "Notas"
+		,"VALOR": "Valor"
+		,"VALORIVA": "Valor Iva"
+		,"NOMBRE_SERVICIO": "Nommbre del Servicio"
+		,"CODIGO_SERVICIO": "Código del Servicio"
+		,"APROBADO":"Aprobado"
+		,"ADICIONAL":"Adicional"
+		,"EVIDENCIA":"Evidencia"
+	}
+	,"ESTADOOT": {
+		"CREACION": "Nueva"
+		,"ASIGNADA": "Asignada"
+		,"DIAGNOSTICO": "Diagnóstico"
+		,"PENDIENTE_APROBAR": "Pendiente Aprobar"
+		,"APROBADO": "Aprobado"
+		,"EN_PROCESO": "En proceso"
+		,"LISTO_PARA_ENTREGA": "Listo para entrega"
+		,"CERRADA": "Cerrada"
+        ,"FACTURADA": "Facturada"
+		,"CANCELADA": "Cancelada"
+		,"PENDIENTE_APROBAR_ENTIDAD": "Pendiente Aprobar Entidad"
+	}
+	,"PERMISO": {
+		"PERMISO_LISTA": "Permiso"
+		,"PERMISO_DETALLE": "Detalle Permiso"
+		,"CODIGO": "Código"
+		,"DESCRIPCION": "Descripción"
+	}
+	,"USUARIO": {
+		"USUARIO_LISTA": "Usuario"
+		,"USUARIO_DETALLE": "Detalle Usuario"
+		,"EMAIL": "Correo Electrónico"
+		,"HABILITAR": "Habilitado"
+		,"PASSWORD": "Contraseña"
+		,"NOMBRE": "Nombre"
+		,"CELULAR": "Celular"
+		,"ROL": "Rol"
+		,"ORGANIZACION": "Organización"
+		,"DOMINIO":"Dominio"
+		,"APELLIDOS": "Apellidos"
+		,"FECHAACTUALIZACION": "Fecha de Actualización"
+		,"EXPIRAPASSWORD": "Fecha Expiración Password"
+		,"FECHACREACION": "Fecha de creación"
+		, "AREA":"Area"
+		,"PUSHKEY": "Push Key"
+	}
+	,"ROL": {
+		"ROL_LISTA": "Perfil"
+		,"ROL_DETALLE": "Detalle Perfil"
+		,"CODIGO": "Código"
+		,"NOMBRE": "Nombre"
+		,"DESCRIPCION": "Descripción"
+		,"NIVEL": "Nivel"
+		,"ULTIMOCAMBIO": "Último Cambio"
+		,"CREACION": "Creación"
+		,"CATEGORIA": "Categoría"
+	}
+	,"AUDITORIA_USUARIOS": {
+		"AUDITORIAUSUARIOS_LISTA": "Auditoria Usuarios"
+		,"AUDITORIAUSUARIOS_DETAIL_TITLE": "Detalle Auditoría Usuarios"
+		,"AUDITORIAUSUARIOS_DETALLE": "Detalle Auditoría Usuarios"
+		,"ACCION": "Acción Realizada"
+		,"FECHA": "Fecha de acción"
+		,"USUARIO": "Usuario"
+		,"DETALLE":"Detalle"
+	}
+	,"DOMINIO": {
+		"DOMINIO_LISTA": "Dominio"
+		,"DOMINIO_DETALLE": "Detalle Dominio"
+		,"NOMBRE": "Nombre"
+		,"HABILITADO": "Habilitado"
+		,"CODIGO": "Código"
+		,"TYPE_ACTION": "Tipo de Acción"
+	}
+	,"ORGANIZACION": {
+		"ORGANIZACION_LISTA": "Organización"
+		,"ORGANIZACION_DETALLE": "Detalle Organización"
+		,"CODIGO": "Codigo"
+		,"NOMBRE": "Nombre"
+		,"CATEGORIA": "Categoría"
+		,"LOGO": "Logo"
+		,"EMAIL": "Email contacto"
+		,"DIRECCION": "Dirección"
+		,"NIT": "NIT"
+		,"OBSERVACIONES": "Observaciones"
+		,"CATEGORIATALLER":"Categoria Taller"
+		,"EMAILNOTIFICACION": "Email para Notificación"
+	}
+	,"ACCION": {
+	"LOGIN": "Logueo"
+	,"RESTABLECE_PASSWORD": "RESTABLECE CONTRASEÑA"
+	,"FALLA_PASSWORD": "FALLA CONTRASEÑA"
+	,"CAMBIO": "Cambio"
+	,"NUEVO": "Nuevo"
+	,"BORRADO": "Borrado"
+	}
+	,"CATEGORIAROL": {
+	"ADMIN_DOMINIO": "Administrador Dominio"
+	,"ADMINISTRADOR": "Administrador"
+	,"SUPERVISOR": "Supervisor"
+	,"ENTIDAD": "Entidad"
+	,"TALLER": "Taller"
+	}
+	,"PARAMETRO": {
+		"PARAMETRO_LISTA": "Parámetro"
+		,"PARAMETRO_DETALLE": "Detalle Parámetro"
+		,"CODIGO": "Código Único"
+		,"VALOR": "Valor"
+		,"DESCRIPCION": "Descripción"
+	}
+	,"VEHICULO": {
+		"VEHICULO_LISTA": "Vehículos"
+		,"VEHICULO_DETAIL_TITLE": "Detalle Vehículos"
+		,"VEHICULO_DETALLE": "Detalle Vehículos"
+		,"PLACA": "Placa"
+		,"ENTIDAD": "Entidad"
+		,"MARCA": "Marca"
+		,"SERIE": "Serie"
+		,"MODELO": "Modelo"
+		,"ALIAS": "Sigla"
+		,"CLASEVEHICULO": "Clase Vehículos"
+		,"TIPOCOMBUSTIBLE": "Tipo Combustible"
+		,"ACTIVO": "Activo"
+		,"INICIOSERVICIO": "Inicio Servicio"
+		,"FINSERVICIO":"Fin Servicio"
+		,"OBSERVACIONES": "Observaciones"
+
+	},
+    "ENTIDAD": {
+		"ENTIDAD_LISTA": "Entidad",
+        "ENTIDAD_DETAIL_TITLE": "Detalle Entidad"
+		,"ENTIDAD_DETALLE": "Detalle Entidad"
+		,"CODIGO": "Código"
+		,"NOMBRE": "Nombre"
+		,"DIRECCION": "Dirección"
+		,"LOGO": "logo"
+		,"NIT": "NIT"
+		,"EMAIL": "Email Contacto"
+	},
+    "SERIE": {
+		"SERIE_LISTA": "Serie"
+        ,"SERIE_DETAIL_TITLE": "Detalle Serie"
+		,"SERIE_DETALLE": "Detalle Serie"
+		,"NOMBRE": "Nombre"
+		,"CODIGO": "Código"
+		,"MARCA": "Marca"
+	}
+	,"MARCA": {
+		"MARCA_LISTA": "Marca"
+        ,"MARCA_DETAIL_TITLE": "Detalle Marca"
+		,"MARCA_DETALLE": "Detalle Marca"
+		,"CODIGO": "Código"
+		,"NOMBRE": "Nombre"
+	}
+	,"TIPO_VEHICULO": {
+		"TIPOVEHICULO_LISTA": "Tipo Vehículo"
+		,"TIPOVEHICULO_DETALLE": "Detalle Tipo Vehículo"
+		,"CODIGO": "Código Único"
+		,"MARCA": "Marca"
+		,"SERIE": "Serie"
+		,"MODELO": "Modelo"
+		,"CLASE": "Clase Vehículo"
+		,"TIPOCOMBUSTIBLE": "Combustible"
+		,"CILINDRAJE": "Cilindraje"
+	},
+	"REPUESTOS_POR_TIPO_VEHICULO": {
+		"REPUESTOSPORTIPOVEHICULO_LISTA": "Repuestos por Tipo Vehículo"
+		,"REPUESTOSPORTIPOVEHICULO_DETALLE": "Detalle Repuestos por Tipo Vehículo"
+		,"TIPOVEHICULO": "Tipo Vehículo"
+		,"REPUESTO": "Repuesto"
+		,"REPUESTO_NOMBRE": "Nombre Repuesto"
+		,"REPUESTO_CODIGO": "Código Repuesto"
+	}
+	,"REPUESTO": {
+		"REPUESTO_LISTA": "Repuesto"
+		,"REPUESTO_DETAIL_TITLE":"Detalle Repuesto"
+		,"REPUESTO_DETALLE": "Detalle Repuesto"
+		,"CODIGO": "Código"
+		,"NOMBRE": "Nombre"
+		,"TIPO": "Tipo Repuesto"
+		,"UNIDAD": "Tipo Unidad"
+		,"PRECIOUNIDAD": "Precio Unidad"
+		,"PORCENTAJEIVA": "Porcentaje IVA"
+		,"SISTEMA": "Sistema"
+		,"SUBSISTEMA": "Subsistema"
+		,"CANTIDAD": "Cantidad"
+		,"VALOR": "Valor"
+		,"VALORIVA": "Valor IVA"
+		,"PERIODOGARANTIA": "Período de Garantía"
+		,"FECHAGARANTIA": "Fecha Fin Garantía "
+		,"APROBADO":"Aprobado"
+		,"NOTAS":"Notas"
+		,"CATEGORIATALLER":"Categoria Taller"
+
+	}
+	,"TIPO_REPUESTO": {
+		"TIPOREPUESTO_LISTA": "Tipo Repuesto"
+		,"TIPOREPUESTO_DETALLE": "Detalle Tipo Repuesto"
+		,"NOMBRE": "Nombre"
+		,"CODIGO": "Código"
+	},
+    "INSPECCION": {
+        "PLACA": "Placa",
+        "KILOMETRAJE": "Kilometraje",
+        "NRO_LLANTAS": "Nro. Llantas",
+        "NRO_EJES": "Nro. Ejes",
+        "NRO_PUERTAS": "Nro. Puertas",
+        "NRO_MOTOR": "Nro. Motor",
+        "FECHA_INSPECCION": "Fecha Inspección",
+        "FECHA_VENCIMIENTO": "Fecha Vencimiento",
+        "DESCRIPCION": "Descripción",
+        "NOMBRE": "Nombre",
+        "APELLIDO": "Apellido",
+        "DNI": "Cédula",
+        "TELEFONO": "Teléfono",
+        "EMAIL": "Email",
+        "DATOS_CONDUCTOR": "Datos Conductor",
+        "DATOS_VEHICULO": "Datos Vehículo",
+        "DATOS_INSPECCION": "Datos Inspección",
+        "COLOR": "Color",
+        "MARCA": "Marca",
+        "MODELO": "Modelo",
+        "ANIO": "Año",
+        "DATOS_ORDEN_TRABAJO": "Orden de Trabajo",
+        "ORDEN_TRABAJO": "Orden de Trabajo",
+        "NUMERO_OT": "Nro. OT",
+        "FECHA_OT": "Fecha OT",
+        "HORA_OT": "Hora OT",
+        "TIPO_OT": "Tipo OT",
+        "TIPO_SERVICIO": "Tipo Servicio",
+        "VISUALIZAR_ORDEN": "Ver Orden de Trabajo",
+		"FIRMA": "Firma"
+		,"RESPONSABLE": "Responsable"
+		,"CEDULA_RESPONSABLE": "Celular Responsable"
+		,"EMAIL_RESPONSABLE": "Email Responsable"
+		,"SERIE": "Serie"
+		,"TIENE_HERRAMIENTAS": "Tiene Herramientas"
+		,"NOTA": "Notas"
+		,"FOTO_PLACA": "Foto Placa"
+		,"FOTO_KILOMETRAJE": "Foto Kilometraje"
+		,"EMAIL_RESPONSABLE_SALIDA": "Email Responsable Salida"
+		,"NOTAS_SALIDA": "Notas Salida"
+    }
+	,"SUBSISTEMA": {
+		"SUBSISTEMA_LISTA": "Subsistema"
+		,"SUBSISTEMA_DETAIL_TITLE": "Detalle Subsistema"
+		,"CODIGO": "Código"
+		,"NOMBRE": "Nombre"
+		,"SISTEMA": "Sistema"
+	}
+	,"SISTEMA": {
+		"SISTEMA_LISTA": "Sistema"
+		,"SISTEMA_DETAIL_TITLE": "Detalle Sistema"
+		,"CODIGO": "Código"
+		,"NOMBRE": "Nombre"
+	},
+	"SERVICIO": {
+		"SERVICIO_LISTA": "Servicio"
+		,"SERVICIO_DETALLE": "Detalle Servicio"
+		,"CODIGO": "Código"
+		,"NOMBRE": "Nombre"
+		,"SISTEMA": "Sistema"
+		,"SUBSISTEMA": "Subsistema"
+		,"PRECIO": "Precio"
+		,"PORCENTAJEIVA": "Porcentaje IVA"
+		,"APROBADO": "Aprobado"
+		,"COTIZACIONSERVICIO_DETALLE": "Detalle Cotización Servicio"
+	}
+	,"SERVICIOS_POR_TIPO_VEHICULO": {
+		"SERVICIOSPORTIPOVEHICULO_LISTA": "Servicios por Tipo Vehículo"
+		,"SERVICIOSPORTIPOVEHICULO_DETALLE": "Detalle Servicios por Tipo Vehículo"
+		,"TIPOVEHICULO": "Tipo Vehículo"
+		,"SERVICIO": "Servicio"
+		,"SERVICIO_NOMBRE": "Servicio Nombre"
+		,"SERVICIO_CODIGO": "Servicio Código"
+	}
+	,"ARCHIVO": {
+		"ARCHIVO_LISTA": "Archivo"
+		,"ARCHIVO_DETALLE": "Detalle Archivo"
+		,"NOMBRE": "Nombre"
+		,"CODIGO": "Código"
+		,"TIPO": "Tipo"
+		,"PUBLICO": "Público"
+		,"DESCRIPCION": "Descripción"
+		,"USUARIO": "Usuario"
+		,"RUTA": "Ruta"
+		,"CREACION": "Creación"
+		,"ARCHIVO_CARGAR": "Cargar Archivo"
+	}
+	,"CLASEVEHICULO": {
+		"AUTOMOVIL": "AUTOMÓVIL"
+		,"CAMIONETA": "CAMIONETA"
+		,"CAMPERO": "CAMPERO"
+		,"MOTOCICLETA": "MOTOCICLETA"
+		,"BUS": "BUS"
+		,"MICROBUS": "MICROBUS"
+		,"CAMION": "CAMIÓN"
+		,"VOLQUETA": "VOLQUETA"
+		,"TRACTOCAMION": "TRACTOCAMIÓN"
+		,"MAQ_CONSTRUCCION_MINERA": "MAQ. CONSTRUCCIÓN O MINERA"
+		,"REMOLQUE": "REMOLQUE"
+		,"SEMIREMOLQUE": "SEMIREMOLQUE"
+		,"MOTOTRICICLO": "MOTOTRICICLO"
+		,"CUATRIMOTO": "CUATRIMOTO"
+		,"CICLOMOTOR": "CICLOMOTOR"
+		,"TRICIMOTO": "TRICIMOTO"
+		,"CUADRICICLO": "CUADRICICLO"
+		,"MOTOCARRO": "MOTOCARRO"
+		,"SIN_CLASE": "SIN CLASE"
+	}
+	,"UNIDADES": {
+		"UNIDAD": "UNIDAD"
+		,"METRO": "METRO"
+		,"LITRO": "LITRO"
+		,"GALON": "GALON"
+		,"KILO": "KILO"
+		,"LIBRA": "LIBRA"
+		,"GRAMO": "GRAMO"
+	}
+	,"TIPOCOMBUSTIBLE": {
+		"GASOLINA": "Gasolina"
+		,"DIESEL": "Diesel"
+		,"GNV": "GNV"
+		,"GAS_GASOL": "GAS GASOL"
+		,"ELECTRICO": "ELECTRICO"
+		,"GASO_ELEC": "GASO ELEC"
+		,"DIES_ELEC": "DIES ELEC"
+		,"HIDROGENO": "HIDRÓGENO"
+		,"ETANOL": "ETANOL"
+		,"BIODIESEL": "BIODIESEL"
+		,"GLP": "GLP"
+	}
+	,"PRESUPUESTO": {
+		"PRESUPUESTO_LISTA": "Presupuesto"
+		,"PRESUPUESTO_DETALLE": "Detalle Presupuesto"
+		,"CATEGORIA": "Categoría"
+		,"ENTIDAD": "Entidad"
+		,"TALLER": "Taller"
+		,"VALORPRESUPUESTO": "Valor presupuesto"
+		,"FECHAINICIO": "Fecha Inicio"
+		,"FECHAFIN": "Fecha Fin"
+		,"ESTADO": "Estado"
+		,"NOTAS": "Notas"
+		,"ULTIMAACTUALIZACION": "Última Actualización"
+		,"VALORCERRADO": "Valor Cerrado"
+		,"VALORRESERVADO": "Valor Comprometido"
+		,"MENSAJESSISTEMA": "Mensajes Sistema"
+		,"DISPONIBLECERRADO": "Disponible Cerrado"
+		,"DISPONIBLERESERVADO": "Disponible Comprometido"
+	}
+	,"PRIORIDADOT": {
+		"NORMAL": "Normal"
+		,"ALTA": "Alta"
+		,"CRITICA": "Crítica"
+	}
+	,"CATEGORIAPRESUPUESTO": {
+		"ENTIDAD": "Entidad"
+		,"TALLER": "Taller"
+		,"TALLER_ENTIDAD": "Mixto"
+	}
+	,"ESTADOPRESUPUESTO": {
+		"BORRADOR": "Borrador"
+		,"ACTIVO": "Activo"
+		,"CERRADO": "Cerrado"
+		,"ADVERTENCIA": "Advertencia"
+	}
+	,"TEMA": {
+		"TEMA_LISTA": "Tema"
+		,"TEMA_DETALLE": "Detalle Tema"
+		,"CODIGO": "Código"
+		,"NOMBRE": "Nombre"
+		,"HABILITADO": "Habilitado"
+		,"HABILITADOPERFILADMINISTRADOR": "Habilitado Perfil Administrador"
+		,"HABILITADOPERFILSUPERVISOR": "Habilitado Perfil Supervisor"
+		,"HABILITADOPERFILENTIDAD": "Habilitado Perfil Entidad"
+		,"HABILITADOPERFILTALLER": "Habilitado Perfil Taller"
+		,"HABILITADOEMAIL": "Habilitado Email"
+	}
+	,"NOTIFICACION": {
+		"NOTIFICACION_LISTA": "Notificación"
+		,"NOTIFICACION_DETALLE": "Detalle Notificación"
+		,"MENSAJE": "Mensaje"
+		,"USUARIOID": "Usuario"
+		,"FECHA": "Fecha"
+		,"ENTREGADO": "Entregado"
+		,"FECHAENTREGADO": "Fecha Entregado"
+		,"LEIDO": "Leído"
+		,"FECHALEIDO": "Fecha Leído"
+		,"LOG":"Logger"
+	}
+	,"MENSAJE": {
+		"MENSAJE_LISTA": "Mensaje"
+		,"MENSAJE_DETALLE": "Detalle Mensaje"
+		,"TEMA": "Tema"
+		,"ASUNTO": "Asunto"
+		,"CONTENIDO": "Contenido"
+		,"FECHAENVIO": "Fecha Envío"
+		,"CREACION": "Creación"
+		,"USUARIOCREACION": "Usuario Creación"
+		,"PROCESADO": "Procesado"
+		,"LOG":"Logger"
+	}
+	,"FORMULARIOSALIDA": {
+		"FORMULARIOSALIDA_LISTA": "Formulario Salida"
+		,"FORMULARIOSALIDA_DETALLE": "Detalle Formulario Salida"
+		,"RECIBE_A_SATISFACCION": "Recibe a Satisfacción"
+		,"NOTAS": "Notas"
+		,"FIRMA": "Firma Digital"
+	},
+	"TIPOREPORTE": {
+		"DIARIO": "Diario"
+		,"MENSUAL": "Mensual"
+		,"ANUAL": "Anual"
+	},
+	"TIPOREPORTEOT": {
+		"TIPO":"Tipo"
+		,"ENTIDAD": "Entidad"
+		,"FECHA_INICIAL": "Fecha Inicial"
+		,"FECHA_FINAL": "Fecha Final"
+		,"SOBREESCRIBE": "Sobreescribe"
+	},
+	"ESTADOOTREPORTECSV": {
+		"ABIERTAS": "Abiertas"
+		,"CERRADAS": "Cerradas"
+	},
+	"CATEGORIATALLER":{
+		"DESCRIPCION": "Descripción"
+		,"CODIGO": "Código"
+		,"CATEGORIATALLER_DETAIL":"Categoría Taller Detalle"
+		,"CATEGORIATALLER_REP_DETAIL":"Categoría Taller Detalle repuesto y servicios"
+		
+	},
+	"CONTRATOS":{
+		"DESCRIPCION": "Descripción"
+		,"CODIGO": "Código"
+		,"FECHAINICIO":"Fecha Inicio"
+		,"FECHAFIN":"Fecha Fin"
+		,"CONTRATO_DETAIL":"Contrato Detalle"
+		,"ACTIVO":"Activo"
+		,"EMAILNOTIFICACION":"Correo Notificación"
+	},
+	"TIPOMANTENIMIENTO":{
+		"DESCRIPCION": "Descripción"
+		,"CODIGO": "Código"
+		,"NOMBRE": "Nombre"
+		,"TIPOMANTENIMIENTO_DETAIL":"Detalle Tipo de Mantenimiento"
+		,"TIPOMANTENIMIENTO_LIST":"Tipo de Mantenimiento"
+		,"TIPOMANTENIMIENTO_EDIT":"Editar Tipo de Mantenimiento"
+		,"ANSPROCESO": "Dias Ans En Proceso"		
+	},
+	"DIASFESTIVOS":{
+		"DESCRIPCION": "Descripción"
+		,"FECHA": "Fecha"
+		,"DIASFESTIVOS":"Dias Festivos"
+		,"DIASFESTIVOS_DETAIL":"Detalle Día Festivo"
+	}
+}

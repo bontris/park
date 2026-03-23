@@ -1,0 +1,31 @@
+<div class="flex justify-between items-baseline px-3 w-full">
+
+  <span class="font-bold text-xl text-black underline decoration-sky-500 uppercase"> {{ filterName }} </span>
+
+  <mat-form-field class="w-2/5 mr-2">
+    <mat-select *ngIf="optionSelected" name="filters" placeholder="Seleccione un valor"
+      (selectionChange)="handleValue()" [(ngModel)]="filterSelected">
+      <mat-option *ngFor="let item of optionSelected.filterOptions | keyvalue" [value]="item">{{item.value}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+
+  <mat-form-field *ngIf="isVisibleValue" class="w-2/5 mr-2">
+    <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">Fecha inicial</mat-label>
+    <input class="w-2/5 text-black rounded" matInput [matDatepicker]="picker1" [formControl]="startDate"
+      (dateChange)="handleValue()">
+    <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+    <mat-datepicker #picker1></mat-datepicker>
+  </mat-form-field>
+
+
+  <mat-form-field *ngIf="isVisibleValue" class="w-2/5 mr-2">
+    <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">Fecha Final</mat-label>
+    <input class="w-2/5 text-black rounded" matInput [matDatepicker]="picker2" [formControl]="endDate"
+      (dateChange)="handleValue()">
+    <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+    <mat-datepicker #picker2></mat-datepicker>
+  </mat-form-field>
+
+</div>

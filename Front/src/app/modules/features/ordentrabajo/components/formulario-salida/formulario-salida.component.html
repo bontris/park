@@ -1,0 +1,176 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl bg-white">
+            <div class="w-full grid rounded-xl ">
+                <!-- Contenedor del formulario tipo wizard -->
+                <mat-stepper [linear]="true" [orientation]="'vertical'" #inspeccionForm #stepper class="w-full grid">
+                    <!-- Paso 1 Datos responsable y el vehiculo  -->
+                    <mat-step [stepControl]="otSalidaForm">
+                        <ng-template matStepLabel> {{ 'ORDEN_TRABAJO.ORDENTRABAJO_DETALLE' | transloco }} </ng-template>
+                        <form [formGroup]="otSalidaForm" enctype="multipart/form-data">
+                            <!-- <ng-template matStepLabel>Placa del vehiculo</ng-template> -->
+
+                            <!-- Detalle de la orden de trabajo -->
+                            <div class="w-full relative z-0 mb-6 px-1 group inline-flex mt-3">
+                                <fieldset class="w-full border-solid border-2 border-gray-300 p-5">
+                                    <legend>
+                                        {{ 'ORDEN_TRABAJO.ORDENTRABAJO_DETALLE' | transloco }}
+                                    </legend>
+                                    <!-- Placa -->
+                                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                        <mat-label
+                                            class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                            {{'INSPECCION.PLACA' | transloco}}
+                                        </mat-label>
+                                        <mat-label class="tracking-wide text-lg mb-2">
+                                            {{ otSalidaForm.get('formularioIngreso').value?.placa }}
+                                        </mat-label>
+                                    </div>
+
+                                    <!-- Marca -->
+                                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                        <mat-label
+                                            class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                            {{'INSPECCION.MARCA' | transloco}}
+                                        </mat-label>
+                                        <mat-label class="tracking-wide text-lg mb-2">
+                                            {{ otSalidaForm.get('formularioIngreso').value?.marca }}
+                                        </mat-label>
+                                    </div>
+
+                                    <!-- Serie -->
+                                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                        <mat-label
+                                            class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                            {{'INSPECCION.SERIE' | transloco}}
+                                        </mat-label>
+                                        <mat-label class="tracking-wide text-lg mb-2">
+                                            {{ otSalidaForm.get('formularioIngreso').value?.serie }}
+                                        </mat-label>
+                                    </div>
+
+                                    <!-- Fecha -->
+                                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                        <mat-label
+                                            class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                            {{'INSPECCION.FECHA_OT' | transloco}}
+                                        </mat-label>
+                                        <mat-label class="tracking-wide text-lg mb-2">
+                                            {{ otSalidaForm.get('fecha').value | date: 'dd/MM/yyyy' }}
+                                        </mat-label>
+                                    </div>
+
+                                    
+                                    <!-- Responsable -->
+                                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                        <mat-label
+                                            class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                            {{'INSPECCION.RESPONSABLE' | transloco}}
+                                        </mat-label>
+                                        <mat-label class="tracking-wide text-lg mb-2">
+                                            {{ otSalidaForm.get('formularioIngreso').value?.responsable }}
+                                        </mat-label>
+                                    </div>
+
+                                    <!-- Celular Responsable -->
+                                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                        <mat-label
+                                            class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                            {{'INSPECCION.CEDULA_RESPONSABLE' | transloco}}
+                                        </mat-label>
+                                        <mat-label class="tracking-wide text-lg mb-2">
+                                            {{ otSalidaForm.get('formularioIngreso').value?.celularResponsable }}
+                                        </mat-label>
+                                    </div>
+
+                                    <!-- Email Responsable -->
+                                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                                        <mat-label
+                                            class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                            {{'INSPECCION.EMAIL_RESPONSABLE' | transloco}}
+                                        </mat-label>
+                                        <mat-label class="tracking-wide text-lg mb-2">
+                                            {{ otSalidaForm.get('formularioIngreso').value?.emailResponsable }}
+                                        </mat-label>
+                                    </div>
+
+                                    <!-- Foto placa -->
+                                    <div class="w-ful relative z-0 mb-6 px-1 group">
+                                        <div class="w-full text-center">
+                                            <mat-label
+                                                class="w-full uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                                {{'INSPECCION.FOTO_PLACA' | transloco}}
+                                            </mat-label>
+                                            <div class="w-full flex justify-center">
+                                                <img class="center" style="width: 75%" [src]="fotoPlaca | safeUrl" />
+                                            </div>
+                                        </div>
+                                       
+                                    </div>
+                                </fieldset>
+                            </div>
+
+                            <!-- Recibe a Satisfacción -->
+                            <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                                <section class=" w-full ">
+                                    <mat-checkbox formControlName="recibeASatisfaccion"
+                                        class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                        {{'FORMULARIOSALIDA.RECIBE_A_SATISFACCION' | transloco}}
+                                    </mat-checkbox>
+                                </section>
+                            </div>
+
+                            <!-- Notas -->
+                            <div class="w-full relative z-0 mb-6 px-1 group inline-flex">
+                                <mat-form-field class="w-full">
+                                    <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                        {{'FORMULARIOSALIDA.NOTAS' | transloco}}
+                                    </mat-label>
+                                    <textarea class="w-full text-black rounded" matInput placeholder="Notas"
+                                        formControlName="notas">
+                                    </textarea>
+                                </mat-form-field>
+                            </div>
+
+                            <div>
+                                <button class="bg-green-500 text-white rounded-full py-2 px-4 mr-4 w-28 my-2"
+                                    mat-raised-button button [disabled]="otSalidaForm.invalid"
+                                    (click)="saveFormulario()">{{'BASE.NEXT' | transloco}}</button>
+                            </div>
+                        </form>
+                    </mat-step>
+
+
+                    <!-- Paso 2 Firma -->
+                    <mat-step [stepControl]="firmaForm">
+                        <ng-template matStepLabel> {{ 'ORDEN_TRABAJO.FIRMAR' | transloco }} </ng-template>
+                        <form [formGroup]="firmaForm" enctype="multipart/form-data">
+                            <div class="w-full relative z-0 px-1  inline-flex">
+                                <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2">
+                                    {{'FORMULARIOSALIDA.FIRMA' | transloco}}*
+                                </mat-label>
+                                <input type="hidden" formControlName="firma" />
+                            </div>
+                            <div class="relative z-0 mb-6 px-1 group inline-flex">
+                                <app-signature class="w-full" [isUploadSignature]="isUploadSignature"
+                                    (onSaveSignature)="onSaveSignature($event)" required></app-signature>
+                            </div>
+
+
+                            <div>
+                                <button class="bg-green-500 text-white rounded-full py-2 px-4 mr-4 w-28 my-2"
+                                    mat-raised-button button [disabled]="otSalidaForm.invalid"
+                                    (click)="onSaveFormularioSalidaFirma()">{{'BASE.SAVE' | transloco}}</button>
+                            </div>
+                        </form>
+                    </mat-step>
+
+
+
+                </mat-stepper>
+            </div>
+        </div>
+    </div>
+</div>

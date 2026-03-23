@@ -1,0 +1,146 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+
+            <div class="w-full rounded bg-gray-100 mx-auto max-w-6xl bg-white py-15 px-12 lg:px-24 shadow-xl mb-15">
+                <!-- boton para regresar -->
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+                    (click)="onCerrar()">
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+                </button>
+
+                <form *ngIf="dataForm" [formGroup]="dataForm" >
+                    <!-- <div class=" px-3 mb-3 md:mb-0"> -->
+                    <h2 class="text-5xl font-bold text-blue-600 text-center">
+                        {{'REPUESTOS_OT.REPUESTOSOT_DETALLE' | transloco}}
+                    </h2>
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+                        
+                    <!-- ot -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'REPUESTOS_OT.OT' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="otId" readonly>
+                        </mat-form-field>
+                    </div>                        
+                        
+                    <!-- fecha -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'REPUESTOS_OT.FECHA' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded"
+                             matInput [value]="dataForm.get(['fecha']).value | date:'short'" formControlName="fecha" readonly>
+                        </mat-form-field>
+                    </div>                        
+                        
+                    <!-- nombre repuesto -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'REPUESTOS_OT.NOMBRE_REPUESTO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="nombreRepuesto" readonly>
+                        </mat-form-field>
+                    </div> 
+                    
+                    <!-- codigo repuesto -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'REPUESTOS_OT.CODIGO_REPUESTO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="codigoRepuesto" readonly>
+                        </mat-form-field>
+                    </div> 
+                    
+                    <!-- unidades -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'REPUESTOS_OT.CANTIDAD' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="unidades" readonly>
+                        </mat-form-field>
+                    </div>        
+                    
+                    <!-- valor -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'REPUESTOS_OT.VALOR' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="valorSinIva" readonly>
+                        </mat-form-field>
+                    </div>  
+                    
+                    <!-- valor IVA -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'REPUESTOS_OT.VALOR_IVA' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="valorIva" readonly>
+                        </mat-form-field>
+                    </div>
+                     
+                    <!-- aprobado -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'REPUESTOS_OT.APROBADO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="aprobado" readonly>
+                        </mat-form-field>
+                    </div>  
+                    
+                    <!-- adicional -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'REPUESTOS_OT.ADICIONAL' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="adicional" readonly>
+                        </mat-form-field>
+                    </div>        
+                        
+                    <!-- notas -->
+                    <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'REPUESTOS_OT.NOTAS' | transloco}}
+                            </mat-label>
+                            <textarea  class="w-full text-black rounded" matInput
+                            placeholder="notas" formControlName="notas" readonly></textarea>
+                        </mat-form-field>
+                    </div>    
+                    
+                    <!-- evidencia -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group ">
+                       
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'REPUESTOS_OT.EVIDENCIA' | transloco}}
+                            </mat-label>
+                            <img [src]="evidenciaImagen | safeUrl" *ngIf="!evidenciapdf; else pdf" matTooltip="Click para Descargar la Evidencia" style="height: 300px; width:500px" (click)="download(dataForm.get(['evidencia']).value)">
+                            <ng-template #pdf>
+                            <img src="https://w7.pngwing.com/pngs/943/136/png-transparent-pdf-thumbnail-computer-icons-pdf-pdf-miscellaneous-angle-text-thumbnail.png"  matTooltip="Click para Descargar la Evidencia" style="height: 300px; width:500px" (click)="download(dataForm.get(['evidencia']).value)">
+                            </ng-template>
+                        </div>        
+
+                    
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

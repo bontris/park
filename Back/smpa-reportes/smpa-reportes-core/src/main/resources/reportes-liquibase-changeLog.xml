@@ -1,0 +1,245 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd
+        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+   
+
+    <changeSet id="${smId}" author="${smAuthor}">
+         <sql >
+         
+			CREATE SCHEMA ${smSchema};
+			SET search_path = ${smSchema}, pg_catalog;
+			SET client_encoding = 'UTF8';
+	
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+
+
+
+
+
+
+ALTER SCHEMA sm OWNER TO sm;
+
+
+
+
+CREATE TABLE ${smSchema}.smpadata_mensaje (
+    n_id bigint NOT NULL,
+    s_asunto character varying(255),
+    s_contenido text,
+    d_creacion timestamp without time zone,
+    d_fechaenvio timestamp without time zone,
+    b_procesado boolean,
+    n_tema_id bigint,
+    s_usuariocreacion character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smpadata_mensaje OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpadata_mensaje_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpadata_mensaje_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpadata_notificacion (
+    n_id bigint NOT NULL,
+    s_correo character varying(255),
+    b_entregado boolean,
+    d_fecha timestamp without time zone,
+    d_fechaentregado timestamp without time zone,
+    d_fechaleido timestamp without time zone,
+    b_leido boolean,
+    s_log character varying(255),
+    n_mensaje_id bigint,
+    e_tiponotificacion character varying(255),
+    n_usuarioid bigint
+);
+
+
+ALTER TABLE ${smSchema}.smpadata_notificacion OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpadata_notificacion_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpadata_notificacion_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpadata_reportes (
+    n_id bigint NOT NULL,
+    n_avance integer,
+    s_codigo character varying(255),
+    s_codigomedia character varying(255),
+    d_creacion timestamp without time zone,
+    s_error character varying(255),
+    s_parametros text,
+    s_tipo character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smpadata_reportes OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpadata_reportes_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpadata_reportes_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpadata_suscripciontema (
+    n_id bigint NOT NULL,
+    n_tema_id bigint,
+    n_usuarioid bigint
+);
+
+
+ALTER TABLE ${smSchema}.smpadata_suscripciontema OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpadata_suscripciontema_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpadata_suscripciontema_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpadata_tema (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255),
+    b_habilitado boolean,
+    b_habilitadoemail boolean,
+    b_habilitadoperfiladministrador boolean,
+    b_habilitadoperfilentidad boolean,
+    b_habilitadoperfilsupervisor boolean,
+    b_habilitadoperfiltaller boolean,
+    s_nombre character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smpadata_tema OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpadata_tema_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpadata_tema_seq OWNER TO sm;
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:data: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+ALTER TABLE ONLY ${smSchema}.smpadata_mensaje
+    ADD CONSTRAINT smpadata_mensaje_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpadata_notificacion
+    ADD CONSTRAINT smpadata_notificacion_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpadata_reportes
+    ADD CONSTRAINT smpadata_reportes_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpadata_suscripciontema
+    ADD CONSTRAINT smpadata_suscripciontema_pkey PRIMARY KEY (n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpadata_tema
+    ADD CONSTRAINT smpadata_tema_pkey PRIMARY KEY (n_id);
+
+
+
+CREATE INDEX smpadata_mensaje_fechaenvio ON ${smSchema}.smpadata_mensaje USING btree (d_fechaenvio);
+
+
+
+CREATE INDEX smpadata_mensaje_tema ON ${smSchema}.smpadata_mensaje USING btree (n_tema_id);
+
+
+
+CREATE INDEX smpadata_notificacion_fecha ON ${smSchema}.smpadata_notificacion USING btree (d_fecha);
+
+
+
+CREATE INDEX smpadata_notificacion_usuarioid ON ${smSchema}.smpadata_notificacion USING btree (n_usuarioid);
+
+
+
+CREATE INDEX smpadata_reportes_codigo ON ${smSchema}.smpadata_reportes USING btree (s_codigo);
+
+
+
+CREATE INDEX smpadata_reportes_tipo ON ${smSchema}.smpadata_reportes USING btree (s_tipo);
+
+
+
+CREATE INDEX smpadata_suscripciontema_tema ON ${smSchema}.smpadata_suscripciontema USING btree (n_tema_id);
+
+
+
+CREATE INDEX smpadata_suscripciontema_usuarioid ON ${smSchema}.smpadata_suscripciontema USING btree (n_usuarioid);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpadata_suscripciontema
+    ADD CONSTRAINT fk7bkojg5fvfd5gh2cbamdfqvnr FOREIGN KEY (n_tema_id) REFERENCES ${smSchema}.smpadata_tema(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpadata_mensaje
+    ADD CONSTRAINT fkbuk5wr5nkgklwua97hjqbd75k FOREIGN KEY (n_tema_id) REFERENCES ${smSchema}.smpadata_tema(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smpadata_notificacion
+    ADD CONSTRAINT fkk4era29mm6l9d3tgli5ya8bkq FOREIGN KEY (n_mensaje_id) REFERENCES ${smSchema}.smpadata_mensaje(n_id);
+
+
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:extra: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+		</sql>
+    </changeSet>
+</databaseChangeLog>

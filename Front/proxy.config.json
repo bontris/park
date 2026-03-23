@@ -1,0 +1,26 @@
+{
+    "/tokauth": {
+        "target": "https://parqueautomotor.bontris.com",
+        "secure": false,
+        "logLevel": "debug",
+        "changeOrigin": true
+    },
+    "/saveUsuario": {
+        "target": "https://parqueautomotor.bontris.com",
+        "secure": false,
+        "logLevel": "debug",
+        "changeOrigin": true
+    },
+    "/api/v1/*": {
+        "target": "https://parqueautomotor.bontris.com",
+        "secure": false,
+        "logLevel": "debug",
+        "changeOrigin": true
+    },
+    "/api/v2/*": {
+        "target": "https://parqueautomotor.bontris.com",
+        "secure": false,
+        "logLevel": "debug",
+        "changeOrigin": true
+    }
+}

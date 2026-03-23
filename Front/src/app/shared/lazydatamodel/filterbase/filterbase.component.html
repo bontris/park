@@ -1,0 +1,49 @@
+<div class="shadow card car">
+    <fieldset class="card-body ">
+        <legend class="card-header text-xl px-2 pt-1">Búsqueda avanzada</legend>
+        <div class="flex justify-end items-baseline w-full ui-toolbar ui-widget ui-widget-header "
+            style="padding: 10px;">
+            <span class="flex text-xl font-semibold pr-2">Filtros:</span>
+
+            <!-- FILTRO DE LOS CAMPOS A CONSULTAR -->
+            <mat-form-field class="sm:w-full md:w-full lg:w-1/2">
+                <mat-select *ngIf="options" name="filters" placeholder="Seleccione un valor" [formControl]="toppings"
+                    [(ngModel)]="optionSelected" multiple>
+                    <mat-option *ngFor="let item of options" [value]="item">{{item.filterName}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+
+        <!-- MUESTRA LOS COMPONENTES POR FILTROS PARA REALIZAR LA CONSULTA -->
+        <div id="container-filter" class="flex card card-body container border-0 px-2 w-full"
+            *ngFor="let op of optionSelected; let i = index">
+            <!-- FILTRO DE TIPO INPUT NUMERICO O STRING -->
+            <div class="w-full" *ngIf='op.filterType === "input" '>
+                <app-filterinput *ngIf='op.filterType === "input" ' [(querySelector)]='op.querySelector'
+                    [(options)]="options" [(filterName)]="op.filterName" [(optionSelected)]='optionSelected[i]'>
+                </app-filterinput>
+            </div>
+
+            <!-- FILTRO DE TIPO CALENDARIO -->
+            <div class="w-full" *ngIf='op.filterType === "calendar" '>
+                <app-filtercalendar [(querySelector)]='op.querySelector' [(filterName)]="op.filterName"
+                    [(options)]="options" [(optionSelected)]='optionSelected[i]'></app-filtercalendar>
+            </div>
+
+            <!-- FILTRO DE TIPO MULTIPLESELECT -->
+            <div class="w-full" *ngIf='op.filterType === "multipleselect" '>
+                <app-filtermultiselect [(querySelector)]='op.querySelector' [(filterName)]="op.filterName"
+                    [(options)]="options" [(optionSelected)]='optionSelected[i]' [(data)]="op.typeOptions">
+                </app-filtermultiselect>
+            </div>
+
+             <!-- FILTRO DE TIPO SIMPLESELECT -->
+             <div class="w-full" *ngIf='op.filterType === "simpleselect" '>
+                <app-filtersimpleselect [(querySelector)]='op.querySelector' [(filterName)]="op.filterName"
+                    [(options)]="options" [(optionSelected)]='optionSelected[i]' [(data)]="op.typeOptions">
+                </app-filtersimpleselect>
+            </div>
+        </div>
+    </fieldset>
+</div>

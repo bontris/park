@@ -1,0 +1,75 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+            <div class="w-full rounded bg-gray-100 mx-auto bg-white py-15 px-12 lg:px-24 shadow-xl mb-15">
+                <!-- boton para regresar 
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+                    (click)="goBack()">
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+                </button>-->
+
+                <!-- Encabezado del formulario -->
+                <h2 class="text-5xl font-bold text-blue-600 text-center">
+                    {{"ORDEN_TRABAJO.FACTURAS" | transloco }}
+                </h2>
+
+                <!-- Detalle de la orden de trabajo -->
+                <div class="w-full relative z-0 mb-6 px-1 group inline-flex mt-3">
+                    <fieldset class="w-full border-solid border-2 border-gray-300 p-5">
+                        <legend>
+                            Detalle
+                        </legend>
+                        <p>Aquí se pueden actualizar las facturas de las OT de forma masiva subiendo un archivo .csv con la siguiente
+                            estructura:
+                        </p>
+                        <br>
+                        <!-- id -->
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5 text-center"  >
+                                {{ "ORDEN_TRABAJO.ID" | transloco }}; 
+                                {{ "ORDEN_TRABAJO.PLACA" | transloco }}; 
+                                {{ "VEHICULO.ALIAS" | transloco }};
+                                {{ "ORDEN_TRABAJO.FACTURA_REPUESTOS" | transloco }};
+                                {{ "ORDEN_TRABAJO.FACTURA_SERVICIOS" | transloco }}
+                            </mat-label>
+                            <br><br>
+                        <p>
+                            Descripcion de los campos: <br>
+                            1. ID - corresponde al id de la OT <br>
+                            2. PLACA - corresponde a la placa del vehiculo <br>
+                            3. ALIAS - corresponde al alias del vehiculo <br>
+                            4. FACTURA REPUESTOS - corresponde al valor para la factura para los repuestos de la OT <br>
+                            5. FACTURA SERVICIOS - corresponde al valor para la facura de los servicios de la OT <br>
+                            6. ESTADO - corresponde al valor para el estado de la factura que puede ser CERRADA, FACTURADA<br>
+                        </p>
+                    </fieldset>
+                </div>
+                <form *ngIf="dataForm" [formGroup]="dataForm" (ngSubmit)="onSubmit()">
+
+                    <!-- Cargar archivo --> 
+                    <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex" >
+                        <button type="button" mat-button (click)="archivoUpload()"
+                            class="w-full bg-gray-900 text-white font-bold py-2 px-4 border-b-4 hover:border-b-2 border-gray-500 hover:border-gray-100 rounded-full">
+                            {{'ARCHIVO.ARCHIVO_CARGAR' | transloco}}
+                            <mat-icon class="ml-2">cloud_upload</mat-icon>
+                        </button>
+                    </div>
+
+                    <!-- detalle -->
+                    <div class="md:w-full sm:w-full relative z-0 mb-6 px-1 group inline-flex " *ngIf="isAddMode">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'ORDEN_TRABAJO.FACTURAS_LOG' | transloco}}
+                            </mat-label>
+                            <textarea class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1 " rows="20" matInput
+                                placeholder="detalle del log facturas masivas" formControlName="detalle" readonly 
+                               ></textarea>
+                        </mat-form-field>
+                    </div>  
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

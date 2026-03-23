@@ -1,0 +1,142 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+
+            <div class="w-full rounded bg-gray-100 mx-auto max-w-6xl bg-white py-15 px-12 lg:px-24 shadow-xl mb-15">
+                <!-- boton para regresar -->
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+                    (click)="goBack()">
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+                </button>
+
+                <form *ngIf="dataForm" [formGroup]="dataForm" >
+                    <!-- <div class=" px-3 mb-3 md:mb-0"> -->
+                    <h2 class="text-5xl font-bold text-blue-600 text-center">
+                        {{'PRESUPUESTO.PRESUPUESTO_DETALLE' | transloco}}
+                    </h2>
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+                        
+                    <!-- categoria -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'PRESUPUESTO.CATEGORIA' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="categoria" 
+                            	value="{{ categoria | enumsPipe:categoriaPresupuestoEnum | transloco }}"
+                            readonly>
+                        </mat-form-field>
+                    </div>   
+                    
+                    <!-- estado 
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'PRESUPUESTO.ESTADO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="estado" 
+                            	value="{{ estado | enumsPipe:estadoPresupuestoEnum | transloco }}"
+                            readonly>
+                        </mat-form-field>
+                    </div>  -->
+                        
+                    <!-- entidad -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex " *ngIf="isEntidad">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'PRESUPUESTO.ENTIDAD' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="entidad" readonly>
+                        </mat-form-field>
+                    </div>                        
+                        
+                    <!-- taller -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex " *ngIf="isTaller">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'PRESUPUESTO.TALLER' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="taller" readonly>
+                        </mat-form-field>
+                    </div>      
+
+                      
+                    <!-- valorPresupuesto -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'PRESUPUESTO.VALORPRESUPUESTO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput readonly>{{presupuesto?.valorPresupuesto | currency: USD}}
+                        </mat-form-field>
+                    </div>                       
+                                                               
+                        
+                                  
+                        
+                    <!-- valorCerrado -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'PRESUPUESTO.VALORCERRADO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput readonly>{{presupuesto?.valorCerrado | currency: USD}}
+                        </mat-form-field>
+                    </div>                        
+                        
+                    <!-- valorReservado -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'PRESUPUESTO.VALORRESERVADO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput readonly>{{presupuesto?.valorReservado | currency: USD}}
+                        </mat-form-field>
+                    </div>   
+
+                     <!-- ultimaActualizacion -->
+                     <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'PRESUPUESTO.ULTIMAACTUALIZACION' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded"   matInput [value]="dataForm.get(['ultimaActualizacion']).value | date: 'dd-MM-yyyy HH:mm:ss'" readonly>
+                        </mat-form-field>
+                    </div>       
+                   
+                    
+                    <!-- notas -->
+                    <div class="w-full relative z-0 mb-6 px-1 group inline-flex">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'PRESUPUESTO.NOTAS' | transloco}}
+                            </mat-label>
+                            <textarea class="w-full text-black rounded" matInput placeholder="notas"
+                                formControlName="notas" readonly>
+                            </textarea>
+                        </mat-form-field>
+                    </div>  
+                        
+                    <!-- mensajesSistema 
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'PRESUPUESTO.MENSAJESSISTEMA' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="mensajesSistema" readonly>
+                        </mat-form-field>
+                    </div>            -->            
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

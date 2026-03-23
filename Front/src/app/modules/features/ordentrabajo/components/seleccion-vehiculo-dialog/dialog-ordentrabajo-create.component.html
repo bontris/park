@@ -1,0 +1,79 @@
+<button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+    (click)="onCerrar()">
+    <mat-icon class="text-white">arrow_back</mat-icon>
+</button>
+<div class="flex flex-auto min-w-0">
+    <mat-dialog-title class="font-bold text-xl justify-center flex w-full">Selección Vehículo</mat-dialog-title>
+</div>
+<mat-dialog-content>
+    <!-- Dialogo -->
+    <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1 ">
+        <div>
+            <mat-form-field appearance="standard">
+                <mat-label>Filtro</mat-label>
+                <input matInput (keyup.enter)="applyFilter($event)" placeholder="Filtro" #input>
+            </mat-form-field>
+        </div>
+        <div class="mat-elevation-z8">
+            <mat-table [dataSource]="dataSource" class="mat-elevation-z8 w-full">
+
+                <!-- Placa -->
+                <ng-container matColumnDef="placa">
+                    <mat-header-cell *matHeaderCellDef> {{'VEHICULO.PLACA' | transloco}} </mat-header-cell>
+                    <mat-cell *matCellDef="let element" data-label="Placa"> {{ element.placa }} </mat-cell>
+                </ng-container>
+
+                <!-- Sigla -->
+                <ng-container matColumnDef="alias">
+                    <mat-header-cell *matHeaderCellDef> {{'VEHICULO.ALIAS' | transloco}} </mat-header-cell>
+                    <mat-cell *matCellDef="let element" data-label="Sigla"> {{ element.alias }} </mat-cell>
+                </ng-container>
+
+                <!-- descripcion Column -->
+                <ng-container matColumnDef="marca">
+                    <mat-header-cell *matHeaderCellDef> Marca / Serie </mat-header-cell>
+                    <mat-cell *matCellDef="let element"> {{element.marca}} / {{element.serie}} </mat-cell>
+                </ng-container>
+
+                <!-- descripcion Column 
+                <ng-container matColumnDef="serie">
+                    <mat-header-cell *matHeaderCellDef> Serie </mat-header-cell>
+                    <mat-cell *matCellDef="let element"> {{element.serie}} </mat-cell>
+                </ng-container>-->
+
+                <!-- descripcion Column 
+                <ng-container matColumnDef="modelo">
+                    <mat-header-cell *matHeaderCellDef> Modelo </mat-header-cell>
+                    <mat-cell *matCellDef="let element"> {{element.modelo}} </mat-cell>
+                </ng-container>-->
+
+                 <!-- Clase vehiculo -->
+                 <ng-container matColumnDef="claseVehiculo">
+                    <mat-header-cell *matHeaderCellDef> Clase Vehículo </mat-header-cell>
+                    <mat-cell *matCellDef="let element"> {{element.claseVehiculo}} </mat-cell>
+                </ng-container>
+
+                <!-- Acciones -->
+                <ng-container matColumnDef="action">
+                    <mat-header-cell *matHeaderCellDef> {{'BASE.ACTIONS_TITLE' | transloco}} </mat-header-cell>
+                    <mat-cell *matCellDef="let element" data-label="Acciones" >
+                        <mat-icon class="action-table" matTooltip="{{'BASE.SEND' | transloco}}"
+                            (click)="onSelectRow(element)" *ngIf="element.canDelete">send
+                        </mat-icon>
+                    </mat-cell>
+                </ng-container>
+
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="selection.toggle(row); onSelectRow(row)">
+                </mat-row>
+
+                <div class="text-center font-medium py-1" *matNoDataRow>{{'BASE.NOT_FOUND_DATA' | transloco}}</div>
+            </mat-table>
+
+            <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" [pageSize]="pageSize" [length]="totalRecords"
+                (page)="pageChange($event)" showFirstLastButtons #paginator
+                aria-label="Select page of users"></mat-paginator>
+
+        </div>
+    </div>
+</mat-dialog-content>

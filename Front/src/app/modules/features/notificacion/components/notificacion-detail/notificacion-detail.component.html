@@ -1,0 +1,159 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+
+            <div class="w-full rounded bg-gray-100 mx-auto bg-white py-15 px-12 shadow-xl">
+                <!-- boton para regresar -->
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+                    (click)="goBack()">
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+                </button>
+
+                <form *ngIf="dataForm" [formGroup]="dataForm" >
+                    <!-- <div class=" px-3 mb-3 md:mb-0"> -->
+                    <h2 class="text-5xl font-bold text-blue-600 text-center">
+                        {{'NOTIFICACION.NOTIFICACION_DETALLE' | transloco}}
+                    </h2>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+                                              
+                    <!-- usuarioId -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'NOTIFICACION.USUARIOID' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="usuarioId" readonly>
+                        </mat-form-field>
+                    </div>                
+                    
+                     <!-- asunto -->
+                     <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'MENSAJE.ASUNTO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="asunto" [value]="dataForm.get('mensaje')?.value?.asunto" readonly>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- tema -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'MENSAJE.TEMA' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="tema" [value]="dataForm.get('mensaje')?.value?.tema?.nombre" readonly>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- fecha envio -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'MENSAJE.FECHA_ENVIO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="fechaEnvio" [value]="dataForm.get('mensaje')?.value?.fechaEnvio | date:'short'" readonly>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- usuario creador -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'MENSAJE.USUARIOCREACION' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="usuarioCreacion" [value]="dataForm.get('mensaje')?.value?.usuarioCreacion" readonly>
+                        </mat-form-field>
+                    </div>
+
+                        
+                    <!-- fecha -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'NOTIFICACION.FECHA' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="fecha" readonly>
+                        </mat-form-field>
+                    </div>                                          
+                        
+                    <!-- fechaEntregado -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'NOTIFICACION.FECHAENTREGADO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="fechaEntregado" [value]="dataForm.get('fechaEntregado').value | date: 'short'" readonly>
+                        </mat-form-field>
+                    </div>                        
+                        
+                    <!-- fechaLeido -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'NOTIFICACION.FECHALEIDO' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput formControlName="fechaLeido" [value]="dataForm.get('fechaLeido').value | date: 'short'" readonly>
+                        </mat-form-field>
+                    </div>              
+                    
+                    <!-- entregado -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <section class="w-full">
+                            <mat-checkbox formControlName="entregado" disabled
+                                class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'NOTIFICACION.ENTREGADO' | transloco}}
+                            </mat-checkbox>
+                        </section>
+                    </div>      
+                    
+                    <!-- leido -->
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+                        <section class="w-full">
+                            <mat-checkbox formControlName="leido" disabled
+                            class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'NOTIFICACION.LEIDO' | transloco}}
+                            </mat-checkbox>
+                        </section>
+                    </div>      
+                    
+                    <!-- mensaje -->
+                    <div class="w-full relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'NOTIFICACION.MENSAJE' | transloco}}
+                            </mat-label>
+                            <textarea class="w-full text-black rounded" matInput formControlName="mensaje"  [value]="dataForm.get('mensaje')?.value?.contenido" readonly>
+                            </textarea>
+                        </mat-form-field>
+                    </div>  
+                    
+                    
+                     <!-- loger -->
+                     <div class="w-full relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'NOTIFICACION.LOG' | transloco}}
+                            </mat-label>
+                            <textarea class="w-full text-black rounded" matInput formControlName="log"  [value]="dataForm.get('log')?.value" readonly>
+                            </textarea>
+                        </mat-form-field>
+                    </div>      
+                    
+                   
+
+
+                                            
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

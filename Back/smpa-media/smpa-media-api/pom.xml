@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.ospinternational.sm</groupId>
+		<artifactId>smpa-media-pom</artifactId>
+		<version>1.1.0</version>
+		<relativePath>../smpa-media-pom/pom.xml</relativePath>
+	</parent>
+
+	<groupId>com.ospinternational.sm.smpa</groupId>
+	<artifactId>smpa-media-api</artifactId>
+	<version>1.1.0</version>
+	<packaging>jar</packaging>	
+	<name>smpa-media-api</name>
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:info: ******************************** -->
+
+
+	<url>http://www.ospinternational.com</url>
+	<description></description>
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+	<dependencies>
+		<dependency>
+			<groupId>com.ospinternational.sm</groupId>
+			<artifactId>sm-api-common</artifactId>
+			<version>${sm-api-common.version}</version>
+		</dependency>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+	</dependencies>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:2: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+</project>

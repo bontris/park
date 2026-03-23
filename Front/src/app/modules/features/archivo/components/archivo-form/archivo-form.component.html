@@ -1,0 +1,97 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+
+            <div class="w-full rounded bg-gray-100 mx-auto bg-white py-15 px-12 lg:px-24 shadow-xl mb-15">
+                <!-- boton para regresar -->
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full"
+                    (click)="goBack()">
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+                </button>
+                <form *ngIf="dataForm" [formGroup]="dataForm" (ngSubmit)="onSubmit()">
+                    <!-- <div class=" px-3 mb-3 md:mb-0"> -->
+                    <h2 class="text-5xl font-bold text-blue-600 text-center">
+                        {{isAddMode ? 'Crear Archivo' : 'Editar Archivo'}}
+                    </h2>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+                        
+                    <!-- nombre -->
+                    <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'ARCHIVO.NOMBRE' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput
+                                placeholder="nombre" formControlName="nombre">
+                        </mat-form-field>
+                    </div>
+                 
+                    
+                    <!-- publico -->
+                    <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex ">
+                        <section class=" w-full ">
+                            <mat-checkbox formControlName="publico"
+                                class="uppercase tracking-wide text-black text-xs font-bold mb-2">
+                                {{'ARCHIVO.PUBLICO' | transloco}}
+                            </mat-checkbox>
+                        </section>                    
+                    </div>
+                        
+                    <!-- descripcion -->
+                    <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex ">
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> 
+                                {{'ARCHIVO.DESCRIPCION' | transloco}}
+                            </mat-label>
+                            <input class="w-full text-black rounded" matInput
+                                placeholder="descripcion" formControlName="descripcion">
+                        </mat-form-field>
+                    </div>
+                 
+                       
+                    <!-- creacion 
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex ">
+
+                        <mat-form-field class="w-full">
+                            <mat-label class="uppercase tracking-wide text-black text-xs font-bold mb-2"> {{'ARCHIVO.CREACION' | transloco}}</mat-label>
+                            <input class="w-full text-black rounded" matInput [matDatepicker]="creacion" formControlName="creacion">
+                            <mat-datepicker-toggle matSuffix [for]="creacion"></mat-datepicker-toggle>
+                            <mat-datepicker #creacion></mat-datepicker>
+                        </mat-form-field>
+                    </div> -->
+
+                    <!-- Cargar archivo --> 
+                    <div class="md:w-1/2 w-full relative z-0 mb-6 px-1 group inline-flex" *ngIf="!isAddMode">
+                      
+                            <button type="button" mat-button (click)="archivoUpload()"
+                                class="w-full bg-gray-900 text-white font-bold py-2 px-4 border-b-4 hover:border-b-2 border-gray-500 hover:border-gray-100 rounded-full">
+                                {{'ARCHIVO.ARCHIVO_CARGAR' | transloco}}
+                                <mat-icon class="ml-2">cloud_upload</mat-icon>
+                            </button>
+                    </div>
+                 
+
+                    <!-- Botón para enviar el formulario -->
+                    <button mat-flat-button type="submit"
+                        class="md:w-full w-full bg-gray-900 text-white font-bold py-2 px-4 border-b-4 hover:border-b-2 border-gray-500 hover:border-gray-100 rounded-full">
+                        <span *ngIf="!dataForm.disabled">
+                            {{'BASE.SAVE' | transloco}}
+                        </span>
+
+                        <mat-progress-spinner *ngIf="dataForm.disabled" [diameter]="24" [mode]="'indeterminate'">
+                        </mat-progress-spinner>
+                    </button>
+
+                    <!-- </div> -->
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,179 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <!-- CONTENT GOES HERE FOR USER -->
+        <div class="border-2 border-dashed border-gray-300 rounded-2xl">
+            <div class="w-full rounded bg-gray-100 mx-auto bg-white py-15 px-12 lg:px-24 shadow-xl mb-15" >
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full group inline-flex" (click)="goBack()"  >
+                    <mat-icon class="text-white">arrow_back</mat-icon>
+                </button>
+                <button type="button" class="flex bg-blue-600 hover:bg-blue-700 text-white font-bold p-2.5 rounded-full group inline-flex" (click)="printPDF()"  >
+                    <mat-icon class="text-white">picture_as_pdf</mat-icon>
+                </button>
+                <div id="pdf">
+                <div class="w-full relative z-0 mb-6 px-1  mt-3">
+                 <!-- Detalle de la orden de trabajo -->
+                <fieldset class="w-full border-solid border-2 border-gray-300 p-5">
+                        <legend>
+                            Detalle Orden de Trabajo
+                        </legend>
+                        <!-- Placa -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'ORDEN_TRABAJO.PLACA' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ ordenTrabajo?.placa }}
+                            </mat-label>
+                        </div>
+
+                        <!-- Entidad nombre -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'ENTIDAD.NOMBRE' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ ordenTrabajo?.entidad?.nombre }}
+                            </mat-label>
+                        </div>
+
+                        <!-- Estado -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'ORDEN_TRABAJO.ESTADO' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ ordenTrabajo?.estado }}
+                            </mat-label>
+                        </div>
+
+                        <!-- Creación -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'ORDEN_TRABAJO.CREACION' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ ordenTrabajo?.creacion | date: 'dd/MM/yyyy' }}
+                            </mat-label>
+                        </div>
+
+                       
+                    </fieldset>
+                    <fieldset class="w-full border-solid border-2 border-gray-300 p-5">
+                        <legend>
+                            Detalle Formulario de Ingreso
+                        </legend>
+                        <!-- responsable -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'INSPECCION.RESPONSABLE' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ formularioIngreso?.responsable }}
+                            </mat-label>
+                        </div>
+
+                        <!-- emailresponsable -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'INSPECCION.EMAIL_RESPONSABLE' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ formularioIngreso?.emailResponsable }}
+                            </mat-label>
+                        </div>
+
+                        <!-- celular responsable -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'INSPECCION.TELEFONO' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ formularioIngreso?.celularResponsable }}
+                            </mat-label>
+                        </div>
+
+                        <!-- Creación -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'ORDEN_TRABAJO.CREACION' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ formularioIngreso?.fecha | date: 'dd/MM/yyyy' }}
+                            </mat-label>
+                        </div>
+
+                        <!-- marca -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'INSPECCION.MARCA' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ formularioIngreso?.marca }}
+                            </mat-label>
+                        </div>
+
+                        <!-- serie -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'INSPECCION.SERIE' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ formularioIngreso?.serie }}
+                            </mat-label>
+                        </div>
+                        <!-- kilometraje -->
+                        <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'INSPECCION.KILOMETRAJE' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2">
+                                {{ formularioIngreso?.kilometraje }}
+                            </mat-label>
+                        </div>
+
+                        <!-- notas -->
+                        <div class="md:w-full sm:w-full w-full relative z-0 mb-6 px-1 group inline-flex">
+                            <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                                {{'INSPECCION.NOTA' | transloco}}
+                            </mat-label>
+                            <mat-label class="tracking-wide text-lg mb-2 flex-wrap break-all">
+                                {{ formularioIngreso?.notas }}
+                            </mat-label>
+                         
+                        </div>
+
+                       
+                    </fieldset>
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 ">
+                        <mat-label class="uppercase tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                            {{'INSPECCION.KILOMETRAJE' | transloco}}
+                        </mat-label>
+                        
+                        <img [src]="fotoKilometraje | safeUrl" *ngIf="formularioIngreso?.fotoKilometraje" style="height: 200px; width:300px" (click)="download(formularioIngreso?.fotoKilometraje)">
+                       
+                    </div>
+                    <div class="md:w-1/2 sm:w-full w-100 relative z-0 mb-6 px-1 ">
+                        <mat-label class="FOTOPLACA tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                            {{'INSPECCION.PLACA' | transloco}}
+                        </mat-label>
+                        <img [src]="fotoPlaca | safeUrl" *ngIf="formularioIngreso?.fotoPlaca" style="height: 200px; width:300px" (click)="download(formularioIngreso?.fotoPlaca)">
+                    </div>
+                    <div class="md:w-full sm:w-full w-100 relative z-0 mb-6 px-1 ">
+                        <mat-label class="FOTOPLACA tracking-wide text-black text-lg font-bold mb-2 pr-5">
+                            {{'INSPECCION.FIRMA' | transloco}}
+                        </mat-label>
+                        <img [src]="firma | safeUrl" *ngIf="firma" style="height: 200px; width:300px">
+                    </div>
+                  <!-- <carousel >
+                        <div *ngFor="let item of images" class="carousel-cell">
+                           
+                            <img [src]="item.path | safeUrl" *ngIf="item" style="height: 300px; width:500px">
+                        </div>
+                    </carousel>-->
+                </div>
+            </div>
+                </div>
+            </div>
+        </div>
+    </div>
