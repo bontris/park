@@ -12,6 +12,7 @@ import java.time.LocalDateTime;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.transaction.annotation.Transactional;
+import com.ospinternational.sm.smpa.service.domain.enums.reportes.SmpadataTipoNotificacion;
 
 //*** SM-APPBUILDER:USER-CONTENT:END ******************************************
 /**
@@ -22,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 public interface SmpadataNotificacionRepository extends SmCrudRepository<SmpadataNotificacion, Long>{
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 	
-	public List<SmpadataNotificacion> findTop5ByUsuarioIdAndEntregadoFalseOrderByFechaAsc(Long usuarioId);
+	public List<SmpadataNotificacion> findTop5ByUsuarioIdAndEntregadoFalseAndTipoNotificacionOrderByFechaAsc(Long usuarioId, SmpadataTipoNotificacion tipo);
 	
 	@Transactional
 	@Modifying

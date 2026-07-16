@@ -30,17 +30,19 @@ import com.ospinternational.sm.smpa.service.domain.media.SmpamedArchivo;
  */
 public class MediaModelApiUtil {
 
-
-
+	private MediaModelApiUtil() {
+		throw new IllegalStateException("Utility class");
+	}
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
-	public static  SmpamedArchivo bindSmpamedArchivoApi2Db(SmpamedArchivoApi itemApi){
+	public static  SmpamedArchivo bindSmpamedArchivoApi2Db(SmpamedArchivoApi itemApi) throws SmException{
 		return bindSmpamedArchivoApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmpamedArchivo bindSmpamedArchivoApi2Db(SmpamedArchivoApi itemApi, int level){
+	public static  SmpamedArchivo bindSmpamedArchivoApi2Db(SmpamedArchivoApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmpamedArchivo itemDb = new SmpamedArchivo();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -67,6 +69,7 @@ public class MediaModelApiUtil {
 	}	 
 
 	public static SmpamedArchivoApi bindSmpamedArchivoDb2Api(SmpamedArchivo itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmpamedArchivoApi itemApi = new SmpamedArchivoApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -89,6 +92,9 @@ public class MediaModelApiUtil {
 		SmpamedArchivoApi itemApi = new SmpamedArchivoApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitArchivo: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setNombre( (String) map.get("nombre"));
 		itemApi.setCodigo( (String) map.get("codigo"));
 		itemApi.setTipo( (String) map.get("tipo"));

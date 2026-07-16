@@ -1,45 +1,40 @@
 package com.ospinternational.sm.smpa.service.bean.impl.seguridad;
 
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Pageable;
+import org.springframework.beans.factory.annotation.Autowired;
 import java.util.List;
 import java.time.LocalDateTime;
-import java.time.LocalDate;
-import java.time.LocalTime;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import com.ospinternational.sm.api.data.list.FilterItem;
-import com.ospinternational.sm.api.data.list.SmPagination;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.exception.codes.SmExceptionCodes;
-import com.ospinternational.sm.service.common.SmBaseService;
-import com.ospinternational.sm.service.util.common.SmServiceApiUtil;
-import com.ospinternational.sm.util.date.DateUtils;
 import com.ospinternational.sm.util.date.DateTimeUtils;
-import com.ospinternational.sm.json.common.JsonUtil;
-import com.ospinternational.sm.util.string.SmStringUtils;
-
+import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegUsuarioRepository;
+import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegRolRepository;
+import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegPermisoRolRepository;
+import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegPermisoRepository;
+import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegOrganizacionRepository;
+import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegDominioRepository;
+import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegCategoriaTallerRepository;
+import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegAuditoriaUsuariosRepository;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegUsuario;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegRol;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegPermisoRol;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegPermiso;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegOrganizacion;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegDominio;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegCategoriaTaller;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegAuditoriaUsuarios;
+import com.ospinternational.sm.smpa.service.domain.enums.seguridad.SmpasegCategoriaRol;
+import com.ospinternational.sm.smpa.service.domain.enums.seguridad.SmpasegAccion;
 import com.ospinternational.sm.smpa.service.bean.seguridad.SeguridadService;
 import com.ospinternational.sm.smpa.service.bean.dao.seguridad.SmpasegSeguridadDao;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegDominio;
-import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegDominioRepository;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegRol;
-import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegRolRepository;
-import com.ospinternational.sm.smpa.service.domain.enums.seguridad.SmpasegCategoriaRol;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegOrganizacion;
-import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegOrganizacionRepository;
-import com.ospinternational.sm.smpa.service.domain.enums.seguridad.SmpasegCategoriaRol;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegUsuario;
-import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegUsuarioRepository;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegPermiso;
-import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegPermisoRepository;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegPermisoRol;
-import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegPermisoRolRepository;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegAuditoriaUsuarios;
-import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegAuditoriaUsuariosRepository;
-import com.ospinternational.sm.smpa.service.domain.enums.seguridad.SmpasegAccion;
+import com.ospinternational.sm.service.util.common.SmServiceApiUtil;
+import com.ospinternational.sm.service.common.SmBaseService;
+import com.ospinternational.sm.exception.codes.SmExceptionCodes;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.data.list.SmPagination;
+import com.ospinternational.sm.api.data.list.FilterItem;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -69,6 +64,8 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 	private SmpasegPermisoRolRepository permisoRolRepository;	
 	@Autowired
 	private SmpasegAuditoriaUsuariosRepository auditoriaUsuariosRepository;	
+	@Autowired
+	private SmpasegCategoriaTallerRepository categoriaTallerRepository;	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -78,12 +75,11 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 	
 	@Override
 	public SmpasegDominio getDominioById(Long id) throws SmException{
-		if(isDebug) logger.debug("getDominioById:"+id);
+		if(logger.isDebugEnabled())logger.debug(String.format("getDominioById:%s",id));
 		
 		SmpasegDominio dominio = dominioRepository.findOne(id);
 		if(dominio == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_seguridad_service.exception.dominio_entity_null"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.dominio_entity_null"));
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:findById_Dominio: ***
 
@@ -94,28 +90,19 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public void saveDominio(SmpasegDominio dominio) throws SmException {
-		if(isInfo) logger.info("saveDominio:"+dominio);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveDominio:%s",dominio));
 		
 		validateDominio(dominio);	
 		dominioRepository.save(dominio);		
 	}
 
-	@Override
-	public void loadDominioData(SmpasegDominio[] dominioArray) throws SmException {
-		if(isInfo) logger.info("loadDominioData:");
-//*** SM-APPBUILDER:USER-CONTENT:START:BODY:loadDataDominio: ***
-
-//*** SM-APPBUILDER:USER-CONTENT:END ***
-
-	}
-	
 	/* **********************************************************************
 	 * Metodos para Listar Dominio
 	 * ******************************************************************* */
 
 	@Override
 	public int countDominio(List<FilterItem> filterList) throws SmException {
-		if(isDebug) logger.debug("countDominio:"+filterList);
+		if(logger.isDebugEnabled())logger.debug(String.format("countDominio:%s", filterList));
 		
 		return seguridadDao.countDominio(filterList);
 	}	
@@ -123,8 +110,7 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 	
 	@Override
 	public List<SmpasegDominio> findEntriesDominio(List<FilterItem> filterList, SmPagination pagination) throws SmException{
-		if(isDebug) logger.debug("findEntriesDominio:"+filterList);
-			
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesDominio:%s", filterList));
 		Pageable pageable = SmServiceApiUtil.getPageable(pagination);
 		return seguridadDao.findEntriesDominio(filterList, pageable);
 	}
@@ -135,12 +121,11 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 	
 	@Override
 	public SmpasegRol getRolById(Long id) throws SmException{
-		if(isDebug) logger.debug("getRolById:"+id);
+		if(logger.isDebugEnabled())logger.debug(String.format("getRolById:%s",id));
 		
 		SmpasegRol rol = rolRepository.findOne(id);
 		if(rol == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_seguridad_service.exception.rol_entity_null"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.rol_entity_null"));
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:findById_Rol: ***
 
@@ -151,28 +136,19 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public void saveRol(SmpasegRol rol) throws SmException {
-		if(isInfo) logger.info("saveRol:"+rol);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveRol:%s",rol));
 		
 		validateRol(rol);	
 		rolRepository.save(rol);		
 	}
 
-	@Override
-	public void loadRolData(SmpasegRol[] rolArray) throws SmException {
-		if(isInfo) logger.info("loadRolData:");
-//*** SM-APPBUILDER:USER-CONTENT:START:BODY:loadDataRol: ***
-
-//*** SM-APPBUILDER:USER-CONTENT:END ***
-
-	}
-	
 	/* **********************************************************************
 	 * Metodos para Listar Rol
 	 * ******************************************************************* */
 
 	@Override
 	public int countRol(List<FilterItem> filterList) throws SmException {
-		if(isDebug) logger.debug("countRol:"+filterList);
+		if(logger.isDebugEnabled())logger.debug(String.format("countRol:%s", filterList));
 		
 		return seguridadDao.countRol(filterList);
 	}	
@@ -180,8 +156,7 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 	
 	@Override
 	public List<SmpasegRol> findEntriesRol(List<FilterItem> filterList, SmPagination pagination) throws SmException{
-		if(isDebug) logger.debug("findEntriesRol:"+filterList);
-			
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesRol:%s", filterList));
 		Pageable pageable = SmServiceApiUtil.getPageable(pagination);
 		return seguridadDao.findEntriesRol(filterList, pageable);
 	}
@@ -192,12 +167,11 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 	
 	@Override
 	public SmpasegOrganizacion getOrganizacionById(Long id) throws SmException{
-		if(isDebug) logger.debug("getOrganizacionById:"+id);
+		if(logger.isDebugEnabled())logger.debug(String.format("getOrganizacionById:%s",id));
 		
 		SmpasegOrganizacion organizacion = organizacionRepository.findOne(id);
 		if(organizacion == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_seguridad_service.exception.organizacion_entity_null"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.organizacion_entity_null"));
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:findById_Organizacion: ***
 
@@ -208,28 +182,19 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public void saveOrganizacion(SmpasegOrganizacion organizacion) throws SmException {
-		if(isInfo) logger.info("saveOrganizacion:"+organizacion);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveOrganizacion:%s",organizacion));
 		
 		validateOrganizacion(organizacion);	
 		organizacionRepository.save(organizacion);		
 	}
 
-	@Override
-	public void loadOrganizacionData(SmpasegOrganizacion[] organizacionArray) throws SmException {
-		if(isInfo) logger.info("loadOrganizacionData:");
-//*** SM-APPBUILDER:USER-CONTENT:START:BODY:loadDataOrganizacion: ***
-
-//*** SM-APPBUILDER:USER-CONTENT:END ***
-
-	}
-	
 	/* **********************************************************************
 	 * Metodos para Listar Organizacion
 	 * ******************************************************************* */
 
 	@Override
 	public int countOrganizacion(List<FilterItem> filterList) throws SmException {
-		if(isDebug) logger.debug("countOrganizacion:"+filterList);
+		if(logger.isDebugEnabled())logger.debug(String.format("countOrganizacion:%s", filterList));
 		
 		return seguridadDao.countOrganizacion(filterList);
 	}	
@@ -237,8 +202,7 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 	
 	@Override
 	public List<SmpasegOrganizacion> findEntriesOrganizacion(List<FilterItem> filterList, SmPagination pagination) throws SmException{
-		if(isDebug) logger.debug("findEntriesOrganizacion:"+filterList);
-			
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesOrganizacion:%s", filterList));
 		Pageable pageable = SmServiceApiUtil.getPageable(pagination);
 		return seguridadDao.findEntriesOrganizacion(filterList, pageable);
 	}
@@ -249,12 +213,11 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 	
 	@Override
 	public SmpasegUsuario getUsuarioById(Long id) throws SmException{
-		if(isDebug) logger.debug("getUsuarioById:"+id);
+		if(logger.isDebugEnabled())logger.debug(String.format("getUsuarioById:%s",id));
 		
 		SmpasegUsuario usuario = usuarioRepository.findOne(id);
 		if(usuario == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_seguridad_service.exception.usuario_entity_null"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.usuario_entity_null"));
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:findById_Usuario: ***
 
@@ -265,28 +228,19 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public void saveUsuario(SmpasegUsuario usuario) throws SmException {
-		if(isInfo) logger.info("saveUsuario:"+usuario);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveUsuario:%s",usuario));
 		
 		validateUsuario(usuario);	
 		usuarioRepository.save(usuario);		
 	}
 
-	@Override
-	public void loadUsuarioData(SmpasegUsuario[] usuarioArray) throws SmException {
-		if(isInfo) logger.info("loadUsuarioData:");
-//*** SM-APPBUILDER:USER-CONTENT:START:BODY:loadDataUsuario: ***
-
-//*** SM-APPBUILDER:USER-CONTENT:END ***
-
-	}
-	
 	/* **********************************************************************
 	 * Metodos para Listar Usuario
 	 * ******************************************************************* */
 
 	@Override
 	public int countUsuario(List<FilterItem> filterList) throws SmException {
-		if(isDebug) logger.debug("countUsuario:"+filterList);
+		if(logger.isDebugEnabled())logger.debug(String.format("countUsuario:%s", filterList));
 		
 		return seguridadDao.countUsuario(filterList);
 	}	
@@ -294,8 +248,7 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 	
 	@Override
 	public List<SmpasegUsuario> findEntriesUsuario(List<FilterItem> filterList, SmPagination pagination) throws SmException{
-		if(isDebug) logger.debug("findEntriesUsuario:"+filterList);
-			
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesUsuario:%s", filterList));
 		Pageable pageable = SmServiceApiUtil.getPageable(pagination);
 		return seguridadDao.findEntriesUsuario(filterList, pageable);
 	}
@@ -306,12 +259,11 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 	
 	@Override
 	public SmpasegPermiso getPermisoById(Long id) throws SmException{
-		if(isDebug) logger.debug("getPermisoById:"+id);
+		if(logger.isDebugEnabled())logger.debug(String.format("getPermisoById:%s",id));
 		
 		SmpasegPermiso permiso = permisoRepository.findOne(id);
 		if(permiso == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_seguridad_service.exception.permiso_entity_null"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.permiso_entity_null"));
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:findById_Permiso: ***
 
@@ -322,28 +274,19 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public void savePermiso(SmpasegPermiso permiso) throws SmException {
-		if(isInfo) logger.info("savePermiso:"+permiso);
+		if(logger.isDebugEnabled())logger.debug(String.format("savePermiso:%s",permiso));
 		
 		validatePermiso(permiso);	
 		permisoRepository.save(permiso);		
 	}
 
-	@Override
-	public void loadPermisoData(SmpasegPermiso[] permisoArray) throws SmException {
-		if(isInfo) logger.info("loadPermisoData:");
-//*** SM-APPBUILDER:USER-CONTENT:START:BODY:loadDataPermiso: ***
-
-//*** SM-APPBUILDER:USER-CONTENT:END ***
-
-	}
-	
 	/* **********************************************************************
 	 * Metodos para Listar Permiso
 	 * ******************************************************************* */
 
 	@Override
 	public int countPermiso(List<FilterItem> filterList) throws SmException {
-		if(isDebug) logger.debug("countPermiso:"+filterList);
+		if(logger.isDebugEnabled())logger.debug(String.format("countPermiso:%s", filterList));
 		
 		return seguridadDao.countPermiso(filterList);
 	}	
@@ -351,8 +294,7 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 	
 	@Override
 	public List<SmpasegPermiso> findEntriesPermiso(List<FilterItem> filterList, SmPagination pagination) throws SmException{
-		if(isDebug) logger.debug("findEntriesPermiso:"+filterList);
-			
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesPermiso:%s", filterList));
 		Pageable pageable = SmServiceApiUtil.getPageable(pagination);
 		return seguridadDao.findEntriesPermiso(filterList, pageable);
 	}
@@ -363,12 +305,11 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 	
 	@Override
 	public SmpasegPermisoRol getPermisoRolById(Long id) throws SmException{
-		if(isDebug) logger.debug("getPermisoRolById:"+id);
+		if(logger.isDebugEnabled())logger.debug(String.format("getPermisoRolById:%s",id));
 		
 		SmpasegPermisoRol permisoRol = permisoRolRepository.findOne(id);
 		if(permisoRol == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_seguridad_service.exception.permisorol_entity_null"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.permisorol_entity_null"));
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:findById_PermisoRol: ***
 
@@ -379,28 +320,19 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public void savePermisoRol(SmpasegPermisoRol permisoRol) throws SmException {
-		if(isInfo) logger.info("savePermisoRol:"+permisoRol);
+		if(logger.isDebugEnabled())logger.debug(String.format("savePermisoRol:%s",permisoRol));
 		
 		validatePermisoRol(permisoRol);	
 		permisoRolRepository.save(permisoRol);		
 	}
 
-	@Override
-	public void loadPermisoRolData(SmpasegPermisoRol[] permisoRolArray) throws SmException {
-		if(isInfo) logger.info("loadPermisoRolData:");
-//*** SM-APPBUILDER:USER-CONTENT:START:BODY:loadDataPermisoRol: ***
-
-//*** SM-APPBUILDER:USER-CONTENT:END ***
-
-	}
-	
 	/* **********************************************************************
 	 * Metodos para Listar PermisoRol
 	 * ******************************************************************* */
 
 	@Override
 	public int countPermisoRol(List<FilterItem> filterList) throws SmException {
-		if(isDebug) logger.debug("countPermisoRol:"+filterList);
+		if(logger.isDebugEnabled())logger.debug(String.format("countPermisoRol:%s", filterList));
 		
 		return seguridadDao.countPermisoRol(filterList);
 	}	
@@ -408,8 +340,7 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 	
 	@Override
 	public List<SmpasegPermisoRol> findEntriesPermisoRol(List<FilterItem> filterList, SmPagination pagination) throws SmException{
-		if(isDebug) logger.debug("findEntriesPermisoRol:"+filterList);
-			
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesPermisoRol:%s", filterList));
 		Pageable pageable = SmServiceApiUtil.getPageable(pagination);
 		return seguridadDao.findEntriesPermisoRol(filterList, pageable);
 	}
@@ -420,12 +351,11 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 	
 	@Override
 	public SmpasegAuditoriaUsuarios getAuditoriaUsuariosById(Long id) throws SmException{
-		if(isDebug) logger.debug("getAuditoriaUsuariosById:"+id);
+		if(logger.isDebugEnabled())logger.debug(String.format("getAuditoriaUsuariosById:%s",id));
 		
 		SmpasegAuditoriaUsuarios auditoriaUsuarios = auditoriaUsuariosRepository.findOne(id);
 		if(auditoriaUsuarios == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_seguridad_service.exception.auditoriausuarios_entity_null"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.auditoriausuarios_entity_null"));
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:findById_AuditoriaUsuarios: ***
 
@@ -436,28 +366,19 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public void saveAuditoriaUsuarios(SmpasegAuditoriaUsuarios auditoriaUsuarios) throws SmException {
-		if(isInfo) logger.info("saveAuditoriaUsuarios:"+auditoriaUsuarios);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveAuditoriaUsuarios:%s",auditoriaUsuarios));
 		
 		validateAuditoriaUsuarios(auditoriaUsuarios);	
 		auditoriaUsuariosRepository.save(auditoriaUsuarios);		
 	}
 
-	@Override
-	public void loadAuditoriaUsuariosData(SmpasegAuditoriaUsuarios[] auditoriaUsuariosArray) throws SmException {
-		if(isInfo) logger.info("loadAuditoriaUsuariosData:");
-//*** SM-APPBUILDER:USER-CONTENT:START:BODY:loadDataAuditoriaUsuarios: ***
-
-//*** SM-APPBUILDER:USER-CONTENT:END ***
-
-	}
-	
 	/* **********************************************************************
 	 * Metodos para Listar AuditoriaUsuarios
 	 * ******************************************************************* */
 
 	@Override
 	public int countAuditoriaUsuarios(List<FilterItem> filterList) throws SmException {
-		if(isDebug) logger.debug("countAuditoriaUsuarios:"+filterList);
+		if(logger.isDebugEnabled())logger.debug(String.format("countAuditoriaUsuarios:%s", filterList));
 		
 		return seguridadDao.countAuditoriaUsuarios(filterList);
 	}	
@@ -465,10 +386,55 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 	
 	@Override
 	public List<SmpasegAuditoriaUsuarios> findEntriesAuditoriaUsuarios(List<FilterItem> filterList, SmPagination pagination) throws SmException{
-		if(isDebug) logger.debug("findEntriesAuditoriaUsuarios:"+filterList);
-			
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesAuditoriaUsuarios:%s", filterList));
 		Pageable pageable = SmServiceApiUtil.getPageable(pagination);
 		return seguridadDao.findEntriesAuditoriaUsuarios(filterList, pageable);
+	}
+
+	/* **********************************************************************
+	 * Metodos CategoriaTaller
+	 * ******************************************************************* */
+	
+	@Override
+	public SmpasegCategoriaTaller getCategoriaTallerById(Long id) throws SmException{
+		if(logger.isDebugEnabled())logger.debug(String.format("getCategoriaTallerById:%s",id));
+		
+		SmpasegCategoriaTaller categoriaTaller = categoriaTallerRepository.findOne(id);
+		if(categoriaTaller == null)
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.categoriataller_entity_null"));
+
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:findById_CategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+		return categoriaTaller;
+	}
+
+	@Override
+	public void saveCategoriaTaller(SmpasegCategoriaTaller categoriaTaller) throws SmException {
+		if(logger.isDebugEnabled())logger.debug(String.format("saveCategoriaTaller:%s",categoriaTaller));
+		
+		validateCategoriaTaller(categoriaTaller);	
+		categoriaTallerRepository.save(categoriaTaller);		
+	}
+
+	/* **********************************************************************
+	 * Metodos para Listar CategoriaTaller
+	 * ******************************************************************* */
+
+	@Override
+	public int countCategoriaTaller(List<FilterItem> filterList) throws SmException {
+		if(logger.isDebugEnabled())logger.debug(String.format("countCategoriaTaller:%s", filterList));
+		
+		return seguridadDao.countCategoriaTaller(filterList);
+	}	
+	
+	
+	@Override
+	public List<SmpasegCategoriaTaller> findEntriesCategoriaTaller(List<FilterItem> filterList, SmPagination pagination) throws SmException{
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesCategoriaTaller:%s", filterList));
+		Pageable pageable = SmServiceApiUtil.getPageable(pagination);
+		return seguridadDao.findEntriesCategoriaTaller(filterList, pageable);
 	}
 
 	/* **********************************************************************
@@ -477,12 +443,10 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public void validateDominio(SmpasegDominio dominio) throws SmException {
-		if (isDebug)
-			logger.debug("validateDominio:" + dominio);
+		if(logger.isDebugEnabled())logger.debug(String.format("validateDominio:%s", dominio));
 
 		if (dominio == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.dominio_entity_null"));
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag()));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:validate1Dominio: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -490,22 +454,19 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 					
 					
 		if (dominio.getCodigo() == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.dominio_code_null"));
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())+": codigo");
 				
 		SmpasegDominio dominioCurrent = dominioRepository.findByCodigo(dominio.getCodigo());
 		// Revisa si el Maestro existe, y si el codigo esta duplicado
 				
 		if (dominioCurrent != null)
 			if (dominioCurrent.getId() == null){
-					throw new SmException(SmExceptionCodes.CODE_DUPLICATED,
-						getMessage("smpa_seguridad_service.exception.dominio_code_duplicated")	+ dominioCurrent.getCodigo());
+					throw new SmException(SmExceptionCodes.CODE_DUPLICATED, getMessage(SmExceptionCodes.CODE_DUPLICATED.getMessageTag())+": "+ dominioCurrent.getCodigo());
 			}
 			else {
-				if (dominioCurrent.getCodigo().equals(dominio.getCodigo())
-				&& !dominioCurrent.getId().equals(dominio.getId())) {
-					throw new SmException(SmExceptionCodes.CODE_DUPLICATED, 
-						getMessage("smpa_seguridad_service.exception.dominio_code_duplicated")+ dominioCurrent.getCodigo());
+				if ( dominioCurrent.getCodigo().equals(dominio.getCodigo()) &&
+					 !dominioCurrent.getId().equals(dominio.getId())) {
+						throw new SmException(SmExceptionCodes.CODE_DUPLICATED, getMessage(SmExceptionCodes.CODE_DUPLICATED.getMessageTag())+": "+ dominioCurrent.getCodigo());
 					}
 			}
 					
@@ -516,12 +477,10 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public void validateRol(SmpasegRol rol) throws SmException {
-		if (isDebug)
-			logger.debug("validateRol:" + rol);
+		if(logger.isDebugEnabled())logger.debug(String.format("validateRol:%s", rol));
 
 		if (rol == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.rol_entity_null"));
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag()));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:validate1Rol: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -529,22 +488,19 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 					
 					
 		if (rol.getCodigo() == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.rol_code_null"));
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())+": codigo");
 				
 		SmpasegRol rolCurrent = rolRepository.findByCodigo(rol.getCodigo());
 		// Revisa si el Maestro existe, y si el codigo esta duplicado
 				
 		if (rolCurrent != null)
 			if (rolCurrent.getId() == null){
-					throw new SmException(SmExceptionCodes.CODE_DUPLICATED,
-						getMessage("smpa_seguridad_service.exception.rol_code_duplicated")	+ rolCurrent.getCodigo());
+					throw new SmException(SmExceptionCodes.CODE_DUPLICATED, getMessage(SmExceptionCodes.CODE_DUPLICATED.getMessageTag())+": "+ rolCurrent.getCodigo());
 			}
 			else {
-				if (rolCurrent.getCodigo().equals(rol.getCodigo())
-				&& !rolCurrent.getId().equals(rol.getId())) {
-					throw new SmException(SmExceptionCodes.CODE_DUPLICATED, 
-						getMessage("smpa_seguridad_service.exception.rol_code_duplicated")+ rolCurrent.getCodigo());
+				if ( rolCurrent.getCodigo().equals(rol.getCodigo()) &&
+					 !rolCurrent.getId().equals(rol.getId())) {
+						throw new SmException(SmExceptionCodes.CODE_DUPLICATED, getMessage(SmExceptionCodes.CODE_DUPLICATED.getMessageTag())+": "+ rolCurrent.getCodigo());
 					}
 			}
 					
@@ -557,12 +513,10 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public void validateOrganizacion(SmpasegOrganizacion organizacion) throws SmException {
-		if (isDebug)
-			logger.debug("validateOrganizacion:" + organizacion);
+		if(logger.isDebugEnabled())logger.debug(String.format("validateOrganizacion:%s", organizacion));
 
 		if (organizacion == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.organizacion_entity_null"));
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag()));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:validate1Organizacion: ***
 		
 		if(organizacion.getCategoria() == null) throw new SmException(SmExceptionCodes.PARAMETER_INVALID, "Falta Categoria");
@@ -572,22 +526,19 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 					
 					
 		if (organizacion.getCodigo() == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.organizacion_code_null"));
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())+": codigo");
 				
 		SmpasegOrganizacion organizacionCurrent = organizacionRepository.findByCodigo(organizacion.getCodigo());
 		// Revisa si el Maestro existe, y si el codigo esta duplicado
 				
 		if (organizacionCurrent != null)
 			if (organizacionCurrent.getId() == null){
-					throw new SmException(SmExceptionCodes.CODE_DUPLICATED,
-						getMessage("smpa_seguridad_service.exception.organizacion_code_duplicated")	+ organizacionCurrent.getCodigo());
+					throw new SmException(SmExceptionCodes.CODE_DUPLICATED, getMessage(SmExceptionCodes.CODE_DUPLICATED.getMessageTag())+": "+ organizacionCurrent.getCodigo());
 			}
 			else {
-				if (organizacionCurrent.getCodigo().equals(organizacion.getCodigo())
-				&& !organizacionCurrent.getId().equals(organizacion.getId())) {
-					throw new SmException(SmExceptionCodes.CODE_DUPLICATED, 
-						getMessage("smpa_seguridad_service.exception.organizacion_code_duplicated")+ organizacionCurrent.getCodigo());
+				if ( organizacionCurrent.getCodigo().equals(organizacion.getCodigo()) &&
+					 !organizacionCurrent.getId().equals(organizacion.getId())) {
+						throw new SmException(SmExceptionCodes.CODE_DUPLICATED, getMessage(SmExceptionCodes.CODE_DUPLICATED.getMessageTag())+": "+ organizacionCurrent.getCodigo());
 					}
 			}
 					
@@ -598,13 +549,15 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public void validateUsuario(SmpasegUsuario usuario) throws SmException {
-		if (isDebug)
-			logger.debug("validateUsuario:" + usuario);
+		if(logger.isDebugEnabled())logger.debug(String.format("validateUsuario:%s", usuario));
 
 		if (usuario == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.usuario_entity_null"));
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag()));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:validate1Usuario: ***
+		
+		if (usuario.getEmail() == null)
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
+					getMessage("smpa_seguridad_service.exception.usuario_code_null"));			
 		
 		//para TALLER O ENTIDAD,la categoria del rol de usuario debe coincidir con la de la organizacion
 		if(usuario.getOrganizacionId() != null && usuario.getOrganizacion() == null) usuario.setOrganizacion(organizacionRepository.findOne(usuario.getOrganizacionId()));
@@ -620,28 +573,27 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 				throw new SmException(SmExceptionCodes.PARAMETER_NULL, "usuarios de categoria Rol o Entidad ");
 			}
 		}
+		
+		usuario.setEmail(usuario.getEmail().toLowerCase().trim());
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 
 					
 					
 		if (usuario.getEmail() == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.usuario_code_null"));
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())+": email");
 				
 		SmpasegUsuario usuarioCurrent = usuarioRepository.findByEmail(usuario.getEmail());
 		// Revisa si el Maestro existe, y si el codigo esta duplicado
 				
 		if (usuarioCurrent != null)
 			if (usuarioCurrent.getId() == null){
-					throw new SmException(SmExceptionCodes.CODE_DUPLICATED,
-						getMessage("smpa_seguridad_service.exception.usuario_code_duplicated")	+ usuarioCurrent.getEmail());
+					throw new SmException(SmExceptionCodes.CODE_DUPLICATED, getMessage(SmExceptionCodes.CODE_DUPLICATED.getMessageTag())+": "+ usuarioCurrent.getEmail());
 			}
 			else {
-				if (usuarioCurrent.getEmail().equals(usuario.getEmail())
-				&& !usuarioCurrent.getId().equals(usuario.getId())) {
-					throw new SmException(SmExceptionCodes.CODE_DUPLICATED, 
-						getMessage("smpa_seguridad_service.exception.usuario_code_duplicated")+ usuarioCurrent.getEmail());
+				if ( usuarioCurrent.getEmail().equals(usuario.getEmail()) &&
+					 !usuarioCurrent.getId().equals(usuario.getId())) {
+						throw new SmException(SmExceptionCodes.CODE_DUPLICATED, getMessage(SmExceptionCodes.CODE_DUPLICATED.getMessageTag())+": "+ usuarioCurrent.getEmail());
 					}
 			}
 					
@@ -659,12 +611,10 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public void validatePermiso(SmpasegPermiso permiso) throws SmException {
-		if (isDebug)
-			logger.debug("validatePermiso:" + permiso);
+		if(logger.isDebugEnabled())logger.debug(String.format("validatePermiso:%s", permiso));
 
 		if (permiso == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.permiso_entity_null"));
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag()));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:validate1Permiso: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -672,22 +622,19 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 					
 					
 		if (permiso.getCodigo() == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.permiso_code_null"));
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())+": codigo");
 				
 		SmpasegPermiso permisoCurrent = permisoRepository.findByCodigo(permiso.getCodigo());
 		// Revisa si el Maestro existe, y si el codigo esta duplicado
 				
 		if (permisoCurrent != null)
 			if (permisoCurrent.getId() == null){
-					throw new SmException(SmExceptionCodes.CODE_DUPLICATED,
-						getMessage("smpa_seguridad_service.exception.permiso_code_duplicated")	+ permisoCurrent.getCodigo());
+					throw new SmException(SmExceptionCodes.CODE_DUPLICATED, getMessage(SmExceptionCodes.CODE_DUPLICATED.getMessageTag())+": "+ permisoCurrent.getCodigo());
 			}
 			else {
-				if (permisoCurrent.getCodigo().equals(permiso.getCodigo())
-				&& !permisoCurrent.getId().equals(permiso.getId())) {
-					throw new SmException(SmExceptionCodes.CODE_DUPLICATED, 
-						getMessage("smpa_seguridad_service.exception.permiso_code_duplicated")+ permisoCurrent.getCodigo());
+				if ( permisoCurrent.getCodigo().equals(permiso.getCodigo()) &&
+					 !permisoCurrent.getId().equals(permiso.getId())) {
+						throw new SmException(SmExceptionCodes.CODE_DUPLICATED, getMessage(SmExceptionCodes.CODE_DUPLICATED.getMessageTag())+": "+ permisoCurrent.getCodigo());
 					}
 			}
 					
@@ -698,12 +645,10 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public void validatePermisoRol(SmpasegPermisoRol permisoRol) throws SmException {
-		if (isDebug)
-			logger.debug("validatePermisoRol:" + permisoRol);
+		if(logger.isDebugEnabled())logger.debug(String.format("validatePermisoRol:%s", permisoRol));
 
 		if (permisoRol == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.permisorol_entity_null"));
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag()));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:validate1PermisoRol: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -715,17 +660,49 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public void validateAuditoriaUsuarios(SmpasegAuditoriaUsuarios auditoriaUsuarios) throws SmException {
-		if (isDebug)
-			logger.debug("validateAuditoriaUsuarios:" + auditoriaUsuarios);
+		if(logger.isDebugEnabled())logger.debug(String.format("validateAuditoriaUsuarios:%s", auditoriaUsuarios));
 
 		if (auditoriaUsuarios == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.auditoriausuarios_entity_null"));
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag()));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:validate1AuditoriaUsuarios: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		if(auditoriaUsuarios.getFecha() == null) auditoriaUsuarios.setFecha(DateTimeUtils.now());
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:validateAuditoriaUsuarios: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+	}
+
+	@Override
+	public void validateCategoriaTaller(SmpasegCategoriaTaller categoriaTaller) throws SmException {
+		if(logger.isDebugEnabled())logger.debug(String.format("validateCategoriaTaller:%s", categoriaTaller));
+
+		if (categoriaTaller == null)
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag()));
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:validate1CategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+					
+					
+		if (categoriaTaller.getCodigo() == null)
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())+": codigo");
+				
+		SmpasegCategoriaTaller categoriaTallerCurrent = categoriaTallerRepository.findByCodigo(categoriaTaller.getCodigo());
+		// Revisa si el Maestro existe, y si el codigo esta duplicado
+				
+		if (categoriaTallerCurrent != null)
+			if (categoriaTallerCurrent.getId() == null){
+					throw new SmException(SmExceptionCodes.CODE_DUPLICATED, getMessage(SmExceptionCodes.CODE_DUPLICATED.getMessageTag())+": "+ categoriaTallerCurrent.getCodigo());
+			}
+			else {
+				if ( categoriaTallerCurrent.getCodigo().equals(categoriaTaller.getCodigo()) &&
+					 !categoriaTallerCurrent.getId().equals(categoriaTaller.getId())) {
+						throw new SmException(SmExceptionCodes.CODE_DUPLICATED, getMessage(SmExceptionCodes.CODE_DUPLICATED.getMessageTag())+": "+ categoriaTallerCurrent.getCodigo());
+					}
+			}
+					
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:validateCategoriaTaller: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 	}
@@ -739,7 +716,7 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 			String nombre
 			,String codigo
 			) throws SmException {
-		if(isDebug) logger.debug("createDominio:");
+		if(logger.isDebugEnabled())logger.debug("createDominio:");
 		
 		SmpasegDominio dominio = new SmpasegDominio();	
 			
@@ -773,7 +750,7 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 			,SmpasegCategoriaRol categoria
 			,Integer nivel
 			) throws SmException {
-		if(isDebug) logger.debug("createRol:");
+		if(logger.isDebugEnabled())logger.debug("createRol:");
 		
 		SmpasegRol rol = new SmpasegRol();	
 			
@@ -807,7 +784,7 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 			,String nombre
 			,SmpasegCategoriaRol categoria
 			) throws SmException {
-		if(isDebug) logger.debug("createOrganizacion:");
+		if(logger.isDebugEnabled())logger.debug("createOrganizacion:");
 		
 		SmpasegOrganizacion organizacion = new SmpasegOrganizacion();	
 			
@@ -844,7 +821,7 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 			,String celular
 			,LocalDateTime expiraPassword
 			) throws SmException {
-		if(isDebug) logger.debug("createUsuario:");
+		if(logger.isDebugEnabled())logger.debug("createUsuario:");
 		
 		SmpasegUsuario usuario = new SmpasegUsuario();	
 			
@@ -892,7 +869,7 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 			String codigo
 			,String descripcion
 			) throws SmException {
-		if(isDebug) logger.debug("createPermiso:");
+		if(logger.isDebugEnabled())logger.debug("createPermiso:");
 		
 		SmpasegPermiso permiso = new SmpasegPermiso();	
 			
@@ -918,7 +895,7 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 			String rolCode
 			,String permisoCode
 			) throws SmException {
-		if(isDebug) logger.debug("createPermisoRol:");
+		if(logger.isDebugEnabled())logger.debug("createPermisoRol:");
 		
 		SmpasegPermisoRol permisoRol = new SmpasegPermisoRol();	
 			
@@ -956,7 +933,7 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 			,String usuarioCode
 			,String detalle
 			) throws SmException {
-		if(isDebug) logger.debug("createAuditoriaUsuarios:");
+		if(logger.isDebugEnabled())logger.debug("createAuditoriaUsuarios:");
 		
 		SmpasegAuditoriaUsuarios auditoriaUsuarios = new SmpasegAuditoriaUsuarios();	
 			
@@ -980,117 +957,140 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 		return auditoriaUsuarios.getId();
 	}	
 
+	@Override
+	public Long createCategoriaTaller(
+			String codigo
+			,String descripcion
+			) throws SmException {
+		if(logger.isDebugEnabled())logger.debug("createCategoriaTaller:");
+		
+		SmpasegCategoriaTaller categoriaTaller = new SmpasegCategoriaTaller();	
+			
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:createValidation_CategoriaTaller: ***
+
+//TODO
+
+		//Verifica si el codigo ya existe. Si es asi retorna el Id del registro existente
+		SmpasegCategoriaTaller entityCheck = categoriaTallerRepository.findByCodigo(codigo);
+		if(entityCheck != null){
+			return entityCheck.getId();
+		}
+		
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+		//Set fields	
+		categoriaTaller.setCodigo(codigo);
+		categoriaTaller.setDescripcion(descripcion);
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:create_CategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		saveCategoriaTaller(categoriaTaller);
+		return categoriaTaller.getId();
+	}	
+
 	/* **********************************************************************
 	/* Metodos Delete
 	/* ******************************************************************* */
 
 	@Override
 	public void deleteDominio(Long id) throws SmException {
-		if (isInfo)
-			logger.info("deleteDominio:" + id);
+		if(logger.isInfoEnabled())logger.info(String.format("deleteDominio:%s", id));
 
 		SmpasegDominio dominio = dominioRepository.findOne(id);
 		if (dominio == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_seguridad_service.exception.dominio_doesnt_exist"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.dominio_doesnt_exist"));
 
-		if (!canDeleteDominio(id))
-			throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
+		if (!canDeleteDominio(id)) throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
 		dominioRepository.delete(dominio);
 	}
 
 	@Override
 	public void deleteRol(Long id) throws SmException {
-		if (isInfo)
-			logger.info("deleteRol:" + id);
+		if(logger.isInfoEnabled())logger.info(String.format("deleteRol:%s", id));
 
 		SmpasegRol rol = rolRepository.findOne(id);
 		if (rol == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_seguridad_service.exception.rol_doesnt_exist"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.rol_doesnt_exist"));
 
-		if (!canDeleteRol(id))
-			throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
+		if (!canDeleteRol(id)) throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
 		rol.setDeleted(true);
 		rolRepository.save(rol);
 	}
 
 	@Override
 	public void deleteOrganizacion(Long id) throws SmException {
-		if (isInfo)
-			logger.info("deleteOrganizacion:" + id);
+		if(logger.isInfoEnabled())logger.info(String.format("deleteOrganizacion:%s", id));
 
 		SmpasegOrganizacion organizacion = organizacionRepository.findOne(id);
 		if (organizacion == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_seguridad_service.exception.organizacion_doesnt_exist"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.organizacion_doesnt_exist"));
 
-		if (!canDeleteOrganizacion(id))
-			throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
+		if (!canDeleteOrganizacion(id)) throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
 		organizacion.setDeleted(true);
 		organizacionRepository.save(organizacion);
 	}
 
 	@Override
 	public void deleteUsuario(Long id) throws SmException {
-		if (isInfo)
-			logger.info("deleteUsuario:" + id);
+		if(logger.isInfoEnabled())logger.info(String.format("deleteUsuario:%s", id));
 
 		SmpasegUsuario usuario = usuarioRepository.findOne(id);
 		if (usuario == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_seguridad_service.exception.usuario_doesnt_exist"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.usuario_doesnt_exist"));
 
-		if (!canDeleteUsuario(id))
-			throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
+		if (!canDeleteUsuario(id)) throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
 		usuario.setDeleted(true);
 		usuarioRepository.save(usuario);
 	}
 
 	@Override
 	public void deletePermiso(Long id) throws SmException {
-		if (isInfo)
-			logger.info("deletePermiso:" + id);
+		if(logger.isInfoEnabled())logger.info(String.format("deletePermiso:%s", id));
 
 		SmpasegPermiso permiso = permisoRepository.findOne(id);
 		if (permiso == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_seguridad_service.exception.permiso_doesnt_exist"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.permiso_doesnt_exist"));
 
-		if (!canDeletePermiso(id))
-			throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
+		if (!canDeletePermiso(id)) throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
 		permisoRepository.delete(permiso);
 	}
 
 	@Override
 	public void deletePermisoRol(Long id) throws SmException {
-		if (isInfo)
-			logger.info("deletePermisoRol:" + id);
+		if(logger.isInfoEnabled())logger.info(String.format("deletePermisoRol:%s", id));
 
 		SmpasegPermisoRol permisoRol = permisoRolRepository.findOne(id);
 		if (permisoRol == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_seguridad_service.exception.permisorol_doesnt_exist"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.permisorol_doesnt_exist"));
 
-		if (!canDeletePermisoRol(id))
-			throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
+		if (!canDeletePermisoRol(id)) throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
 		permisoRolRepository.delete(permisoRol);
 	}
 
 	@Override
 	public void deleteAuditoriaUsuarios(Long id) throws SmException {
-		if (isInfo)
-			logger.info("deleteAuditoriaUsuarios:" + id);
+		if(logger.isInfoEnabled())logger.info(String.format("deleteAuditoriaUsuarios:%s", id));
 
 		SmpasegAuditoriaUsuarios auditoriaUsuarios = auditoriaUsuariosRepository.findOne(id);
 		if (auditoriaUsuarios == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_seguridad_service.exception.auditoriausuarios_doesnt_exist"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.auditoriausuarios_doesnt_exist"));
 
-		if (!canDeleteAuditoriaUsuarios(id))
-			throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
+		if (!canDeleteAuditoriaUsuarios(id)) throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
 		auditoriaUsuarios.setDeleted(true);
 		auditoriaUsuariosRepository.save(auditoriaUsuarios);
+	}
+
+	@Override
+	public void deleteCategoriaTaller(Long id) throws SmException {
+		if(logger.isInfoEnabled())logger.info(String.format("deleteCategoriaTaller:%s", id));
+
+		SmpasegCategoriaTaller categoriaTaller = categoriaTallerRepository.findOne(id);
+		if (categoriaTaller == null)
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_seguridad_service.exception.categoriataller_doesnt_exist"));
+
+		if (!canDeleteCategoriaTaller(id)) throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
+		categoriaTaller.setDeleted(true);
+		categoriaTallerRepository.save(categoriaTaller);
 	}
 
 	/* **********************************************************************
@@ -1099,12 +1099,10 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public boolean canDeleteDominio(Long id) throws SmException {
-		if (isDebug)
-			logger.debug("canDeleteDominio:" + id);
+		if(logger.isDebugEnabled())logger.debug(String.format("canDeleteDominio:%s", id));
 
 		if (id == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.dominio_id_null") + id);
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())));
 		if( usuarioRepository.existsByDominioId(id) ) return false;
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:canDelete_Dominio: ***
 
@@ -1114,12 +1112,10 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public boolean canDeleteRol(Long id) throws SmException {
-		if (isDebug)
-			logger.debug("canDeleteRol:" + id);
+		if(logger.isDebugEnabled())logger.debug(String.format("canDeleteRol:%s", id));
 
 		if (id == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.rol_id_null") + id);
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())));
 		if( usuarioRepository.existsByRolId(id) ) return false;
 		if( permisoRolRepository.existsByRolId(id) ) return false;
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:canDelete_Rol: ***
@@ -1130,12 +1126,10 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public boolean canDeleteOrganizacion(Long id) throws SmException {
-		if (isDebug)
-			logger.debug("canDeleteOrganizacion:" + id);
+		if(logger.isDebugEnabled())logger.debug(String.format("canDeleteOrganizacion:%s", id));
 
 		if (id == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.organizacion_id_null") + id);
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())));
 		if( usuarioRepository.existsByOrganizacionId(id) ) return false;
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:canDelete_Organizacion: ***
 
@@ -1145,12 +1139,10 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public boolean canDeleteUsuario(Long id) throws SmException {
-		if (isDebug)
-			logger.debug("canDeleteUsuario:" + id);
+		if(logger.isDebugEnabled())logger.debug(String.format("canDeleteUsuario:%s", id));
 
 		if (id == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.usuario_id_null") + id);
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())));
 		if( auditoriaUsuariosRepository.existsByUsuarioId(id) ) return false;
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:canDelete_Usuario: ***
 
@@ -1160,12 +1152,10 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public boolean canDeletePermiso(Long id) throws SmException {
-		if (isDebug)
-			logger.debug("canDeletePermiso:" + id);
+		if(logger.isDebugEnabled())logger.debug(String.format("canDeletePermiso:%s", id));
 
 		if (id == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.permiso_id_null") + id);
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())));
 		if( permisoRolRepository.existsByPermisoId(id) ) return false;
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:canDelete_Permiso: ***
 
@@ -1175,12 +1165,10 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public boolean canDeletePermisoRol(Long id) throws SmException {
-		if (isDebug)
-			logger.debug("canDeletePermisoRol:" + id);
+		if(logger.isDebugEnabled())logger.debug(String.format("canDeletePermisoRol:%s", id));
 
 		if (id == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.permisorol_id_null") + id);
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:canDelete_PermisoRol: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -1189,13 +1177,24 @@ public class SeguridadServiceImpl extends SmBaseService implements SeguridadServ
 
 	@Override
 	public boolean canDeleteAuditoriaUsuarios(Long id) throws SmException {
-		if (isDebug)
-			logger.debug("canDeleteAuditoriaUsuarios:" + id);
+		if(logger.isDebugEnabled())logger.debug(String.format("canDeleteAuditoriaUsuarios:%s", id));
 
 		if (id == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_seguridad_service.exception.auditoriausuarios_id_null") + id);
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:canDelete_AuditoriaUsuarios: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		return true;
+	}
+
+	@Override
+	public boolean canDeleteCategoriaTaller(Long id) throws SmException {
+		if(logger.isDebugEnabled())logger.debug(String.format("canDeleteCategoriaTaller:%s", id));
+
+		if (id == null)
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())));
+		if( organizacionRepository.existsByCategoriaTallerId(id) ) return false;
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:canDelete_CategoriaTaller: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return true;

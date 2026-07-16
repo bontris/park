@@ -1,45 +1,26 @@
 package com.ospinternational.sm.smpa.api.client.impl.media;
 
-import java.util.List;
-import java.util.concurrent.Future;
-
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.AsyncResult;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
-import org.springframework.web.client.AsyncRestTemplate;
 import org.springframework.web.client.RestTemplate;
-import com.ospinternational.sm.api.parameter.ReorderParameter;
-
 import org.springframework.util.MultiValueMap;
-
-import com.ospinternational.sm.api.client.impl.SmBaseApiClientRestImpl;
-import com.ospinternational.sm.api.exception.SmApiException;
-import com.ospinternational.sm.api.parameter.DataParameter;
-import com.ospinternational.sm.api.parameter.ListPageParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
-import com.ospinternational.sm.api.data.ValidationField;
-import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
-import com.ospinternational.sm.api.util.ApiValidationUtil;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.smpa.api.client.media.MediaClient;
-
-
-import com.ospinternational.sm.smpa.api.data.media.SmpamedArchivoApi;
+import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
+import java.util.List;
 import com.ospinternational.sm.smpa.api.parameter.media.SmpamedArchivoCreateParameter;
-
 import com.ospinternational.sm.smpa.api.parameter.media.CrearArchivoParameter;
-import com.ospinternational.sm.api.data.CreateItemData;
-import com.ospinternational.sm.api.response.CreateItemDataResponse;
+import com.ospinternational.sm.smpa.api.data.media.SmpamedArchivoApi;
+import com.ospinternational.sm.smpa.api.client.media.MediaClient;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.util.ApiValidationUtil;
 import com.ospinternational.sm.api.parameter.SmUploadFileParameter;
 import com.ospinternational.sm.api.parameter.SmDownloadFileParameter;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.DataParameter;
 import com.ospinternational.sm.api.data.SmFileData;
-import com.ospinternational.sm.api.response.SmFileDataResponse;
-import com.ospinternational.sm.api.parameter.SmDownloadFileParameter;
-import com.ospinternational.sm.api.data.SmFileData;
-import com.ospinternational.sm.api.response.SmFileDataResponse;
+import com.ospinternational.sm.api.data.CreateItemData;
+import com.ospinternational.sm.api.client.impl.SmBaseApiClientRestImpl;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -72,10 +53,6 @@ public class MediaClientImpl extends SmBaseApiClientRestImpl  implements  MediaC
 	public void setSmRestTemplate(RestTemplate restTemplate){
 	    this.smRestTemplate = restTemplate;				
 	}	
-	
-	private AsyncRestTemplate getAsyncRestTemplate(){		
-	    return new AsyncRestTemplate();				
-	}	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -85,8 +62,8 @@ public class MediaClientImpl extends SmBaseApiClientRestImpl  implements  MediaC
 	 * ******************************************************************* */
 	
 	@Override
-	public SmpamedArchivoApi findArchivo(LongParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("findArchivo:"+parameter);
+	public SmpamedArchivoApi findArchivo(LongParameter parameter) throws SmException {
+		logger.info(String.format("findArchivo:%s", parameter));
 		try {
 			return MediaClientImplCommon.findArchivo(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -99,8 +76,8 @@ public class MediaClientImpl extends SmBaseApiClientRestImpl  implements  MediaC
 	
 		
 	@Override
-	public Integer countArchivo(ListPageParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("countArchivo"+parameter);
+	public Integer countArchivo(ListPageParameter parameter) throws SmException {
+		logger.info(String.format("countArchivo:%s", parameter));
 		try {
 			return MediaClientImplCommon.countArchivo(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -112,9 +89,8 @@ public class MediaClientImpl extends SmBaseApiClientRestImpl  implements  MediaC
 	}
 
 	@Override
-	public List<SmpamedArchivoApi> findEntriesArchivo(ListPageParameter parameter)
-			throws SmApiException, SmException {
-		if(isInfo)logger.info("findEntriesArchivo:"+parameter);
+	public List<SmpamedArchivoApi> findEntriesArchivo(ListPageParameter parameter) throws SmException {
+		logger.info("findEntriesArchivo:"+parameter);
 		try {
 			return MediaClientImplCommon.findEntriesArchivo(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -127,8 +103,8 @@ public class MediaClientImpl extends SmBaseApiClientRestImpl  implements  MediaC
 		
 
 	@Override
-	public Long saveArchivo(DataParameter<SmpamedArchivoApi> parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("saveArchivo:"+parameter);
+	public Long saveArchivo(DataParameter<SmpamedArchivoApi> parameter) throws SmException {
+		logger.info(String.format("saveArchivo:%s", parameter));
 		try {
 			return MediaClientImplCommon.saveArchivo(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -141,8 +117,8 @@ public class MediaClientImpl extends SmBaseApiClientRestImpl  implements  MediaC
 	
 
 	@Override
-	public void deleteArchivo(LongParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("deleteArchivo:"+parameter);
+	public void deleteArchivo(LongParameter parameter) throws SmException {
+		logger.info(String.format("deleteArchivo:%s", parameter));
 		try {
 			MediaClientImplCommon.deleteArchivo(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -154,8 +130,8 @@ public class MediaClientImpl extends SmBaseApiClientRestImpl  implements  MediaC
 	}	
 
 	@Override
-	public Long createArchivo(SmpamedArchivoCreateParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("createArchivo:"+parameter);
+	public Long createArchivo(SmpamedArchivoCreateParameter parameter) throws SmException {
+		logger.info(String.format("createArchivo:%s", parameter));
 		try {
 			return MediaClientImplCommon.createArchivo(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -167,8 +143,8 @@ public class MediaClientImpl extends SmBaseApiClientRestImpl  implements  MediaC
 	}
 	
 	@Override
-	public CreateItemData crearArchivo(CrearArchivoParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("crearArchivo:"+parameter);
+	public CreateItemData crearArchivo(CrearArchivoParameter parameter) throws SmException {
+		logger.info(String.format("crearArchivo:%s", parameter));
 		try {
 			return  MediaClientImplCommon.crearArchivo(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -180,8 +156,8 @@ public class MediaClientImpl extends SmBaseApiClientRestImpl  implements  MediaC
 	}
 	
 	@Override
-	public void cargaArchivo(SmUploadFileParameter parameter, MultiValueMap<String, Object> files) throws SmApiException, SmException {
-		if(isInfo)logger.info("cargaArchivo:"+parameter);
+	public void cargaArchivo(SmUploadFileParameter parameter, MultiValueMap<String, Object> files) throws SmException {
+		logger.info(String.format("cargaArchivo:%s", parameter));
 		try {
 			MediaClientImplCommon.cargaArchivo(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter, files);
 		} catch (SmException e) {
@@ -193,8 +169,8 @@ public class MediaClientImpl extends SmBaseApiClientRestImpl  implements  MediaC
 	}
 	
 	@Override
-	public SmFileData descargaArchivo(SmDownloadFileParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("descargaArchivo:"+parameter);
+	public SmFileData descargaArchivo(SmDownloadFileParameter parameter) throws SmException {
+		logger.info(String.format("descargaArchivo:%s", parameter));
 		try {
 			return  MediaClientImplCommon.descargaArchivo(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -206,8 +182,8 @@ public class MediaClientImpl extends SmBaseApiClientRestImpl  implements  MediaC
 	}
 	
 	@Override
-	public SmFileData descargaArchivoPublico(SmDownloadFileParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("descargaArchivoPublico:"+parameter);
+	public SmFileData descargaArchivoPublico(SmDownloadFileParameter parameter) throws SmException {
+		logger.info(String.format("descargaArchivoPublico:%s", parameter));
 		try {
 			return  MediaClientImplCommon.descargaArchivoPublico(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {

@@ -2,15 +2,17 @@ package com.ospinternational.sm.smpa.service.bean.reportes;
 
 import java.util.List;
 import java.time.LocalDateTime;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import com.ospinternational.sm.api.data.list.FilterItem;
-import com.ospinternational.sm.api.data.list.SmPagination;
-import com.ospinternational.sm.exception.SmException;
 import com.ospinternational.sm.smpa.service.domain.reportes.SmpadataTema;
 import com.ospinternational.sm.smpa.service.domain.reportes.SmpadataSuscripcionTema;
-import com.ospinternational.sm.smpa.service.domain.reportes.SmpadataMensaje;
+import com.ospinternational.sm.smpa.service.domain.reportes.SmpadataReportes;
 import com.ospinternational.sm.smpa.service.domain.reportes.SmpadataNotificacion;
+import com.ospinternational.sm.smpa.service.domain.reportes.SmpadataMensaje;
+import com.ospinternational.sm.smpa.service.domain.enums.reportes.SmpadataTipoNotificacion;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.data.list.SmPagination;
+import com.ospinternational.sm.api.data.list.FilterItem;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -18,7 +20,7 @@ import com.ospinternational.sm.smpa.service.domain.reportes.SmpadataNotificacion
 //*** SM-APPBUILDER:USER-CONTENT:END ******************************************
 
 /**
- * Servicio Transaccional para manejar Entidad Reportes Siplex Management
+ * Servicio Transaccional para manejar Entidad Reportes
  * @author OSP International
  *
  */
@@ -66,13 +68,6 @@ public interface ReportesService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteTema(Long id) throws SmException;	
-		
-	/**
-	 * Crea Tema a partir de una lista de datos. 
-	 * @param temaArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadTemaData(SmpadataTema[] temaArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Tema
@@ -134,13 +129,6 @@ public interface ReportesService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteSuscripcionTema(Long id) throws SmException;	
-		
-	/**
-	 * Crea SuscripcionTema a partir de una lista de datos. 
-	 * @param suscripcionTemaArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadSuscripcionTemaData(SmpadataSuscripcionTema[] suscripcionTemaArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar SuscripcionTema
@@ -202,13 +190,6 @@ public interface ReportesService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteMensaje(Long id) throws SmException;	
-		
-	/**
-	 * Crea Mensaje a partir de una lista de datos. 
-	 * @param mensajeArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadMensajeData(SmpadataMensaje[] mensajeArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Mensaje
@@ -270,13 +251,6 @@ public interface ReportesService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteNotificacion(Long id) throws SmException;	
-		
-	/**
-	 * Crea Notificacion a partir de una lista de datos. 
-	 * @param notificacionArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadNotificacionData(SmpadataNotificacion[] notificacionArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Notificacion
@@ -298,6 +272,67 @@ public interface ReportesService {
 	 * @throws SmException {@link SmException}
 	 */
 	public List<SmpadataNotificacion> findEntriesNotificacion(List<FilterItem> filterList, SmPagination pagination) throws SmException;
+		
+	/* **********************************************************************
+	 * Metodos Reportes
+	 * ******************************************************************* */
+	
+	/**
+	 * Consulta Entidad Reportes buscando por el Id
+	 * @param id Id del registro
+	 * @return Registro encontrado. Si no encontro retorna NULL
+	 */
+	public SmpadataReportes getReportesById(Long id) throws SmException;
+	
+	/**
+	 * Valida las reglas de negocio para poder guardar la entidad
+	 * @param reportes {@link SmpadataReportes}
+	 * @throws SmException {@link SmException}
+	 */
+	public void validateReportes(SmpadataReportes reportes) throws SmException;	
+	
+	/**
+	 * Guarda o actualiza en BD la entidad 
+	 * @param reportes {@link SmpadataReportes}
+	 * @throws SmException {@link SmException}
+	 */
+	public void saveReportes(SmpadataReportes reportes) throws SmException;
+	
+	/**
+	 * Puede borrar registro Reportes
+	 * @param id id de la entidad master que sera borrada
+	 * @return true si puede borrar.
+	 * @throws SmException arroja excepcion en caso de que el registro no pueda ser borrado
+	 */
+	public boolean canDeleteReportes(Long id) throws SmException;	
+	
+	/**
+	 * Borrado logico del registro
+	 * @param id {@link SmpadataReportes#id}
+	 * @throws SmException {@link SmException}
+	 */
+	public void deleteReportes(Long id) throws SmException;	
+	
+	/* **********************************************************************
+	 * Metodos para Listar Reportes
+	 * ******************************************************************* */
+	
+	/**
+	 * Realiza el conteo de datos en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList Lista de los parametros por los que se va a hacer el conteo.
+	 * @return Conteo de los Maestros segun los filtros aplicados
+	 * @throws SmException {@link SmException}
+	 */
+	public int countReportes(List<FilterItem> filterList) throws SmException;		
+	
+	/**
+	 * Realiza busquedas en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList Lista de los parametros por los que se va a filtrar el maestro
+	 * @param pagination Clase que permite la paginacion, mapea el pageable 
+	 * @return Lista de la entidad Maestro segun los filtros aplicados
+	 * @throws SmException {@link SmException}
+	 */
+	public List<SmpadataReportes> findEntriesReportes(List<FilterItem> filterList, SmPagination pagination) throws SmException;
 	/* **********************************************************************
 	/* Metodos Create
 	/* ******************************************************************* */
@@ -357,13 +392,17 @@ public interface ReportesService {
 	/**
 	 * Crea un registro nuevo en la BD de la entidad SmpadataNotificacion
 	 * @param mensajeId {@link SmpadataNotificacion#mensaje}
+	 * @param tipoNotificacion {@link SmpadataNotificacion#tipoNotificacion}
 	 * @param usuarioId {@link SmpadataNotificacion#usuarioId}
+	 * @param correo {@link SmpadataNotificacion#correo}
 	 * @return {@link SmpadataNotificacion#id}
 	 * @throws SmException {@link SmException}
 	 */
 	public Long createNotificacion(
 			Long mensajeId
+			,SmpadataTipoNotificacion tipoNotificacion
 			,Long usuarioId
+			,String correo
 	) throws SmException;
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:ServiceEnd: ***

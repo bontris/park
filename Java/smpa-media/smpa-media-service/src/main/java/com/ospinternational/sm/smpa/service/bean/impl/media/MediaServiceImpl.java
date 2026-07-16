@@ -1,33 +1,28 @@
 package com.ospinternational.sm.smpa.service.bean.impl.media;
 
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Pageable;
+import org.springframework.beans.factory.annotation.Autowired;
 import java.util.List;
 import java.time.LocalDateTime;
-import java.time.LocalDate;
-import java.time.LocalTime;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import com.ospinternational.sm.api.data.list.FilterItem;
-import com.ospinternational.sm.api.data.list.SmPagination;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.exception.codes.SmExceptionCodes;
-import com.ospinternational.sm.service.common.SmBaseService;
-import com.ospinternational.sm.service.util.common.SmServiceApiUtil;
-import com.ospinternational.sm.util.date.DateUtils;
 import com.ospinternational.sm.util.date.DateTimeUtils;
-import com.ospinternational.sm.json.common.JsonUtil;
-import com.ospinternational.sm.util.string.SmStringUtils;
-
+import com.ospinternational.sm.smpa.service.repository.media.SmpamedArchivoRepository;
+import com.ospinternational.sm.smpa.service.domain.media.SmpamedArchivo;
 import com.ospinternational.sm.smpa.service.bean.media.MediaService;
 import com.ospinternational.sm.smpa.service.bean.dao.media.SmpamedMediaDao;
-import com.ospinternational.sm.smpa.service.domain.media.SmpamedArchivo;
-import com.ospinternational.sm.smpa.service.repository.media.SmpamedArchivoRepository;
+import com.ospinternational.sm.service.util.common.SmServiceApiUtil;
+import com.ospinternational.sm.service.common.SmBaseService;
+import com.ospinternational.sm.exception.codes.SmExceptionCodes;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.data.list.SmPagination;
+import com.ospinternational.sm.api.data.list.FilterItem;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
+import com.ospinternational.sm.util.string.SmStringUtils;
 
 //*** SM-APPBUILDER:USER-CONTENT:END ******************************************
 /** Service que contiene metodos para entidades del modulo Media.
@@ -50,12 +45,11 @@ public class MediaServiceImpl extends SmBaseService implements MediaService {
 	
 	@Override
 	public SmpamedArchivo getArchivoById(Long id) throws SmException{
-		if(isDebug) logger.debug("getArchivoById:"+id);
+		if(logger.isDebugEnabled())logger.debug(String.format("getArchivoById:%s",id));
 		
 		SmpamedArchivo archivo = archivoRepository.findOne(id);
 		if(archivo == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_media_service.exception.archivo_entity_null"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_media_service.exception.archivo_entity_null"));
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:findById_Archivo: ***
 
@@ -66,28 +60,19 @@ public class MediaServiceImpl extends SmBaseService implements MediaService {
 
 	@Override
 	public void saveArchivo(SmpamedArchivo archivo) throws SmException {
-		if(isInfo) logger.info("saveArchivo:"+archivo);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveArchivo:%s",archivo));
 		
 		validateArchivo(archivo);	
 		archivoRepository.save(archivo);		
 	}
 
-	@Override
-	public void loadArchivoData(SmpamedArchivo[] archivoArray) throws SmException {
-		if(isInfo) logger.info("loadArchivoData:");
-//*** SM-APPBUILDER:USER-CONTENT:START:BODY:loadDataArchivo: ***
-
-//*** SM-APPBUILDER:USER-CONTENT:END ***
-
-	}
-	
 	/* **********************************************************************
 	 * Metodos para Listar Archivo
 	 * ******************************************************************* */
 
 	@Override
 	public int countArchivo(List<FilterItem> filterList) throws SmException {
-		if(isDebug) logger.debug("countArchivo:"+filterList);
+		if(logger.isDebugEnabled())logger.debug(String.format("countArchivo:%s", filterList));
 		
 		return mediaDao.countArchivo(filterList);
 	}	
@@ -95,8 +80,7 @@ public class MediaServiceImpl extends SmBaseService implements MediaService {
 	
 	@Override
 	public List<SmpamedArchivo> findEntriesArchivo(List<FilterItem> filterList, SmPagination pagination) throws SmException{
-		if(isDebug) logger.debug("findEntriesArchivo:"+filterList);
-			
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesArchivo:%s", filterList));
 		Pageable pageable = SmServiceApiUtil.getPageable(pagination);
 		return mediaDao.findEntriesArchivo(filterList, pageable);
 	}
@@ -107,12 +91,10 @@ public class MediaServiceImpl extends SmBaseService implements MediaService {
 
 	@Override
 	public void validateArchivo(SmpamedArchivo archivo) throws SmException {
-		if (isDebug)
-			logger.debug("validateArchivo:" + archivo);
+		if(logger.isDebugEnabled())logger.debug(String.format("validateArchivo:%s", archivo));
 
 		if (archivo == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_media_service.exception.archivo_entity_null"));
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag()));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:validate1Archivo: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -120,22 +102,19 @@ public class MediaServiceImpl extends SmBaseService implements MediaService {
 					
 					
 		if (archivo.getCodigo() == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_media_service.exception.archivo_code_null"));
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())+": codigo");
 				
 		SmpamedArchivo archivoCurrent = archivoRepository.findByCodigo(archivo.getCodigo());
 		// Revisa si el Maestro existe, y si el codigo esta duplicado
 				
 		if (archivoCurrent != null)
 			if (archivoCurrent.getId() == null){
-					throw new SmException(SmExceptionCodes.CODE_DUPLICATED,
-						getMessage("smpa_media_service.exception.archivo_code_duplicated")	+ archivoCurrent.getCodigo());
+					throw new SmException(SmExceptionCodes.CODE_DUPLICATED, getMessage(SmExceptionCodes.CODE_DUPLICATED.getMessageTag())+": "+ archivoCurrent.getCodigo());
 			}
 			else {
-				if (archivoCurrent.getCodigo().equals(archivo.getCodigo())
-				&& !archivoCurrent.getId().equals(archivo.getId())) {
-					throw new SmException(SmExceptionCodes.CODE_DUPLICATED, 
-						getMessage("smpa_media_service.exception.archivo_code_duplicated")+ archivoCurrent.getCodigo());
+				if ( archivoCurrent.getCodigo().equals(archivo.getCodigo()) &&
+					 !archivoCurrent.getId().equals(archivo.getId())) {
+						throw new SmException(SmExceptionCodes.CODE_DUPLICATED, getMessage(SmExceptionCodes.CODE_DUPLICATED.getMessageTag())+": "+ archivoCurrent.getCodigo());
 					}
 			}
 					
@@ -158,7 +137,7 @@ public class MediaServiceImpl extends SmBaseService implements MediaService {
 			,String descripcion
 			,String usuario
 			) throws SmException {
-		if(isDebug) logger.debug("createArchivo:");
+		if(logger.isDebugEnabled())logger.debug("createArchivo:");
 		
 		SmpamedArchivo archivo = new SmpamedArchivo();	
 			
@@ -213,16 +192,13 @@ public class MediaServiceImpl extends SmBaseService implements MediaService {
 
 	@Override
 	public void deleteArchivo(Long id) throws SmException {
-		if (isInfo)
-			logger.info("deleteArchivo:" + id);
+		if(logger.isInfoEnabled())logger.info(String.format("deleteArchivo:%s", id));
 
 		SmpamedArchivo archivo = archivoRepository.findOne(id);
 		if (archivo == null)
-			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND,
-					getMessage("smpa_media_service.exception.archivo_doesnt_exist"));
+			throw new SmException(SmExceptionCodes.DATA_NOT_FOUND, getMessage("smpa_media_service.exception.archivo_doesnt_exist"));
 
-		if (!canDeleteArchivo(id))
-			throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
+		if (!canDeleteArchivo(id)) throw new SmException(SmExceptionCodes.DELETE_NOT_PERMITTED);
 		archivoRepository.delete(archivo);
 	}
 
@@ -232,12 +208,10 @@ public class MediaServiceImpl extends SmBaseService implements MediaService {
 
 	@Override
 	public boolean canDeleteArchivo(Long id) throws SmException {
-		if (isDebug)
-			logger.debug("canDeleteArchivo:" + id);
+		if(logger.isDebugEnabled())logger.debug(String.format("canDeleteArchivo:%s", id));
 
 		if (id == null)
-			throw new SmException(SmExceptionCodes.PARAMETER_NULL,
-					getMessage("smpa_media_service.exception.archivo_id_null") + id);
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, getMessage(getMessage(SmExceptionCodes.PARAMETER_NULL.getMessageTag())));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:canDelete_Archivo: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***

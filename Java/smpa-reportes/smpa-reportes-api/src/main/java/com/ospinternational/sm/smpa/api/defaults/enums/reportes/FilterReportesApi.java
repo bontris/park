@@ -20,30 +20,36 @@ public interface FilterReportesApi {
 	public static String FILTER = "FILTER";
 	
 	public static final String FIELD_ID = "id";
-
-
 	public static final String FIELD_HABILITADOPERFILADMINISTRADOR = "habilitadoPerfilAdministrador"; 
 	public static final String FIELD_MENSAJE = "mensajeId"; 
 	public static final String FIELD_ASUNTO = "asunto"; 
 	public static final String FIELD_PROCESADO = "procesado"; 
 	public static final String FIELD_ENTREGADO = "entregado"; 
-	public static final String FIELD_FECHALEIDO = "fechaLeido"; 
 	public static final String FIELD_TEMA = "temaId"; 
-	public static final String FIELD_CODIGO = "codigo"; 
+	public static final String FIELD_CODIGOMEDIA = "codigoMedia"; 
 	public static final String FIELD_FECHAENTREGADO = "fechaEntregado"; 
 	public static final String FIELD_HABILITADOEMAIL = "habilitadoEmail"; 
-	public static final String FIELD_CONTENIDO = "contenido"; 
 	public static final String FIELD_USUARIOID = "usuarioId"; 
 	public static final String FIELD_LEIDO = "leido"; 
 	public static final String FIELD_HABILITADOPERFILTALLER = "habilitadoPerfilTaller"; 
+	public static final String FIELD_HABILITADOPERFILENTIDAD = "habilitadoPerfilEntidad"; 
+	public static final String FIELD_CREACION = "creacion"; 
+	public static final String FIELD_CORREO = "correo"; 
+	public static final String FIELD_FECHALEIDO = "fechaLeido"; 
+	public static final String FIELD_AVANCE = "avance"; 
+	public static final String FIELD_CODIGO = "codigo"; 
+	public static final String FIELD_LOG = "log"; 
+	public static final String FIELD_CONTENIDO = "contenido"; 
+	public static final String FIELD_PARAMETROS = "parametros"; 
 	public static final String FIELD_HABILITADO = "habilitado"; 
 	public static final String FIELD_NOMBRE = "nombre"; 
 	public static final String FIELD_HABILITADOPERFILSUPERVISOR = "habilitadoPerfilSupervisor"; 
-	public static final String FIELD_HABILITADOPERFILENTIDAD = "habilitadoPerfilEntidad"; 
+	public static final String FIELD_TIPO = "tipo"; 
 	public static final String FIELD_FECHAENVIO = "fechaEnvio"; 
-	public static final String FIELD_CREACION = "creacion"; 
 	public static final String FIELD_FECHA = "fecha"; 
 	public static final String FIELD_USUARIOCREACION = "usuarioCreacion"; 
+	public static final String FIELD_TIPONOTIFICACION = "tipoNotificacion"; 
+	public static final String FIELD_ERROR = "error"; 
 
 /* Lista complementaria de filtros con key por tabla */
 
@@ -83,8 +89,12 @@ public interface FilterReportesApi {
 	public static final String MENSAJE_PROCESADO = "procesado"; 
 /** Notificacion.mensaje: Entity*/
 	public static final String NOTIFICACION_MENSAJE = "mensajeId"; 
+/** Notificacion.tipoNotificacion: Enum*/
+	public static final String NOTIFICACION_TIPONOTIFICACION = "tipoNotificacion"; 
 /** Notificacion.usuarioId: Long*/
 	public static final String NOTIFICACION_USUARIOID = "usuarioId"; 
+/** Notificacion.correo: String*/
+	public static final String NOTIFICACION_CORREO = "correo"; 
 /** Notificacion.fecha: LocalDateTime*/
 	public static final String NOTIFICACION_FECHA = "fecha"; 
 /** Notificacion.entregado: Boolean*/
@@ -95,6 +105,22 @@ public interface FilterReportesApi {
 	public static final String NOTIFICACION_LEIDO = "leido"; 
 /** Notificacion.fechaLeido: LocalDateTime*/
 	public static final String NOTIFICACION_FECHALEIDO = "fechaLeido"; 
+/** Notificacion.log: String*/
+	public static final String NOTIFICACION_LOG = "log"; 
+/** Reportes.tipo: String*/
+	public static final String REPORTES_TIPO = "tipo"; 
+/** Reportes.parametros: String*/
+	public static final String REPORTES_PARAMETROS = "parametros"; 
+/** Reportes.codigo: String*/
+	public static final String REPORTES_CODIGO = "codigo"; 
+/** Reportes.creacion: LocalDateTime*/
+	public static final String REPORTES_CREACION = "creacion"; 
+/** Reportes.avance: Integer*/
+	public static final String REPORTES_AVANCE = "avance"; 
+/** Reportes.codigoMedia: String*/
+	public static final String REPORTES_CODIGOMEDIA = "codigoMedia"; 
+/** Reportes.error: String*/
+	public static final String REPORTES_ERROR = "error"; 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***

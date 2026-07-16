@@ -21,6 +21,8 @@ import com.ospinternational.sm.smpa.api.data.reportes.SmpadataMensajeApi;
 import com.ospinternational.sm.smpa.service.domain.reportes.SmpadataMensaje;
 import com.ospinternational.sm.smpa.api.data.reportes.SmpadataNotificacionApi;
 import com.ospinternational.sm.smpa.service.domain.reportes.SmpadataNotificacion;
+import com.ospinternational.sm.smpa.api.data.reportes.SmpadataReportesApi;
+import com.ospinternational.sm.smpa.service.domain.reportes.SmpadataReportes;
 import com.ospinternational.sm.smpa.api.data.reportes.SmpadataTemaApi;
 import com.ospinternational.sm.smpa.service.domain.reportes.SmpadataTema;
 
@@ -32,6 +34,12 @@ import com.ospinternational.sm.smpa.service.domain.reportes.SmpadataMensaje;
 
 import com.ospinternational.sm.smpa.api.data.reportes.SmpadataNotificacionApi;
 import com.ospinternational.sm.smpa.service.domain.reportes.SmpadataNotificacion;
+
+import com.ospinternational.sm.smpa.service.domain.enums.reportes.SmpadataTipoNotificacion;
+import com.ospinternational.sm.smpa.api.data.enums.reportes.SmpadataTipoNotificacionApi;
+
+import com.ospinternational.sm.smpa.api.data.reportes.SmpadataReportesApi;
+import com.ospinternational.sm.smpa.service.domain.reportes.SmpadataReportes;
 
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
@@ -45,17 +53,19 @@ import com.ospinternational.sm.smpa.service.domain.reportes.SmpadataNotificacion
  */
 public class ReportesModelApiUtil {
 
-
-
+	private ReportesModelApiUtil() {
+		throw new IllegalStateException("Utility class");
+	}
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
-	public static  SmpadataTema bindSmpadataTemaApi2Db(SmpadataTemaApi itemApi){
+	public static  SmpadataTema bindSmpadataTemaApi2Db(SmpadataTemaApi itemApi) throws SmException{
 		return bindSmpadataTemaApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmpadataTema bindSmpadataTemaApi2Db(SmpadataTemaApi itemApi, int level){
+	public static  SmpadataTema bindSmpadataTemaApi2Db(SmpadataTemaApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmpadataTema itemDb = new SmpadataTema();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -82,6 +92,7 @@ public class ReportesModelApiUtil {
 	}	 
 
 	public static SmpadataTemaApi bindSmpadataTemaDb2Api(SmpadataTema itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmpadataTemaApi itemApi = new SmpadataTemaApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -104,6 +115,9 @@ public class ReportesModelApiUtil {
 		SmpadataTemaApi itemApi = new SmpadataTemaApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitTema: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setCodigo( (String) map.get("codigo"));
 		itemApi.setNombre( (String) map.get("nombre"));
 		itemApi.setHabilitado( (Boolean) map.get("habilitado"));
@@ -117,12 +131,13 @@ public class ReportesModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmpadataSuscripcionTema bindSmpadataSuscripcionTemaApi2Db(SmpadataSuscripcionTemaApi itemApi){
+	public static  SmpadataSuscripcionTema bindSmpadataSuscripcionTemaApi2Db(SmpadataSuscripcionTemaApi itemApi) throws SmException{
 		return bindSmpadataSuscripcionTemaApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmpadataSuscripcionTema bindSmpadataSuscripcionTemaApi2Db(SmpadataSuscripcionTemaApi itemApi, int level){
+	public static  SmpadataSuscripcionTema bindSmpadataSuscripcionTemaApi2Db(SmpadataSuscripcionTemaApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmpadataSuscripcionTema itemDb = new SmpadataSuscripcionTema();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -147,6 +162,7 @@ public class ReportesModelApiUtil {
 	}	 
 
 	public static SmpadataSuscripcionTemaApi bindSmpadataSuscripcionTemaDb2Api(SmpadataSuscripcionTema itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmpadataSuscripcionTemaApi itemApi = new SmpadataSuscripcionTemaApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -165,6 +181,9 @@ public class ReportesModelApiUtil {
 		SmpadataSuscripcionTemaApi itemApi = new SmpadataSuscripcionTemaApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitSuscripcionTema: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		if(map.get("tema") != null){
 			itemApi.setTema(new SmpadataTemaApi());
 		itemApi.getTema().setId(ConvertionUtils.objectToLongExceptionNull( ((Map<String, Object>)map.get("tema")).get("id")));
@@ -175,12 +194,13 @@ public class ReportesModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmpadataMensaje bindSmpadataMensajeApi2Db(SmpadataMensajeApi itemApi){
+	public static  SmpadataMensaje bindSmpadataMensajeApi2Db(SmpadataMensajeApi itemApi) throws SmException{
 		return bindSmpadataMensajeApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmpadataMensaje bindSmpadataMensajeApi2Db(SmpadataMensajeApi itemApi, int level){
+	public static  SmpadataMensaje bindSmpadataMensajeApi2Db(SmpadataMensajeApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmpadataMensaje itemDb = new SmpadataMensaje();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -210,6 +230,7 @@ public class ReportesModelApiUtil {
 	}	 
 
 	public static SmpadataMensajeApi bindSmpadataMensajeDb2Api(SmpadataMensaje itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmpadataMensajeApi itemApi = new SmpadataMensajeApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -233,6 +254,9 @@ public class ReportesModelApiUtil {
 		SmpadataMensajeApi itemApi = new SmpadataMensajeApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitMensaje: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		if(map.get("tema") != null){
 			itemApi.setTema(new SmpadataTemaApi());
 		itemApi.getTema().setId(ConvertionUtils.objectToLongExceptionNull( ((Map<String, Object>)map.get("tema")).get("id")));
@@ -248,12 +272,13 @@ public class ReportesModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmpadataNotificacion bindSmpadataNotificacionApi2Db(SmpadataNotificacionApi itemApi){
+	public static  SmpadataNotificacion bindSmpadataNotificacionApi2Db(SmpadataNotificacionApi itemApi) throws SmException{
 		return bindSmpadataNotificacionApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmpadataNotificacion bindSmpadataNotificacionApi2Db(SmpadataNotificacionApi itemApi, int level){
+	public static  SmpadataNotificacion bindSmpadataNotificacionApi2Db(SmpadataNotificacionApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmpadataNotificacion itemDb = new SmpadataNotificacion();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -263,12 +288,15 @@ public class ReportesModelApiUtil {
 			itemDb.setMensajeId(itemApi.getMensaje().getId());
 		}
 		
+		if(itemApi.getTipoNotificacion() != null)itemDb.setTipoNotificacion(SmpadataTipoNotificacion.valueOf(itemApi.getTipoNotificacion().name()));
 		itemDb.setUsuarioId(itemApi.getUsuarioId());
+		itemDb.setCorreo(itemApi.getCorreo());
 		itemDb.setFecha(itemApi.getFecha());
 		itemDb.setEntregado(itemApi.getEntregado());
 		itemDb.setFechaEntregado(itemApi.getFechaEntregado());
 		itemDb.setLeido(itemApi.getLeido());
 		itemDb.setFechaLeido(itemApi.getFechaLeido());
+		itemDb.setLog(itemApi.getLog());
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:api2dbNotificacion: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -283,18 +311,22 @@ public class ReportesModelApiUtil {
 	}	 
 
 	public static SmpadataNotificacionApi bindSmpadataNotificacionDb2Api(SmpadataNotificacion itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmpadataNotificacionApi itemApi = new SmpadataNotificacionApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
 		if(itemDb.getMensaje() != null){
 			itemApi.setMensaje(bindSmpadataMensajeDb2Api(itemDb.getMensaje(), level));
 		}
+		if(itemDb.getTipoNotificacion() != null)itemApi.setTipoNotificacion(SmpadataTipoNotificacionApi.valueOf(itemDb.getTipoNotificacion().name()));
 		itemApi.setUsuarioId(itemDb.getUsuarioId());
+		itemApi.setCorreo(itemDb.getCorreo());
 		itemApi.setFecha(itemDb.getFecha());
 		itemApi.setEntregado(itemDb.getEntregado());
 		itemApi.setFechaEntregado(itemDb.getFechaEntregado());
 		itemApi.setLeido(itemDb.getLeido());
 		itemApi.setFechaLeido(itemDb.getFechaLeido());
+		itemApi.setLog(itemDb.getLog());
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:db2apiNotificacion: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -306,17 +338,92 @@ public class ReportesModelApiUtil {
 		SmpadataNotificacionApi itemApi = new SmpadataNotificacionApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitNotificacion: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		if(map.get("mensaje") != null){
 			itemApi.setMensaje(new SmpadataMensajeApi());
 		itemApi.getMensaje().setId(ConvertionUtils.objectToLongExceptionNull( ((Map<String, Object>)map.get("mensaje")).get("id")));
 		}
+		if(map.get("tipoNotificacion") != null)itemApi.setTipoNotificacion(SmpadataTipoNotificacionApi.valueOf( (String)map.get("tipoNotificacion")));
 		itemApi.setUsuarioId( ConvertionUtils.objectToLongExceptionNull(map.get("usuarioId")));
+		itemApi.setCorreo( (String) map.get("correo"));
 		itemApi.setFecha( DateTimeUtils.multiParseDateTimeString((String)map.get("fecha")));
 		itemApi.setEntregado( (Boolean) map.get("entregado"));
 		itemApi.setFechaEntregado( DateTimeUtils.multiParseDateTimeString((String)map.get("fechaEntregado")));
 		itemApi.setLeido( (Boolean) map.get("leido"));
 		itemApi.setFechaLeido( DateTimeUtils.multiParseDateTimeString((String)map.get("fechaLeido")));
+		itemApi.setLog( (String) map.get("log"));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiNotificacion: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		return itemApi;
+	}
+	public static  SmpadataReportes bindSmpadataReportesApi2Db(SmpadataReportesApi itemApi) throws SmException{
+		return bindSmpadataReportesApi2Db(itemApi, 0);
+	}
+
+
+	public static  SmpadataReportes bindSmpadataReportesApi2Db(SmpadataReportesApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
+		SmpadataReportes itemDb = new SmpadataReportes();
+		itemDb.setId(itemApi.getId());
+		if(level++ > 2) return itemDb;
+		
+		itemDb.setTipo(itemApi.getTipo());
+		itemDb.setParametros(itemApi.getParametros());
+		itemDb.setCodigo(itemApi.getCodigo());
+		itemDb.setCreacion(itemApi.getCreacion());
+		itemDb.setAvance(itemApi.getAvance());
+		itemDb.setCodigoMedia(itemApi.getCodigoMedia());
+		itemDb.setError(itemApi.getError());
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:api2dbReportes: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		return itemDb;
+	}
+	/* **********************************************************************
+	 * Metodos Reportes 
+	 * ******************************************************************* */	
+	 
+	public static SmpadataReportesApi bindSmpadataReportesDb2Api(SmpadataReportes itemDb) throws SmException{
+		return bindSmpadataReportesDb2Api(itemDb, 0);
+	}	 
+
+	public static SmpadataReportesApi bindSmpadataReportesDb2Api(SmpadataReportes itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
+		SmpadataReportesApi itemApi = new SmpadataReportesApi();
+		itemApi.setId(itemDb.getId());
+		if(level++ > 2) return itemApi;
+		itemApi.setTipo(itemDb.getTipo());
+		itemApi.setParametros(itemDb.getParametros());
+		itemApi.setCodigo(itemDb.getCodigo());
+		itemApi.setCreacion(itemDb.getCreacion());
+		itemApi.setAvance(itemDb.getAvance());
+		itemApi.setCodigoMedia(itemDb.getCodigoMedia());
+		itemApi.setError(itemDb.getError());
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:db2apiReportes: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		return itemApi;
+	}
+
+	public static SmpadataReportesApi bindSmpadataReportesMap2Api(Map<String, Object> map) throws Exception{
+		if(map == null) return null;
+		SmpadataReportesApi itemApi = new SmpadataReportesApi();
+		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
+
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitReportes: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		itemApi.setTipo( (String) map.get("tipo"));
+		itemApi.setParametros( (String) map.get("parametros"));
+		itemApi.setCodigo( (String) map.get("codigo"));
+		itemApi.setCreacion( DateTimeUtils.multiParseDateTimeString((String)map.get("creacion")));
+		itemApi.setAvance( ConvertionUtils.objectToIntegerExceptionNull(map.get("avance")));
+		itemApi.setCodigoMedia( (String) map.get("codigoMedia"));
+		itemApi.setError( (String) map.get("error"));
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiReportes: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;

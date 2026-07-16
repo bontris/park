@@ -1,25 +1,22 @@
 package com.ospinternational.sm.smpa.service.bean.repuestos;
 
 import java.util.List;
-import java.time.LocalDateTime;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import com.ospinternational.sm.api.data.list.FilterItem;
-import com.ospinternational.sm.api.data.list.SmPagination;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepSistema;
-import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepSubsistema;
-import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepTipoRepuesto;
-import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepMarca;
-import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepSerie;
 import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepTipoVehiculo;
-import com.ospinternational.sm.smpa.service.domain.enums.repuestos.SmparepClaseVehiculo;
-import com.ospinternational.sm.smpa.service.domain.enums.repuestos.SmparepTipoCombustible;
-import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepRepuesto;
-import com.ospinternational.sm.smpa.service.domain.enums.repuestos.SmparepUnidades;
-import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepRepuestosPorTipoVehiculo;
-import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepServicio;
+import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepTipoRepuesto;
+import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepSubsistema;
+import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepSistema;
 import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepServiciosPorTipoVehiculo;
+import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepServicio;
+import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepSerie;
+import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepRepuestosPorTipoVehiculo;
+import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepRepuesto;
+import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepMarca;
+import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepCategoriaTaller;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.data.list.SmPagination;
+import com.ospinternational.sm.api.data.list.FilterItem;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -27,7 +24,7 @@ import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepServiciosPor
 //*** SM-APPBUILDER:USER-CONTENT:END ******************************************
 
 /**
- * Servicio Transaccional para manejar Entidad Repuestos Siplex Management
+ * Servicio Transaccional para manejar Entidad Repuestos
  * @author OSP International
  *
  */
@@ -75,13 +72,6 @@ public interface RepuestosService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteSistema(Long id) throws SmException;	
-		
-	/**
-	 * Crea Sistema a partir de una lista de datos. 
-	 * @param sistemaArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadSistemaData(SmparepSistema[] sistemaArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Sistema
@@ -143,13 +133,6 @@ public interface RepuestosService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteSubsistema(Long id) throws SmException;	
-		
-	/**
-	 * Crea Subsistema a partir de una lista de datos. 
-	 * @param subsistemaArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadSubsistemaData(SmparepSubsistema[] subsistemaArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Subsistema
@@ -211,13 +194,6 @@ public interface RepuestosService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteTipoRepuesto(Long id) throws SmException;	
-		
-	/**
-	 * Crea TipoRepuesto a partir de una lista de datos. 
-	 * @param tipoRepuestoArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadTipoRepuestoData(SmparepTipoRepuesto[] tipoRepuestoArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar TipoRepuesto
@@ -239,6 +215,67 @@ public interface RepuestosService {
 	 * @throws SmException {@link SmException}
 	 */
 	public List<SmparepTipoRepuesto> findEntriesTipoRepuesto(List<FilterItem> filterList, SmPagination pagination) throws SmException;
+		
+	/* **********************************************************************
+	 * Metodos CategoriaTaller
+	 * ******************************************************************* */
+	
+	/**
+	 * Consulta Entidad CategoriaTaller buscando por el Id
+	 * @param id Id del registro
+	 * @return Registro encontrado. Si no encontro retorna NULL
+	 */
+	public SmparepCategoriaTaller getCategoriaTallerById(Long id) throws SmException;
+	
+	/**
+	 * Valida las reglas de negocio para poder guardar la entidad
+	 * @param categoriaTaller {@link SmparepCategoriaTaller}
+	 * @throws SmException {@link SmException}
+	 */
+	public void validateCategoriaTaller(SmparepCategoriaTaller categoriaTaller) throws SmException;	
+	
+	/**
+	 * Guarda o actualiza en BD la entidad 
+	 * @param categoriaTaller {@link SmparepCategoriaTaller}
+	 * @throws SmException {@link SmException}
+	 */
+	public void saveCategoriaTaller(SmparepCategoriaTaller categoriaTaller) throws SmException;
+	
+	/**
+	 * Puede borrar registro CategoriaTaller
+	 * @param id id de la entidad master que sera borrada
+	 * @return true si puede borrar.
+	 * @throws SmException arroja excepcion en caso de que el registro no pueda ser borrado
+	 */
+	public boolean canDeleteCategoriaTaller(Long id) throws SmException;	
+	
+	/**
+	 * Borrado logico del registro
+	 * @param id {@link SmparepCategoriaTaller#id}
+	 * @throws SmException {@link SmException}
+	 */
+	public void deleteCategoriaTaller(Long id) throws SmException;	
+	
+	/* **********************************************************************
+	 * Metodos para Listar CategoriaTaller
+	 * ******************************************************************* */
+	
+	/**
+	 * Realiza el conteo de datos en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList Lista de los parametros por los que se va a hacer el conteo.
+	 * @return Conteo de los Maestros segun los filtros aplicados
+	 * @throws SmException {@link SmException}
+	 */
+	public int countCategoriaTaller(List<FilterItem> filterList) throws SmException;		
+	
+	/**
+	 * Realiza busquedas en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList Lista de los parametros por los que se va a filtrar el maestro
+	 * @param pagination Clase que permite la paginacion, mapea el pageable 
+	 * @return Lista de la entidad Maestro segun los filtros aplicados
+	 * @throws SmException {@link SmException}
+	 */
+	public List<SmparepCategoriaTaller> findEntriesCategoriaTaller(List<FilterItem> filterList, SmPagination pagination) throws SmException;
 		
 	/* **********************************************************************
 	 * Metodos Marca
@@ -279,13 +316,6 @@ public interface RepuestosService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteMarca(Long id) throws SmException;	
-		
-	/**
-	 * Crea Marca a partir de una lista de datos. 
-	 * @param marcaArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadMarcaData(SmparepMarca[] marcaArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Marca
@@ -347,13 +377,6 @@ public interface RepuestosService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteSerie(Long id) throws SmException;	
-		
-	/**
-	 * Crea Serie a partir de una lista de datos. 
-	 * @param serieArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadSerieData(SmparepSerie[] serieArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Serie
@@ -415,13 +438,6 @@ public interface RepuestosService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteTipoVehiculo(Long id) throws SmException;	
-		
-	/**
-	 * Crea TipoVehiculo a partir de una lista de datos. 
-	 * @param tipoVehiculoArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadTipoVehiculoData(SmparepTipoVehiculo[] tipoVehiculoArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar TipoVehiculo
@@ -483,13 +499,6 @@ public interface RepuestosService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteRepuesto(Long id) throws SmException;	
-		
-	/**
-	 * Crea Repuesto a partir de una lista de datos. 
-	 * @param repuestoArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadRepuestoData(SmparepRepuesto[] repuestoArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Repuesto
@@ -551,13 +560,6 @@ public interface RepuestosService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteRepuestosPorTipoVehiculo(Long id) throws SmException;	
-		
-	/**
-	 * Crea RepuestosPorTipoVehiculo a partir de una lista de datos. 
-	 * @param repuestosPorTipoVehiculoArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadRepuestosPorTipoVehiculoData(SmparepRepuestosPorTipoVehiculo[] repuestosPorTipoVehiculoArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar RepuestosPorTipoVehiculo
@@ -619,13 +621,6 @@ public interface RepuestosService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteServicio(Long id) throws SmException;	
-		
-	/**
-	 * Crea Servicio a partir de una lista de datos. 
-	 * @param servicioArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadServicioData(SmparepServicio[] servicioArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Servicio
@@ -687,13 +682,6 @@ public interface RepuestosService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteServiciosPorTipoVehiculo(Long id) throws SmException;	
-		
-	/**
-	 * Crea ServiciosPorTipoVehiculo a partir de una lista de datos. 
-	 * @param serviciosPorTipoVehiculoArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadServiciosPorTipoVehiculoData(SmparepServiciosPorTipoVehiculo[] serviciosPorTipoVehiculoArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar ServiciosPorTipoVehiculo
@@ -720,33 +708,15 @@ public interface RepuestosService {
 	/* ******************************************************************* */
 
 	/**
-	 * Crea un registro nuevo en la BD de la entidad SmparepSistema
-	 * @param codigo {@link SmparepSistema#codigo}
-	 * @return {@link SmparepSistema#id}
+	 * Crea un registro nuevo en la BD de la entidad SmparepCategoriaTaller
+	 * @param codigo {@link SmparepCategoriaTaller#codigo}
+	 * @param descripcion {@link SmparepCategoriaTaller#descripcion}
+	 * @return {@link SmparepCategoriaTaller#id}
 	 * @throws SmException {@link SmException}
 	 */
-	public Long createSistema(
+	public Long createCategoriaTaller(
 			String codigo
-	) throws SmException;
-
-	/**
-	 * Crea un registro nuevo en la BD de la entidad SmparepSubsistema
-	 * @param codigo {@link SmparepSubsistema#codigo}
-	 * @return {@link SmparepSubsistema#id}
-	 * @throws SmException {@link SmException}
-	 */
-	public Long createSubsistema(
-			String codigo
-	) throws SmException;
-
-	/**
-	 * Crea un registro nuevo en la BD de la entidad SmparepTipoRepuesto
-	 * @param codigo {@link SmparepTipoRepuesto#codigo}
-	 * @return {@link SmparepTipoRepuesto#id}
-	 * @throws SmException {@link SmException}
-	 */
-	public Long createTipoRepuesto(
-			String codigo
+			,String descripcion
 	) throws SmException;
 
 	/**
@@ -762,57 +732,13 @@ public interface RepuestosService {
 	/**
 	 * Crea un registro nuevo en la BD de la entidad SmparepSerie
 	 * @param codigo {@link SmparepSerie#codigo}
+	 * @param marcaCode {@link SmparepSerie#marca}
 	 * @return {@link SmparepSerie#id}
 	 * @throws SmException {@link SmException}
 	 */
 	public Long createSerie(
 			String codigo
-	) throws SmException;
-
-	/**
-	 * Crea un registro nuevo en la BD de la entidad SmparepTipoVehiculo
-	 * @param codigo {@link SmparepTipoVehiculo#codigo}
-	 * @return {@link SmparepTipoVehiculo#id}
-	 * @throws SmException {@link SmException}
-	 */
-	public Long createTipoVehiculo(
-			String codigo
-	) throws SmException;
-
-	/**
-	 * Crea un registro nuevo en la BD de la entidad SmparepRepuesto
-	 * @param codigo {@link SmparepRepuesto#codigo}
-	 * @return {@link SmparepRepuesto#id}
-	 * @throws SmException {@link SmException}
-	 */
-	public Long createRepuesto(
-			String codigo
-	) throws SmException;
-
-	/**
-	 * Crea un registro nuevo en la BD de la entidad SmparepRepuestosPorTipoVehiculo
-	 * @return {@link SmparepRepuestosPorTipoVehiculo#id}
-	 * @throws SmException {@link SmException}
-	 */
-	public Long createRepuestosPorTipoVehiculo(
-	) throws SmException;
-
-	/**
-	 * Crea un registro nuevo en la BD de la entidad SmparepServicio
-	 * @param codigo {@link SmparepServicio#codigo}
-	 * @return {@link SmparepServicio#id}
-	 * @throws SmException {@link SmException}
-	 */
-	public Long createServicio(
-			String codigo
-	) throws SmException;
-
-	/**
-	 * Crea un registro nuevo en la BD de la entidad SmparepServiciosPorTipoVehiculo
-	 * @return {@link SmparepServiciosPorTipoVehiculo#id}
-	 * @throws SmException {@link SmException}
-	 */
-	public Long createServiciosPorTipoVehiculo(
+			,String marcaCode
 	) throws SmException;
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:ServiceEnd: ***

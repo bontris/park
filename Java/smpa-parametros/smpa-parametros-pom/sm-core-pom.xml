@@ -5,7 +5,7 @@
 	<parent>
 	    <groupId>com.ospinternational.sm</groupId>
 	    <artifactId>smpa-parametros-pom</artifactId>
-	    <version>1.0.0</version>
+	    <version>1.1.0</version>
     	<relativePath>../smpa-parametros-pom/pom.xml</relativePath>
  	</parent>  
 

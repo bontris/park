@@ -3,7 +3,6 @@ package com.ospinternational.sm.smpa.api.parameter.ot;
 import com.ospinternational.sm.api.parameter.SmBaseParameter;
 
 
-
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -17,12 +16,21 @@ import com.ospinternational.sm.api.parameter.SmBaseParameter;
 public class EditarOtParameter extends SmBaseParameter {
 
 
-
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 	
 	private Long otId;
 	
 	private String descripcion;
+	
+	private Long tipoMantenimientoId;
+
+	public Long getTipoMantenimientoId() {
+		return tipoMantenimientoId;
+	}
+
+	public void setTipoMantenimientoId(Long tipoMantenimientoId) {
+		this.tipoMantenimientoId = tipoMantenimientoId;
+	}
 
 	public Long getOtId() {
 		return otId;

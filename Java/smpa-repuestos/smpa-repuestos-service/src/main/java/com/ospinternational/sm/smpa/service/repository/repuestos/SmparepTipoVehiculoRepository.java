@@ -45,4 +45,7 @@ public interface SmparepTipoVehiculoRepository extends SmCrudRepository<SmparepT
 
 	public SmparepTipoVehiculo findByCodigo(String codigo);
 	
+
+	public List<SmparepTipoVehiculo> findAllByOrderByCodigoAsc();
+	
 }

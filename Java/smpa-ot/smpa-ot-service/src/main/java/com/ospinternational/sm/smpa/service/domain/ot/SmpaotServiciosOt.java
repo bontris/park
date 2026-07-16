@@ -1,21 +1,20 @@
 package com.ospinternational.sm.smpa.service.domain.ot;
 
-import java.io.Serializable;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.SequenceGenerator;
-import javax.persistence.Table;
-
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import com.ospinternational.sm.util.date.DateUtils;
 import org.hibernate.annotations.Where;
-import java.time.LocalDateTime;
-import com.ospinternational.sm.service.converter.common.LocalDateTimePersistenceConverter;
-import javax.persistence.Convert;
+import javax.persistence.Table;
+import javax.persistence.SequenceGenerator;
 import javax.persistence.Index;
+import javax.persistence.Id;
+import javax.persistence.GenerationType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Entity;
+import javax.persistence.Convert;
+import javax.persistence.Column;
+import java.time.LocalDateTime;
+import java.io.Serializable;
+import com.ospinternational.sm.util.date.DateTimeUtils;
+import com.ospinternational.sm.service.converter.common.LocalDateTimePersistenceConverter;
+
 
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
@@ -86,6 +85,10 @@ public class SmpaotServiciosOt implements Serializable {
 	@Column (name="b_aprobado", nullable = true)
 	private Boolean aprobado;
 
+	/** Unidades del servicio */
+	@Column (name="n_unidades", nullable = true)
+	private Integer unidades;
+
 	/** Evidencia */
 	@Column (name="s_evidencia", nullable = true)
 	private String evidencia;
@@ -106,6 +109,14 @@ public class SmpaotServiciosOt implements Serializable {
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
 		builder.append("ServiciosOt [id=").append(id)
+		.append(", otId=").append(otId)
+		.append(", codigoServicio=").append(codigoServicio)
+		.append(", valorSinIva=").append(valorSinIva)
+		.append(", valorIva=").append(valorIva)
+		.append(", adicional=").append(adicional)
+		.append(", aprobado=").append(aprobado)
+		.append(", unidades=").append(unidades)
+		.append(", evidencia=").append(evidencia)
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:toString: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -312,6 +323,22 @@ public class SmpaotServiciosOt implements Serializable {
 	 */
 	public void setAprobado(Boolean aprobado) {
 		this.aprobado = aprobado;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmpaotServiciosOt#unidades}
+	 */
+	public Integer getUnidades() {
+		return unidades;
+	}
+
+	/**
+	 * Set Value
+	 * @param unidades {@link SmpaotServiciosOt#unidades}
+	 */
+	public void setUnidades(Integer unidades) {
+		this.unidades = unidades;
 	}
 
 	/**

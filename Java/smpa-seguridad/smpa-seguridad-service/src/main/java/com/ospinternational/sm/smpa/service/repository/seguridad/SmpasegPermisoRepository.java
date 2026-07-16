@@ -16,6 +16,8 @@ import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegPermiso;
  */
 public interface SmpasegPermisoRepository extends SmCrudRepository<SmpasegPermiso, Long>{
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
+	
+	public List<SmpasegPermiso> findByCodigoContains(String codePart);
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 	/**

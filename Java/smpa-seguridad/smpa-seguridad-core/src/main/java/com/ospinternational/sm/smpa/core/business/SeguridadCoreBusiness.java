@@ -1,67 +1,48 @@
 package com.ospinternational.sm.smpa.core.business;
 
-import com.ospinternational.sm.api.parameter.DataParameter;
-import com.ospinternational.sm.api.parameter.ListPageParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
-import com.ospinternational.sm.api.parameter.StringParameter;
-import com.ospinternational.sm.api.response.IntegerResponse;
-import com.ospinternational.sm.api.response.CountResponse;
-import com.ospinternational.sm.api.response.DataListResponse;
-import com.ospinternational.sm.api.response.DataResponse;
-import com.ospinternational.sm.api.response.IdResponse;
-import com.ospinternational.sm.api.response.SmBaseResponse;
-import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
-import com.ospinternational.sm.api.parameter.manager.SmDataSetParameter;
-import com.ospinternational.sm.api.response.manager.SmDataSetResponse;
-import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
-import com.ospinternational.sm.api.response.ValidationFieldResponse;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.api.parameter.ReorderParameter;
-
-import org.springframework.web.multipart.MultipartFile;
-
-
-
-import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegDominioApi;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegDominioResponse;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegDominioListResponse;
-import com.ospinternational.sm.smpa.api.parameter.seguridad.SmpasegDominioCreateParameter;
-
-import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegRolApi;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegRolResponse;
+import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegUsuarioResponse;
 import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegRolListResponse;
-import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegOrganizacionApi;
+import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegPermisoRolResponse;
+import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegPermisoListResponse;
 import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegOrganizacionResponse;
 import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegOrganizacionListResponse;
-import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegUsuarioApi;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegUsuarioResponse;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegUsuarioListResponse;
-import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegPermisoApi;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegPermisoResponse;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegPermisoListResponse;
-import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegPermisoRolApi;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegPermisoRolResponse;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegPermisoRolListResponse;
-import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegAuditoriaUsuariosApi;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegAuditoriaUsuariosResponse;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegAuditoriaUsuariosListResponse;
+import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegDominioListResponse;
+import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegCategoriaTallerListResponse;
+import com.ospinternational.sm.smpa.api.response.seguridad.PermisoDtoListResponse;
+import com.ospinternational.sm.smpa.api.response.seguridad.DatosTokenResponse;
+import com.ospinternational.sm.smpa.api.parameter.seguridad.ValidarTokenParameter;
+import com.ospinternational.sm.smpa.api.parameter.seguridad.SmpasegDominioCreateParameter;
 import com.ospinternational.sm.smpa.api.parameter.seguridad.SmpasegAuditoriaUsuariosCreateParameter;
-
-import com.ospinternational.sm.smpa.api.parameter.seguridad.AutenticacionParameter;
-import com.ospinternational.sm.smpa.api.parameter.seguridad.CambiarPasswordParameter;
 import com.ospinternational.sm.smpa.api.parameter.seguridad.ResetPasswordParameter;
 import com.ospinternational.sm.smpa.api.parameter.seguridad.GetUsuarioParameter;
-import com.ospinternational.sm.smpa.api.parameter.seguridad.GetPermisosRolParameter;
-import com.ospinternational.sm.smpa.api.data.pojo.seguridad.PermisoDto;
-import com.ospinternational.sm.smpa.api.response.seguridad.PermisoDtoListResponse;
-import com.ospinternational.sm.smpa.api.parameter.seguridad.ValidarTokenParameter;
-import com.ospinternational.sm.smpa.api.data.pojo.seguridad.DatosToken;
-import com.ospinternational.sm.smpa.api.response.seguridad.DatosTokenResponse;
-import com.ospinternational.sm.smpa.api.parameter.seguridad.ConfigurarDominioParameter;
-import com.ospinternational.sm.api.response.StringResponse;
-import com.ospinternational.sm.api.parameter.StringParameter;
 import com.ospinternational.sm.smpa.api.parameter.seguridad.GetRolPermisoParameter;
+import com.ospinternational.sm.smpa.api.parameter.seguridad.GetPermisosRolParameter;
+import com.ospinternational.sm.smpa.api.parameter.seguridad.ConfigurarDominioParameter;
+import com.ospinternational.sm.smpa.api.parameter.seguridad.CambiarPasswordParameter;
+import com.ospinternational.sm.smpa.api.parameter.seguridad.AutenticacionParameter;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegUsuarioApi;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegRolApi;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegPermisoRolApi;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegPermisoApi;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegOrganizacionApi;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegDominioApi;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegCategoriaTallerApi;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegAuditoriaUsuariosApi;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.response.StringResponse;
+import com.ospinternational.sm.api.response.SmBaseResponse;
+import com.ospinternational.sm.api.response.IdResponse;
+import com.ospinternational.sm.api.response.DataResponse;
+import com.ospinternational.sm.api.response.DataListResponse;
+import com.ospinternational.sm.api.response.CountResponse;
+import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
+import com.ospinternational.sm.api.parameter.StringParameter;
+import com.ospinternational.sm.api.parameter.SmBaseParameter;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.DataParameter;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -197,6 +178,23 @@ public interface SeguridadCoreBusiness {
 	public IdResponse createAuditoriaUsuarios(SmpasegAuditoriaUsuariosCreateParameter parameter) throws SmException;
 	
 
+	/* **********************************************************************
+	 * Metodos CategoriaTaller
+	 * ******************************************************************* */
+	
+	public DataResponse<SmpasegCategoriaTallerApi> findCategoriaTaller(LongParameter parameter) throws SmException ;	
+	
+	public CountResponse countCategoriaTaller(ListPageParameter parameter) throws SmException ;
+	
+	public DataListResponse<SmpasegCategoriaTallerApi> findEntriesCategoriaTaller(ListPageParameter parameter) throws SmException ;
+
+	public IdResponse saveCategoriaTaller(DataParameter<SmpasegCategoriaTallerApi> parameter) throws SmException ;
+	
+
+	public SmBaseResponse deleteCategoriaTaller(LongParameter parameter) throws SmException;
+
+	public SmpasegCategoriaTallerListResponse findAllCategoriaTaller(SmBaseParameter parameter) throws SmException ;
+
 	/**
 	 * Autenticarse en el sistema	
 	*/
@@ -250,6 +248,14 @@ public interface SeguridadCoreBusiness {
 	*/
 	public SmpasegPermisoRolResponse getPermisoRol(GetRolPermisoParameter parameter) throws SmException;
 	
+	
+	/**
+	 * Metodo que ejecuta script sql por demanda
+	 * @param parameter
+	 * @return
+	 * @throws SmException
+	 */
+	public SmBaseResponse updateSchema(StringParameter parameter) throws SmException;
 	/**
 	 * Retorna información de estado del microservicio: configuración, estado
 	 * @param option tipo de datos a retornar
@@ -261,16 +267,15 @@ public interface SeguridadCoreBusiness {
 	 * Cambia configuración o estado del microservicio
 	 * @param parameter parametros 
 	 */
-	public void smManagerSet(ManagerParameter parameter) throws SmException, Exception;
+	public void smManagerSet(ManagerParameter parameter) throws SmException;
 	
 	/**
 	 * Carga datos iniciales o por defecto
 	 * @param parameter
 	 * @return
 	 * @throws SmException
-	 * @throws Exception
 	 */
-	public SmBaseResponse loadInitData(StringParameter parameter) throws SmException, Exception;	
+	public SmBaseResponse loadInitData(StringParameter parameter) throws SmException;	
 	
 	
 	/**
@@ -278,26 +283,6 @@ public interface SeguridadCoreBusiness {
 	 * @param parameter
 	 * @return
 	 * @throws SmException
-	 * @throws Exception
 	 */
-	public SmBaseResponse processTask(StringParameter parameter) throws SmException, Exception;	
-	
-	/**
-	 * Guarda datos envisdos desde el componente ETL
-	 * @param parameter
-	 * @return
-	 * @throws SmException
-	 * @throws Exception
-	 */
-	public SmDataSetResponse saveEtlData(SmDataSetParameter parameter) throws SmException, Exception;
-	
-	/**
-	 * Metodo que ejecuta script sql por demanda
-	 * @param parameter
-	 * @return
-	 * @throws SmException
-	 * @throws Exception
-	 */
-	public SmBaseResponse updateSchema(StringParameter parameter) throws SmException, Exception;
-			
+	public SmBaseResponse processTask(StringParameter parameter) throws SmException;	
 }

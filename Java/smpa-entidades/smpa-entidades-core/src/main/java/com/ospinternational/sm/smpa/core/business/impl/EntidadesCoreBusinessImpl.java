@@ -1,74 +1,57 @@
 package com.ospinternational.sm.smpa.core.business.impl;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-
-import org.springframework.web.multipart.MultipartFile;
-import com.ospinternational.sm.SmFileSystemMng;
-import java.nio.file.Path;
-
-import liquibase.exception.LiquibaseException;
-import liquibase.integration.spring.SpringLiquibase;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.Async;
-
-import com.ospinternational.sm.api.parameter.DataParameter;
-import com.ospinternational.sm.api.parameter.ListPageParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
-import com.ospinternational.sm.api.parameter.StringParameter;
-import com.ospinternational.sm.api.response.IntegerResponse;
-import com.ospinternational.sm.api.response.CountResponse;
-import com.ospinternational.sm.api.response.DataListResponse;
-import com.ospinternational.sm.api.response.DataResponse;
-import com.ospinternational.sm.api.response.IdResponse;
-import com.ospinternational.sm.api.response.SmBaseResponse;
-import com.ospinternational.sm.api.parameter.manager.SmDataSetParameter;
-import com.ospinternational.sm.api.response.manager.SmDataSetResponse;
-import com.ospinternational.sm.api.util.ResponseValues;
-import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
-import com.ospinternational.sm.api.data.ValidationField;
-import com.ospinternational.sm.api.response.ValidationFieldResponse;
-import com.ospinternational.sm.api.parameter.ReorderParameter;
-
-import com.ospinternational.sm.api.data.ApiHeader;
-
-import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
-import com.ospinternational.sm.api.enums.manager.ManagerGetOptions;
-import com.ospinternational.sm.api.enums.manager.ManagerSetOptions;
-
-import com.ospinternational.sm.json.common.JsonUtil;
-import com.ospinternational.sm.core.business.common.SmBaseCoreBusiness;
-import com.ospinternational.sm.core.config.multitenant.async.TenantContext;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.exception.codes.SmExceptionCodes;
-import com.ospinternational.sm.smpa.api.util.entidades.EntidadesModelApiUtil;
-import com.ospinternational.sm.smpa.core.business.EntidadesCoreBusiness;
-import com.ospinternational.sm.smpa.core.config.EntidadesCoreConfig;
-import com.ospinternational.sm.smpa.service.bean.entidades.EntidadesService;
-import com.ospinternational.sm.smpa.api.data.entidades.SmpaentEntidadApi;
-import com.ospinternational.sm.smpa.api.response.entidades.SmpaentEntidadResponse;
-import com.ospinternational.sm.smpa.api.response.entidades.SmpaentEntidadListResponse;
-import com.ospinternational.sm.smpa.service.domain.entidades.SmpaentEntidad;
-import com.ospinternational.sm.smpa.service.repository.entidades.SmpaentEntidadRepository;
-import com.ospinternational.sm.smpa.api.parameter.entidades.SmpaentEntidadCreateParameter;
-
-import com.ospinternational.sm.smpa.api.data.entidades.SmpaentVehiculoApi;
-import com.ospinternational.sm.smpa.api.response.entidades.SmpaentVehiculoResponse;
-import com.ospinternational.sm.smpa.api.response.entidades.SmpaentVehiculoListResponse;
-import com.ospinternational.sm.smpa.service.domain.entidades.SmpaentVehiculo;
+import org.springframework.beans.factory.annotation.Autowired;
+import liquibase.integration.spring.SpringLiquibase;
+import liquibase.exception.LiquibaseException;
+import java.util.Map;
+import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.HashMap;
+import java.util.ArrayList;
 import com.ospinternational.sm.smpa.service.repository.entidades.SmpaentVehiculoRepository;
+import com.ospinternational.sm.smpa.service.repository.entidades.SmpaentEntidadRepository;
+import com.ospinternational.sm.smpa.service.domain.entidades.SmpaentVehiculo;
+import com.ospinternational.sm.smpa.service.domain.entidades.SmpaentEntidad;
+import com.ospinternational.sm.smpa.service.bean.entidades.EntidadesService;
+import com.ospinternational.sm.smpa.core.config.EntidadesCoreConfig;
+import com.ospinternational.sm.smpa.core.business.EntidadesCoreBusiness;
+import com.ospinternational.sm.smpa.api.util.entidades.EntidadesModelApiUtil;
+import com.ospinternational.sm.smpa.api.response.entidades.SmpaentVehiculoResponse;
+import com.ospinternational.sm.smpa.api.parameter.entidades.SmpaentEntidadCreateParameter;
+import com.ospinternational.sm.smpa.api.data.entidades.SmpaentVehiculoApi;
+import com.ospinternational.sm.smpa.api.data.entidades.SmpaentEntidadApi;
+import com.ospinternational.sm.json.common.JsonUtil;
+import com.ospinternational.sm.exception.codes.SmExceptionCodes;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.core.config.multitenant.async.TenantContext;
+import com.ospinternational.sm.core.business.common.SmBaseCoreBusiness;
+import com.ospinternational.sm.api.util.ResponseValues;
+import com.ospinternational.sm.api.response.SmBaseResponse;
+import com.ospinternational.sm.api.response.IdResponse;
+import com.ospinternational.sm.api.response.DataResponse;
+import com.ospinternational.sm.api.response.DataListResponse;
+import com.ospinternational.sm.api.response.CountResponse;
+import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
 import com.ospinternational.sm.api.parameter.StringParameter;
+import com.ospinternational.sm.api.parameter.SmBaseParameter;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.DataParameter;
+import com.ospinternational.sm.api.enums.manager.ManagerSetOptions;
+import com.ospinternational.sm.api.enums.manager.ManagerGetOptions;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
-
+import com.ospinternational.sm.smpa.api.client.ot.OtClient;
 import com.ospinternational.sm.smpa.api.client.seguridad.SeguridadClient;
+import com.ospinternational.sm.smpa.api.parameter.ot.ActualizarDatosVehiculoParameter;
+import com.ospinternational.sm.smpa.api.parameter.seguridad.SmpasegAuditoriaUsuariosCreateParameter;
+import com.ospinternational.sm.smpa.api.data.enums.seguridad.SmpasegAccionApi;
+import com.ospinternational.sm.util.string.SmStringUtils;
 
 //*** SM-APPBUILDER:USER-CONTENT:END ******************************************
 @Component("entidadesCoreBusiness")
@@ -82,11 +65,14 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 	private EntidadesCoreConfig entidadesCoreConfig;	
 	
 	@Autowired
-	private SpringLiquibase liquibase;	
+	private SpringLiquibase liquibase;
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 	
 	@Autowired
-	private SeguridadClient seguridadClient;	
+	private OtClient otClient;	
+	
+	@Autowired
+	private SeguridadClient seguridadClient;
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 	
@@ -100,7 +86,7 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
     @SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataResponse<SmpaentEntidadApi> findEntidad(LongParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findEntidad:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntidad: %s", parameter));
 		
 		SmpaentEntidad entidad = entidadesService.getEntidadById(parameter.getData());		
 		SmpaentEntidadApi value = EntidadesModelApiUtil.bindSmpaentEntidadDb2Api(entidad);		
@@ -114,7 +100,7 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 	
 	@Override
 	public CountResponse countEntidad(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("countEntidad:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("countEntidad: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:countEntidad: ***
 
@@ -126,7 +112,7 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
    	@SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataListResponse<SmpaentEntidadApi> findEntriesEntidad(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findEntriesEntidad:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesEntidad: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesEntidad: ***
 
@@ -134,10 +120,10 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 		List<SmpaentEntidad> list = entidadesService.findEntriesEntidad(parameter.getFilterList(), parameter.getPagination());
 		
 		//Agrega canDelete a POJO
-		List<SmpaentEntidadApi> listApi = new ArrayList<SmpaentEntidadApi>();
+		List<SmpaentEntidadApi> listApi = new ArrayList<>();
 		for (SmpaentEntidad itemDb : list) {
 			SmpaentEntidadApi itemApi = EntidadesModelApiUtil.bindSmpaentEntidadDb2Api(itemDb);
-			if(!parameter.getFastQuery()) {
+			if(Boolean.FALSE.equals(parameter.getFastQuery()) && parameter.getPagination().getPageSize() <= 100) {
 				itemApi.setCanDelete(entidadesService.canDeleteEntidad(itemApi.getId()));
 			}			
 			listApi.add(itemApi);
@@ -152,7 +138,7 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 	
 	@Override
 	public IdResponse saveEntidad(DataParameter<SmpaentEntidadApi> parameter) throws SmException  {
-		if(isDebug) logger.debug("saveEntidad:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveEntidad: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:save_Entidad: ***
 
@@ -168,7 +154,7 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 	
 	@Override
 	public SmBaseResponse deleteEntidad(LongParameter parameter) throws SmException {
-		if(isDebug) logger.debug("deleteEntidad:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteEntidad: %s", parameter));
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:deleteEntidad: ***
 
@@ -184,7 +170,7 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 
 	@Override
 	public IdResponse createEntidad(SmpaentEntidadCreateParameter parameter) throws SmException {
-		if(isDebug) logger.debug("createEntidad:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("createEntidad: %s", parameter));
 		
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:create_Entidad: ***
@@ -207,7 +193,7 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
     @SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataResponse<SmpaentVehiculoApi> findVehiculo(LongParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findVehiculo:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findVehiculo: %s", parameter));
 		
 		SmpaentVehiculo vehiculo = entidadesService.getVehiculoById(parameter.getData());		
 		SmpaentVehiculoApi value = EntidadesModelApiUtil.bindSmpaentVehiculoDb2Api(vehiculo);		
@@ -221,7 +207,7 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 	
 	@Override
 	public CountResponse countVehiculo(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("countVehiculo:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("countVehiculo: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:countVehiculo: ***
 
@@ -233,7 +219,7 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
    	@SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataListResponse<SmpaentVehiculoApi> findEntriesVehiculo(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findEntriesVehiculo:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesVehiculo: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesVehiculo: ***
 
@@ -241,10 +227,10 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 		List<SmpaentVehiculo> list = entidadesService.findEntriesVehiculo(parameter.getFilterList(), parameter.getPagination());
 		
 		//Agrega canDelete a POJO
-		List<SmpaentVehiculoApi> listApi = new ArrayList<SmpaentVehiculoApi>();
+		List<SmpaentVehiculoApi> listApi = new ArrayList<>();
 		for (SmpaentVehiculo itemDb : list) {
 			SmpaentVehiculoApi itemApi = EntidadesModelApiUtil.bindSmpaentVehiculoDb2Api(itemDb);
-			if(!parameter.getFastQuery()) {
+			if(Boolean.FALSE.equals(parameter.getFastQuery()) && parameter.getPagination().getPageSize() <= 100) {
 				itemApi.setCanDelete(entidadesService.canDeleteVehiculo(itemApi.getId()));
 			}			
 			listApi.add(itemApi);
@@ -259,13 +245,45 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 	
 	@Override
 	public IdResponse saveVehiculo(DataParameter<SmpaentVehiculoApi> parameter) throws SmException  {
-		if(isDebug) logger.debug("saveVehiculo:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveVehiculo: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:save_Vehiculo: ***
 
 
 		SmpaentVehiculo vehiculo = EntidadesModelApiUtil.bindSmpaentVehiculoApi2Db(parameter.getData());
-		entidadesService.saveVehiculo(vehiculo);			
+		entidadesService.saveVehiculo(vehiculo);		
+		
+		ActualizarDatosVehiculoParameter actualizarDatosParameter=new ActualizarDatosVehiculoParameter();
+		actualizarDatosParameter.setHeader(parameter.getHeader());
+		actualizarDatosParameter.setPlaca(vehiculo.getPlaca());
+		//Datos que se actualizan
+		actualizarDatosParameter.setAlias(vehiculo.getAlias());
+		actualizarDatosParameter.setMarca(vehiculo.getMarca());
+		actualizarDatosParameter.setSerie(vehiculo.getSerie());
+		actualizarDatosParameter.setClaseVehiculo(vehiculo.getClaseVehiculo());
+		String datosExtra = "";
+		if(vehiculo.getModelo()!=null) datosExtra += vehiculo.getModelo()+" ";
+		if(SmStringUtils.isEmpty(vehiculo.getTipoCombustible())) datosExtra += vehiculo.getTipoCombustible();
+		actualizarDatosParameter.setDatosExtraVehiculo(datosExtra);
+		otClient.actualizarDatosVehiculo(actualizarDatosParameter);
+		
+		//Auditoria Nuevo registro
+		if(parameter.getData().getId()==null) {
+			SmpasegAuditoriaUsuariosCreateParameter auditoriaUsuariosCreateParameter= new SmpasegAuditoriaUsuariosCreateParameter();
+			auditoriaUsuariosCreateParameter.setHeader(parameter.getHeader());
+			auditoriaUsuariosCreateParameter.setAccion(SmpasegAccionApi.NUEVO);
+			String detalle="Se crea vehiculo: "+vehiculo.getPlaca()+" ["+vehiculo.getId()+"]:: "+vehiculo.getMarca()+"-"+vehiculo.getSerie();
+			auditoriaUsuariosCreateParameter.setDetalle(detalle);
+			seguridadClient.createAuditoriaUsuarios(auditoriaUsuariosCreateParameter);				
+		}else {
+			SmpasegAuditoriaUsuariosCreateParameter auditoriaUsuariosCreateParameter= new SmpasegAuditoriaUsuariosCreateParameter();
+			auditoriaUsuariosCreateParameter.setHeader(parameter.getHeader());
+			auditoriaUsuariosCreateParameter.setAccion(SmpasegAccionApi.CAMBIO);
+			String detalle="Modificacion en vehiculo: "+vehiculo.getPlaca()+" ["+vehiculo.getId()+"]:: "+vehiculo.getMarca()+"-"+vehiculo.getSerie();
+			auditoriaUsuariosCreateParameter.setDetalle(detalle);
+			seguridadClient.createAuditoriaUsuarios(auditoriaUsuariosCreateParameter);				
+		}
+		
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 
 		return new IdResponse(vehiculo.getId(), ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
@@ -275,7 +293,7 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 	
 	@Override
 	public SmBaseResponse deleteVehiculo(LongParameter parameter) throws SmException {
-		if(isDebug) logger.debug("deleteVehiculo:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteVehiculo: %s", parameter));
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:deleteVehiculo: ***
 
@@ -290,7 +308,7 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 		
 	@Override
 	public SmpaentVehiculoResponse getVehiculoPorPlaca(StringParameter parameter) throws SmException {
-		if(isDebug) logger.debug("getVehiculoPorPlaca:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("getVehiculoPorPlaca:%s", parameter));
 		
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:func_getVehiculoPorPlaca: ***
@@ -306,11 +324,10 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 
 	@Async
 	@Override
-	public SmBaseResponse loadInitData(StringParameter parameter)  throws SmException, Exception{
-		if(isDebug) logger.debug("loadInitData:"+parameter);
+	public SmBaseResponse loadInitData(StringParameter parameter)  throws SmException{
+		if(logger.isDebugEnabled())logger.debug(String.format("loadInitData: %s", parameter));	
 		
-		if( ! entidadesCoreConfig.getTenantSmForced()) TenantContext.setCurrentTenant(parameter.getHeader().getTenantId());		
-		
+		if(Boolean.FALSE.equals(entidadesCoreConfig.getTenantSmForced())) TenantContext.setCurrentTenant(parameter.getHeader().getTenantId());
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:loadInitData: ***
 
 		//TODO
@@ -321,11 +338,10 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 
 	@Async
 	@Override
-	public SmBaseResponse processTask(StringParameter parameter)  throws SmException, Exception{
-		if(isDebug) logger.debug("processTask:"+parameter);
-		
-		if( ! entidadesCoreConfig.getTenantSmForced()) TenantContext.setCurrentTenant(parameter.getHeader().getTenantId());
-		
+	public SmBaseResponse processTask(StringParameter parameter) throws SmException{
+		if(logger.isDebugEnabled())logger.debug(String.format("processTask: %s", parameter));
+				
+		if(Boolean.FALSE.equals(entidadesCoreConfig.getTenantSmForced())) TenantContext.setCurrentTenant(parameter.getHeader().getTenantId());
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:processTask: ***
 
 		//TODO
@@ -335,21 +351,40 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 	}
 
 	@Override
-	public SmDataSetResponse saveEtlData(SmDataSetParameter parameter) throws SmException, Exception {
-		if(isDebug) logger.debug("saveEtlData:"+parameter);
+	public SmBaseResponse updateSchema(StringParameter parameter) throws SmException{
+		if(logger.isDebugEnabled())logger.debug(String.format("updateSchema:%s", parameter));
 		
-//*** SM-APPBUILDER:USER-CONTENT:START:BODY:sendSmDataSet: ***
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:updateSchema1: ***
 
-		//TODO
-		return new SmDataSetResponse(null, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
 //*** SM-APPBUILDER:USER-CONTENT:END ***
+		liquibase.setShouldRun(true);
+		try {
+			//Se reemplazan las variables
+			
+			Map<String, String> parameters = new HashMap<>();
+			parameters.put("smAuthor", parameter.getHeader().getSource());
+			parameters.put("smId", parameter.getHeader().getApiTraceId());
+			parameters.put("smSchema", parameter.getHeader().getTenantId()); 
+			
+			liquibase.setChangeLogParameters(parameters);
+			
+			liquibase.afterPropertiesSet();
+		} catch (LiquibaseException e) {
+			logger.error(String.format("Error updateSchema:%s", e));
+			String failedSchema = "sm";
+			if(parameter.getHeader() != null)
+				failedSchema = parameter.getHeader().getTenantId();			
+			throw new SmException(SmExceptionCodes.DATA_ERROR, "Fail Update of schema " + failedSchema + ":"+e);
+		}
+		return new SmBaseResponse(ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+
 
 	}
 	@Override
 	public String smManagerGet(String option) throws SmException {
-		if(isDebug) logger.debug("smManagerGet:"+option);
+		if(logger.isDebugEnabled())logger.debug(String.format("smManagerGet: %s", option));
 		
-		Map<String, Object> map = new LinkedHashMap<String, Object>();
+		Map<String, Object> map = new LinkedHashMap<>();
 		
 		if(ManagerGetOptions.CONFIG.name().equals(option)) {			
 			map.put("coreName", entidadesCoreConfig.getCoreName());
@@ -373,8 +408,8 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 	}
 
 	@Override
-	public void smManagerSet(ManagerParameter parameter) throws SmException, Exception {
-		if(isDebug) logger.debug("smManagerSet:"+parameter.getAction());
+	public void smManagerSet(ManagerParameter parameter) throws SmException {
+		if(logger.isDebugEnabled())logger.debug(String.format("smManagerSet: %s", parameter));
 
 		if(ManagerSetOptions.SET_VAL.name().equals(parameter.getAction())) {				
 			entidadesCoreConfig.setMultiTenantMode(Boolean.valueOf(parameter.getParameters().getOrDefault("multiTenantMode", entidadesCoreConfig.getMultiTenantMode().toString())));		
@@ -388,37 +423,6 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 
 		}
-
-	}
-
-	@Override
-	public SmBaseResponse updateSchema(StringParameter parameter)  throws SmException, Exception{
-		if(isDebug) logger.debug("updateSchema:"+parameter);
-		
-//*** SM-APPBUILDER:USER-CONTENT:START:BODY:updateSchema1: ***
-
-//*** SM-APPBUILDER:USER-CONTENT:END ***
-		liquibase.setShouldRun(true);
-		try {
-			//Se reemplazan las variables
-			
-			Map<String, String> parameters = new HashMap<>();
-			parameters.put("smAuthor", parameter.getHeader().getSource());
-			parameters.put("smId", parameter.getHeader().getApiTraceId());
-			parameters.put("smSchema", parameter.getHeader().getTenantId()); 
-			
-			liquibase.setChangeLogParameters(parameters);
-			
-			liquibase.afterPropertiesSet();
-		} catch (LiquibaseException e) {
-			logger.error("Error updateSchema:" + e);
-			String failedSchema = "sm";
-			if(parameter.getHeader() != null)
-				failedSchema = parameter.getHeader().getTenantId();			
-			throw new SmException(SmExceptionCodes.DATA_ERROR, "Fail Update of schema " + failedSchema + ":"+e);
-		}
-		return new SmBaseResponse(ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
-
 
 	}
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:endBussinesImpl: ***

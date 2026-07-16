@@ -31,6 +31,27 @@ ALTER SCHEMA sm OWNER TO sm;
 
 
 
+CREATE TABLE ${smSchema}.smparep_categoriataller (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255),
+    s_descripcion character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smparep_categoriataller OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smparep_categoriataller_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smparep_categoriataller_seq OWNER TO sm;
+
+
 CREATE TABLE ${smSchema}.smparep_marca (
     n_id bigint NOT NULL,
     s_codigo character varying(255),
@@ -55,9 +76,12 @@ ALTER TABLE ${smSchema}.smparep_marca_seq OWNER TO sm;
 
 CREATE TABLE ${smSchema}.smparep_repuesto (
     n_id bigint NOT NULL,
+    b_aprobado boolean,
+    n_categoriataller_id bigint,
     s_codigo character varying(255),
     b_deleted boolean,
     s_nombre character varying(255),
+    s_notas character varying(255),
     n_periodogarantia integer,
     n_porcentajeiva double precision,
     n_preciounidad double precision,
@@ -128,9 +152,12 @@ ALTER TABLE ${smSchema}.smparep_serie_seq OWNER TO sm;
 
 CREATE TABLE ${smSchema}.smparep_servicio (
     n_id bigint NOT NULL,
+    b_aprobado boolean,
+    n_categoriataller_id bigint,
     s_codigo character varying(255),
     b_deleted boolean,
     s_nombre character varying(255),
+    s_notas character varying(255),
     n_porcentajeiva double precision,
     n_precio double precision,
     n_sistema_id bigint,
@@ -268,6 +295,11 @@ ALTER TABLE ${smSchema}.smparep_tipovehiculo_seq OWNER TO sm;
 
 <!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
 
+ALTER TABLE ONLY ${smSchema}.smparep_categoriataller
+    ADD CONSTRAINT smparep_categoriataller_pkey PRIMARY KEY (n_id);
+
+
+
 ALTER TABLE ONLY ${smSchema}.smparep_marca
     ADD CONSTRAINT smparep_marca_pkey PRIMARY KEY (n_id);
 
@@ -318,6 +350,10 @@ ALTER TABLE ONLY ${smSchema}.smparep_tipovehiculo
 
 
 
+CREATE INDEX smparep_repuesto_categoriataller ON ${smSchema}.smparep_repuesto USING btree (n_categoriataller_id);
+
+
+
 CREATE INDEX smparep_repuesto_codigo ON ${smSchema}.smparep_repuesto USING btree (s_codigo);
 
 
@@ -339,6 +375,10 @@ CREATE INDEX smparep_repuestosportipovehiculo_repuesto ON ${smSchema}.smparep_re
 
 
 CREATE INDEX smparep_repuestosportipovehiculo_tipovehiculo ON ${smSchema}.smparep_repuestosportipovehiculo USING btree (n_tipovehiculo_id);
+
+
+
+CREATE INDEX smparep_servicio_categoriataller ON ${smSchema}.smparep_servicio USING btree (n_categoriataller_id);
 
 
 
@@ -389,6 +429,11 @@ ALTER TABLE ONLY ${smSchema}.smparep_repuesto
 
 
 
+ALTER TABLE ONLY ${smSchema}.smparep_repuesto
+    ADD CONSTRAINT fk6jvjeqr5qvjy0l0920tmfr3h1 FOREIGN KEY (n_categoriataller_id) REFERENCES ${smSchema}.smparep_categoriataller(n_id);
+
+
+
 ALTER TABLE ONLY ${smSchema}.smparep_subsistema
     ADD CONSTRAINT fka29rji6xpy6n6ycnqbfjjb2ui FOREIGN KEY (n_sistema_id) REFERENCES ${smSchema}.smparep_sistema(n_id);
 
@@ -436,6 +481,11 @@ ALTER TABLE ONLY ${smSchema}.smparep_serie
 
 ALTER TABLE ONLY ${smSchema}.smparep_servicio
     ADD CONSTRAINT fkr4e16uphd47i2v6fs09p9pbol FOREIGN KEY (n_subsistema_id) REFERENCES ${smSchema}.smparep_subsistema(n_id);
+
+
+
+ALTER TABLE ONLY ${smSchema}.smparep_servicio
+    ADD CONSTRAINT fkrhyt70tu38jjlop0qa8u08gf6 FOREIGN KEY (n_categoriataller_id) REFERENCES ${smSchema}.smparep_categoriataller(n_id);
 
 
 

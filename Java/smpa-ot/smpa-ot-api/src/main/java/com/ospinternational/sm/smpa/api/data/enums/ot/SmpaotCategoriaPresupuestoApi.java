@@ -16,6 +16,9 @@ public enum SmpaotCategoriaPresupuestoApi {
 	/**Taller*/
 	TALLER("smpa_ot_service.enum.categoriapresupuesto.taller"
 		),
+	/**Presupuesto combinado Taller-Entidad*/
+	TALLER_ENTIDAD("smpa_ot_service.enum.categoriapresupuesto.taller_entidad"
+		),
 
 	;
 

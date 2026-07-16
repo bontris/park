@@ -1,6 +1,8 @@
 package com.ospinternational.sm.smpa.api.data.repuestos;
 
 import java.io.Serializable;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -14,6 +16,12 @@ import java.io.Serializable;
 public class SmparepServicioApi implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	/** Id en DB del registro */
+	private Long id;
+
+	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
+	private Boolean canDelete;	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -29,11 +37,20 @@ public class SmparepServicioApi implements Serializable {
 	/** Subsistema */
 	private SmparepSubsistemaApi subsistema;
 
+	/** Relaciona servicio a un taller determinado */
+	private SmparepCategoriaTallerApi categoriaTaller;
+
 	/** Precio Unidad */
 	private Double precio;
 
 	/** Porcentaje IVA */
 	private Double porcentajeIva;
+
+	/** Campo para notas del servicio */
+	private String notas;
+
+	/** Muestra si el servicio se encuentra en estado aprobado. */
+	private Boolean aprobado;
 
 
 	/**
@@ -98,6 +115,21 @@ public class SmparepServicioApi implements Serializable {
 	}
 	/**
 	 * Get Value
+	 * @return {@link SmparepServicioApi#categoriaTaller}
+	 */
+	public SmparepCategoriaTallerApi getCategoriaTaller() {
+		return categoriaTaller;
+	}
+
+	/**
+	 * Set Value
+	 * @param categoriaTaller {@link SmparepServicioApi#categoriaTaller}
+	 */
+	public void setCategoriaTaller(SmparepCategoriaTallerApi categoriaTaller) {
+		this.categoriaTaller = categoriaTaller;
+	}
+	/**
+	 * Get Value
 	 * @return {@link SmparepServicioApi#precio}
 	 */
 	public Double getPrecio() {
@@ -126,19 +158,42 @@ public class SmparepServicioApi implements Serializable {
 	public void setPorcentajeIva(Double porcentajeIva) {
 		this.porcentajeIva = porcentajeIva;
 	}
+	/**
+	 * Get Value
+	 * @return {@link SmparepServicioApi#notas}
+	 */
+	public String getNotas() {
+		return notas;
+	}
+
+	/**
+	 * Set Value
+	 * @param notas {@link SmparepServicioApi#notas}
+	 */
+	public void setNotas(String notas) {
+		this.notas = notas;
+	}
+	/**
+	 * Get Value
+	 * @return {@link SmparepServicioApi#aprobado}
+	 */
+	public Boolean getAprobado() {
+		return aprobado;
+	}
+
+	/**
+	 * Set Value
+	 * @param aprobado {@link SmparepServicioApi#aprobado}
+	 */
+	public void setAprobado(Boolean aprobado) {
+		this.aprobado = aprobado;
+	}
 
 	/*
 	 * ********************************************************************************************
 	 * Codigo comun
 	 * ********************************************************************************************
 	 */
-	 
-	 
-	/** Id en DB del registro */
-	private Long id;
-
-	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
-	private Boolean canDelete;
 
 
 	/**
@@ -209,6 +264,7 @@ public class SmparepServicioApi implements Serializable {
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
 		builder.append("ServicioApi [id=").append(id)
+		.append(", aprobado=").append(aprobado)
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:toString: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***

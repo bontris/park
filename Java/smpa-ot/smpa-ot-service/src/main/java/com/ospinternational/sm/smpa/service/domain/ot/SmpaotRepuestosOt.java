@@ -1,23 +1,23 @@
 package com.ospinternational.sm.smpa.service.domain.ot;
 
-import java.io.Serializable;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.SequenceGenerator;
-import javax.persistence.Table;
-
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import com.ospinternational.sm.util.date.DateUtils;
 import org.hibernate.annotations.Where;
-import java.time.LocalDateTime;
-import com.ospinternational.sm.service.converter.common.LocalDateTimePersistenceConverter;
-import javax.persistence.Convert;
-import java.time.LocalDate;
-import com.ospinternational.sm.service.converter.common.LocalDatePersistenceConverter;
+import javax.persistence.Table;
+import javax.persistence.SequenceGenerator;
 import javax.persistence.Index;
+import javax.persistence.Id;
+import javax.persistence.GenerationType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Entity;
+import javax.persistence.Convert;
+import javax.persistence.Column;
+import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.io.Serializable;
+import com.ospinternational.sm.util.date.DateUtils;
+import com.ospinternational.sm.util.date.DateTimeUtils;
+import com.ospinternational.sm.service.converter.common.LocalDateTimePersistenceConverter;
+import com.ospinternational.sm.service.converter.common.LocalDatePersistenceConverter;
+
 
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
@@ -117,6 +117,13 @@ public class SmpaotRepuestosOt implements Serializable {
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
 		builder.append("RepuestosOt [id=").append(id)
+		.append(", otId=").append(otId)
+		.append(", codigoRepuesto=").append(codigoRepuesto)
+		.append(", unidades=").append(unidades)
+		.append(", valorSinIva=").append(valorSinIva)
+		.append(", valorIva=").append(valorIva)
+		.append(", adicional=").append(adicional)
+		.append(", aprobado=").append(aprobado)
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:toString: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***

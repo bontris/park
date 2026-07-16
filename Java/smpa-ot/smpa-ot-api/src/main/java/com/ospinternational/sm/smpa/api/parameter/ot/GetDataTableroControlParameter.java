@@ -30,13 +30,15 @@ public class GetDataTableroControlParameter extends SmBaseParameter {
 	
 	private Long tallerId;
 	
+	private Long contratoId;
+	
 
 	@Override
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
 		builder.append("GetDataTableroControlParameter [tipoDatos=").append(tipoDatos).append(", inicio=")
 				.append(inicio).append(", fin=").append(fin).append(", entidadId=").append(entidadId)
-				.append(", tallerId=").append(tallerId).append("]");
+				.append(", tallerId=").append(tallerId)	.append(", contratoId=").append(contratoId).append("]");
 		return builder.toString();
 	}
 
@@ -78,6 +80,14 @@ public class GetDataTableroControlParameter extends SmBaseParameter {
 
 	public void setTallerId(Long tallerId) {
 		this.tallerId = tallerId;
+	}
+
+	public Long getContratoId() {
+		return contratoId;
+	}
+
+	public void setContratoId(Long contratoId) {
+		this.contratoId = contratoId;
 	}
 	
 	

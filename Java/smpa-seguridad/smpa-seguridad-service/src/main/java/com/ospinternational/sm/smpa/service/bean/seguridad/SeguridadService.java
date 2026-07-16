@@ -2,21 +2,21 @@ package com.ospinternational.sm.smpa.service.bean.seguridad;
 
 import java.util.List;
 import java.time.LocalDateTime;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import com.ospinternational.sm.api.data.list.FilterItem;
-import com.ospinternational.sm.api.data.list.SmPagination;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegDominio;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegRol;
-import com.ospinternational.sm.smpa.service.domain.enums.seguridad.SmpasegCategoriaRol;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegOrganizacion;
-import com.ospinternational.sm.smpa.service.domain.enums.seguridad.SmpasegCategoriaRol;
 import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegUsuario;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegPermiso;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegRol;
 import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegPermisoRol;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegPermiso;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegOrganizacion;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegDominio;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegCategoriaTaller;
 import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegAuditoriaUsuarios;
+import com.ospinternational.sm.smpa.service.domain.enums.seguridad.SmpasegCategoriaRol;
 import com.ospinternational.sm.smpa.service.domain.enums.seguridad.SmpasegAccion;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.data.list.SmPagination;
+import com.ospinternational.sm.api.data.list.FilterItem;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -24,7 +24,7 @@ import com.ospinternational.sm.smpa.service.domain.enums.seguridad.SmpasegAccion
 //*** SM-APPBUILDER:USER-CONTENT:END ******************************************
 
 /**
- * Servicio Transaccional para manejar Entidad Seguridad Siplex Management
+ * Servicio Transaccional para manejar Entidad Seguridad
  * @author OSP International
  *
  */
@@ -72,13 +72,6 @@ public interface SeguridadService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteDominio(Long id) throws SmException;	
-		
-	/**
-	 * Crea Dominio a partir de una lista de datos. 
-	 * @param dominioArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadDominioData(SmpasegDominio[] dominioArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Dominio
@@ -140,13 +133,6 @@ public interface SeguridadService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteRol(Long id) throws SmException;	
-		
-	/**
-	 * Crea Rol a partir de una lista de datos. 
-	 * @param rolArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadRolData(SmpasegRol[] rolArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Rol
@@ -208,13 +194,6 @@ public interface SeguridadService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteOrganizacion(Long id) throws SmException;	
-		
-	/**
-	 * Crea Organizacion a partir de una lista de datos. 
-	 * @param organizacionArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadOrganizacionData(SmpasegOrganizacion[] organizacionArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Organizacion
@@ -276,13 +255,6 @@ public interface SeguridadService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteUsuario(Long id) throws SmException;	
-		
-	/**
-	 * Crea Usuario a partir de una lista de datos. 
-	 * @param usuarioArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadUsuarioData(SmpasegUsuario[] usuarioArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Usuario
@@ -344,13 +316,6 @@ public interface SeguridadService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deletePermiso(Long id) throws SmException;	
-		
-	/**
-	 * Crea Permiso a partir de una lista de datos. 
-	 * @param permisoArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadPermisoData(SmpasegPermiso[] permisoArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Permiso
@@ -412,13 +377,6 @@ public interface SeguridadService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deletePermisoRol(Long id) throws SmException;	
-		
-	/**
-	 * Crea PermisoRol a partir de una lista de datos. 
-	 * @param permisoRolArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadPermisoRolData(SmpasegPermisoRol[] permisoRolArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar PermisoRol
@@ -480,13 +438,6 @@ public interface SeguridadService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteAuditoriaUsuarios(Long id) throws SmException;	
-		
-	/**
-	 * Crea AuditoriaUsuarios a partir de una lista de datos. 
-	 * @param auditoriaUsuariosArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadAuditoriaUsuariosData(SmpasegAuditoriaUsuarios[] auditoriaUsuariosArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar AuditoriaUsuarios
@@ -508,6 +459,67 @@ public interface SeguridadService {
 	 * @throws SmException {@link SmException}
 	 */
 	public List<SmpasegAuditoriaUsuarios> findEntriesAuditoriaUsuarios(List<FilterItem> filterList, SmPagination pagination) throws SmException;
+		
+	/* **********************************************************************
+	 * Metodos CategoriaTaller
+	 * ******************************************************************* */
+	
+	/**
+	 * Consulta Entidad CategoriaTaller buscando por el Id
+	 * @param id Id del registro
+	 * @return Registro encontrado. Si no encontro retorna NULL
+	 */
+	public SmpasegCategoriaTaller getCategoriaTallerById(Long id) throws SmException;
+	
+	/**
+	 * Valida las reglas de negocio para poder guardar la entidad
+	 * @param categoriaTaller {@link SmpasegCategoriaTaller}
+	 * @throws SmException {@link SmException}
+	 */
+	public void validateCategoriaTaller(SmpasegCategoriaTaller categoriaTaller) throws SmException;	
+	
+	/**
+	 * Guarda o actualiza en BD la entidad 
+	 * @param categoriaTaller {@link SmpasegCategoriaTaller}
+	 * @throws SmException {@link SmException}
+	 */
+	public void saveCategoriaTaller(SmpasegCategoriaTaller categoriaTaller) throws SmException;
+	
+	/**
+	 * Puede borrar registro CategoriaTaller
+	 * @param id id de la entidad master que sera borrada
+	 * @return true si puede borrar.
+	 * @throws SmException arroja excepcion en caso de que el registro no pueda ser borrado
+	 */
+	public boolean canDeleteCategoriaTaller(Long id) throws SmException;	
+	
+	/**
+	 * Borrado logico del registro
+	 * @param id {@link SmpasegCategoriaTaller#id}
+	 * @throws SmException {@link SmException}
+	 */
+	public void deleteCategoriaTaller(Long id) throws SmException;	
+	
+	/* **********************************************************************
+	 * Metodos para Listar CategoriaTaller
+	 * ******************************************************************* */
+	
+	/**
+	 * Realiza el conteo de datos en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList Lista de los parametros por los que se va a hacer el conteo.
+	 * @return Conteo de los Maestros segun los filtros aplicados
+	 * @throws SmException {@link SmException}
+	 */
+	public int countCategoriaTaller(List<FilterItem> filterList) throws SmException;		
+	
+	/**
+	 * Realiza busquedas en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList Lista de los parametros por los que se va a filtrar el maestro
+	 * @param pagination Clase que permite la paginacion, mapea el pageable 
+	 * @return Lista de la entidad Maestro segun los filtros aplicados
+	 * @throws SmException {@link SmException}
+	 */
+	public List<SmpasegCategoriaTaller> findEntriesCategoriaTaller(List<FilterItem> filterList, SmPagination pagination) throws SmException;
 	/* **********************************************************************
 	/* Metodos Create
 	/* ******************************************************************* */
@@ -612,6 +624,18 @@ public interface SeguridadService {
 			SmpasegAccion accion
 			,String usuarioCode
 			,String detalle
+	) throws SmException;
+
+	/**
+	 * Crea un registro nuevo en la BD de la entidad SmpasegCategoriaTaller
+	 * @param codigo {@link SmpasegCategoriaTaller#codigo}
+	 * @param descripcion {@link SmpasegCategoriaTaller#descripcion}
+	 * @return {@link SmpasegCategoriaTaller#id}
+	 * @throws SmException {@link SmException}
+	 */
+	public Long createCategoriaTaller(
+			String codigo
+			,String descripcion
 	) throws SmException;
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:ServiceEnd: ***

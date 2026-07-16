@@ -1,89 +1,63 @@
 package com.ospinternational.sm.smpa.core.business;
 
-import com.ospinternational.sm.api.parameter.DataParameter;
-import com.ospinternational.sm.api.parameter.ListPageParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
-import com.ospinternational.sm.api.parameter.StringParameter;
-import com.ospinternational.sm.api.response.IntegerResponse;
-import com.ospinternational.sm.api.response.CountResponse;
-import com.ospinternational.sm.api.response.DataListResponse;
-import com.ospinternational.sm.api.response.DataResponse;
-import com.ospinternational.sm.api.response.IdResponse;
-import com.ospinternational.sm.api.response.SmBaseResponse;
-import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
-import com.ospinternational.sm.api.parameter.manager.SmDataSetParameter;
-import com.ospinternational.sm.api.response.manager.SmDataSetResponse;
-import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
-import com.ospinternational.sm.api.response.ValidationFieldResponse;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.api.parameter.ReorderParameter;
-
-import org.springframework.web.multipart.MultipartFile;
-
-
-
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotOrdenTrabajoApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotOrdenTrabajoResponse;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotOrdenTrabajoListResponse;
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotEntidadApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotEntidadResponse;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotEntidadListResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.SmpaotEntidadCreateParameter;
-
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotTallerApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotTallerResponse;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotTallerListResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.SmpaotTallerCreateParameter;
-
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotTrazabilidadOtApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotTrazabilidadOtResponse;
 import com.ospinternational.sm.smpa.api.response.ot.SmpaotTrazabilidadOtListResponse;
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotFormularioIngresoApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotFormularioIngresoResponse;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotFormularioIngresoListResponse;
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotFormularioSalidaApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotFormularioSalidaResponse;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotFormularioSalidaListResponse;
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotRepuestosOtApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotRepuestosOtResponse;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotRepuestosOtListResponse;
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotServiciosOtApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotServiciosOtResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotTipoMantenimientoListResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotTallerListResponse;
 import com.ospinternational.sm.smpa.api.response.ot.SmpaotServiciosOtListResponse;
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotPresupuestoApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotPresupuestoResponse;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotPresupuestoListResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.CrearOtParameter;
-import com.ospinternational.sm.api.data.CreateItemData;
-import com.ospinternational.sm.api.response.CreateItemDataResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.EditarOtParameter;
-import com.ospinternational.sm.smpa.api.parameter.ot.ActualizarOtParameter;
-import com.ospinternational.sm.api.data.CreateItemData;
-import com.ospinternational.sm.api.response.CreateItemDataResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.CrearIngresoParameter;
-import com.ospinternational.sm.api.data.CreateItemData;
-import com.ospinternational.sm.api.response.CreateItemDataResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.AgregarRepuestoParameter;
-import com.ospinternational.sm.api.data.CreateItemData;
-import com.ospinternational.sm.api.response.CreateItemDataResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.AgregarServicioParameter;
-import com.ospinternational.sm.api.data.CreateItemData;
-import com.ospinternational.sm.api.response.CreateItemDataResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.CrearSalidaParameter;
-import com.ospinternational.sm.api.data.CreateItemData;
-import com.ospinternational.sm.api.response.CreateItemDataResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotRepuestosOtListResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotEntidadListResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotContratoListResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotContratoSlaListResponse;
+import com.ospinternational.sm.smpa.api.parameter.ot.SaveSlaListParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.SmpaotTallerCreateParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.SmpaotEntidadCreateParameter;
 import com.ospinternational.sm.smpa.api.parameter.ot.GetTrazabilidadOtParameter;
-import com.ospinternational.sm.smpa.api.parameter.ot.GetRepuestosOtParameter;
 import com.ospinternational.sm.smpa.api.parameter.ot.GetServiciosOtParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.response.ComboItemListResponse;
-import com.ospinternational.sm.api.data.ComboItem;
+import com.ospinternational.sm.smpa.api.parameter.ot.GetRepuestosOtParameter;
 import com.ospinternational.sm.smpa.api.parameter.ot.GetDataTableroControlParameter;
-import com.ospinternational.sm.api.data.SmDashboardData;
-import com.ospinternational.sm.api.response.SmDashboardDataResponse;
+import com.ospinternational.sm.smpa.api.parameter.ot.EditarOtParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.CrearSalidaParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.CrearOtParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.CrearIngresoParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.ConsultarContratosParameter;
 import com.ospinternational.sm.smpa.api.parameter.ot.CargaMasivaFacturasParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.AgregarServicioParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.AgregarRepuestoParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.ActualizarPresupuestoParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.ActualizarOtParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.ActualizarDatosVehiculoParameter;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotTrazabilidadOtApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotTipoMantenimientoApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotTallerApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotServiciosOtApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotRepuestosOtApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotPresupuestoApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotOrdenTrabajoApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotFormularioSalidaApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotFormularioIngresoApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotEntidadApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotContratoApi;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.response.ValidationFieldResponse;
 import com.ospinternational.sm.api.response.StringResponse;
+import com.ospinternational.sm.api.response.SmDashboardDataResponse;
+import com.ospinternational.sm.api.response.SmBaseResponse;
+import com.ospinternational.sm.api.response.IdResponse;
+import com.ospinternational.sm.api.response.DataResponse;
+import com.ospinternational.sm.api.response.DataListResponse;
+import com.ospinternational.sm.api.response.CreateItemDataResponse;
+import com.ospinternational.sm.api.response.CountResponse;
+import com.ospinternational.sm.api.response.ComboItemListResponse;
+import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
+import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
+import com.ospinternational.sm.api.parameter.StringParameter;
+import com.ospinternational.sm.api.parameter.SmBaseParameter;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.DataParameter;
+import com.ospinternational.sm.api.data.ValidationField;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -111,6 +85,9 @@ public interface OtCoreBusiness {
 	public CountResponse countOrdenTrabajo(ListPageParameter parameter) throws SmException ;
 	
 	public DataListResponse<SmpaotOrdenTrabajoApi> findEntriesOrdenTrabajo(ListPageParameter parameter) throws SmException ;
+
+	public ValidationFieldResponse validateFieldOrdenTrabajo(ValidateFieldParameter parameter) throws SmException ;
+	
 
 	/* **********************************************************************
 	 * Metodos Entidad
@@ -151,6 +128,23 @@ public interface OtCoreBusiness {
 	
 
 	public SmpaotTallerListResponse findAllTaller(SmBaseParameter parameter) throws SmException ;
+
+	/* **********************************************************************
+	 * Metodos TipoMantenimiento
+	 * ******************************************************************* */
+	
+	public DataResponse<SmpaotTipoMantenimientoApi> findTipoMantenimiento(LongParameter parameter) throws SmException ;	
+	
+	public CountResponse countTipoMantenimiento(ListPageParameter parameter) throws SmException ;
+	
+	public DataListResponse<SmpaotTipoMantenimientoApi> findEntriesTipoMantenimiento(ListPageParameter parameter) throws SmException ;
+
+	public IdResponse saveTipoMantenimiento(DataParameter<SmpaotTipoMantenimientoApi> parameter) throws SmException ;
+	
+
+	public SmBaseResponse deleteTipoMantenimiento(LongParameter parameter) throws SmException;
+
+	public SmpaotTipoMantenimientoListResponse findAllTipoMantenimiento(SmBaseParameter parameter) throws SmException ;
 
 	/* **********************************************************************
 	 * Metodos TrazabilidadOt
@@ -217,6 +211,23 @@ public interface OtCoreBusiness {
 	
 
 	public SmBaseResponse deleteServiciosOt(LongParameter parameter) throws SmException;
+
+	/* **********************************************************************
+	 * Metodos Contrato
+	 * ******************************************************************* */
+	
+	public DataResponse<SmpaotContratoApi> findContrato(LongParameter parameter) throws SmException ;	
+	
+	public CountResponse countContrato(ListPageParameter parameter) throws SmException ;
+	
+	public DataListResponse<SmpaotContratoApi> findEntriesContrato(ListPageParameter parameter) throws SmException ;
+
+	public IdResponse saveContrato(DataParameter<SmpaotContratoApi> parameter) throws SmException ;
+	
+
+	public SmBaseResponse deleteContrato(LongParameter parameter) throws SmException;
+
+	public SmpaotContratoListResponse findAllContrato(SmBaseParameter parameter) throws SmException ;
 
 	/* **********************************************************************
 	 * Metodos Presupuesto
@@ -310,6 +321,32 @@ public interface OtCoreBusiness {
 	*/
 	public StringResponse cargaMasivaFacturas(CargaMasivaFacturasParameter parameter) throws SmException;
 	
+
+	/**
+	 * actualiza los datos de vehiculo en las OT abiertas	
+	*/
+	public SmBaseResponse actualizarDatosVehiculo(ActualizarDatosVehiculoParameter parameter) throws SmException;
+	
+
+	/**
+	 * Consulta contratos activos	
+	*/
+	public SmpaotContratoListResponse consultarContratos(ConsultarContratosParameter parameter) throws SmException;
+	
+
+	/**
+	 * Actualiza los valores de presupuestos	
+	*/
+	public SmBaseResponse actualizaPresupuesto(ActualizarPresupuestoParameter parameter) throws SmException;
+	
+	
+	/**
+	 * Metodo que ejecuta script sql por demanda
+	 * @param parameter
+	 * @return
+	 * @throws SmException
+	 */
+	public SmBaseResponse updateSchema(StringParameter parameter) throws SmException;
 	/**
 	 * Retorna información de estado del microservicio: configuración, estado
 	 * @param option tipo de datos a retornar
@@ -321,16 +358,15 @@ public interface OtCoreBusiness {
 	 * Cambia configuración o estado del microservicio
 	 * @param parameter parametros 
 	 */
-	public void smManagerSet(ManagerParameter parameter) throws SmException, Exception;
+	public void smManagerSet(ManagerParameter parameter) throws SmException;
 	
 	/**
 	 * Carga datos iniciales o por defecto
 	 * @param parameter
 	 * @return
 	 * @throws SmException
-	 * @throws Exception
 	 */
-	public SmBaseResponse loadInitData(StringParameter parameter) throws SmException, Exception;	
+	public SmBaseResponse loadInitData(StringParameter parameter) throws SmException;	
 	
 	
 	/**
@@ -338,26 +374,20 @@ public interface OtCoreBusiness {
 	 * @param parameter
 	 * @return
 	 * @throws SmException
-	 * @throws Exception
 	 */
-	public SmBaseResponse processTask(StringParameter parameter) throws SmException, Exception;	
-	
+	public SmBaseResponse processTask(StringParameter parameter) throws SmException;
+
+	/* **********************************************************************
+	 * Metodos ContratoSla
+	 * ******************************************************************* */
+
 	/**
-	 * Guarda datos envisdos desde el componente ETL
-	 * @param parameter
-	 * @return
-	 * @throws SmException
-	 * @throws Exception
+	 * Lista los SLAs de un contrato. parameter.data = contratoId
 	 */
-	public SmDataSetResponse saveEtlData(SmDataSetParameter parameter) throws SmException, Exception;
-	
+	public SmpaotContratoSlaListResponse findSlaByContrato(LongParameter parameter) throws SmException;
+
 	/**
-	 * Metodo que ejecuta script sql por demanda
-	 * @param parameter
-	 * @return
-	 * @throws SmException
-	 * @throws Exception
+	 * Guarda (upsert) la lista de SLAs de un contrato
 	 */
-	public SmBaseResponse updateSchema(StringParameter parameter) throws SmException, Exception;
-			
+	public SmBaseResponse saveSlaList(SaveSlaListParameter parameter) throws SmException;
 }

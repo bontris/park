@@ -19,6 +19,8 @@ import com.ospinternational.sm.smpa.api.data.repuestos.SmparepSubsistemaApi;
 import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepSubsistema;
 import com.ospinternational.sm.smpa.api.data.repuestos.SmparepTipoRepuestoApi;
 import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepTipoRepuesto;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepCategoriaTallerApi;
+import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepCategoriaTaller;
 import com.ospinternational.sm.smpa.api.data.repuestos.SmparepMarcaApi;
 import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepMarca;
 import com.ospinternational.sm.smpa.api.data.repuestos.SmparepSerieApi;
@@ -41,6 +43,9 @@ import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepSubsistema;
 
 import com.ospinternational.sm.smpa.api.data.repuestos.SmparepTipoRepuestoApi;
 import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepTipoRepuesto;
+
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepCategoriaTallerApi;
+import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepCategoriaTaller;
 
 import com.ospinternational.sm.smpa.api.data.repuestos.SmparepMarcaApi;
 import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepMarca;
@@ -84,17 +89,19 @@ import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepServiciosPor
  */
 public class RepuestosModelApiUtil {
 
-
-
+	private RepuestosModelApiUtil() {
+		throw new IllegalStateException("Utility class");
+	}
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
-	public static  SmparepSistema bindSmparepSistemaApi2Db(SmparepSistemaApi itemApi){
+	public static  SmparepSistema bindSmparepSistemaApi2Db(SmparepSistemaApi itemApi) throws SmException{
 		return bindSmparepSistemaApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmparepSistema bindSmparepSistemaApi2Db(SmparepSistemaApi itemApi, int level){
+	public static  SmparepSistema bindSmparepSistemaApi2Db(SmparepSistemaApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmparepSistema itemDb = new SmparepSistema();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -115,6 +122,7 @@ public class RepuestosModelApiUtil {
 	}	 
 
 	public static SmparepSistemaApi bindSmparepSistemaDb2Api(SmparepSistema itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmparepSistemaApi itemApi = new SmparepSistemaApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -131,6 +139,9 @@ public class RepuestosModelApiUtil {
 		SmparepSistemaApi itemApi = new SmparepSistemaApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitSistema: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setCodigo( (String) map.get("codigo"));
 		itemApi.setNombre( (String) map.get("nombre"));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiSistema: ***
@@ -138,12 +149,13 @@ public class RepuestosModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmparepSubsistema bindSmparepSubsistemaApi2Db(SmparepSubsistemaApi itemApi){
+	public static  SmparepSubsistema bindSmparepSubsistemaApi2Db(SmparepSubsistemaApi itemApi) throws SmException{
 		return bindSmparepSubsistemaApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmparepSubsistema bindSmparepSubsistemaApi2Db(SmparepSubsistemaApi itemApi, int level){
+	public static  SmparepSubsistema bindSmparepSubsistemaApi2Db(SmparepSubsistemaApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmparepSubsistema itemDb = new SmparepSubsistema();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -169,6 +181,7 @@ public class RepuestosModelApiUtil {
 	}	 
 
 	public static SmparepSubsistemaApi bindSmparepSubsistemaDb2Api(SmparepSubsistema itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmparepSubsistemaApi itemApi = new SmparepSubsistemaApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -188,6 +201,9 @@ public class RepuestosModelApiUtil {
 		SmparepSubsistemaApi itemApi = new SmparepSubsistemaApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitSubsistema: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setCodigo( (String) map.get("codigo"));
 		itemApi.setNombre( (String) map.get("nombre"));
 		if(map.get("sistema") != null){
@@ -199,12 +215,13 @@ public class RepuestosModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmparepTipoRepuesto bindSmparepTipoRepuestoApi2Db(SmparepTipoRepuestoApi itemApi){
+	public static  SmparepTipoRepuesto bindSmparepTipoRepuestoApi2Db(SmparepTipoRepuestoApi itemApi) throws SmException{
 		return bindSmparepTipoRepuestoApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmparepTipoRepuesto bindSmparepTipoRepuestoApi2Db(SmparepTipoRepuestoApi itemApi, int level){
+	public static  SmparepTipoRepuesto bindSmparepTipoRepuestoApi2Db(SmparepTipoRepuestoApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmparepTipoRepuesto itemDb = new SmparepTipoRepuesto();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -225,6 +242,7 @@ public class RepuestosModelApiUtil {
 	}	 
 
 	public static SmparepTipoRepuestoApi bindSmparepTipoRepuestoDb2Api(SmparepTipoRepuesto itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmparepTipoRepuestoApi itemApi = new SmparepTipoRepuestoApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -241,6 +259,9 @@ public class RepuestosModelApiUtil {
 		SmparepTipoRepuestoApi itemApi = new SmparepTipoRepuestoApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitTipoRepuesto: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setCodigo( (String) map.get("codigo"));
 		itemApi.setNombre( (String) map.get("nombre"));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiTipoRepuesto: ***
@@ -248,12 +269,67 @@ public class RepuestosModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmparepMarca bindSmparepMarcaApi2Db(SmparepMarcaApi itemApi){
+	public static  SmparepCategoriaTaller bindSmparepCategoriaTallerApi2Db(SmparepCategoriaTallerApi itemApi) throws SmException{
+		return bindSmparepCategoriaTallerApi2Db(itemApi, 0);
+	}
+
+
+	public static  SmparepCategoriaTaller bindSmparepCategoriaTallerApi2Db(SmparepCategoriaTallerApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
+		SmparepCategoriaTaller itemDb = new SmparepCategoriaTaller();
+		itemDb.setId(itemApi.getId());
+		if(level++ > 2) return itemDb;
+		
+		itemDb.setCodigo(itemApi.getCodigo());
+		itemDb.setDescripcion(itemApi.getDescripcion());
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:api2dbCategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		return itemDb;
+	}
+	/* **********************************************************************
+	 * Metodos CategoriaTaller 
+	 * ******************************************************************* */	
+	 
+	public static SmparepCategoriaTallerApi bindSmparepCategoriaTallerDb2Api(SmparepCategoriaTaller itemDb) throws SmException{
+		return bindSmparepCategoriaTallerDb2Api(itemDb, 0);
+	}	 
+
+	public static SmparepCategoriaTallerApi bindSmparepCategoriaTallerDb2Api(SmparepCategoriaTaller itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
+		SmparepCategoriaTallerApi itemApi = new SmparepCategoriaTallerApi();
+		itemApi.setId(itemDb.getId());
+		if(level++ > 2) return itemApi;
+		itemApi.setCodigo(itemDb.getCodigo());
+		itemApi.setDescripcion(itemDb.getDescripcion());
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:db2apiCategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		return itemApi;
+	}
+
+	public static SmparepCategoriaTallerApi bindSmparepCategoriaTallerMap2Api(Map<String, Object> map) throws Exception{
+		if(map == null) return null;
+		SmparepCategoriaTallerApi itemApi = new SmparepCategoriaTallerApi();
+		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
+
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitCategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		itemApi.setCodigo( (String) map.get("codigo"));
+		itemApi.setDescripcion( (String) map.get("descripcion"));
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiCategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		return itemApi;
+	}
+	public static  SmparepMarca bindSmparepMarcaApi2Db(SmparepMarcaApi itemApi) throws SmException{
 		return bindSmparepMarcaApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmparepMarca bindSmparepMarcaApi2Db(SmparepMarcaApi itemApi, int level){
+	public static  SmparepMarca bindSmparepMarcaApi2Db(SmparepMarcaApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmparepMarca itemDb = new SmparepMarca();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -274,6 +350,7 @@ public class RepuestosModelApiUtil {
 	}	 
 
 	public static SmparepMarcaApi bindSmparepMarcaDb2Api(SmparepMarca itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmparepMarcaApi itemApi = new SmparepMarcaApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -290,6 +367,9 @@ public class RepuestosModelApiUtil {
 		SmparepMarcaApi itemApi = new SmparepMarcaApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitMarca: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setNombre( (String) map.get("nombre"));
 		itemApi.setCodigo( (String) map.get("codigo"));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiMarca: ***
@@ -297,12 +377,13 @@ public class RepuestosModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmparepSerie bindSmparepSerieApi2Db(SmparepSerieApi itemApi){
+	public static  SmparepSerie bindSmparepSerieApi2Db(SmparepSerieApi itemApi) throws SmException{
 		return bindSmparepSerieApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmparepSerie bindSmparepSerieApi2Db(SmparepSerieApi itemApi, int level){
+	public static  SmparepSerie bindSmparepSerieApi2Db(SmparepSerieApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmparepSerie itemDb = new SmparepSerie();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -328,6 +409,7 @@ public class RepuestosModelApiUtil {
 	}	 
 
 	public static SmparepSerieApi bindSmparepSerieDb2Api(SmparepSerie itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmparepSerieApi itemApi = new SmparepSerieApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -347,6 +429,9 @@ public class RepuestosModelApiUtil {
 		SmparepSerieApi itemApi = new SmparepSerieApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitSerie: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setNombre( (String) map.get("nombre"));
 		itemApi.setCodigo( (String) map.get("codigo"));
 		if(map.get("marca") != null){
@@ -358,12 +443,13 @@ public class RepuestosModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmparepTipoVehiculo bindSmparepTipoVehiculoApi2Db(SmparepTipoVehiculoApi itemApi){
+	public static  SmparepTipoVehiculo bindSmparepTipoVehiculoApi2Db(SmparepTipoVehiculoApi itemApi) throws SmException{
 		return bindSmparepTipoVehiculoApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmparepTipoVehiculo bindSmparepTipoVehiculoApi2Db(SmparepTipoVehiculoApi itemApi, int level){
+	public static  SmparepTipoVehiculo bindSmparepTipoVehiculoApi2Db(SmparepTipoVehiculoApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmparepTipoVehiculo itemDb = new SmparepTipoVehiculo();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -397,6 +483,7 @@ public class RepuestosModelApiUtil {
 	}	 
 
 	public static SmparepTipoVehiculoApi bindSmparepTipoVehiculoDb2Api(SmparepTipoVehiculo itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmparepTipoVehiculoApi itemApi = new SmparepTipoVehiculoApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -422,6 +509,9 @@ public class RepuestosModelApiUtil {
 		SmparepTipoVehiculoApi itemApi = new SmparepTipoVehiculoApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitTipoVehiculo: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setCodigo( (String) map.get("codigo"));
 		if(map.get("marca") != null){
 			itemApi.setMarca(new SmparepMarcaApi());
@@ -440,12 +530,13 @@ public class RepuestosModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmparepRepuesto bindSmparepRepuestoApi2Db(SmparepRepuestoApi itemApi){
+	public static  SmparepRepuesto bindSmparepRepuestoApi2Db(SmparepRepuestoApi itemApi) throws SmException{
 		return bindSmparepRepuestoApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmparepRepuesto bindSmparepRepuestoApi2Db(SmparepRepuestoApi itemApi, int level){
+	public static  SmparepRepuesto bindSmparepRepuestoApi2Db(SmparepRepuestoApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmparepRepuesto itemDb = new SmparepRepuesto();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -467,10 +558,17 @@ public class RepuestosModelApiUtil {
 			itemDb.setTipoId(itemApi.getTipo().getId());
 		}
 		
+		if(itemApi.getCategoriaTaller() != null){
+			itemDb.setCategoriaTaller(bindSmparepCategoriaTallerApi2Db(itemApi.getCategoriaTaller(), level));
+			itemDb.setCategoriaTallerId(itemApi.getCategoriaTaller().getId());
+		}
+		
 		if(itemApi.getUnidad() != null)itemDb.setUnidad(SmparepUnidades.valueOf(itemApi.getUnidad().name()));
 		itemDb.setPrecioUnidad(itemApi.getPrecioUnidad());
 		itemDb.setPorcentajeIva(itemApi.getPorcentajeIva());
 		itemDb.setPeriodoGarantia(itemApi.getPeriodoGarantia());
+		itemDb.setNotas(itemApi.getNotas());
+		itemDb.setAprobado(itemApi.getAprobado());
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:api2dbRepuesto: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -485,6 +583,7 @@ public class RepuestosModelApiUtil {
 	}	 
 
 	public static SmparepRepuestoApi bindSmparepRepuestoDb2Api(SmparepRepuesto itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmparepRepuestoApi itemApi = new SmparepRepuestoApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -499,10 +598,15 @@ public class RepuestosModelApiUtil {
 		if(itemDb.getTipo() != null){
 			itemApi.setTipo(bindSmparepTipoRepuestoDb2Api(itemDb.getTipo(), level));
 		}
+		if(itemDb.getCategoriaTaller() != null){
+			itemApi.setCategoriaTaller(bindSmparepCategoriaTallerDb2Api(itemDb.getCategoriaTaller(), level));
+		}
 		if(itemDb.getUnidad() != null)itemApi.setUnidad(SmparepUnidadesApi.valueOf(itemDb.getUnidad().name()));
 		itemApi.setPrecioUnidad(itemDb.getPrecioUnidad());
 		itemApi.setPorcentajeIva(itemDb.getPorcentajeIva());
 		itemApi.setPeriodoGarantia(itemDb.getPeriodoGarantia());
+		itemApi.setNotas(itemDb.getNotas());
+		itemApi.setAprobado(itemDb.getAprobado());
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:db2apiRepuesto: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -514,6 +618,9 @@ public class RepuestosModelApiUtil {
 		SmparepRepuestoApi itemApi = new SmparepRepuestoApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitRepuesto: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setCodigo( (String) map.get("codigo"));
 		itemApi.setNombre( (String) map.get("nombre"));
 		if(map.get("sistema") != null){
@@ -528,21 +635,28 @@ public class RepuestosModelApiUtil {
 			itemApi.setTipo(new SmparepTipoRepuestoApi());
 		itemApi.getTipo().setId(ConvertionUtils.objectToLongExceptionNull( ((Map<String, Object>)map.get("tipo")).get("id")));
 		}
+		if(map.get("categoriaTaller") != null){
+			itemApi.setCategoriaTaller(new SmparepCategoriaTallerApi());
+		itemApi.getCategoriaTaller().setId(ConvertionUtils.objectToLongExceptionNull( ((Map<String, Object>)map.get("categoriaTaller")).get("id")));
+		}
 		if(map.get("unidad") != null)itemApi.setUnidad(SmparepUnidadesApi.valueOf( (String)map.get("unidad")));
 		itemApi.setPrecioUnidad( (Double) map.get("precioUnidad"));
 		itemApi.setPorcentajeIva( (Double) map.get("porcentajeIva"));
 		itemApi.setPeriodoGarantia( ConvertionUtils.objectToIntegerExceptionNull(map.get("periodoGarantia")));
+		itemApi.setNotas( (String) map.get("notas"));
+		itemApi.setAprobado( (Boolean) map.get("aprobado"));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiRepuesto: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmparepRepuestosPorTipoVehiculo bindSmparepRepuestosPorTipoVehiculoApi2Db(SmparepRepuestosPorTipoVehiculoApi itemApi){
+	public static  SmparepRepuestosPorTipoVehiculo bindSmparepRepuestosPorTipoVehiculoApi2Db(SmparepRepuestosPorTipoVehiculoApi itemApi) throws SmException{
 		return bindSmparepRepuestosPorTipoVehiculoApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmparepRepuestosPorTipoVehiculo bindSmparepRepuestosPorTipoVehiculoApi2Db(SmparepRepuestosPorTipoVehiculoApi itemApi, int level){
+	public static  SmparepRepuestosPorTipoVehiculo bindSmparepRepuestosPorTipoVehiculoApi2Db(SmparepRepuestosPorTipoVehiculoApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmparepRepuestosPorTipoVehiculo itemDb = new SmparepRepuestosPorTipoVehiculo();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -571,6 +685,7 @@ public class RepuestosModelApiUtil {
 	}	 
 
 	public static SmparepRepuestosPorTipoVehiculoApi bindSmparepRepuestosPorTipoVehiculoDb2Api(SmparepRepuestosPorTipoVehiculo itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmparepRepuestosPorTipoVehiculoApi itemApi = new SmparepRepuestosPorTipoVehiculoApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -591,6 +706,9 @@ public class RepuestosModelApiUtil {
 		SmparepRepuestosPorTipoVehiculoApi itemApi = new SmparepRepuestosPorTipoVehiculoApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitRepuestosPorTipoVehiculo: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		if(map.get("tipoVehiculo") != null){
 			itemApi.setTipoVehiculo(new SmparepTipoVehiculoApi());
 		itemApi.getTipoVehiculo().setId(ConvertionUtils.objectToLongExceptionNull( ((Map<String, Object>)map.get("tipoVehiculo")).get("id")));
@@ -604,12 +722,13 @@ public class RepuestosModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmparepServicio bindSmparepServicioApi2Db(SmparepServicioApi itemApi){
+	public static  SmparepServicio bindSmparepServicioApi2Db(SmparepServicioApi itemApi) throws SmException{
 		return bindSmparepServicioApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmparepServicio bindSmparepServicioApi2Db(SmparepServicioApi itemApi, int level){
+	public static  SmparepServicio bindSmparepServicioApi2Db(SmparepServicioApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmparepServicio itemDb = new SmparepServicio();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -626,8 +745,15 @@ public class RepuestosModelApiUtil {
 			itemDb.setSubsistemaId(itemApi.getSubsistema().getId());
 		}
 		
+		if(itemApi.getCategoriaTaller() != null){
+			itemDb.setCategoriaTaller(bindSmparepCategoriaTallerApi2Db(itemApi.getCategoriaTaller(), level));
+			itemDb.setCategoriaTallerId(itemApi.getCategoriaTaller().getId());
+		}
+		
 		itemDb.setPrecio(itemApi.getPrecio());
 		itemDb.setPorcentajeIva(itemApi.getPorcentajeIva());
+		itemDb.setNotas(itemApi.getNotas());
+		itemDb.setAprobado(itemApi.getAprobado());
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:api2dbServicio: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -642,6 +768,7 @@ public class RepuestosModelApiUtil {
 	}	 
 
 	public static SmparepServicioApi bindSmparepServicioDb2Api(SmparepServicio itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmparepServicioApi itemApi = new SmparepServicioApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -653,8 +780,13 @@ public class RepuestosModelApiUtil {
 		if(itemDb.getSubsistema() != null){
 			itemApi.setSubsistema(bindSmparepSubsistemaDb2Api(itemDb.getSubsistema(), level));
 		}
+		if(itemDb.getCategoriaTaller() != null){
+			itemApi.setCategoriaTaller(bindSmparepCategoriaTallerDb2Api(itemDb.getCategoriaTaller(), level));
+		}
 		itemApi.setPrecio(itemDb.getPrecio());
 		itemApi.setPorcentajeIva(itemDb.getPorcentajeIva());
+		itemApi.setNotas(itemDb.getNotas());
+		itemApi.setAprobado(itemDb.getAprobado());
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:db2apiServicio: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -666,6 +798,9 @@ public class RepuestosModelApiUtil {
 		SmparepServicioApi itemApi = new SmparepServicioApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitServicio: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setCodigo( (String) map.get("codigo"));
 		itemApi.setNombre( (String) map.get("nombre"));
 		if(map.get("sistema") != null){
@@ -676,19 +811,26 @@ public class RepuestosModelApiUtil {
 			itemApi.setSubsistema(new SmparepSubsistemaApi());
 		itemApi.getSubsistema().setId(ConvertionUtils.objectToLongExceptionNull( ((Map<String, Object>)map.get("subsistema")).get("id")));
 		}
+		if(map.get("categoriaTaller") != null){
+			itemApi.setCategoriaTaller(new SmparepCategoriaTallerApi());
+		itemApi.getCategoriaTaller().setId(ConvertionUtils.objectToLongExceptionNull( ((Map<String, Object>)map.get("categoriaTaller")).get("id")));
+		}
 		itemApi.setPrecio( (Double) map.get("precio"));
 		itemApi.setPorcentajeIva( (Double) map.get("porcentajeIva"));
+		itemApi.setNotas( (String) map.get("notas"));
+		itemApi.setAprobado( (Boolean) map.get("aprobado"));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiServicio: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmparepServiciosPorTipoVehiculo bindSmparepServiciosPorTipoVehiculoApi2Db(SmparepServiciosPorTipoVehiculoApi itemApi){
+	public static  SmparepServiciosPorTipoVehiculo bindSmparepServiciosPorTipoVehiculoApi2Db(SmparepServiciosPorTipoVehiculoApi itemApi) throws SmException{
 		return bindSmparepServiciosPorTipoVehiculoApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmparepServiciosPorTipoVehiculo bindSmparepServiciosPorTipoVehiculoApi2Db(SmparepServiciosPorTipoVehiculoApi itemApi, int level){
+	public static  SmparepServiciosPorTipoVehiculo bindSmparepServiciosPorTipoVehiculoApi2Db(SmparepServiciosPorTipoVehiculoApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmparepServiciosPorTipoVehiculo itemDb = new SmparepServiciosPorTipoVehiculo();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -717,6 +859,7 @@ public class RepuestosModelApiUtil {
 	}	 
 
 	public static SmparepServiciosPorTipoVehiculoApi bindSmparepServiciosPorTipoVehiculoDb2Api(SmparepServiciosPorTipoVehiculo itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmparepServiciosPorTipoVehiculoApi itemApi = new SmparepServiciosPorTipoVehiculoApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -737,6 +880,9 @@ public class RepuestosModelApiUtil {
 		SmparepServiciosPorTipoVehiculoApi itemApi = new SmparepServiciosPorTipoVehiculoApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitServiciosPorTipoVehiculo: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		if(map.get("tipoVehiculo") != null){
 			itemApi.setTipoVehiculo(new SmparepTipoVehiculoApi());
 		itemApi.getTipoVehiculo().setId(ConvertionUtils.objectToLongExceptionNull( ((Map<String, Object>)map.get("tipoVehiculo")).get("id")));

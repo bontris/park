@@ -22,6 +22,9 @@ public enum SmpaotEstadoOt {
 	/**Pendiente Aprobar Diagnostico*/
 	PENDIENTE_APROBAR("smpa_ot_service.enum.estadoot.pendiente_aprobar"
 		),
+	/**Pendiente aprobar organismo*/
+	PENDIENTE_APROBAR_ENTIDAD("smpa_ot_service.enum.estadoot.pendiente_aprobar_entidad"
+		),
 	/**Aprobado la reparación*/
 	APROBADO("smpa_ot_service.enum.estadoot.aprobado"
 		),

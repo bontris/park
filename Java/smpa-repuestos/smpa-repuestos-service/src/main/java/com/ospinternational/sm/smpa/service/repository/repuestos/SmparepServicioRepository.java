@@ -22,6 +22,8 @@ public interface SmparepServicioRepository extends SmCrudRepository<SmparepServi
 
 	public int countBySubsistemaId(Long id);
 
+	public int countByCategoriaTallerId(Long id);
+
 	/**
 	 * Equivalente a un findAll.Se utiliza para el listado en web
 	 * Como el findAll no soporta paginacion se utiliza este metodo para obtener todo
@@ -41,6 +43,7 @@ public interface SmparepServicioRepository extends SmCrudRepository<SmparepServi
 	
 	public boolean existsBySistemaId(Long id);
 	public boolean existsBySubsistemaId(Long id);
+	public boolean existsByCategoriaTallerId(Long id);
 
 
 	public SmparepServicio findByCodigo(String codigo);

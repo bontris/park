@@ -32,14 +32,33 @@ public class BuscarServicioParameter extends SmBaseParameter {
 	
 	private Long serieId;
 	
+	/** Clase Vehiculo */
+	private String clase;
+
+	/** Combustible */
+	private String tipoCombustible;		
+	
+	/** Categoria taller. para listas de repuestos */
+	private Long categoriaTallerId;	
+
 
 	@Override
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
-		builder.append("BuscarRepuestoParameter [pagination=").append(pagination).append(", filtro=").append(filtro)
+		builder.append("BuscarServicioParameter [pagination=").append(pagination).append(", filtro=").append(filtro)
 				.append(", sistemaId=").append(sistemaId).append(", subsistemaId=").append(subsistemaId)
-				.append(", marcaId=").append(marcaId).append(", serieId=").append(serieId).append("]");
+				.append(", marcaId=").append(marcaId).append(", serieId=").append(serieId).append(", clase=")
+				.append(clase).append(", tipoCombustible=").append(tipoCombustible).append(", categoriaTallerId=")
+				.append(categoriaTallerId).append("]");
 		return builder.toString();
+	}
+
+	public Long getCategoriaTallerId() {
+		return categoriaTallerId;
+	}
+
+	public void setCategoriaTallerId(Long categoriaTallerId) {
+		this.categoriaTallerId = categoriaTallerId;
 	}
 
 	public SmPagination getPagination() {
@@ -89,6 +108,22 @@ public class BuscarServicioParameter extends SmBaseParameter {
 	public void setSerieId(Long serieId) {
 		this.serieId = serieId;
 	}
+	public String getClase() {
+		return clase;
+	}
+
+	public void setClase(String clase) {
+		this.clase = clase;
+	}
+
+	public String getTipoCombustible() {
+		return tipoCombustible;
+	}
+
+	public void setTipoCombustible(String tipoCombustible) {
+		this.tipoCombustible = tipoCombustible;
+	}
+
 
 	
 

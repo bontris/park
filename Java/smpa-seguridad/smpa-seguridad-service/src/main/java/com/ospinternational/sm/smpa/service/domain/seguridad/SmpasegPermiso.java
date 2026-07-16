@@ -1,17 +1,15 @@
 package com.ospinternational.sm.smpa.service.domain.seguridad;
 
-import java.io.Serializable;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
-
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import com.ospinternational.sm.util.date.DateUtils;
+import javax.persistence.SequenceGenerator;
 import javax.persistence.Index;
+import javax.persistence.Id;
+import javax.persistence.GenerationType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Entity;
+import javax.persistence.Column;
+import java.io.Serializable;
+
 
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################

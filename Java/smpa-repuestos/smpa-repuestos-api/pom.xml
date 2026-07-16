@@ -6,13 +6,13 @@
 	<parent>
 		<groupId>com.ospinternational.sm</groupId>
 		<artifactId>smpa-repuestos-pom</artifactId>
-		<version>1.0.0</version>
+		<version>1.2.0</version>
 		<relativePath>../smpa-repuestos-pom/pom.xml</relativePath>
 	</parent>
 
 	<groupId>com.ospinternational.sm.smpa</groupId>
 	<artifactId>smpa-repuestos-api</artifactId>
-	<version>1.0.0</version>
+	<version>1.2.0</version>
 	<packaging>jar</packaging>	
 	<name>smpa-repuestos-api</name>
 

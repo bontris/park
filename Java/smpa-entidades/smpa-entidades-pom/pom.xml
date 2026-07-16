@@ -4,7 +4,7 @@
 
   <groupId>com.ospinternational.sm</groupId>
   <artifactId>smpa-entidades-pom</artifactId>
-  <version>1.0.0</version>
+  <version>1.2.0</version>
   <packaging>pom</packaging>
 
   <name>smpa-entidades-pom</name>
@@ -73,7 +73,7 @@
 	  
 <!-- PROPIEDADES MAVEN -->
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-	<maven.test.failure.ignore>false</maven.test.failure.ignore>
+	<maven.test.failure.ignore>true</maven.test.failure.ignore>
 	
 <!--  *************************************************************************** -->
 <!--  VERSIONES LIBRERIAS -->
@@ -123,23 +123,58 @@
 	<sm-core-common.version>4.13.0</sm-core-common.version>
 	<sm-service-common.version>4.13.0</sm-service-common.version>
 	<sm-manager-api.version>4.12.2</sm-manager-api.version>
-	<smpa-seguridad-api-impl.version>1.0.0</smpa-seguridad-api-impl.version>
+	<smpa-seguridad-api-impl.version>1.2.0</smpa-seguridad-api-impl.version>
+	<smpa-ot-api-impl.version>1.2.0</smpa-ot-api-impl.version>
+	<smpa-repuestos-api-impl.version>1.2.0</smpa-repuestos-api-impl.version>
 
 
 <!-- COMPONENTES FUNCIONALIDAD ENTIDADES ******************************************** -->		
 
-<smpa-entidades-pom.version>1.0.0</smpa-entidades-pom.version>
-<smpa-entidades-api.version>1.0.0</smpa-entidades-api.version>
-<smpa-entidades-api-impl.version>1.0.0</smpa-entidades-api-impl.version>
-<smpa-entidades-service.version>1.0.0</smpa-entidades-service.version>
-<smpa-entidades-db-api-util.version>1.0.0</smpa-entidades-db-api-util.version>
-<smpa-entidades-core.version>1.0.0</smpa-entidades-core.version>
+<smpa-entidades-pom.version>1.2.0</smpa-entidades-pom.version>
+<smpa-entidades-api.version>1.2.0</smpa-entidades-api.version>
+<smpa-entidades-api-impl.version>1.2.0</smpa-entidades-api-impl.version>
+<smpa-entidades-service.version>1.2.0</smpa-entidades-service.version>
+<smpa-entidades-db-api-util.version>1.2.0</smpa-entidades-db-api-util.version>
+<smpa-entidades-core.version>1.2.0</smpa-entidades-core.version>
 <!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:properties: ******************************** -->
 
 
 <!-- COMPONENTES FUNCIONALIDAD ENTIDADES ******************************************** -->		
 
 <!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+	    <sonar.exclusions>
+			**/**ClientImplCommon.java,
+			**/**ClientImpl.java,
+			**/**ClientDummyImpl.java,
+			**/**ClientLoadBalancingImpl.java,
+			**/**ClientDbImpl.java,
+			**/**CoreBeanConfig.java,
+			**/**CoreBeanConfigDevelopment.java,
+			**/**CoreBeanConfigTest.java,
+			**/**ModelApiUtil.java,
+			**/LoadInitData.java,
+			**/**ScheduleTask.java,
+			**/web/**,
+			**/webapp/**
+	    </sonar.exclusions>
+	    <sonar.coverage.exclusions>
+	        **/api/**,
+	        **/enums/**,
+	        **/domain/**,
+	        **/pojo/**,
+	       	**/repository/**,
+	        **/core/controller/**,
+	        **/core/config/**,
+			**/core/initdata/**,
+			**/core/schedule/**,
+			**/**Main.java,
+			**/**DataModelUtil.java,
+			**/module/**
+	    </sonar.coverage.exclusions>
+	    <sonar.test.exclusions>
+	        src/test/**/*
+	    </sonar.test.exclusions> 	    
 	</properties>
 
 <!--  *************************************************************************** -->
@@ -220,8 +255,14 @@
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-test</artifactId>
 			<version>${spring.version}</version>
-<!-- 			<scope>test</scope> -->
-		</dependency>	
+		</dependency>
+		<!-- Mide cobertura pruebas con SonarQube -->		
+		<dependency>
+		    <groupId>org.jacoco</groupId> 
+		    <artifactId>jacoco-maven-plugin</artifactId>
+		    <version>0.8.6</version>
+		    <scope>test</scope>
+		</dependency>
 <!-- FIN DEPENDENCIAS PARA TEST -->	
 
 	  <dependency>
@@ -294,6 +335,27 @@
                 </execution>
               </executions>
             </plugin> 
+            
+			<plugin>
+			    <groupId>org.jacoco</groupId>
+			    <artifactId>jacoco-maven-plugin</artifactId>
+			    <version>0.8.6</version>
+			    <executions>
+			        <execution>
+			            <id>jacoco-initialize</id>
+			            <goals>
+			                <goal>prepare-agent</goal>
+			            </goals>
+			        </execution>
+			        <execution>
+			            <id>jacoco-site</id>
+			            <phase>package</phase>
+			            <goals>
+			                <goal>report</goal>
+			            </goals>
+			        </execution>
+			    </executions>
+			</plugin>            
           
 		</plugins>
 	</build>

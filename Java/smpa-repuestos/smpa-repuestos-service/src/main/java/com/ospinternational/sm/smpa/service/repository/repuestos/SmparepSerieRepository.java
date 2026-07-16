@@ -16,6 +16,10 @@ import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepSerie;
  */
 public interface SmparepSerieRepository extends SmCrudRepository<SmparepSerie, Long>{
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
+	
+	public List<SmparepSerie> findByMarcaIdOrderByNombreAsc(Long marcaId);
+	
+	public SmparepSerie findByCodigoAndMarcaId(String codigo, Long marcaId);
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 	public int countByMarcaId(Long id);
@@ -38,8 +42,4 @@ public interface SmparepSerieRepository extends SmCrudRepository<SmparepSerie, L
 	public List<SmparepSerie> findAll();
 	
 	public boolean existsByMarcaId(Long id);
-
-
-	public SmparepSerie findByCodigo(String codigo);
-	
 }

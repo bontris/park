@@ -38,6 +38,21 @@ import liquibase.integration.spring.SpringLiquibase;
 
 import com.ospinternational.sm.smpa.api.client.impl.seguridad.SeguridadClientImpl;
 import com.ospinternational.sm.smpa.api.client.seguridad.SeguridadClient;
+
+import com.ospinternational.sm.smpa.api.client.impl.media.MediaClientImpl;
+import com.ospinternational.sm.smpa.api.client.media.MediaClient;
+
+import com.ospinternational.sm.smpa.api.client.impl.parametros.ParametrosClientImpl;
+import com.ospinternational.sm.smpa.api.client.parametros.ParametrosClient;
+
+import com.ospinternational.sm.smpa.api.client.impl.repuestos.RepuestosClientImpl;
+import com.ospinternational.sm.smpa.api.client.repuestos.RepuestosClient;
+
+import com.ospinternational.sm.smpa.api.client.impl.entidades.EntidadesClientImpl;
+import com.ospinternational.sm.smpa.api.client.entidades.EntidadesClient;
+
+import com.ospinternational.sm.smpa.api.client.impl.ot.OtClientImpl;
+import com.ospinternational.sm.smpa.api.client.ot.OtClient;
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -95,6 +110,201 @@ public class ReportesCoreBeanConfigDevelopment {
 	}
 	
 		
+
+	/*
+	 * Configuracion Cliente API Media
+	 */
+	@Value("${media_core.client.impl:balanced}")
+	private String MEDIA_CLIENT_IMPL;		 
+	@Value("${media_core.ip}")
+	private String MEDIA_CORE_IP;	
+	@Value("${media_core.port}")
+	private Integer MEDIA_CORE_PORT;		
+	@Value("${media_core.user}")
+	private String MEDIA_CORE_USER;	
+	@Value("${media_core.pwd}")
+	private String MEDIA_CORE_PWD;	
+	@Value("${media_core.service_id}")
+	private String MEDIA_CORE_SERVICE_ID;	
+	@Value("${media_core.ssl_enable}")
+	private Boolean MEDIA_CORE_SSL_ENABLE;
+
+	/**
+	 * Crea mediaClient para peticiones al CORE (REST)
+	 * @return Objeto correspondiente al Bean
+	 */
+	@Bean
+	public MediaClient mediaClient(){
+		SmBaseApiClient client = null;
+
+		client = new MediaClientImpl();
+
+		client.setIp(MEDIA_CORE_IP);
+		client.setPort(MEDIA_CORE_PORT);		
+		client.setServiceId(MEDIA_CORE_SERVICE_ID);
+		client.setPassword(MEDIA_CORE_PWD);
+		client.setUser(MEDIA_CORE_USER);
+		client.setIsSslEnabled(MEDIA_CORE_SSL_ENABLE);
+		return (MediaClient)client;
+	}
+	
+		
+
+	/*
+	 * Configuracion Cliente API Parametros
+	 */
+	@Value("${parametros_core.client.impl:balanced}")
+	private String PARAMETROS_CLIENT_IMPL;		 
+	@Value("${parametros_core.ip}")
+	private String PARAMETROS_CORE_IP;	
+	@Value("${parametros_core.port}")
+	private Integer PARAMETROS_CORE_PORT;		
+	@Value("${parametros_core.user}")
+	private String PARAMETROS_CORE_USER;	
+	@Value("${parametros_core.pwd}")
+	private String PARAMETROS_CORE_PWD;	
+	@Value("${parametros_core.service_id}")
+	private String PARAMETROS_CORE_SERVICE_ID;	
+	@Value("${parametros_core.ssl_enable}")
+	private Boolean PARAMETROS_CORE_SSL_ENABLE;
+
+	/**
+	 * Crea parametrosClient para peticiones al CORE (REST)
+	 * @return Objeto correspondiente al Bean
+	 */
+	@Bean
+	public ParametrosClient parametrosClient(){
+		SmBaseApiClient client = null;
+
+		client = new ParametrosClientImpl();
+
+		client.setIp(PARAMETROS_CORE_IP);
+		client.setPort(PARAMETROS_CORE_PORT);		
+		client.setServiceId(PARAMETROS_CORE_SERVICE_ID);
+		client.setPassword(PARAMETROS_CORE_PWD);
+		client.setUser(PARAMETROS_CORE_USER);
+		client.setIsSslEnabled(PARAMETROS_CORE_SSL_ENABLE);
+		return (ParametrosClient)client;
+	}
+	
+		
+
+	/*
+	 * Configuracion Cliente API Repuestos
+	 */
+	@Value("${repuestos_core.client.impl:balanced}")
+	private String REPUESTOS_CLIENT_IMPL;		 
+	@Value("${repuestos_core.ip}")
+	private String REPUESTOS_CORE_IP;	
+	@Value("${repuestos_core.port}")
+	private Integer REPUESTOS_CORE_PORT;		
+	@Value("${repuestos_core.user}")
+	private String REPUESTOS_CORE_USER;	
+	@Value("${repuestos_core.pwd}")
+	private String REPUESTOS_CORE_PWD;	
+	@Value("${repuestos_core.service_id}")
+	private String REPUESTOS_CORE_SERVICE_ID;	
+	@Value("${repuestos_core.ssl_enable}")
+	private Boolean REPUESTOS_CORE_SSL_ENABLE;
+
+	/**
+	 * Crea repuestosClient para peticiones al CORE (REST)
+	 * @return Objeto correspondiente al Bean
+	 */
+	@Bean
+	public RepuestosClient repuestosClient(){
+		SmBaseApiClient client = null;
+
+		client = new RepuestosClientImpl();
+
+		client.setIp(REPUESTOS_CORE_IP);
+		client.setPort(REPUESTOS_CORE_PORT);		
+		client.setServiceId(REPUESTOS_CORE_SERVICE_ID);
+		client.setPassword(REPUESTOS_CORE_PWD);
+		client.setUser(REPUESTOS_CORE_USER);
+		client.setIsSslEnabled(REPUESTOS_CORE_SSL_ENABLE);
+		return (RepuestosClient)client;
+	}
+	
+		
+
+	/*
+	 * Configuracion Cliente API Entidades
+	 */
+	@Value("${entidades_core.client.impl:balanced}")
+	private String ENTIDADES_CLIENT_IMPL;		 
+	@Value("${entidades_core.ip}")
+	private String ENTIDADES_CORE_IP;	
+	@Value("${entidades_core.port}")
+	private Integer ENTIDADES_CORE_PORT;		
+	@Value("${entidades_core.user}")
+	private String ENTIDADES_CORE_USER;	
+	@Value("${entidades_core.pwd}")
+	private String ENTIDADES_CORE_PWD;	
+	@Value("${entidades_core.service_id}")
+	private String ENTIDADES_CORE_SERVICE_ID;	
+	@Value("${entidades_core.ssl_enable}")
+	private Boolean ENTIDADES_CORE_SSL_ENABLE;
+
+	/**
+	 * Crea entidadesClient para peticiones al CORE (REST)
+	 * @return Objeto correspondiente al Bean
+	 */
+	@Bean
+	public EntidadesClient entidadesClient(){
+		SmBaseApiClient client = null;
+
+		client = new EntidadesClientImpl();
+
+		client.setIp(ENTIDADES_CORE_IP);
+		client.setPort(ENTIDADES_CORE_PORT);		
+		client.setServiceId(ENTIDADES_CORE_SERVICE_ID);
+		client.setPassword(ENTIDADES_CORE_PWD);
+		client.setUser(ENTIDADES_CORE_USER);
+		client.setIsSslEnabled(ENTIDADES_CORE_SSL_ENABLE);
+		return (EntidadesClient)client;
+	}
+	
+		
+
+	/*
+	 * Configuracion Cliente API Ot
+	 */
+	@Value("${ot_core.client.impl:balanced}")
+	private String OT_CLIENT_IMPL;		 
+	@Value("${ot_core.ip}")
+	private String OT_CORE_IP;	
+	@Value("${ot_core.port}")
+	private Integer OT_CORE_PORT;		
+	@Value("${ot_core.user}")
+	private String OT_CORE_USER;	
+	@Value("${ot_core.pwd}")
+	private String OT_CORE_PWD;	
+	@Value("${ot_core.service_id}")
+	private String OT_CORE_SERVICE_ID;	
+	@Value("${ot_core.ssl_enable}")
+	private Boolean OT_CORE_SSL_ENABLE;
+
+	/**
+	 * Crea otClient para peticiones al CORE (REST)
+	 * @return Objeto correspondiente al Bean
+	 */
+	@Bean
+	public OtClient otClient(){
+		SmBaseApiClient client = null;
+
+		client = new OtClientImpl();
+
+		client.setIp(OT_CORE_IP);
+		client.setPort(OT_CORE_PORT);		
+		client.setServiceId(OT_CORE_SERVICE_ID);
+		client.setPassword(OT_CORE_PWD);
+		client.setUser(OT_CORE_USER);
+		client.setIsSslEnabled(OT_CORE_SSL_ENABLE);
+		return (OtClient)client;
+	}
+	
+		
 	/*
 	 * Configuracion Cliente API Reportes
 	 */
@@ -139,7 +349,7 @@ public class ReportesCoreBeanConfigDevelopment {
 	public SmReloadableResourceBundleMessageSource messageSource() {
 		SmReloadableResourceBundleMessageSource smReloadableResourceBundleMessageSource = 
 				new SmReloadableResourceBundleMessageSource();
-		String[] messagesArray = { "classpath*:/META-INF/messages-service" };
+		String[] messagesArray = { "classpath*:/META-INF/messages-service", "classpath*:/META-INF/messages-common" };
 		smReloadableResourceBundleMessageSource.setBasenames(messagesArray);
 		return smReloadableResourceBundleMessageSource;
 	}

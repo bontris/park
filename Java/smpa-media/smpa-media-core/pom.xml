@@ -6,13 +6,13 @@
 	<parent>
 		<groupId>com.ospinternational.sm</groupId>
 		<artifactId>smpa-media-core-pom</artifactId>
-		<version>1.0.0</version>
+		<version>1.1.0</version>
 		<relativePath>../smpa-media-pom/sm-core-pom.xml</relativePath>
 	</parent>
 
 	<groupId>com.ospinternational.sm.smpa</groupId>
 	<artifactId>smpa-media-core</artifactId>
-	<version>1.0.0.SMND</version>
+	<version>1.1.0.SMND</version>
 	<packaging>jar</packaging>
 	<name>smpa-media-core</name>
 	
@@ -113,7 +113,7 @@
 		    <groupId>org.apache.httpcomponents</groupId>
 		    <artifactId>httpclient</artifactId>
 		    <version>${httpclient.version}</version>
-		</dependency>	
+		</dependency>			
 
 		<!-- Base Microservicios -->
 		<dependency>
@@ -127,6 +127,13 @@
 		  	<artifactId>sm-manager-api</artifactId>
 		  	<version>${sm-manager-api.version}</version>
 		</dependency>	
+		
+		<!-- Swagger UI -->
+		<dependency>
+		    <groupId>org.springdoc</groupId>
+		    <artifactId>springdoc-openapi-ui</artifactId>
+		    <version>1.6.12</version>
+		</dependency>			
 
 		<!-- Servicio a DB Microservicio -->
 		<dependency>

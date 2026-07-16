@@ -36,6 +36,12 @@ import com.ospinternational.sm.smpa.api.client.impl.entidades.EntidadesClientImp
 
 import liquibase.integration.spring.SpringLiquibase;
 
+import com.ospinternational.sm.smpa.api.client.impl.repuestos.RepuestosClientImpl;
+import com.ospinternational.sm.smpa.api.client.repuestos.RepuestosClient;
+
+import com.ospinternational.sm.smpa.api.client.impl.ot.OtClientImpl;
+import com.ospinternational.sm.smpa.api.client.ot.OtClient;
+
 import com.ospinternational.sm.smpa.api.client.impl.seguridad.SeguridadClientImpl;
 import com.ospinternational.sm.smpa.api.client.seguridad.SeguridadClient;
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
@@ -56,6 +62,84 @@ public class EntidadesCoreBeanConfigDevelopment {
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
+
+	/*
+	 * Configuracion Cliente API Repuestos
+	 */
+	@Value("${repuestos_core.client.impl:balanced}")
+	private String REPUESTOS_CLIENT_IMPL;		 
+	@Value("${repuestos_core.ip}")
+	private String REPUESTOS_CORE_IP;	
+	@Value("${repuestos_core.port}")
+	private Integer REPUESTOS_CORE_PORT;		
+	@Value("${repuestos_core.user}")
+	private String REPUESTOS_CORE_USER;	
+	@Value("${repuestos_core.pwd}")
+	private String REPUESTOS_CORE_PWD;	
+	@Value("${repuestos_core.service_id}")
+	private String REPUESTOS_CORE_SERVICE_ID;	
+	@Value("${repuestos_core.ssl_enable}")
+	private Boolean REPUESTOS_CORE_SSL_ENABLE;
+
+	/**
+	 * Crea repuestosClient para peticiones al CORE (REST)
+	 * @return Objeto correspondiente al Bean
+	 */
+	@Bean
+	public RepuestosClient repuestosClient(){
+		SmBaseApiClient client = null;
+
+		client = new RepuestosClientImpl();
+
+		client.setIp(REPUESTOS_CORE_IP);
+		client.setPort(REPUESTOS_CORE_PORT);		
+		client.setServiceId(REPUESTOS_CORE_SERVICE_ID);
+		client.setPassword(REPUESTOS_CORE_PWD);
+		client.setUser(REPUESTOS_CORE_USER);
+		client.setIsSslEnabled(REPUESTOS_CORE_SSL_ENABLE);
+		return (RepuestosClient)client;
+	}
+	
+		
+
+	/*
+	 * Configuracion Cliente API Ot
+	 */
+	@Value("${ot_core.client.impl:balanced}")
+	private String OT_CLIENT_IMPL;		 
+	@Value("${ot_core.ip}")
+	private String OT_CORE_IP;	
+	@Value("${ot_core.port}")
+	private Integer OT_CORE_PORT;		
+	@Value("${ot_core.user}")
+	private String OT_CORE_USER;	
+	@Value("${ot_core.pwd}")
+	private String OT_CORE_PWD;	
+	@Value("${ot_core.service_id}")
+	private String OT_CORE_SERVICE_ID;	
+	@Value("${ot_core.ssl_enable}")
+	private Boolean OT_CORE_SSL_ENABLE;
+
+	/**
+	 * Crea otClient para peticiones al CORE (REST)
+	 * @return Objeto correspondiente al Bean
+	 */
+	@Bean
+	public OtClient otClient(){
+		SmBaseApiClient client = null;
+
+		client = new OtClientImpl();
+
+		client.setIp(OT_CORE_IP);
+		client.setPort(OT_CORE_PORT);		
+		client.setServiceId(OT_CORE_SERVICE_ID);
+		client.setPassword(OT_CORE_PWD);
+		client.setUser(OT_CORE_USER);
+		client.setIsSslEnabled(OT_CORE_SSL_ENABLE);
+		return (OtClient)client;
+	}
+	
+		
 
 	/*
 	 * Configuracion Cliente API Seguridad
@@ -139,7 +223,7 @@ public class EntidadesCoreBeanConfigDevelopment {
 	public SmReloadableResourceBundleMessageSource messageSource() {
 		SmReloadableResourceBundleMessageSource smReloadableResourceBundleMessageSource = 
 				new SmReloadableResourceBundleMessageSource();
-		String[] messagesArray = { "classpath*:/META-INF/messages-service" };
+		String[] messagesArray = { "classpath*:/META-INF/messages-service", "classpath*:/META-INF/messages-common" };
 		smReloadableResourceBundleMessageSource.setBasenames(messagesArray);
 		return smReloadableResourceBundleMessageSource;
 	}

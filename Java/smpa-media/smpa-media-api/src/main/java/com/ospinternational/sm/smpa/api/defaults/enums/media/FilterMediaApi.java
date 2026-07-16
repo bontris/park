@@ -20,8 +20,6 @@ public interface FilterMediaApi {
 	public static String FILTER = "FILTER";
 	
 	public static final String FIELD_ID = "id";
-
-
 	public static final String FIELD_USUARIO = "usuario"; 
 	public static final String FIELD_NOMBRE = "nombre"; 
 	public static final String FIELD_TIPO = "tipo"; 

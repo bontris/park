@@ -1,13 +1,12 @@
 package com.ospinternational.sm.smpa.service.bean.media;
 
 import java.util.List;
-import java.time.LocalDateTime;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import com.ospinternational.sm.api.data.list.FilterItem;
-import com.ospinternational.sm.api.data.list.SmPagination;
-import com.ospinternational.sm.exception.SmException;
 import com.ospinternational.sm.smpa.service.domain.media.SmpamedArchivo;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.data.list.SmPagination;
+import com.ospinternational.sm.api.data.list.FilterItem;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -15,7 +14,7 @@ import com.ospinternational.sm.smpa.service.domain.media.SmpamedArchivo;
 //*** SM-APPBUILDER:USER-CONTENT:END ******************************************
 
 /**
- * Servicio Transaccional para manejar Entidad Media Siplex Management
+ * Servicio Transaccional para manejar Entidad Media
  * @author OSP International
  *
  */
@@ -63,13 +62,6 @@ public interface MediaService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteArchivo(Long id) throws SmException;	
-		
-	/**
-	 * Crea Archivo a partir de una lista de datos. 
-	 * @param archivoArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadArchivoData(SmpamedArchivo[] archivoArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Archivo

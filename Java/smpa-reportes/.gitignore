@@ -62,7 +62,10 @@ local.properties
 
 ### Eclipse Patch ###
 # Eclipse Core
-#.project #abaena: se habilita este tipo de archivo para facilitar importacion en eclipse
+.project
+
+#abaena: archivo jar temporal que se usa al activar la opcion: Use temporary JAR to specify classpath (to avoid classpath length limitations) 
+.temp*.jar
 
 # JDT-specific (Eclipse Java Development Tools)
 .classpath

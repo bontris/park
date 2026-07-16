@@ -39,4 +39,7 @@ public interface SmparepSistemaRepository extends SmCrudRepository<SmparepSistem
 
 	public SmparepSistema findByCodigo(String codigo);
 	
+
+	public List<SmparepSistema> findAllByOrderByNombreAsc();
+	
 }

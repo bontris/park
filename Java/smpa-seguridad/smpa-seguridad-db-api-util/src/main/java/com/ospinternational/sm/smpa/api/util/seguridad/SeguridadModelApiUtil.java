@@ -27,6 +27,8 @@ import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegPermisoRolApi;
 import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegPermisoRol;
 import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegAuditoriaUsuariosApi;
 import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegAuditoriaUsuarios;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegCategoriaTallerApi;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegCategoriaTaller;
 import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegDominioApi;
 import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegDominio;
 
@@ -57,6 +59,9 @@ import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegAuditoriaUsu
 import com.ospinternational.sm.smpa.service.domain.enums.seguridad.SmpasegAccion;
 import com.ospinternational.sm.smpa.api.data.enums.seguridad.SmpasegAccionApi;
 
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegCategoriaTallerApi;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegCategoriaTaller;
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -69,17 +74,19 @@ import com.ospinternational.sm.smpa.api.data.enums.seguridad.SmpasegAccionApi;
  */
 public class SeguridadModelApiUtil {
 
-
-
+	private SeguridadModelApiUtil() {
+		throw new IllegalStateException("Utility class");
+	}
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
-	public static  SmpasegDominio bindSmpasegDominioApi2Db(SmpasegDominioApi itemApi){
+	public static  SmpasegDominio bindSmpasegDominioApi2Db(SmpasegDominioApi itemApi) throws SmException{
 		return bindSmpasegDominioApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmpasegDominio bindSmpasegDominioApi2Db(SmpasegDominioApi itemApi, int level){
+	public static  SmpasegDominio bindSmpasegDominioApi2Db(SmpasegDominioApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmpasegDominio itemDb = new SmpasegDominio();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -101,6 +108,7 @@ public class SeguridadModelApiUtil {
 	}	 
 
 	public static SmpasegDominioApi bindSmpasegDominioDb2Api(SmpasegDominio itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmpasegDominioApi itemApi = new SmpasegDominioApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -118,6 +126,9 @@ public class SeguridadModelApiUtil {
 		SmpasegDominioApi itemApi = new SmpasegDominioApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitDominio: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setNombre( (String) map.get("nombre"));
 		itemApi.setHabilitado( (Boolean) map.get("habilitado"));
 		itemApi.setCodigo( (String) map.get("codigo"));
@@ -126,12 +137,13 @@ public class SeguridadModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmpasegRol bindSmpasegRolApi2Db(SmpasegRolApi itemApi){
+	public static  SmpasegRol bindSmpasegRolApi2Db(SmpasegRolApi itemApi) throws SmException{
 		return bindSmpasegRolApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmpasegRol bindSmpasegRolApi2Db(SmpasegRolApi itemApi, int level){
+	public static  SmpasegRol bindSmpasegRolApi2Db(SmpasegRolApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmpasegRol itemDb = new SmpasegRol();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -157,6 +169,7 @@ public class SeguridadModelApiUtil {
 	}	 
 
 	public static SmpasegRolApi bindSmpasegRolDb2Api(SmpasegRol itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmpasegRolApi itemApi = new SmpasegRolApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -178,6 +191,9 @@ public class SeguridadModelApiUtil {
 		SmpasegRolApi itemApi = new SmpasegRolApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitRol: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setCodigo( (String) map.get("codigo"));
 		itemApi.setNombre( (String) map.get("nombre"));
 		if(map.get("categoria") != null)itemApi.setCategoria(SmpasegCategoriaRolApi.valueOf( (String)map.get("categoria")));
@@ -190,12 +206,13 @@ public class SeguridadModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmpasegOrganizacion bindSmpasegOrganizacionApi2Db(SmpasegOrganizacionApi itemApi){
+	public static  SmpasegOrganizacion bindSmpasegOrganizacionApi2Db(SmpasegOrganizacionApi itemApi) throws SmException{
 		return bindSmpasegOrganizacionApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmpasegOrganizacion bindSmpasegOrganizacionApi2Db(SmpasegOrganizacionApi itemApi, int level){
+	public static  SmpasegOrganizacion bindSmpasegOrganizacionApi2Db(SmpasegOrganizacionApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmpasegOrganizacion itemDb = new SmpasegOrganizacion();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -203,11 +220,17 @@ public class SeguridadModelApiUtil {
 		itemDb.setCodigo(itemApi.getCodigo());
 		itemDb.setNombre(itemApi.getNombre());
 		if(itemApi.getCategoria() != null)itemDb.setCategoria(SmpasegCategoriaRol.valueOf(itemApi.getCategoria().name()));
+		if(itemApi.getCategoriaTaller() != null){
+			itemDb.setCategoriaTaller(bindSmpasegCategoriaTallerApi2Db(itemApi.getCategoriaTaller(), level));
+			itemDb.setCategoriaTallerId(itemApi.getCategoriaTaller().getId());
+		}
+		
 		itemDb.setLogo(itemApi.getLogo());
 		itemDb.setEmail(itemApi.getEmail());
 		itemDb.setDireccion(itemApi.getDireccion());
 		itemDb.setNit(itemApi.getNit());
 		itemDb.setObservaciones(itemApi.getObservaciones());
+		itemDb.setCorreosNotificacion(itemApi.getCorreosNotificacion());
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:api2dbOrganizacion: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -222,17 +245,22 @@ public class SeguridadModelApiUtil {
 	}	 
 
 	public static SmpasegOrganizacionApi bindSmpasegOrganizacionDb2Api(SmpasegOrganizacion itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmpasegOrganizacionApi itemApi = new SmpasegOrganizacionApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
 		itemApi.setCodigo(itemDb.getCodigo());
 		itemApi.setNombre(itemDb.getNombre());
 		if(itemDb.getCategoria() != null)itemApi.setCategoria(SmpasegCategoriaRolApi.valueOf(itemDb.getCategoria().name()));
+		if(itemDb.getCategoriaTaller() != null){
+			itemApi.setCategoriaTaller(bindSmpasegCategoriaTallerDb2Api(itemDb.getCategoriaTaller(), level));
+		}
 		itemApi.setLogo(itemDb.getLogo());
 		itemApi.setEmail(itemDb.getEmail());
 		itemApi.setDireccion(itemDb.getDireccion());
 		itemApi.setNit(itemDb.getNit());
 		itemApi.setObservaciones(itemDb.getObservaciones());
+		itemApi.setCorreosNotificacion(itemDb.getCorreosNotificacion());
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:db2apiOrganizacion: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -244,25 +272,34 @@ public class SeguridadModelApiUtil {
 		SmpasegOrganizacionApi itemApi = new SmpasegOrganizacionApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitOrganizacion: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setCodigo( (String) map.get("codigo"));
 		itemApi.setNombre( (String) map.get("nombre"));
 		if(map.get("categoria") != null)itemApi.setCategoria(SmpasegCategoriaRolApi.valueOf( (String)map.get("categoria")));
+		if(map.get("categoriaTaller") != null){
+			itemApi.setCategoriaTaller(new SmpasegCategoriaTallerApi());
+		itemApi.getCategoriaTaller().setId(ConvertionUtils.objectToLongExceptionNull( ((Map<String, Object>)map.get("categoriaTaller")).get("id")));
+		}
 		itemApi.setLogo( (String) map.get("logo"));
 		itemApi.setEmail( (String) map.get("email"));
 		itemApi.setDireccion( (String) map.get("direccion"));
 		itemApi.setNit( (String) map.get("nit"));
 		itemApi.setObservaciones( (String) map.get("observaciones"));
+		itemApi.setCorreosNotificacion( (String) map.get("correosNotificacion"));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiOrganizacion: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmpasegUsuario bindSmpasegUsuarioApi2Db(SmpasegUsuarioApi itemApi){
+	public static  SmpasegUsuario bindSmpasegUsuarioApi2Db(SmpasegUsuarioApi itemApi) throws SmException{
 		return bindSmpasegUsuarioApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmpasegUsuario bindSmpasegUsuarioApi2Db(SmpasegUsuarioApi itemApi, int level){
+	public static  SmpasegUsuario bindSmpasegUsuarioApi2Db(SmpasegUsuarioApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmpasegUsuario itemDb = new SmpasegUsuario();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -307,6 +344,7 @@ public class SeguridadModelApiUtil {
 	}	 
 
 	public static SmpasegUsuarioApi bindSmpasegUsuarioDb2Api(SmpasegUsuario itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmpasegUsuarioApi itemApi = new SmpasegUsuarioApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -341,6 +379,9 @@ public class SeguridadModelApiUtil {
 		SmpasegUsuarioApi itemApi = new SmpasegUsuarioApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitUsuario: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setEmail( (String) map.get("email"));
 		if(map.get("rol") != null){
 			itemApi.setRol(new SmpasegRolApi());
@@ -369,12 +410,13 @@ public class SeguridadModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmpasegPermiso bindSmpasegPermisoApi2Db(SmpasegPermisoApi itemApi){
+	public static  SmpasegPermiso bindSmpasegPermisoApi2Db(SmpasegPermisoApi itemApi) throws SmException{
 		return bindSmpasegPermisoApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmpasegPermiso bindSmpasegPermisoApi2Db(SmpasegPermisoApi itemApi, int level){
+	public static  SmpasegPermiso bindSmpasegPermisoApi2Db(SmpasegPermisoApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmpasegPermiso itemDb = new SmpasegPermiso();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -395,6 +437,7 @@ public class SeguridadModelApiUtil {
 	}	 
 
 	public static SmpasegPermisoApi bindSmpasegPermisoDb2Api(SmpasegPermiso itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmpasegPermisoApi itemApi = new SmpasegPermisoApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -411,6 +454,9 @@ public class SeguridadModelApiUtil {
 		SmpasegPermisoApi itemApi = new SmpasegPermisoApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitPermiso: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setCodigo( (String) map.get("codigo"));
 		itemApi.setDescripcion( (String) map.get("descripcion"));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiPermiso: ***
@@ -418,12 +464,13 @@ public class SeguridadModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmpasegPermisoRol bindSmpasegPermisoRolApi2Db(SmpasegPermisoRolApi itemApi){
+	public static  SmpasegPermisoRol bindSmpasegPermisoRolApi2Db(SmpasegPermisoRolApi itemApi) throws SmException{
 		return bindSmpasegPermisoRolApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmpasegPermisoRol bindSmpasegPermisoRolApi2Db(SmpasegPermisoRolApi itemApi, int level){
+	public static  SmpasegPermisoRol bindSmpasegPermisoRolApi2Db(SmpasegPermisoRolApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmpasegPermisoRol itemDb = new SmpasegPermisoRol();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -453,6 +500,7 @@ public class SeguridadModelApiUtil {
 	}	 
 
 	public static SmpasegPermisoRolApi bindSmpasegPermisoRolDb2Api(SmpasegPermisoRol itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmpasegPermisoRolApi itemApi = new SmpasegPermisoRolApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -474,6 +522,9 @@ public class SeguridadModelApiUtil {
 		SmpasegPermisoRolApi itemApi = new SmpasegPermisoRolApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitPermisoRol: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		if(map.get("rol") != null){
 			itemApi.setRol(new SmpasegRolApi());
 		itemApi.getRol().setId(ConvertionUtils.objectToLongExceptionNull( ((Map<String, Object>)map.get("rol")).get("id")));
@@ -488,12 +539,13 @@ public class SeguridadModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmpasegAuditoriaUsuarios bindSmpasegAuditoriaUsuariosApi2Db(SmpasegAuditoriaUsuariosApi itemApi){
+	public static  SmpasegAuditoriaUsuarios bindSmpasegAuditoriaUsuariosApi2Db(SmpasegAuditoriaUsuariosApi itemApi) throws SmException{
 		return bindSmpasegAuditoriaUsuariosApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmpasegAuditoriaUsuarios bindSmpasegAuditoriaUsuariosApi2Db(SmpasegAuditoriaUsuariosApi itemApi, int level){
+	public static  SmpasegAuditoriaUsuarios bindSmpasegAuditoriaUsuariosApi2Db(SmpasegAuditoriaUsuariosApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmpasegAuditoriaUsuarios itemDb = new SmpasegAuditoriaUsuarios();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -520,6 +572,7 @@ public class SeguridadModelApiUtil {
 	}	 
 
 	public static SmpasegAuditoriaUsuariosApi bindSmpasegAuditoriaUsuariosDb2Api(SmpasegAuditoriaUsuarios itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmpasegAuditoriaUsuariosApi itemApi = new SmpasegAuditoriaUsuariosApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -540,6 +593,9 @@ public class SeguridadModelApiUtil {
 		SmpasegAuditoriaUsuariosApi itemApi = new SmpasegAuditoriaUsuariosApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitAuditoriaUsuarios: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		if(map.get("accion") != null)itemApi.setAccion(SmpasegAccionApi.valueOf( (String)map.get("accion")));
 		itemApi.setFecha( DateTimeUtils.multiParseDateTimeString((String)map.get("fecha")));
 		if(map.get("usuario") != null){
@@ -548,6 +604,60 @@ public class SeguridadModelApiUtil {
 		}
 		itemApi.setDetalle( (String) map.get("detalle"));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiAuditoriaUsuarios: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		return itemApi;
+	}
+	public static  SmpasegCategoriaTaller bindSmpasegCategoriaTallerApi2Db(SmpasegCategoriaTallerApi itemApi) throws SmException{
+		return bindSmpasegCategoriaTallerApi2Db(itemApi, 0);
+	}
+
+
+	public static  SmpasegCategoriaTaller bindSmpasegCategoriaTallerApi2Db(SmpasegCategoriaTallerApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
+		SmpasegCategoriaTaller itemDb = new SmpasegCategoriaTaller();
+		itemDb.setId(itemApi.getId());
+		if(level++ > 2) return itemDb;
+		
+		itemDb.setCodigo(itemApi.getCodigo());
+		itemDb.setDescripcion(itemApi.getDescripcion());
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:api2dbCategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		return itemDb;
+	}
+	/* **********************************************************************
+	 * Metodos CategoriaTaller 
+	 * ******************************************************************* */	
+	 
+	public static SmpasegCategoriaTallerApi bindSmpasegCategoriaTallerDb2Api(SmpasegCategoriaTaller itemDb) throws SmException{
+		return bindSmpasegCategoriaTallerDb2Api(itemDb, 0);
+	}	 
+
+	public static SmpasegCategoriaTallerApi bindSmpasegCategoriaTallerDb2Api(SmpasegCategoriaTaller itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
+		SmpasegCategoriaTallerApi itemApi = new SmpasegCategoriaTallerApi();
+		itemApi.setId(itemDb.getId());
+		if(level++ > 2) return itemApi;
+		itemApi.setCodigo(itemDb.getCodigo());
+		itemApi.setDescripcion(itemDb.getDescripcion());
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:db2apiCategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		return itemApi;
+	}
+
+	public static SmpasegCategoriaTallerApi bindSmpasegCategoriaTallerMap2Api(Map<String, Object> map) throws Exception{
+		if(map == null) return null;
+		SmpasegCategoriaTallerApi itemApi = new SmpasegCategoriaTallerApi();
+		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
+
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitCategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		itemApi.setCodigo( (String) map.get("codigo"));
+		itemApi.setDescripcion( (String) map.get("descripcion"));
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiCategoriaTaller: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;

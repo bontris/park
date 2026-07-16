@@ -1,9 +1,9 @@
 package com.ospinternational.sm.smpa.api.data.repuestos;
 
 import java.io.Serializable;
+import com.ospinternational.sm.smpa.api.data.enums.repuestos.SmparepTipoCombustibleApi;
 import com.ospinternational.sm.smpa.api.data.enums.repuestos.SmparepClaseVehiculoApi;
 
-import com.ospinternational.sm.smpa.api.data.enums.repuestos.SmparepTipoCombustibleApi;
 
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
@@ -18,6 +18,12 @@ import com.ospinternational.sm.smpa.api.data.enums.repuestos.SmparepTipoCombusti
 public class SmparepTipoVehiculoApi implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	/** Id en DB del registro */
+	private Long id;
+
+	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
+	private Boolean canDelete;	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -154,13 +160,6 @@ public class SmparepTipoVehiculoApi implements Serializable {
 	 * Codigo comun
 	 * ********************************************************************************************
 	 */
-	 
-	 
-	/** Id en DB del registro */
-	private Long id;
-
-	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
-	private Boolean canDelete;
 
 
 	/**

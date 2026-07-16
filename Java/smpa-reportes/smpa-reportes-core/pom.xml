@@ -6,13 +6,13 @@
 	<parent>
 		<groupId>com.ospinternational.sm</groupId>
 		<artifactId>smpa-reportes-core-pom</artifactId>
-		<version>1.0.0</version>
+		<version>1.2.0</version>
 		<relativePath>../smpa-reportes-pom/sm-core-pom.xml</relativePath>
 	</parent>
 
 	<groupId>com.ospinternational.sm.smpa</groupId>
 	<artifactId>smpa-reportes-core</artifactId>
-	<version>1.0.0.SMND</version>
+	<version>1.2.0.SMND</version>
 	<packaging>jar</packaging>
 	<name>smpa-reportes-core</name>
 	
@@ -113,7 +113,7 @@
 		    <groupId>org.apache.httpcomponents</groupId>
 		    <artifactId>httpclient</artifactId>
 		    <version>${httpclient.version}</version>
-		</dependency>	
+		</dependency>			
 
 		<!-- Base Microservicios -->
 		<dependency>
@@ -127,6 +127,13 @@
 		  	<artifactId>sm-manager-api</artifactId>
 		  	<version>${sm-manager-api.version}</version>
 		</dependency>	
+		
+		<!-- Swagger UI -->
+		<dependency>
+		    <groupId>org.springdoc</groupId>
+		    <artifactId>springdoc-openapi-ui</artifactId>
+		    <version>1.6.12</version>
+		</dependency>			
 
 		<!-- Servicio a DB Microservicio -->
 		<dependency>
@@ -161,13 +168,53 @@
 			<artifactId>smpa-seguridad-api-impl</artifactId>
 			<version>${smpa-seguridad-api-impl.version}</version>
 		</dependency>
+
+
+		<!-- Dependencia -->
+		<dependency>
+			<groupId>com.ospinternational.sm.smpa</groupId>
+			<artifactId>smpa-media-api-impl</artifactId>
+			<version>${smpa-media-api-impl.version}</version>
+		</dependency>
+
+
+		<!-- Dependencia -->
+		<dependency>
+			<groupId>com.ospinternational.sm.smpa</groupId>
+			<artifactId>smpa-parametros-api-impl</artifactId>
+			<version>${smpa-parametros-api-impl.version}</version>
+		</dependency>
+
+
+		<!-- Dependencia -->
+		<dependency>
+			<groupId>com.ospinternational.sm.smpa</groupId>
+			<artifactId>smpa-repuestos-api-impl</artifactId>
+			<version>${smpa-repuestos-api-impl.version}</version>
+		</dependency>
+
+
+		<!-- Dependencia -->
+		<dependency>
+			<groupId>com.ospinternational.sm.smpa</groupId>
+			<artifactId>smpa-entidades-api-impl</artifactId>
+			<version>${smpa-entidades-api-impl.version}</version>
+		</dependency>
+
+
+		<!-- Dependencia -->
+		<dependency>
+			<groupId>com.ospinternational.sm.smpa</groupId>
+			<artifactId>smpa-ot-api-impl</artifactId>
+			<version>${smpa-ot-api-impl.version}</version>
+		</dependency>
 <!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:dependencies: ******************************** -->
 
 		<dependency>
 			<groupId>com.ospinternational.sm.smpa</groupId>
 			<artifactId>aws-ses-interface</artifactId>
 			<version>${aws-ses-interface.version}</version>
-		</dependency>
+		</dependency>	
 
 <!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
 	</dependencies>

@@ -1,37 +1,23 @@
 package com.ospinternational.sm.smpa.core.business;
 
-import com.ospinternational.sm.api.parameter.DataParameter;
-import com.ospinternational.sm.api.parameter.ListPageParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
-import com.ospinternational.sm.api.parameter.StringParameter;
-import com.ospinternational.sm.api.response.IntegerResponse;
-import com.ospinternational.sm.api.response.CountResponse;
-import com.ospinternational.sm.api.response.DataListResponse;
-import com.ospinternational.sm.api.response.DataResponse;
-import com.ospinternational.sm.api.response.IdResponse;
-import com.ospinternational.sm.api.response.SmBaseResponse;
-import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
-import com.ospinternational.sm.api.parameter.manager.SmDataSetParameter;
-import com.ospinternational.sm.api.response.manager.SmDataSetResponse;
-import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
-import com.ospinternational.sm.api.response.ValidationFieldResponse;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.api.parameter.ReorderParameter;
-
-import org.springframework.web.multipart.MultipartFile;
-
-
-
-import com.ospinternational.sm.smpa.api.data.entidades.SmpaentEntidadApi;
-import com.ospinternational.sm.smpa.api.response.entidades.SmpaentEntidadResponse;
-import com.ospinternational.sm.smpa.api.response.entidades.SmpaentEntidadListResponse;
-import com.ospinternational.sm.smpa.api.parameter.entidades.SmpaentEntidadCreateParameter;
-
-import com.ospinternational.sm.smpa.api.data.entidades.SmpaentVehiculoApi;
 import com.ospinternational.sm.smpa.api.response.entidades.SmpaentVehiculoResponse;
-import com.ospinternational.sm.smpa.api.response.entidades.SmpaentVehiculoListResponse;
+import com.ospinternational.sm.smpa.api.parameter.entidades.SmpaentEntidadCreateParameter;
+import com.ospinternational.sm.smpa.api.data.entidades.SmpaentVehiculoApi;
+import com.ospinternational.sm.smpa.api.data.entidades.SmpaentEntidadApi;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.response.SmBaseResponse;
+import com.ospinternational.sm.api.response.IdResponse;
+import com.ospinternational.sm.api.response.DataResponse;
+import com.ospinternational.sm.api.response.DataListResponse;
+import com.ospinternational.sm.api.response.CountResponse;
+import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
 import com.ospinternational.sm.api.parameter.StringParameter;
+import com.ospinternational.sm.api.parameter.SmBaseParameter;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.DataParameter;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -88,6 +74,14 @@ public interface EntidadesCoreBusiness {
 	*/
 	public SmpaentVehiculoResponse getVehiculoPorPlaca(StringParameter parameter) throws SmException;
 	
+	
+	/**
+	 * Metodo que ejecuta script sql por demanda
+	 * @param parameter
+	 * @return
+	 * @throws SmException
+	 */
+	public SmBaseResponse updateSchema(StringParameter parameter) throws SmException;
 	/**
 	 * Retorna información de estado del microservicio: configuración, estado
 	 * @param option tipo de datos a retornar
@@ -99,16 +93,15 @@ public interface EntidadesCoreBusiness {
 	 * Cambia configuración o estado del microservicio
 	 * @param parameter parametros 
 	 */
-	public void smManagerSet(ManagerParameter parameter) throws SmException, Exception;
+	public void smManagerSet(ManagerParameter parameter) throws SmException;
 	
 	/**
 	 * Carga datos iniciales o por defecto
 	 * @param parameter
 	 * @return
 	 * @throws SmException
-	 * @throws Exception
 	 */
-	public SmBaseResponse loadInitData(StringParameter parameter) throws SmException, Exception;	
+	public SmBaseResponse loadInitData(StringParameter parameter) throws SmException;	
 	
 	
 	/**
@@ -116,26 +109,6 @@ public interface EntidadesCoreBusiness {
 	 * @param parameter
 	 * @return
 	 * @throws SmException
-	 * @throws Exception
 	 */
-	public SmBaseResponse processTask(StringParameter parameter) throws SmException, Exception;	
-	
-	/**
-	 * Guarda datos envisdos desde el componente ETL
-	 * @param parameter
-	 * @return
-	 * @throws SmException
-	 * @throws Exception
-	 */
-	public SmDataSetResponse saveEtlData(SmDataSetParameter parameter) throws SmException, Exception;
-	
-	/**
-	 * Metodo que ejecuta script sql por demanda
-	 * @param parameter
-	 * @return
-	 * @throws SmException
-	 * @throws Exception
-	 */
-	public SmBaseResponse updateSchema(StringParameter parameter) throws SmException, Exception;
-			
+	public SmBaseResponse processTask(StringParameter parameter) throws SmException;	
 }

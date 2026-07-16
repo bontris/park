@@ -31,6 +31,29 @@ ALTER SCHEMA sm OWNER TO sm;
 
 
 
+CREATE TABLE ${smSchema}.smpapar_festivos (
+    n_id bigint NOT NULL,
+    s_codigo character varying(255),
+    b_deleted boolean,
+    s_descripcion character varying(255),
+    d_fecha timestamp without time zone
+);
+
+
+ALTER TABLE ${smSchema}.smpapar_festivos OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpapar_festivos_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpapar_festivos_seq OWNER TO sm;
+
+
 CREATE TABLE ${smSchema}.smpapar_parametro (
     n_id bigint NOT NULL,
     s_codigo character varying(255),
@@ -56,8 +79,21 @@ ALTER TABLE ${smSchema}.smpapar_parametro_seq OWNER TO sm;
 
 <!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
 
+ALTER TABLE ONLY ${smSchema}.smpapar_festivos
+    ADD CONSTRAINT smpapar_festivos_pkey PRIMARY KEY (n_id);
+
+
+
 ALTER TABLE ONLY ${smSchema}.smpapar_parametro
     ADD CONSTRAINT smpapar_parametro_pkey PRIMARY KEY (n_id);
+
+
+
+CREATE INDEX smpapar_festivos_codigo ON ${smSchema}.smpapar_festivos USING btree (s_codigo);
+
+
+
+CREATE INDEX smpapar_festivos_fecha ON ${smSchema}.smpapar_festivos USING btree (d_fecha);
 
 
 

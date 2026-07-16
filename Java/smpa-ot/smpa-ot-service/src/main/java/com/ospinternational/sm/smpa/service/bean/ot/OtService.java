@@ -2,24 +2,22 @@ package com.ospinternational.sm.smpa.service.bean.ot;
 
 import java.util.List;
 import java.time.LocalDateTime;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import com.ospinternational.sm.api.data.list.FilterItem;
-import com.ospinternational.sm.api.data.list.SmPagination;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.smpa.service.domain.ot.SmpaotOrdenTrabajo;
-import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotPrioridadOt;
-import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotEstadoOt;
-import com.ospinternational.sm.smpa.service.domain.ot.SmpaotEntidad;
-import com.ospinternational.sm.smpa.service.domain.ot.SmpaotTaller;
 import com.ospinternational.sm.smpa.service.domain.ot.SmpaotTrazabilidadOt;
-import com.ospinternational.sm.smpa.service.domain.ot.SmpaotFormularioIngreso;
-import com.ospinternational.sm.smpa.service.domain.ot.SmpaotFormularioSalida;
-import com.ospinternational.sm.smpa.service.domain.ot.SmpaotRepuestosOt;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotTipoMantenimiento;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotTaller;
 import com.ospinternational.sm.smpa.service.domain.ot.SmpaotServiciosOt;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotRepuestosOt;
 import com.ospinternational.sm.smpa.service.domain.ot.SmpaotPresupuesto;
-import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotCategoriaPresupuesto;
-import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotEstadoPresupuesto;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotOrdenTrabajo;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotFormularioSalida;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotFormularioIngreso;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotEntidad;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotContrato;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.data.list.SmPagination;
+import com.ospinternational.sm.api.data.list.FilterItem;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -27,7 +25,7 @@ import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotEstadoPresupue
 //*** SM-APPBUILDER:USER-CONTENT:END ******************************************
 
 /**
- * Servicio Transaccional para manejar Entidad Ot Siplex Management
+ * Servicio Transaccional para manejar Entidad Ot
  * @author OSP International
  *
  */
@@ -35,6 +33,8 @@ public interface OtService {
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 	
 	public void actualizarTotalesOt(Long otId) throws SmException;
+	
+	public boolean validaPresupuesto(Long id, double d) throws SmException;
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		
@@ -77,13 +77,6 @@ public interface OtService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteOrdenTrabajo(Long id) throws SmException;	
-		
-	/**
-	 * Crea OrdenTrabajo a partir de una lista de datos. 
-	 * @param ordenTrabajoArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadOrdenTrabajoData(SmpaotOrdenTrabajo[] ordenTrabajoArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar OrdenTrabajo
@@ -145,13 +138,6 @@ public interface OtService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteEntidad(Long id) throws SmException;	
-		
-	/**
-	 * Crea Entidad a partir de una lista de datos. 
-	 * @param entidadArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadEntidadData(SmpaotEntidad[] entidadArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Entidad
@@ -213,13 +199,6 @@ public interface OtService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteTaller(Long id) throws SmException;	
-		
-	/**
-	 * Crea Taller a partir de una lista de datos. 
-	 * @param tallerArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadTallerData(SmpaotTaller[] tallerArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Taller
@@ -241,6 +220,67 @@ public interface OtService {
 	 * @throws SmException {@link SmException}
 	 */
 	public List<SmpaotTaller> findEntriesTaller(List<FilterItem> filterList, SmPagination pagination) throws SmException;
+		
+	/* **********************************************************************
+	 * Metodos TipoMantenimiento
+	 * ******************************************************************* */
+	
+	/**
+	 * Consulta Entidad TipoMantenimiento buscando por el Id
+	 * @param id Id del registro
+	 * @return Registro encontrado. Si no encontro retorna NULL
+	 */
+	public SmpaotTipoMantenimiento getTipoMantenimientoById(Long id) throws SmException;
+	
+	/**
+	 * Valida las reglas de negocio para poder guardar la entidad
+	 * @param tipoMantenimiento {@link SmpaotTipoMantenimiento}
+	 * @throws SmException {@link SmException}
+	 */
+	public void validateTipoMantenimiento(SmpaotTipoMantenimiento tipoMantenimiento) throws SmException;	
+	
+	/**
+	 * Guarda o actualiza en BD la entidad 
+	 * @param tipoMantenimiento {@link SmpaotTipoMantenimiento}
+	 * @throws SmException {@link SmException}
+	 */
+	public void saveTipoMantenimiento(SmpaotTipoMantenimiento tipoMantenimiento) throws SmException;
+	
+	/**
+	 * Puede borrar registro TipoMantenimiento
+	 * @param id id de la entidad master que sera borrada
+	 * @return true si puede borrar.
+	 * @throws SmException arroja excepcion en caso de que el registro no pueda ser borrado
+	 */
+	public boolean canDeleteTipoMantenimiento(Long id) throws SmException;	
+	
+	/**
+	 * Borrado logico del registro
+	 * @param id {@link SmpaotTipoMantenimiento#id}
+	 * @throws SmException {@link SmException}
+	 */
+	public void deleteTipoMantenimiento(Long id) throws SmException;	
+	
+	/* **********************************************************************
+	 * Metodos para Listar TipoMantenimiento
+	 * ******************************************************************* */
+	
+	/**
+	 * Realiza el conteo de datos en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList Lista de los parametros por los que se va a hacer el conteo.
+	 * @return Conteo de los Maestros segun los filtros aplicados
+	 * @throws SmException {@link SmException}
+	 */
+	public int countTipoMantenimiento(List<FilterItem> filterList) throws SmException;		
+	
+	/**
+	 * Realiza busquedas en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList Lista de los parametros por los que se va a filtrar el maestro
+	 * @param pagination Clase que permite la paginacion, mapea el pageable 
+	 * @return Lista de la entidad Maestro segun los filtros aplicados
+	 * @throws SmException {@link SmException}
+	 */
+	public List<SmpaotTipoMantenimiento> findEntriesTipoMantenimiento(List<FilterItem> filterList, SmPagination pagination) throws SmException;
 		
 	/* **********************************************************************
 	 * Metodos TrazabilidadOt
@@ -281,13 +321,6 @@ public interface OtService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteTrazabilidadOt(Long id) throws SmException;	
-		
-	/**
-	 * Crea TrazabilidadOt a partir de una lista de datos. 
-	 * @param trazabilidadOtArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadTrazabilidadOtData(SmpaotTrazabilidadOt[] trazabilidadOtArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar TrazabilidadOt
@@ -349,13 +382,6 @@ public interface OtService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteFormularioIngreso(Long id) throws SmException;	
-		
-	/**
-	 * Crea FormularioIngreso a partir de una lista de datos. 
-	 * @param formularioIngresoArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadFormularioIngresoData(SmpaotFormularioIngreso[] formularioIngresoArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar FormularioIngreso
@@ -417,13 +443,6 @@ public interface OtService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteFormularioSalida(Long id) throws SmException;	
-		
-	/**
-	 * Crea FormularioSalida a partir de una lista de datos. 
-	 * @param formularioSalidaArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadFormularioSalidaData(SmpaotFormularioSalida[] formularioSalidaArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar FormularioSalida
@@ -485,13 +504,6 @@ public interface OtService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteRepuestosOt(Long id) throws SmException;	
-		
-	/**
-	 * Crea RepuestosOt a partir de una lista de datos. 
-	 * @param repuestosOtArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadRepuestosOtData(SmpaotRepuestosOt[] repuestosOtArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar RepuestosOt
@@ -553,13 +565,6 @@ public interface OtService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteServiciosOt(Long id) throws SmException;	
-		
-	/**
-	 * Crea ServiciosOt a partir de una lista de datos. 
-	 * @param serviciosOtArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadServiciosOtData(SmpaotServiciosOt[] serviciosOtArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar ServiciosOt
@@ -581,6 +586,67 @@ public interface OtService {
 	 * @throws SmException {@link SmException}
 	 */
 	public List<SmpaotServiciosOt> findEntriesServiciosOt(List<FilterItem> filterList, SmPagination pagination) throws SmException;
+		
+	/* **********************************************************************
+	 * Metodos Contrato
+	 * ******************************************************************* */
+	
+	/**
+	 * Consulta Entidad Contrato buscando por el Id
+	 * @param id Id del registro
+	 * @return Registro encontrado. Si no encontro retorna NULL
+	 */
+	public SmpaotContrato getContratoById(Long id) throws SmException;
+	
+	/**
+	 * Valida las reglas de negocio para poder guardar la entidad
+	 * @param contrato {@link SmpaotContrato}
+	 * @throws SmException {@link SmException}
+	 */
+	public void validateContrato(SmpaotContrato contrato) throws SmException;	
+	
+	/**
+	 * Guarda o actualiza en BD la entidad 
+	 * @param contrato {@link SmpaotContrato}
+	 * @throws SmException {@link SmException}
+	 */
+	public void saveContrato(SmpaotContrato contrato) throws SmException;
+	
+	/**
+	 * Puede borrar registro Contrato
+	 * @param id id de la entidad master que sera borrada
+	 * @return true si puede borrar.
+	 * @throws SmException arroja excepcion en caso de que el registro no pueda ser borrado
+	 */
+	public boolean canDeleteContrato(Long id) throws SmException;	
+	
+	/**
+	 * Borrado logico del registro
+	 * @param id {@link SmpaotContrato#id}
+	 * @throws SmException {@link SmException}
+	 */
+	public void deleteContrato(Long id) throws SmException;	
+	
+	/* **********************************************************************
+	 * Metodos para Listar Contrato
+	 * ******************************************************************* */
+	
+	/**
+	 * Realiza el conteo de datos en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList Lista de los parametros por los que se va a hacer el conteo.
+	 * @return Conteo de los Maestros segun los filtros aplicados
+	 * @throws SmException {@link SmException}
+	 */
+	public int countContrato(List<FilterItem> filterList) throws SmException;		
+	
+	/**
+	 * Realiza busquedas en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList Lista de los parametros por los que se va a filtrar el maestro
+	 * @param pagination Clase que permite la paginacion, mapea el pageable 
+	 * @return Lista de la entidad Maestro segun los filtros aplicados
+	 * @throws SmException {@link SmException}
+	 */
+	public List<SmpaotContrato> findEntriesContrato(List<FilterItem> filterList, SmPagination pagination) throws SmException;
 		
 	/* **********************************************************************
 	 * Metodos Presupuesto
@@ -621,13 +687,6 @@ public interface OtService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deletePresupuesto(Long id) throws SmException;	
-		
-	/**
-	 * Crea Presupuesto a partir de una lista de datos. 
-	 * @param presupuestoArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadPresupuestoData(SmpaotPresupuesto[] presupuestoArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Presupuesto
@@ -654,20 +713,6 @@ public interface OtService {
 	/* ******************************************************************* */
 
 	/**
-	 * Crea un registro nuevo en la BD de la entidad SmpaotOrdenTrabajo
-	 * @param placa {@link SmpaotOrdenTrabajo#placa}
-	 * @param alias {@link SmpaotOrdenTrabajo#alias}
-	 * @param tallerCode {@link SmpaotOrdenTrabajo#taller}
-	 * @return {@link SmpaotOrdenTrabajo#id}
-	 * @throws SmException {@link SmException}
-	 */
-	public Long createOrdenTrabajo(
-			String placa
-			,String alias
-			,String tallerCode
-	) throws SmException;
-
-	/**
 	 * Crea un registro nuevo en la BD de la entidad SmpaotEntidad
 	 * @param codigo {@link SmpaotEntidad#codigo}
 	 * @param nombre {@link SmpaotEntidad#nombre}
@@ -692,6 +737,18 @@ public interface OtService {
 	) throws SmException;
 
 	/**
+	 * Crea un registro nuevo en la BD de la entidad SmpaotTipoMantenimiento
+	 * @param codigo {@link SmpaotTipoMantenimiento#codigo}
+	 * @param nombre {@link SmpaotTipoMantenimiento#nombre}
+	 * @return {@link SmpaotTipoMantenimiento#id}
+	 * @throws SmException {@link SmException}
+	 */
+	public Long createTipoMantenimiento(
+			String codigo
+			,String nombre
+	) throws SmException;
+
+	/**
 	 * Crea un registro nuevo en la BD de la entidad SmpaotTrazabilidadOt
 	 * @param otId {@link SmpaotTrazabilidadOt#otId}
 	 * @param usuario {@link SmpaotTrazabilidadOt#usuario}
@@ -707,20 +764,6 @@ public interface OtService {
 			,String descripcion
 			,String notas
 			,LocalDateTime fechaLimite
-	) throws SmException;
-
-	/**
-	 * Crea un registro nuevo en la BD de la entidad SmpaotFormularioIngreso
-	 * @param otId {@link SmpaotFormularioIngreso#otId}
-	 * @param usuario {@link SmpaotFormularioIngreso#usuario}
-	 * @param placa {@link SmpaotFormularioIngreso#placa}
-	 * @return {@link SmpaotFormularioIngreso#id}
-	 * @throws SmException {@link SmException}
-	 */
-	public Long createFormularioIngreso(
-			Long otId
-			,String usuario
-			,String placa
 	) throws SmException;
 
 	/**
@@ -773,6 +816,7 @@ public interface OtService {
 	 * @param valorIva {@link SmpaotServiciosOt#valorIva}
 	 * @param notas {@link SmpaotServiciosOt#notas}
 	 * @param adicional {@link SmpaotServiciosOt#adicional}
+	 * @param unidades {@link SmpaotServiciosOt#unidades}
 	 * @return {@link SmpaotServiciosOt#id}
 	 * @throws SmException {@link SmException}
 	 */
@@ -785,14 +829,7 @@ public interface OtService {
 			,Double valorIva
 			,String notas
 			,Boolean adicional
-	) throws SmException;
-
-	/**
-	 * Crea un registro nuevo en la BD de la entidad SmpaotPresupuesto
-	 * @return {@link SmpaotPresupuesto#id}
-	 * @throws SmException {@link SmException}
-	 */
-	public Long createPresupuesto(
+			,Integer unidades
 	) throws SmException;
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:ServiceEnd: ***

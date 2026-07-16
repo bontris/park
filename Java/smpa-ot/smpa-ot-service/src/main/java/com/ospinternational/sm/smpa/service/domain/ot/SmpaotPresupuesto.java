@@ -1,29 +1,27 @@
 package com.ospinternational.sm.smpa.service.domain.ot;
 
-import java.io.Serializable;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.SequenceGenerator;
-import javax.persistence.Table;
-
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import com.ospinternational.sm.util.date.DateUtils;
 import org.hibernate.annotations.Where;
-import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotCategoriaPresupuesto;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
-import javax.persistence.JoinColumn;
+import javax.persistence.Table;
+import javax.persistence.SequenceGenerator;
 import javax.persistence.ManyToOne;
+import javax.persistence.JoinColumn;
+import javax.persistence.Index;
+import javax.persistence.Id;
+import javax.persistence.GenerationType;
+import javax.persistence.GeneratedValue;
 import javax.persistence.FetchType;
-import java.time.LocalDate;
-import com.ospinternational.sm.service.converter.common.LocalDatePersistenceConverter;
+import javax.persistence.Enumerated;
+import javax.persistence.EnumType;
+import javax.persistence.Entity;
 import javax.persistence.Convert;
-import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotEstadoPresupuesto;
+import javax.persistence.Column;
 import java.time.LocalDateTime;
+import java.io.Serializable;
+import com.ospinternational.sm.util.date.DateTimeUtils;
+import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotEstadoPresupuesto;
+import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotCategoriaPresupuesto;
 import com.ospinternational.sm.service.converter.common.LocalDateTimePersistenceConverter;
+
 
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
@@ -35,7 +33,9 @@ import com.ospinternational.sm.service.converter.common.LocalDateTimePersistence
 */
 @Entity
 @Table( name = "smpaot_presupuesto"
-)
+		, indexes = {
+			@Index(columnList = "n_contrato_id",name="smpaot_presupuesto_contrato")
+})
 @SequenceGenerator(name = "seq_id", sequenceName = "smpaot_presupuesto_seq", allocationSize = 1)
 @Where(clause="b_deleted='false'")
 public class SmpaotPresupuesto implements Serializable {
@@ -50,6 +50,14 @@ public class SmpaotPresupuesto implements Serializable {
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_id")
 	@Column(name = "n_id", nullable = false)
 	private Long id;
+
+	/** Contrato */
+	@Column (name="n_contrato_id", nullable = true)
+	private Long contratoId;
+
+	@ManyToOne (fetch=FetchType.EAGER)
+	@JoinColumn (name="n_contrato_id", referencedColumnName="n_id", insertable=false, updatable=false)
+	private SmpaotContrato contrato;
 
 	/** Categoria del presupuesto */
 	@Column (name="e_categoria", nullable = true)
@@ -75,16 +83,6 @@ public class SmpaotPresupuesto implements Serializable {
 	/** Valor presupuesto */
 	@Column (name="n_valorpresupuesto", nullable = true)
 	private Double valorPresupuesto;
-
-	/** Fecha Inicio */
-	@Column (name="d_fechainicio", nullable = true)
-	@Convert(converter = LocalDatePersistenceConverter.class)
-	private LocalDate fechaInicio;
-
-	/** Fecha Fin */
-	@Column (name="d_fechafin", nullable = true)
-	@Convert(converter = LocalDatePersistenceConverter.class)
-	private LocalDate fechaFin;
 
 	/** Estado del presupuesto */
 	@Column (name="e_estado", nullable = true)
@@ -112,6 +110,10 @@ public class SmpaotPresupuesto implements Serializable {
 	@Column (name="s_mensajessistema", nullable = true, columnDefinition = "TEXT")
 	private String mensajesSistema;
 
+	/** Indica que se genero alarma d epresupuesto */
+	@Column (name="b_alarmagenerada", nullable = true)
+	private Boolean alarmaGenerada;
+
 	/** Borrado logico. Si es verdadero el registro fue borrado */
 	@Column(name = "b_deleted")
 	private Boolean deleted;
@@ -128,6 +130,12 @@ public class SmpaotPresupuesto implements Serializable {
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
 		builder.append("Presupuesto [id=").append(id)
+		.append(", categoria=").append(categoria)
+		.append(", estado=").append(estado)
+		.append(", valorCerrado=").append(valorCerrado)
+		.append(", valorReservado=").append(valorReservado)
+		.append(", mensajesSistema=").append(mensajesSistema)
+		.append(", alarmaGenerada=").append(alarmaGenerada)
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:toString: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -174,6 +182,37 @@ public class SmpaotPresupuesto implements Serializable {
 	 */
 	public void setId(Long id) {
 		this.id = id;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmpaotPresupuesto#contratoId}
+	 */
+	public Long getContratoId() {
+		return contratoId;
+	}
+
+	/**
+	 * Set Value
+	 * @param contratoId {@link SmpaotPresupuesto#contratoId}
+	 */
+	public void setContratoId(Long contratoId) {
+		this.contratoId = contratoId;
+	}
+	/**
+	 * Get Value
+	 * @return {@link SmpaotPresupuesto#contrato}
+	 */
+	public SmpaotContrato getContrato() {
+		return contrato;
+	}
+
+	/**
+	 * Set Value
+	 * @param contrato {@link SmpaotPresupuesto#contrato}
+	 */
+	public void setContrato(SmpaotContrato contrato) {
+		this.contrato = contrato;
 	}
 
 	/**
@@ -272,38 +311,6 @@ public class SmpaotPresupuesto implements Serializable {
 
 	/**
 	 * Get Value
-	 * @return {@link SmpaotPresupuesto#fechaInicio}
-	 */
-	public LocalDate getFechaInicio() {
-		return fechaInicio;
-	}
-
-	/**
-	 * Set Value
-	 * @param fechaInicio {@link SmpaotPresupuesto#fechaInicio}
-	 */
-	public void setFechaInicio(LocalDate fechaInicio) {
-		this.fechaInicio = fechaInicio;
-	}
-
-	/**
-	 * Get Value
-	 * @return {@link SmpaotPresupuesto#fechaFin}
-	 */
-	public LocalDate getFechaFin() {
-		return fechaFin;
-	}
-
-	/**
-	 * Set Value
-	 * @param fechaFin {@link SmpaotPresupuesto#fechaFin}
-	 */
-	public void setFechaFin(LocalDate fechaFin) {
-		this.fechaFin = fechaFin;
-	}
-
-	/**
-	 * Get Value
 	 * @return {@link SmpaotPresupuesto#estado}
 	 */
 	public SmpaotEstadoPresupuesto getEstado() {
@@ -396,6 +403,22 @@ public class SmpaotPresupuesto implements Serializable {
 	 */
 	public void setMensajesSistema(String mensajesSistema) {
 		this.mensajesSistema = mensajesSistema;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmpaotPresupuesto#alarmaGenerada}
+	 */
+	public Boolean getAlarmaGenerada() {
+		return alarmaGenerada;
+	}
+
+	/**
+	 * Set Value
+	 * @param alarmaGenerada {@link SmpaotPresupuesto#alarmaGenerada}
+	 */
+	public void setAlarmaGenerada(Boolean alarmaGenerada) {
+		this.alarmaGenerada = alarmaGenerada;
 	}
 
 	/**

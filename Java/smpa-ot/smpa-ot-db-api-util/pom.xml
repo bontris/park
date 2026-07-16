@@ -6,13 +6,13 @@
 	<parent>
 		<groupId>com.ospinternational.sm</groupId>
 		<artifactId>smpa-ot-pom</artifactId>
-		<version>1.0.0</version>
+		<version>1.2.0</version>
 		<relativePath>../smpa-ot-pom/pom.xml</relativePath>
 	</parent>
 
 	<groupId>com.ospinternational.sm.smpa</groupId>
 	<artifactId>smpa-ot-db-api-util</artifactId>
-	<version>1.0.0</version>	
+	<version>1.2.0</version>	
 	<packaging>jar</packaging>
 	<name>smpa-ot-db-api-util</name>
 <!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->

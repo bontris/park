@@ -1,5 +1,11 @@
 package com.ospinternational.sm.smpa.core.test;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
@@ -10,19 +16,27 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.annotation.Rollback;
 import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.jdbc.Sql;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ospinternational.sm.smpa.core.config.MediaCoreConfig;
 import com.ospinternational.sm.smpa.core.business.MediaCoreBusiness;
-import com.ospinternational.sm.application.security.common.SecurityUtil;
 
 import com.ospinternational.sm.api.data.ApiHeader;
+import com.ospinternational.sm.api.parameter.DataParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.SmBaseParameter;
 import com.ospinternational.sm.api.response.IdResponse;
 import com.ospinternational.sm.api.response.SmBaseResponse;
+import com.ospinternational.sm.api.parameter.StringParameter;
 import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.util.date.DateTimeUtils;
 
-import com.ospinternational.sm.smpa.core.business.MediaCoreBusiness;
+import com.ospinternational.sm.api.data.list.FilterItem;
+import com.ospinternational.sm.api.enums.manager.ManagerGetOptions;
+import com.ospinternational.sm.api.enums.manager.ManagerSetOptions;
+import com.ospinternational.sm.api.util.FindEntriesUtil;
+import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
 import com.ospinternational.sm.smpa.api.data.media.SmpamedArchivoApi;
 import com.ospinternational.sm.smpa.api.response.media.SmpamedArchivoResponse;
 import com.ospinternational.sm.smpa.api.response.media.SmpamedArchivoListResponse;
@@ -58,6 +72,10 @@ public class MediaCoreTest
 		
 	private final transient Logger logger = LoggerFactory.getLogger(getClass());
 	
+	//Datos para apiHeader
+	private Long userId = 1L;	
+	private String source="junit";
+	private String tenandId="sm";	
 	
 	@Autowired
 	private MediaCoreBusiness mediaCoreBusiness;
@@ -79,8 +97,68 @@ public class MediaCoreTest
 	@Test
 	@Transactional
 	@Rollback(true)
+	public void crudArchivoTest() {
+		if(logger.isDebugEnabled())logger.debug("crudArchivoTest:");
+		
+		try {
+			SmpamedArchivoApi archivo = new SmpamedArchivoApi();	
+			DataParameter<SmpamedArchivoApi> parameter = new DataParameter<>();
+			parameter.setHeader(getApiHeader());
+			parameter.setData(archivo);	
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:test_crud_Archivo: ***
+			archivo.setCodigo("ARCH1");
+//TODO
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+			Long id = mediaCoreBusiness.saveArchivo(parameter).getData();	
+			Assert.assertNotNull("save archivo:", id);
+			
+			archivo = mediaCoreBusiness.findArchivo(new LongParameter(id, getApiHeader())).getData();
+			Assert.assertNotNull("Consulta por Id:", archivo);
+			
+			//prueba update		
+			parameter.setData(archivo);	
+			mediaCoreBusiness.saveArchivo(parameter);
+																
+
+			//findEntries
+			ListPageParameter listPageParameter = new ListPageParameter(FindEntriesUtil.getPagination(1), getApiHeader());
+			List<FilterItem> filterList=new ArrayList<>();
+			listPageParameter.setFilterList(filterList);
+			filterList.add(FindEntriesUtil.getFilterItemCommonFilter("Test datos de filtro"));
+			
+			Integer count = mediaCoreBusiness.countArchivo(listPageParameter).getData();
+			Assert.assertNotNull("Count", count);
+			
+			List<SmpamedArchivoApi> list = mediaCoreBusiness.findEntriesArchivo(listPageParameter).getData();
+			Assert.assertNotNull("findEntriesArchivo", list);
+					
+			listPageParameter.setFastQuery(false);
+			list = mediaCoreBusiness.findEntriesArchivo(listPageParameter).getData();
+			Assert.assertNotNull("findEntriesArchivoFastQueryFalse", list);	
+			
+			listPageParameter.setFastQuery(true);
+			list = mediaCoreBusiness.findEntriesArchivo(listPageParameter).getData();
+			Assert.assertNotNull("findEntriesArchivoFastQueryTrue", list);
+			
+			
+			mediaCoreBusiness.deleteArchivo(new LongParameter(archivo.getId(), getApiHeader()));	
+			Assert.assertTrue("Borrado OK", true);	
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:test_crud_val_Archivo: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		} catch (Exception e) {
+			logger.error("Error en pruebas crud archivo:", e);
+			Assert.assertTrue("Excepcion en crud archivo:", false);
+		}
+	}	
+			
+
+	@Test
+	@Transactional
+	@Rollback(true)
 	public void createArchivoTest() {
-		logger.debug("createArchivoTest:");
+		if(logger.isDebugEnabled())logger.debug("createArchivoTest:");
 		
 		try{
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:test_content_create_Archivo: ***
@@ -116,7 +194,7 @@ public class MediaCoreTest
 	//@Sql("script-test.sql") //archivo SQL en la misma carpeta	
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 	public void crearArchivoTest() {
-		logger.debug("crearArchivoTest:");
+		if(logger.isDebugEnabled())logger.debug("crearArchivoTest:");
 		
 		try{
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:test_content_function_crearArchivoTest: ***
@@ -151,7 +229,7 @@ public class MediaCoreTest
 	//@Sql("script-test.sql") //archivo SQL en la misma carpeta	
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 	public void cargaArchivoTest() {
-		logger.debug("cargaArchivoTest:");
+		if(logger.isDebugEnabled())logger.debug("cargaArchivoTest:");
 		
 		try{
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:test_content_function_cargaArchivoTest: ***
@@ -186,7 +264,7 @@ public class MediaCoreTest
 	//@Sql("script-test.sql") //archivo SQL en la misma carpeta	
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 	public void descargaArchivoTest() {
-		logger.debug("descargaArchivoTest:");
+		if(logger.isDebugEnabled())logger.debug("descargaArchivoTest:");
 		
 		try{
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:test_content_function_descargaArchivoTest: ***
@@ -221,7 +299,7 @@ public class MediaCoreTest
 	//@Sql("script-test.sql") //archivo SQL en la misma carpeta	
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 	public void descargaArchivoPublicoTest() {
-		logger.debug("descargaArchivoPublicoTest:");
+		if(logger.isDebugEnabled())logger.debug("descargaArchivoPublicoTest:");
 		
 		try{
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:test_content_function_descargaArchivoPublicoTest: ***
@@ -252,18 +330,47 @@ public class MediaCoreTest
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 
 	/* *******************************************************************/
-	// Metodos base de pruebas unitarias
+	// Prueba metodos base core
 	/* *******************************************************************/
 	
 	@Test
-	public void testDummy() {
-		Assert.assertTrue(true);
-	}	
+	@Transactional
+	@Rollback(true)		
+	public void testBaseMet() {
+		if(logger.isDebugEnabled())logger.debug("testBaseMet:");
+		
+		try {
+			String r = mediaCoreBusiness.smManagerGet(ManagerGetOptions.CONFIG.name());
+			Assert.assertNotNull("Respuesta encontrada", r);
+			
+			r = mediaCoreBusiness.smManagerGet(ManagerGetOptions.STATUS.name());
+			Assert.assertNotNull("Respuesta encontrada", r);			
+		
+			ManagerParameter smManagerSetParameter=new ManagerParameter();
+			smManagerSetParameter.setAction(ManagerSetOptions.SET_VAL.name());
+			Map<String, String> parameters=new HashMap<>();
+			smManagerSetParameter.setParameters(parameters);
+			mediaCoreBusiness.smManagerSet(smManagerSetParameter);
+			
+			StringParameter parameter1=new StringParameter(null, getApiHeader());
+			mediaCoreBusiness.loadInitData(parameter1);
+			mediaCoreBusiness.processTask(parameter1);
+			
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:testBaseMet: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+			Assert.assertTrue(true);
+		} catch (SmException e) {
+			logger.error("SmExcepcion en testBaseMet:", e);
+			Assert.fail("SmExcepcion en testBaseMet: "+e);
+		}		
+	}
+
+	/* *******************************************************************/
+	// Metodos base de pruebas unitarias
+	/* *******************************************************************/
 	
 	private ApiHeader getApiHeader() {
-		String source="junit";
-		Long userId=1L;
-		String tenandId="sm";
 		return new ApiHeader(source, userId, tenandId);
 	}
 	

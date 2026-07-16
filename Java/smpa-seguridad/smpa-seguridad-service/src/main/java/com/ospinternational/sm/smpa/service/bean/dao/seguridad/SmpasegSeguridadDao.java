@@ -13,6 +13,7 @@ import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegUsuario;
 import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegPermiso;
 import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegPermisoRol;
 import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegAuditoriaUsuarios;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegCategoriaTaller;
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -148,6 +149,24 @@ public interface SmpasegSeguridadDao {
 	 * @return Entero que indica el conteo de la entidad segun los parametros del filtro ingresado
 	 */
 	public int countAuditoriaUsuarios(List<FilterItem> filterList) throws SmException;
+
+	/* **********************************************************************
+	/* Metodos SmpasegCategoriaTaller
+	/* ******************************************************************* */
+
+	/**
+	 * Realiza busquedas en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList lista de los parametros por los que se va a hacer el filtro
+	 * @param pageable permite paginacion de registros.
+	 * @return lista de la entidad segun el filtro ingresado
+	 */
+	public List<SmpasegCategoriaTaller> findEntriesCategoriaTaller(List<FilterItem> filterList, Pageable pageable) throws SmException;
+	/**
+	 * Realiza el conteo de datos en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList lista de los parametros por los que se va a hacer el conteo.
+	 * @return Entero que indica el conteo de la entidad segun los parametros del filtro ingresado
+	 */
+	public int countCategoriaTaller(List<FilterItem> filterList) throws SmException;
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:DaoEnd: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***

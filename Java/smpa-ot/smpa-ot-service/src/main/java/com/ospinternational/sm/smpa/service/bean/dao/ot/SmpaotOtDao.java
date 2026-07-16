@@ -9,11 +9,13 @@ import com.ospinternational.sm.exception.SmException;
 import com.ospinternational.sm.smpa.service.domain.ot.SmpaotOrdenTrabajo;
 import com.ospinternational.sm.smpa.service.domain.ot.SmpaotEntidad;
 import com.ospinternational.sm.smpa.service.domain.ot.SmpaotTaller;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotTipoMantenimiento;
 import com.ospinternational.sm.smpa.service.domain.ot.SmpaotTrazabilidadOt;
 import com.ospinternational.sm.smpa.service.domain.ot.SmpaotFormularioIngreso;
 import com.ospinternational.sm.smpa.service.domain.ot.SmpaotFormularioSalida;
 import com.ospinternational.sm.smpa.service.domain.ot.SmpaotRepuestosOt;
 import com.ospinternational.sm.smpa.service.domain.ot.SmpaotServiciosOt;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotContrato;
 import com.ospinternational.sm.smpa.service.domain.ot.SmpaotPresupuesto;
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
@@ -78,6 +80,24 @@ public interface SmpaotOtDao {
 	 * @return Entero que indica el conteo de la entidad segun los parametros del filtro ingresado
 	 */
 	public int countTaller(List<FilterItem> filterList) throws SmException;
+
+	/* **********************************************************************
+	/* Metodos SmpaotTipoMantenimiento
+	/* ******************************************************************* */
+
+	/**
+	 * Realiza busquedas en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList lista de los parametros por los que se va a hacer el filtro
+	 * @param pageable permite paginacion de registros.
+	 * @return lista de la entidad segun el filtro ingresado
+	 */
+	public List<SmpaotTipoMantenimiento> findEntriesTipoMantenimiento(List<FilterItem> filterList, Pageable pageable) throws SmException;
+	/**
+	 * Realiza el conteo de datos en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList lista de los parametros por los que se va a hacer el conteo.
+	 * @return Entero que indica el conteo de la entidad segun los parametros del filtro ingresado
+	 */
+	public int countTipoMantenimiento(List<FilterItem> filterList) throws SmException;
 
 	/* **********************************************************************
 	/* Metodos SmpaotTrazabilidadOt
@@ -168,6 +188,24 @@ public interface SmpaotOtDao {
 	 * @return Entero que indica el conteo de la entidad segun los parametros del filtro ingresado
 	 */
 	public int countServiciosOt(List<FilterItem> filterList) throws SmException;
+
+	/* **********************************************************************
+	/* Metodos SmpaotContrato
+	/* ******************************************************************* */
+
+	/**
+	 * Realiza busquedas en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList lista de los parametros por los que se va a hacer el filtro
+	 * @param pageable permite paginacion de registros.
+	 * @return lista de la entidad segun el filtro ingresado
+	 */
+	public List<SmpaotContrato> findEntriesContrato(List<FilterItem> filterList, Pageable pageable) throws SmException;
+	/**
+	 * Realiza el conteo de datos en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList lista de los parametros por los que se va a hacer el conteo.
+	 * @return Entero que indica el conteo de la entidad segun los parametros del filtro ingresado
+	 */
+	public int countContrato(List<FilterItem> filterList) throws SmException;
 
 	/* **********************************************************************
 	/* Metodos SmpaotPresupuesto

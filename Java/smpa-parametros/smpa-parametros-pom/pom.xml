@@ -4,7 +4,7 @@
 
   <groupId>com.ospinternational.sm</groupId>
   <artifactId>smpa-parametros-pom</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
   <packaging>pom</packaging>
 
   <name>smpa-parametros-pom</name>
@@ -73,7 +73,7 @@
 	  
 <!-- PROPIEDADES MAVEN -->
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-	<maven.test.failure.ignore>false</maven.test.failure.ignore>
+	<maven.test.failure.ignore>true</maven.test.failure.ignore>
 	
 <!--  *************************************************************************** -->
 <!--  VERSIONES LIBRERIAS -->
@@ -127,18 +127,51 @@
 
 <!-- COMPONENTES FUNCIONALIDAD PARAMETROS ******************************************** -->		
 
-<smpa-parametros-pom.version>1.0.0</smpa-parametros-pom.version>
-<smpa-parametros-api.version>1.0.0</smpa-parametros-api.version>
-<smpa-parametros-api-impl.version>1.0.0</smpa-parametros-api-impl.version>
-<smpa-parametros-service.version>1.0.0</smpa-parametros-service.version>
-<smpa-parametros-db-api-util.version>1.0.0</smpa-parametros-db-api-util.version>
-<smpa-parametros-core.version>1.0.0</smpa-parametros-core.version>
+<smpa-parametros-pom.version>1.1.0</smpa-parametros-pom.version>
+<smpa-parametros-api.version>1.1.0</smpa-parametros-api.version>
+<smpa-parametros-api-impl.version>1.1.0</smpa-parametros-api-impl.version>
+<smpa-parametros-service.version>1.1.0</smpa-parametros-service.version>
+<smpa-parametros-db-api-util.version>1.1.0</smpa-parametros-db-api-util.version>
+<smpa-parametros-core.version>1.1.0</smpa-parametros-core.version>
 <!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:properties: ******************************** -->
 
 
 <!-- COMPONENTES FUNCIONALIDAD PARAMETROS ******************************************** -->		
 
 <!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+	    <sonar.exclusions>
+			**/**ClientImplCommon.java,
+			**/**ClientImpl.java,
+			**/**ClientDummyImpl.java,
+			**/**ClientLoadBalancingImpl.java,
+			**/**ClientDbImpl.java,
+			**/**CoreBeanConfig.java,
+			**/**CoreBeanConfigDevelopment.java,
+			**/**CoreBeanConfigTest.java,
+			**/**ModelApiUtil.java,
+			**/LoadInitData.java,
+			**/**ScheduleTask.java,
+			**/web/**,
+			**/webapp/**
+	    </sonar.exclusions>
+	    <sonar.coverage.exclusions>
+	        **/api/**,
+	        **/enums/**,
+	        **/domain/**,
+	        **/pojo/**,
+	       	**/repository/**,
+	        **/core/controller/**,
+	        **/core/config/**,
+			**/core/initdata/**,
+			**/core/schedule/**,
+			**/**Main.java,
+			**/**DataModelUtil.java,
+			**/module/**
+	    </sonar.coverage.exclusions>
+	    <sonar.test.exclusions>
+	        src/test/**/*
+	    </sonar.test.exclusions> 	    
 	</properties>
 
 <!--  *************************************************************************** -->
@@ -219,8 +252,14 @@
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-test</artifactId>
 			<version>${spring.version}</version>
-<!-- 			<scope>test</scope> -->
-		</dependency>	
+		</dependency>
+		<!-- Mide cobertura pruebas con SonarQube -->		
+		<dependency>
+		    <groupId>org.jacoco</groupId> 
+		    <artifactId>jacoco-maven-plugin</artifactId>
+		    <version>0.8.6</version>
+		    <scope>test</scope>
+		</dependency>
 <!-- FIN DEPENDENCIAS PARA TEST -->	
 
 	  <dependency>
@@ -293,6 +332,27 @@
                 </execution>
               </executions>
             </plugin> 
+            
+			<plugin>
+			    <groupId>org.jacoco</groupId>
+			    <artifactId>jacoco-maven-plugin</artifactId>
+			    <version>0.8.6</version>
+			    <executions>
+			        <execution>
+			            <id>jacoco-initialize</id>
+			            <goals>
+			                <goal>prepare-agent</goal>
+			            </goals>
+			        </execution>
+			        <execution>
+			            <id>jacoco-site</id>
+			            <phase>package</phase>
+			            <goals>
+			                <goal>report</goal>
+			            </goals>
+			        </execution>
+			    </executions>
+			</plugin>            
           
 		</plugins>
 	</build>

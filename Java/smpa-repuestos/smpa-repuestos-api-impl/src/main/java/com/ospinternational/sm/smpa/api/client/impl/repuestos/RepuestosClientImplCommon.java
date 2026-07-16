@@ -1,79 +1,68 @@
 package com.ospinternational.sm.smpa.api.client.impl.repuestos;
 
-import java.net.URI;
-import java.util.ArrayList;
-import java.util.List;
-
-import org.apache.commons.codec.binary.Base64;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.client.AsyncRestTemplate;
 import org.springframework.web.client.RestTemplate;
-import com.ospinternational.sm.api.parameter.ReorderParameter;
-
-import org.springframework.util.MultiValueMap;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.OutputStream;
-import org.apache.commons.io.IOUtils;
-import org.springframework.core.io.Resource;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import com.ospinternational.sm.exception.codes.SmExceptionCodes;
-
-import com.ospinternational.sm.api.data.ApiHeader;
-import com.ospinternational.sm.api.parameter.DataParameter;
-import com.ospinternational.sm.api.parameter.ListPageParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
-import com.ospinternational.sm.api.response.IntegerResponse;
-import com.ospinternational.sm.api.response.CountResponse;
-import com.ospinternational.sm.api.response.IdResponse;
-import com.ospinternational.sm.api.response.SmBaseResponse;
-import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
-import com.ospinternational.sm.api.response.ValidationFieldResponse;
-import com.ospinternational.sm.api.data.ValidationField;
-import com.ospinternational.sm.api.util.ApiValidationUtil;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.util.cipher.Cipher;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepSistemaApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSistemaListResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSistemaResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepSubsistemaApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSubsistemaListResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSubsistemaResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepTipoRepuestoApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepTipoRepuestoListResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepTipoRepuestoResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepMarcaApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepMarcaListResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepMarcaResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepSerieApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSerieListResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSerieResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepTipoVehiculoApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepTipoVehiculoListResponse;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpEntity;
+import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+import org.apache.commons.codec.binary.Base64;
+import java.util.List;
+import java.util.ArrayList;
+import java.net.URI;
 import com.ospinternational.sm.smpa.api.response.repuestos.SmparepTipoVehiculoResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepRepuestoApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepRepuestoListResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepRepuestoResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepRepuestosPorTipoVehiculoApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepRepuestosPorTipoVehiculoListResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepRepuestosPorTipoVehiculoResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepServicioApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepServicioListResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepServicioResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepServiciosPorTipoVehiculoApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepServiciosPorTipoVehiculoListResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepTipoVehiculoListResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepTipoRepuestoResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepTipoRepuestoListResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSubsistemaResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSubsistemaListResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSistemaResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSistemaListResponse;
 import com.ospinternational.sm.smpa.api.response.repuestos.SmparepServiciosPorTipoVehiculoResponse;
-import com.ospinternational.sm.smpa.api.parameter.repuestos.BuscarRepuestoParameter;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepServiciosPorTipoVehiculoListResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepServicioResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepServicioListResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSerieResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSerieListResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepRepuestosPorTipoVehiculoResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepRepuestosPorTipoVehiculoListResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepRepuestoResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepRepuestoListResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepMarcaResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepMarcaListResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepCategoriaTallerResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepCategoriaTallerListResponse;
+import com.ospinternational.sm.smpa.api.parameter.repuestos.SmparepCategoriaTallerCreateParameter;
+import com.ospinternational.sm.smpa.api.parameter.repuestos.BuscarSubsistemaPorSistemaParameter;
 import com.ospinternational.sm.smpa.api.parameter.repuestos.BuscarServicioParameter;
+import com.ospinternational.sm.smpa.api.parameter.repuestos.BuscarSeriesPorMarcaParameter;
+import com.ospinternational.sm.smpa.api.parameter.repuestos.BuscarRepuestoParameter;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepTipoVehiculoApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepTipoRepuestoApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepSubsistemaApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepSistemaApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepServiciosPorTipoVehiculoApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepServicioApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepSerieApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepRepuestosPorTipoVehiculoApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepRepuestoApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepMarcaApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepCategoriaTallerApi;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.util.ApiValidationUtil;
+import com.ospinternational.sm.api.response.SmBaseResponse;
+import com.ospinternational.sm.api.response.IntegerResponse;
+import com.ospinternational.sm.api.response.IdResponse;
+import com.ospinternational.sm.api.response.CountResponse;
 import com.ospinternational.sm.api.parameter.StringParameter;
-import com.ospinternational.sm.api.parameter.StringParameter;
+import com.ospinternational.sm.api.parameter.SmBaseParameter;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.DataParameter;
+import com.ospinternational.sm.api.data.ApiHeader;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -87,18 +76,17 @@ import com.ospinternational.sm.api.parameter.StringParameter;
 public class RepuestosClientImplCommon {
 
 	/** SLF4j */
-	private final static Logger logger = LoggerFactory.getLogger(RepuestosClientImplCommon.class);
-	private final static boolean isDebug = logger.isDebugEnabled();	
-	
+	private static final Logger logger = LoggerFactory.getLogger(RepuestosClientImplCommon.class);
+
 	/*
 	 * ********************************************************************************************
 	 * URL y Constantes
 	 * ********************************************************************************************
 	 */		
-	private final static String HTTPS = "https";
-	private final static String HTTP = "http";
-	private final static String STRING_FORMAT = "%s://%s:%s/%s%s";
-	private final static String STRING_URI = ",URI=";
+	private static final String HTTPS = "https";
+	private static final String HTTP = "http";
+	private static final String STRING_FORMAT = "%s://%s:%s/%s%s";
+	private static final String STRING_URI = ",URI=";
 	
 	/*
 	 * ********************************************************************************************
@@ -139,15 +127,12 @@ public class RepuestosClientImplCommon {
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 
-	private final static String URI_REQUEST_SAVE_SISTEMA = "saveSistema";
-	private final static String URI_REQUEST_VALIDATEFIELD_SISTEMA = "validateFieldSistema";
-	private final static String URI_REQUEST_DELETE_SISTEMA = "deleteSistema";
-	private final static String URI_REQUEST_FIND_SISTEMA = "findSistema";
-	private final static String URI_REQUEST_COUNT_SISTEMA = "countSistema";
-	private final static String URI_REQUEST_FIND_ENTRIES_SISTEMA = "findEntriesSistema";	
-	private final static String URI_REQUEST_FIND_ALL_SISTEMA = "findAllSistema";
-	
-	
+	private static final String URI_REQUEST_FIND_SISTEMA = "findSistema";
+	private static final String URI_REQUEST_COUNT_SISTEMA = "countSistema";
+	private static final String URI_REQUEST_FIND_ENTRIES_SISTEMA = "findEntriesSistema";		
+	private static final String URI_REQUEST_SAVE_SISTEMA = "saveSistema";
+	private static final String URI_REQUEST_DELETE_SISTEMA = "deleteSistema";
+	private static final String URI_REQUEST_FIND_ALL_SISTEMA = "findAllSistema";	
 	
 	/* **********************************************************************
 	 * Metodos Sistema
@@ -156,11 +141,11 @@ public class RepuestosClientImplCommon {
 	public static SmparepSistemaApi findSistema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_SISTEMA));		
-		if(isDebug) logger.debug("findSistema:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findSistema:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepSistemaResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepSistemaResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findSistema");
@@ -173,11 +158,11 @@ public class RepuestosClientImplCommon {
 	public static List<SmparepSistemaApi> findEntriesSistema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_SISTEMA));		
-		if(isDebug) logger.debug("findEntriesSistema:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesSistema:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepSistemaListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepSistemaListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findEntriesSistema");
@@ -194,11 +179,11 @@ public class RepuestosClientImplCommon {
 	public static int countSistema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_SISTEMA));		
-		if(isDebug) logger.debug("countSistema:"+parameter+STRING_URI+url);
+		logger.debug("countSistema:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.countSistema");
@@ -210,11 +195,11 @@ public class RepuestosClientImplCommon {
 	public static Long saveSistema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmparepSistemaApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_SISTEMA));		
-		if(isDebug) logger.debug("saveSistema:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveSistema:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.saveSistema");
@@ -226,11 +211,11 @@ public class RepuestosClientImplCommon {
 	public static void deleteSistema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_SISTEMA));		
-		if(isDebug) logger.debug("deleteSistema:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteSistema:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.deleteSistema");
@@ -240,11 +225,11 @@ public class RepuestosClientImplCommon {
 	public static List<SmparepSistemaApi> findAllSistema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, SmBaseParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ALL_SISTEMA));		
-		if(isDebug) logger.debug("findAllSistema:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findAllSistema:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepSistemaListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepSistemaListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findAllSistema");
@@ -258,15 +243,11 @@ public class RepuestosClientImplCommon {
 		return response.getBody().getData();					
 	}
 
-	private final static String URI_REQUEST_SAVE_SUBSISTEMA = "saveSubsistema";
-	private final static String URI_REQUEST_VALIDATEFIELD_SUBSISTEMA = "validateFieldSubsistema";
-	private final static String URI_REQUEST_DELETE_SUBSISTEMA = "deleteSubsistema";
-	private final static String URI_REQUEST_FIND_SUBSISTEMA = "findSubsistema";
-	private final static String URI_REQUEST_COUNT_SUBSISTEMA = "countSubsistema";
-	private final static String URI_REQUEST_FIND_ENTRIES_SUBSISTEMA = "findEntriesSubsistema";	
-	private final static String URI_REQUEST_FIND_ALL_SUBSISTEMA = "findAllSubsistema";
-	
-	
+	private static final String URI_REQUEST_FIND_SUBSISTEMA = "findSubsistema";
+	private static final String URI_REQUEST_COUNT_SUBSISTEMA = "countSubsistema";
+	private static final String URI_REQUEST_FIND_ENTRIES_SUBSISTEMA = "findEntriesSubsistema";		
+	private static final String URI_REQUEST_SAVE_SUBSISTEMA = "saveSubsistema";
+	private static final String URI_REQUEST_DELETE_SUBSISTEMA = "deleteSubsistema";
 	
 	/* **********************************************************************
 	 * Metodos Subsistema
@@ -275,11 +256,11 @@ public class RepuestosClientImplCommon {
 	public static SmparepSubsistemaApi findSubsistema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_SUBSISTEMA));		
-		if(isDebug) logger.debug("findSubsistema:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findSubsistema:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepSubsistemaResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepSubsistemaResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findSubsistema");
@@ -292,11 +273,11 @@ public class RepuestosClientImplCommon {
 	public static List<SmparepSubsistemaApi> findEntriesSubsistema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_SUBSISTEMA));		
-		if(isDebug) logger.debug("findEntriesSubsistema:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesSubsistema:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepSubsistemaListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepSubsistemaListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findEntriesSubsistema");
@@ -313,11 +294,11 @@ public class RepuestosClientImplCommon {
 	public static int countSubsistema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_SUBSISTEMA));		
-		if(isDebug) logger.debug("countSubsistema:"+parameter+STRING_URI+url);
+		logger.debug("countSubsistema:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.countSubsistema");
@@ -329,11 +310,11 @@ public class RepuestosClientImplCommon {
 	public static Long saveSubsistema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmparepSubsistemaApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_SUBSISTEMA));		
-		if(isDebug) logger.debug("saveSubsistema:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveSubsistema:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.saveSubsistema");
@@ -345,26 +326,23 @@ public class RepuestosClientImplCommon {
 	public static void deleteSubsistema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_SUBSISTEMA));		
-		if(isDebug) logger.debug("deleteSubsistema:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteSubsistema:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.deleteSubsistema");
 		ApiValidationUtil.checkError(response.getBody(), "repuestos.deleteSubsistema");
 	}
 
-	private final static String URI_REQUEST_SAVE_TIPO_REPUESTO = "saveTipoRepuesto";
-	private final static String URI_REQUEST_VALIDATEFIELD_TIPO_REPUESTO = "validateFieldTipoRepuesto";
-	private final static String URI_REQUEST_DELETE_TIPO_REPUESTO = "deleteTipoRepuesto";
-	private final static String URI_REQUEST_FIND_TIPO_REPUESTO = "findTipoRepuesto";
-	private final static String URI_REQUEST_COUNT_TIPO_REPUESTO = "countTipoRepuesto";
-	private final static String URI_REQUEST_FIND_ENTRIES_TIPO_REPUESTO = "findEntriesTipoRepuesto";	
-	private final static String URI_REQUEST_FIND_ALL_TIPO_REPUESTO = "findAllTipoRepuesto";
-	
-	
+	private static final String URI_REQUEST_FIND_TIPO_REPUESTO = "findTipoRepuesto";
+	private static final String URI_REQUEST_COUNT_TIPO_REPUESTO = "countTipoRepuesto";
+	private static final String URI_REQUEST_FIND_ENTRIES_TIPO_REPUESTO = "findEntriesTipoRepuesto";		
+	private static final String URI_REQUEST_SAVE_TIPO_REPUESTO = "saveTipoRepuesto";
+	private static final String URI_REQUEST_DELETE_TIPO_REPUESTO = "deleteTipoRepuesto";
+	private static final String URI_REQUEST_FIND_ALL_TIPO_REPUESTO = "findAllTipoRepuesto";	
 	
 	/* **********************************************************************
 	 * Metodos TipoRepuesto
@@ -373,11 +351,11 @@ public class RepuestosClientImplCommon {
 	public static SmparepTipoRepuestoApi findTipoRepuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_TIPO_REPUESTO));		
-		if(isDebug) logger.debug("findTipoRepuesto:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findTipoRepuesto:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepTipoRepuestoResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepTipoRepuestoResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findTipoRepuesto");
@@ -390,11 +368,11 @@ public class RepuestosClientImplCommon {
 	public static List<SmparepTipoRepuestoApi> findEntriesTipoRepuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_TIPO_REPUESTO));		
-		if(isDebug) logger.debug("findEntriesTipoRepuesto:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesTipoRepuesto:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepTipoRepuestoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepTipoRepuestoListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findEntriesTipoRepuesto");
@@ -411,11 +389,11 @@ public class RepuestosClientImplCommon {
 	public static int countTipoRepuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_TIPO_REPUESTO));		
-		if(isDebug) logger.debug("countTipoRepuesto:"+parameter+STRING_URI+url);
+		logger.debug("countTipoRepuesto:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.countTipoRepuesto");
@@ -427,11 +405,11 @@ public class RepuestosClientImplCommon {
 	public static Long saveTipoRepuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmparepTipoRepuestoApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_TIPO_REPUESTO));		
-		if(isDebug) logger.debug("saveTipoRepuesto:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveTipoRepuesto:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.saveTipoRepuesto");
@@ -443,11 +421,11 @@ public class RepuestosClientImplCommon {
 	public static void deleteTipoRepuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_TIPO_REPUESTO));		
-		if(isDebug) logger.debug("deleteTipoRepuesto:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteTipoRepuesto:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.deleteTipoRepuesto");
@@ -457,11 +435,11 @@ public class RepuestosClientImplCommon {
 	public static List<SmparepTipoRepuestoApi> findAllTipoRepuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, SmBaseParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ALL_TIPO_REPUESTO));		
-		if(isDebug) logger.debug("findAllTipoRepuesto:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findAllTipoRepuesto:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepTipoRepuestoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepTipoRepuestoListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findAllTipoRepuesto");
@@ -475,15 +453,147 @@ public class RepuestosClientImplCommon {
 		return response.getBody().getData();					
 	}
 
-	private final static String URI_REQUEST_SAVE_MARCA = "saveMarca";
-	private final static String URI_REQUEST_VALIDATEFIELD_MARCA = "validateFieldMarca";
-	private final static String URI_REQUEST_DELETE_MARCA = "deleteMarca";
-	private final static String URI_REQUEST_FIND_MARCA = "findMarca";
-	private final static String URI_REQUEST_COUNT_MARCA = "countMarca";
-	private final static String URI_REQUEST_FIND_ENTRIES_MARCA = "findEntriesMarca";	
-	private final static String URI_REQUEST_FIND_ALL_MARCA = "findAllMarca";
+	private static final String URI_REQUEST_FIND_CATEGORIA_TALLER = "findCategoriaTaller";
+	private static final String URI_REQUEST_COUNT_CATEGORIA_TALLER = "countCategoriaTaller";
+	private static final String URI_REQUEST_FIND_ENTRIES_CATEGORIA_TALLER = "findEntriesCategoriaTaller";		
+	private static final String URI_REQUEST_SAVE_CATEGORIA_TALLER = "saveCategoriaTaller";
+	private static final String URI_REQUEST_DELETE_CATEGORIA_TALLER = "deleteCategoriaTaller";
+	private static final String URI_REQUEST_FIND_ALL_CATEGORIA_TALLER = "findAllCategoriaTaller";	
+	
+	/* **********************************************************************
+	 * Metodos CategoriaTaller
+	 * ******************************************************************* */
+
+	public static SmparepCategoriaTallerApi findCategoriaTaller(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_CATEGORIA_TALLER));		
+		if(logger.isDebugEnabled())logger.debug(String.format("findCategoriaTaller:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmparepCategoriaTallerResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepCategoriaTallerResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "repuestos.findCategoriaTaller");
+		ApiValidationUtil.checkError(response.getBody(), "repuestos.findCategoriaTaller");
+		
+		return (SmparepCategoriaTallerApi) response.getBody().getData();				
+	}	
 	
 	
+	public static List<SmparepCategoriaTallerApi> findEntriesCategoriaTaller(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_CATEGORIA_TALLER));		
+		logger.debug("findEntriesCategoriaTaller:"+parameter+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmparepCategoriaTallerListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepCategoriaTallerListResponse.class);
+		logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "repuestos.findEntriesCategoriaTaller");
+		ApiValidationUtil.checkError(response.getBody(), "repuestos.findEntriesCategoriaTaller");
+		
+		//si no llegan datos crea el objeto sin datos
+		if(response.getBody().getData() == null){
+			return new ArrayList<SmparepCategoriaTallerApi>();
+		}
+		
+		return response.getBody().getData();					
+	}	
+	
+	public static int countCategoriaTaller(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_CATEGORIA_TALLER));		
+		logger.debug("countCategoriaTaller:"+parameter+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
+		logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "repuestos.countCategoriaTaller");
+		ApiValidationUtil.checkError(response.getBody(), "repuestos.countCategoriaTaller");
+		
+		return response.getBody().getCount();					
+	}	
+	 
+	public static Long saveCategoriaTaller(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmparepCategoriaTallerApi> parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_CATEGORIA_TALLER));		
+		if(logger.isDebugEnabled())logger.debug(String.format("saveCategoriaTaller:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "repuestos.saveCategoriaTaller");
+		ApiValidationUtil.checkError(response.getBody(), "repuestos.saveCategoriaTaller");
+		
+		return response.getBody().getId();	
+	}
+	
+	public static void deleteCategoriaTaller(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_CATEGORIA_TALLER));		
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteCategoriaTaller:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "repuestos.deleteCategoriaTaller");
+		ApiValidationUtil.checkError(response.getBody(), "repuestos.deleteCategoriaTaller");
+	}
+
+	private static final String URI_REQUEST_CREATE_CATEGORIA_TALLER = "createCategoriaTaller";
+	
+	public static Long createCategoriaTaller(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, SmparepCategoriaTallerCreateParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_CREATE_CATEGORIA_TALLER));		
+		if(logger.isDebugEnabled())logger.debug("createCategoriaTaller:"+parameter+STRING_URI+url);
+		 
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "repuestos.createCategoriaTaller");
+		ApiValidationUtil.checkError(response.getBody(), "repuestos.createCategoriaTaller");
+		
+		return response.getBody().getId();					
+	}
+	
+	
+	public static List<SmparepCategoriaTallerApi> findAllCategoriaTaller(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, SmBaseParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ALL_CATEGORIA_TALLER));		
+		if(logger.isDebugEnabled())logger.debug(String.format("findAllCategoriaTaller:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmparepCategoriaTallerListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepCategoriaTallerListResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "repuestos.findAllCategoriaTaller");
+		ApiValidationUtil.checkError(response.getBody(), "repuestos.findAllCategoriaTaller");
+		
+		//si no llegan datos crea el objeto sin datos
+		if(response.getBody().getData() == null){
+			return new ArrayList<SmparepCategoriaTallerApi>();
+		}
+		
+		return response.getBody().getData();					
+	}
+
+	private static final String URI_REQUEST_FIND_MARCA = "findMarca";
+	private static final String URI_REQUEST_COUNT_MARCA = "countMarca";
+	private static final String URI_REQUEST_FIND_ENTRIES_MARCA = "findEntriesMarca";		
+	private static final String URI_REQUEST_SAVE_MARCA = "saveMarca";
+	private static final String URI_REQUEST_DELETE_MARCA = "deleteMarca";
+	private static final String URI_REQUEST_FIND_ALL_MARCA = "findAllMarca";	
 	
 	/* **********************************************************************
 	 * Metodos Marca
@@ -492,11 +602,11 @@ public class RepuestosClientImplCommon {
 	public static SmparepMarcaApi findMarca(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_MARCA));		
-		if(isDebug) logger.debug("findMarca:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findMarca:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepMarcaResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepMarcaResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findMarca");
@@ -509,11 +619,11 @@ public class RepuestosClientImplCommon {
 	public static List<SmparepMarcaApi> findEntriesMarca(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_MARCA));		
-		if(isDebug) logger.debug("findEntriesMarca:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesMarca:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepMarcaListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepMarcaListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findEntriesMarca");
@@ -530,11 +640,11 @@ public class RepuestosClientImplCommon {
 	public static int countMarca(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_MARCA));		
-		if(isDebug) logger.debug("countMarca:"+parameter+STRING_URI+url);
+		logger.debug("countMarca:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.countMarca");
@@ -546,11 +656,11 @@ public class RepuestosClientImplCommon {
 	public static Long saveMarca(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmparepMarcaApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_MARCA));		
-		if(isDebug) logger.debug("saveMarca:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveMarca:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.saveMarca");
@@ -562,11 +672,11 @@ public class RepuestosClientImplCommon {
 	public static void deleteMarca(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_MARCA));		
-		if(isDebug) logger.debug("deleteMarca:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteMarca:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.deleteMarca");
@@ -576,11 +686,11 @@ public class RepuestosClientImplCommon {
 	public static List<SmparepMarcaApi> findAllMarca(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, SmBaseParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ALL_MARCA));		
-		if(isDebug) logger.debug("findAllMarca:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findAllMarca:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepMarcaListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepMarcaListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findAllMarca");
@@ -594,15 +704,11 @@ public class RepuestosClientImplCommon {
 		return response.getBody().getData();					
 	}
 
-	private final static String URI_REQUEST_SAVE_SERIE = "saveSerie";
-	private final static String URI_REQUEST_VALIDATEFIELD_SERIE = "validateFieldSerie";
-	private final static String URI_REQUEST_DELETE_SERIE = "deleteSerie";
-	private final static String URI_REQUEST_FIND_SERIE = "findSerie";
-	private final static String URI_REQUEST_COUNT_SERIE = "countSerie";
-	private final static String URI_REQUEST_FIND_ENTRIES_SERIE = "findEntriesSerie";	
-	private final static String URI_REQUEST_FIND_ALL_SERIE = "findAllSerie";
-	
-	
+	private static final String URI_REQUEST_FIND_SERIE = "findSerie";
+	private static final String URI_REQUEST_COUNT_SERIE = "countSerie";
+	private static final String URI_REQUEST_FIND_ENTRIES_SERIE = "findEntriesSerie";		
+	private static final String URI_REQUEST_SAVE_SERIE = "saveSerie";
+	private static final String URI_REQUEST_DELETE_SERIE = "deleteSerie";
 	
 	/* **********************************************************************
 	 * Metodos Serie
@@ -611,11 +717,11 @@ public class RepuestosClientImplCommon {
 	public static SmparepSerieApi findSerie(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_SERIE));		
-		if(isDebug) logger.debug("findSerie:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findSerie:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepSerieResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepSerieResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findSerie");
@@ -628,11 +734,11 @@ public class RepuestosClientImplCommon {
 	public static List<SmparepSerieApi> findEntriesSerie(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_SERIE));		
-		if(isDebug) logger.debug("findEntriesSerie:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesSerie:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepSerieListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepSerieListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findEntriesSerie");
@@ -649,11 +755,11 @@ public class RepuestosClientImplCommon {
 	public static int countSerie(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_SERIE));		
-		if(isDebug) logger.debug("countSerie:"+parameter+STRING_URI+url);
+		logger.debug("countSerie:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.countSerie");
@@ -665,11 +771,11 @@ public class RepuestosClientImplCommon {
 	public static Long saveSerie(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmparepSerieApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_SERIE));		
-		if(isDebug) logger.debug("saveSerie:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveSerie:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.saveSerie");
@@ -681,26 +787,23 @@ public class RepuestosClientImplCommon {
 	public static void deleteSerie(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_SERIE));		
-		if(isDebug) logger.debug("deleteSerie:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteSerie:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.deleteSerie");
 		ApiValidationUtil.checkError(response.getBody(), "repuestos.deleteSerie");
 	}
 
-	private final static String URI_REQUEST_SAVE_TIPO_VEHICULO = "saveTipoVehiculo";
-	private final static String URI_REQUEST_VALIDATEFIELD_TIPO_VEHICULO = "validateFieldTipoVehiculo";
-	private final static String URI_REQUEST_DELETE_TIPO_VEHICULO = "deleteTipoVehiculo";
-	private final static String URI_REQUEST_FIND_TIPO_VEHICULO = "findTipoVehiculo";
-	private final static String URI_REQUEST_COUNT_TIPO_VEHICULO = "countTipoVehiculo";
-	private final static String URI_REQUEST_FIND_ENTRIES_TIPO_VEHICULO = "findEntriesTipoVehiculo";	
-	private final static String URI_REQUEST_FIND_ALL_TIPO_VEHICULO = "findAllTipoVehiculo";
-	
-	
+	private static final String URI_REQUEST_FIND_TIPO_VEHICULO = "findTipoVehiculo";
+	private static final String URI_REQUEST_COUNT_TIPO_VEHICULO = "countTipoVehiculo";
+	private static final String URI_REQUEST_FIND_ENTRIES_TIPO_VEHICULO = "findEntriesTipoVehiculo";		
+	private static final String URI_REQUEST_SAVE_TIPO_VEHICULO = "saveTipoVehiculo";
+	private static final String URI_REQUEST_DELETE_TIPO_VEHICULO = "deleteTipoVehiculo";
+	private static final String URI_REQUEST_FIND_ALL_TIPO_VEHICULO = "findAllTipoVehiculo";	
 	
 	/* **********************************************************************
 	 * Metodos TipoVehiculo
@@ -709,11 +812,11 @@ public class RepuestosClientImplCommon {
 	public static SmparepTipoVehiculoApi findTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_TIPO_VEHICULO));		
-		if(isDebug) logger.debug("findTipoVehiculo:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findTipoVehiculo:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepTipoVehiculoResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepTipoVehiculoResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findTipoVehiculo");
@@ -726,11 +829,11 @@ public class RepuestosClientImplCommon {
 	public static List<SmparepTipoVehiculoApi> findEntriesTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_TIPO_VEHICULO));		
-		if(isDebug) logger.debug("findEntriesTipoVehiculo:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesTipoVehiculo:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepTipoVehiculoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepTipoVehiculoListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findEntriesTipoVehiculo");
@@ -747,11 +850,11 @@ public class RepuestosClientImplCommon {
 	public static int countTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_TIPO_VEHICULO));		
-		if(isDebug) logger.debug("countTipoVehiculo:"+parameter+STRING_URI+url);
+		logger.debug("countTipoVehiculo:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.countTipoVehiculo");
@@ -763,11 +866,11 @@ public class RepuestosClientImplCommon {
 	public static Long saveTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmparepTipoVehiculoApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_TIPO_VEHICULO));		
-		if(isDebug) logger.debug("saveTipoVehiculo:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveTipoVehiculo:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.saveTipoVehiculo");
@@ -779,26 +882,43 @@ public class RepuestosClientImplCommon {
 	public static void deleteTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_TIPO_VEHICULO));		
-		if(isDebug) logger.debug("deleteTipoVehiculo:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteTipoVehiculo:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.deleteTipoVehiculo");
 		ApiValidationUtil.checkError(response.getBody(), "repuestos.deleteTipoVehiculo");
 	}
+	
+	public static List<SmparepTipoVehiculoApi> findAllTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, SmBaseParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ALL_TIPO_VEHICULO));		
+		if(logger.isDebugEnabled())logger.debug(String.format("findAllTipoVehiculo:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmparepTipoVehiculoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepTipoVehiculoListResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "repuestos.findAllTipoVehiculo");
+		ApiValidationUtil.checkError(response.getBody(), "repuestos.findAllTipoVehiculo");
+		
+		//si no llegan datos crea el objeto sin datos
+		if(response.getBody().getData() == null){
+			return new ArrayList<SmparepTipoVehiculoApi>();
+		}
+		
+		return response.getBody().getData();					
+	}
 
-	private final static String URI_REQUEST_SAVE_REPUESTO = "saveRepuesto";
-	private final static String URI_REQUEST_VALIDATEFIELD_REPUESTO = "validateFieldRepuesto";
-	private final static String URI_REQUEST_DELETE_REPUESTO = "deleteRepuesto";
-	private final static String URI_REQUEST_FIND_REPUESTO = "findRepuesto";
-	private final static String URI_REQUEST_COUNT_REPUESTO = "countRepuesto";
-	private final static String URI_REQUEST_FIND_ENTRIES_REPUESTO = "findEntriesRepuesto";	
-	private final static String URI_REQUEST_FIND_ALL_REPUESTO = "findAllRepuesto";
-	
-	
+	private static final String URI_REQUEST_FIND_REPUESTO = "findRepuesto";
+	private static final String URI_REQUEST_COUNT_REPUESTO = "countRepuesto";
+	private static final String URI_REQUEST_FIND_ENTRIES_REPUESTO = "findEntriesRepuesto";		
+	private static final String URI_REQUEST_SAVE_REPUESTO = "saveRepuesto";
+	private static final String URI_REQUEST_DELETE_REPUESTO = "deleteRepuesto";
 	
 	/* **********************************************************************
 	 * Metodos Repuesto
@@ -807,11 +927,11 @@ public class RepuestosClientImplCommon {
 	public static SmparepRepuestoApi findRepuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_REPUESTO));		
-		if(isDebug) logger.debug("findRepuesto:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findRepuesto:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepRepuestoResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepRepuestoResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findRepuesto");
@@ -824,11 +944,11 @@ public class RepuestosClientImplCommon {
 	public static List<SmparepRepuestoApi> findEntriesRepuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_REPUESTO));		
-		if(isDebug) logger.debug("findEntriesRepuesto:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesRepuesto:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepRepuestoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepRepuestoListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findEntriesRepuesto");
@@ -845,11 +965,11 @@ public class RepuestosClientImplCommon {
 	public static int countRepuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_REPUESTO));		
-		if(isDebug) logger.debug("countRepuesto:"+parameter+STRING_URI+url);
+		logger.debug("countRepuesto:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.countRepuesto");
@@ -861,11 +981,11 @@ public class RepuestosClientImplCommon {
 	public static Long saveRepuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmparepRepuestoApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_REPUESTO));		
-		if(isDebug) logger.debug("saveRepuesto:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveRepuesto:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.saveRepuesto");
@@ -877,26 +997,22 @@ public class RepuestosClientImplCommon {
 	public static void deleteRepuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_REPUESTO));		
-		if(isDebug) logger.debug("deleteRepuesto:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteRepuesto:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.deleteRepuesto");
 		ApiValidationUtil.checkError(response.getBody(), "repuestos.deleteRepuesto");
 	}
 
-	private final static String URI_REQUEST_SAVE_REPUESTOS_POR_TIPO_VEHICULO = "saveRepuestosPorTipoVehiculo";
-	private final static String URI_REQUEST_VALIDATEFIELD_REPUESTOS_POR_TIPO_VEHICULO = "validateFieldRepuestosPorTipoVehiculo";
-	private final static String URI_REQUEST_DELETE_REPUESTOS_POR_TIPO_VEHICULO = "deleteRepuestosPorTipoVehiculo";
-	private final static String URI_REQUEST_FIND_REPUESTOS_POR_TIPO_VEHICULO = "findRepuestosPorTipoVehiculo";
-	private final static String URI_REQUEST_COUNT_REPUESTOS_POR_TIPO_VEHICULO = "countRepuestosPorTipoVehiculo";
-	private final static String URI_REQUEST_FIND_ENTRIES_REPUESTOS_POR_TIPO_VEHICULO = "findEntriesRepuestosPorTipoVehiculo";	
-	private final static String URI_REQUEST_FIND_ALL_REPUESTOS_POR_TIPO_VEHICULO = "findAllRepuestosPorTipoVehiculo";
-	
-	
+	private static final String URI_REQUEST_FIND_REPUESTOS_POR_TIPO_VEHICULO = "findRepuestosPorTipoVehiculo";
+	private static final String URI_REQUEST_COUNT_REPUESTOS_POR_TIPO_VEHICULO = "countRepuestosPorTipoVehiculo";
+	private static final String URI_REQUEST_FIND_ENTRIES_REPUESTOS_POR_TIPO_VEHICULO = "findEntriesRepuestosPorTipoVehiculo";		
+	private static final String URI_REQUEST_SAVE_REPUESTOS_POR_TIPO_VEHICULO = "saveRepuestosPorTipoVehiculo";
+	private static final String URI_REQUEST_DELETE_REPUESTOS_POR_TIPO_VEHICULO = "deleteRepuestosPorTipoVehiculo";
 	
 	/* **********************************************************************
 	 * Metodos RepuestosPorTipoVehiculo
@@ -905,11 +1021,11 @@ public class RepuestosClientImplCommon {
 	public static SmparepRepuestosPorTipoVehiculoApi findRepuestosPorTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_REPUESTOS_POR_TIPO_VEHICULO));		
-		if(isDebug) logger.debug("findRepuestosPorTipoVehiculo:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findRepuestosPorTipoVehiculo:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepRepuestosPorTipoVehiculoResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepRepuestosPorTipoVehiculoResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findRepuestosPorTipoVehiculo");
@@ -922,11 +1038,11 @@ public class RepuestosClientImplCommon {
 	public static List<SmparepRepuestosPorTipoVehiculoApi> findEntriesRepuestosPorTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_REPUESTOS_POR_TIPO_VEHICULO));		
-		if(isDebug) logger.debug("findEntriesRepuestosPorTipoVehiculo:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesRepuestosPorTipoVehiculo:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepRepuestosPorTipoVehiculoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepRepuestosPorTipoVehiculoListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findEntriesRepuestosPorTipoVehiculo");
@@ -943,11 +1059,11 @@ public class RepuestosClientImplCommon {
 	public static int countRepuestosPorTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_REPUESTOS_POR_TIPO_VEHICULO));		
-		if(isDebug) logger.debug("countRepuestosPorTipoVehiculo:"+parameter+STRING_URI+url);
+		logger.debug("countRepuestosPorTipoVehiculo:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.countRepuestosPorTipoVehiculo");
@@ -959,11 +1075,11 @@ public class RepuestosClientImplCommon {
 	public static Long saveRepuestosPorTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmparepRepuestosPorTipoVehiculoApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_REPUESTOS_POR_TIPO_VEHICULO));		
-		if(isDebug) logger.debug("saveRepuestosPorTipoVehiculo:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveRepuestosPorTipoVehiculo:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.saveRepuestosPorTipoVehiculo");
@@ -975,26 +1091,22 @@ public class RepuestosClientImplCommon {
 	public static void deleteRepuestosPorTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_REPUESTOS_POR_TIPO_VEHICULO));		
-		if(isDebug) logger.debug("deleteRepuestosPorTipoVehiculo:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteRepuestosPorTipoVehiculo:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.deleteRepuestosPorTipoVehiculo");
 		ApiValidationUtil.checkError(response.getBody(), "repuestos.deleteRepuestosPorTipoVehiculo");
 	}
 
-	private final static String URI_REQUEST_SAVE_SERVICIO = "saveServicio";
-	private final static String URI_REQUEST_VALIDATEFIELD_SERVICIO = "validateFieldServicio";
-	private final static String URI_REQUEST_DELETE_SERVICIO = "deleteServicio";
-	private final static String URI_REQUEST_FIND_SERVICIO = "findServicio";
-	private final static String URI_REQUEST_COUNT_SERVICIO = "countServicio";
-	private final static String URI_REQUEST_FIND_ENTRIES_SERVICIO = "findEntriesServicio";	
-	private final static String URI_REQUEST_FIND_ALL_SERVICIO = "findAllServicio";
-	
-	
+	private static final String URI_REQUEST_FIND_SERVICIO = "findServicio";
+	private static final String URI_REQUEST_COUNT_SERVICIO = "countServicio";
+	private static final String URI_REQUEST_FIND_ENTRIES_SERVICIO = "findEntriesServicio";		
+	private static final String URI_REQUEST_SAVE_SERVICIO = "saveServicio";
+	private static final String URI_REQUEST_DELETE_SERVICIO = "deleteServicio";
 	
 	/* **********************************************************************
 	 * Metodos Servicio
@@ -1003,11 +1115,11 @@ public class RepuestosClientImplCommon {
 	public static SmparepServicioApi findServicio(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_SERVICIO));		
-		if(isDebug) logger.debug("findServicio:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findServicio:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepServicioResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepServicioResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findServicio");
@@ -1020,11 +1132,11 @@ public class RepuestosClientImplCommon {
 	public static List<SmparepServicioApi> findEntriesServicio(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_SERVICIO));		
-		if(isDebug) logger.debug("findEntriesServicio:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesServicio:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepServicioListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepServicioListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findEntriesServicio");
@@ -1041,11 +1153,11 @@ public class RepuestosClientImplCommon {
 	public static int countServicio(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_SERVICIO));		
-		if(isDebug) logger.debug("countServicio:"+parameter+STRING_URI+url);
+		logger.debug("countServicio:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.countServicio");
@@ -1057,11 +1169,11 @@ public class RepuestosClientImplCommon {
 	public static Long saveServicio(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmparepServicioApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_SERVICIO));		
-		if(isDebug) logger.debug("saveServicio:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveServicio:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.saveServicio");
@@ -1073,26 +1185,22 @@ public class RepuestosClientImplCommon {
 	public static void deleteServicio(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_SERVICIO));		
-		if(isDebug) logger.debug("deleteServicio:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteServicio:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.deleteServicio");
 		ApiValidationUtil.checkError(response.getBody(), "repuestos.deleteServicio");
 	}
 
-	private final static String URI_REQUEST_SAVE_SERVICIOS_POR_TIPO_VEHICULO = "saveServiciosPorTipoVehiculo";
-	private final static String URI_REQUEST_VALIDATEFIELD_SERVICIOS_POR_TIPO_VEHICULO = "validateFieldServiciosPorTipoVehiculo";
-	private final static String URI_REQUEST_DELETE_SERVICIOS_POR_TIPO_VEHICULO = "deleteServiciosPorTipoVehiculo";
-	private final static String URI_REQUEST_FIND_SERVICIOS_POR_TIPO_VEHICULO = "findServiciosPorTipoVehiculo";
-	private final static String URI_REQUEST_COUNT_SERVICIOS_POR_TIPO_VEHICULO = "countServiciosPorTipoVehiculo";
-	private final static String URI_REQUEST_FIND_ENTRIES_SERVICIOS_POR_TIPO_VEHICULO = "findEntriesServiciosPorTipoVehiculo";	
-	private final static String URI_REQUEST_FIND_ALL_SERVICIOS_POR_TIPO_VEHICULO = "findAllServiciosPorTipoVehiculo";
-	
-	
+	private static final String URI_REQUEST_FIND_SERVICIOS_POR_TIPO_VEHICULO = "findServiciosPorTipoVehiculo";
+	private static final String URI_REQUEST_COUNT_SERVICIOS_POR_TIPO_VEHICULO = "countServiciosPorTipoVehiculo";
+	private static final String URI_REQUEST_FIND_ENTRIES_SERVICIOS_POR_TIPO_VEHICULO = "findEntriesServiciosPorTipoVehiculo";		
+	private static final String URI_REQUEST_SAVE_SERVICIOS_POR_TIPO_VEHICULO = "saveServiciosPorTipoVehiculo";
+	private static final String URI_REQUEST_DELETE_SERVICIOS_POR_TIPO_VEHICULO = "deleteServiciosPorTipoVehiculo";
 	
 	/* **********************************************************************
 	 * Metodos ServiciosPorTipoVehiculo
@@ -1101,11 +1209,11 @@ public class RepuestosClientImplCommon {
 	public static SmparepServiciosPorTipoVehiculoApi findServiciosPorTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_SERVICIOS_POR_TIPO_VEHICULO));		
-		if(isDebug) logger.debug("findServiciosPorTipoVehiculo:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findServiciosPorTipoVehiculo:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepServiciosPorTipoVehiculoResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepServiciosPorTipoVehiculoResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findServiciosPorTipoVehiculo");
@@ -1118,11 +1226,11 @@ public class RepuestosClientImplCommon {
 	public static List<SmparepServiciosPorTipoVehiculoApi> findEntriesServiciosPorTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_SERVICIOS_POR_TIPO_VEHICULO));		
-		if(isDebug) logger.debug("findEntriesServiciosPorTipoVehiculo:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesServiciosPorTipoVehiculo:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepServiciosPorTipoVehiculoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepServiciosPorTipoVehiculoListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.findEntriesServiciosPorTipoVehiculo");
@@ -1139,11 +1247,11 @@ public class RepuestosClientImplCommon {
 	public static int countServiciosPorTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_SERVICIOS_POR_TIPO_VEHICULO));		
-		if(isDebug) logger.debug("countServiciosPorTipoVehiculo:"+parameter+STRING_URI+url);
+		logger.debug("countServiciosPorTipoVehiculo:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.countServiciosPorTipoVehiculo");
@@ -1155,11 +1263,11 @@ public class RepuestosClientImplCommon {
 	public static Long saveServiciosPorTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmparepServiciosPorTipoVehiculoApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_SERVICIOS_POR_TIPO_VEHICULO));		
-		if(isDebug) logger.debug("saveServiciosPorTipoVehiculo:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveServiciosPorTipoVehiculo:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.saveServiciosPorTipoVehiculo");
@@ -1171,27 +1279,27 @@ public class RepuestosClientImplCommon {
 	public static void deleteServiciosPorTipoVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_SERVICIOS_POR_TIPO_VEHICULO));		
-		if(isDebug) logger.debug("deleteServiciosPorTipoVehiculo:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteServiciosPorTipoVehiculo:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.deleteServiciosPorTipoVehiculo");
 		ApiValidationUtil.checkError(response.getBody(), "repuestos.deleteServiciosPorTipoVehiculo");
 	}
 
-	private final static String URI_REQUEST_BUSCARREPUESTO = "buscarRepuesto";
+	private static final String URI_REQUEST_BUSCARREPUESTO = "buscarRepuesto";
 
 	public static List<SmparepRepuestoApi> buscarRepuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, BuscarRepuestoParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_BUSCARREPUESTO));		
-		if(isDebug) logger.debug("buscarRepuesto:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("buscarRepuesto:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepRepuestoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepRepuestoListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.buscarRepuesto");
@@ -1202,16 +1310,36 @@ public class RepuestosClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_BUSCARSERVICIO = "buscarServicio";
+	private static final String URI_REQUEST_COUNTBUSCARREPUESTO = "countBuscarRepuesto";
+
+	public static Integer countBuscarRepuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, BuscarRepuestoParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNTBUSCARREPUESTO));		
+		if(logger.isDebugEnabled())logger.debug(String.format("countBuscarRepuesto:%s", parameter)+STRING_URI+url);
+		 
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<IntegerResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IntegerResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "repuestos.countBuscarRepuesto");
+		ApiValidationUtil.checkError(response.getBody(), "repuestos.countBuscarRepuesto");
+		
+		return response.getBody().getData();					
+	}
+	
+
+
+	private static final String URI_REQUEST_BUSCARSERVICIO = "buscarServicio";
 
 	public static List<SmparepServicioApi> buscarServicio(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, BuscarServicioParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_BUSCARSERVICIO));		
-		if(isDebug) logger.debug("buscarServicio:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("buscarServicio:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepServicioListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepServicioListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.buscarServicio");
@@ -1222,40 +1350,100 @@ public class RepuestosClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_GETREPUESTOPORCODIGO = "getRepuestoPorCodigo";
+	private static final String URI_REQUEST_COUNTBUSCARSERVICIO = "countBuscarServicio";
 
-	public static SmparepRepuestoApi getRepuestoPorCodigo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, StringParameter parameter) throws SmException{
+	public static Integer countBuscarServicio(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, BuscarServicioParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
-		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_GETREPUESTOPORCODIGO));		
-		if(isDebug) logger.debug("getRepuestoPorCodigo:"+parameter+STRING_URI+url);
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNTBUSCARSERVICIO));		
+		if(logger.isDebugEnabled())logger.debug(String.format("countBuscarServicio:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
-		ResponseEntity<SmparepRepuestoResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepRepuestoResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		ResponseEntity<IntegerResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IntegerResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
-		ApiValidationUtil.checkException(response.getBody(), "repuestos.getRepuestoPorCodigo");
-		ApiValidationUtil.checkError(response.getBody(), "repuestos.getRepuestoPorCodigo");
+		ApiValidationUtil.checkException(response.getBody(), "repuestos.countBuscarServicio");
+		ApiValidationUtil.checkError(response.getBody(), "repuestos.countBuscarServicio");
 		
 		return response.getBody().getData();					
 	}
 	
 
 
-	private final static String URI_REQUEST_GETSERVICIOPORCODIGO = "getServicioPorCodigo";
+	private static final String URI_REQUEST_GETSERVICIOPORCODIGO = "getServicioPorCodigo";
 
 	public static SmparepServicioApi getServicioPorCodigo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, StringParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_GETSERVICIOPORCODIGO));		
-		if(isDebug) logger.debug("getServicioPorCodigo:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("getServicioPorCodigo:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmparepServicioResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepServicioResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "repuestos.getServicioPorCodigo");
 		ApiValidationUtil.checkError(response.getBody(), "repuestos.getServicioPorCodigo");
+		
+		return response.getBody().getData();					
+	}
+	
+
+
+	private static final String URI_REQUEST_BUSCARSERIESPORMARCA = "buscarSeriesPorMarca";
+
+	public static List<SmparepSerieApi> buscarSeriesPorMarca(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, BuscarSeriesPorMarcaParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_BUSCARSERIESPORMARCA));		
+		if(logger.isDebugEnabled())logger.debug(String.format("buscarSeriesPorMarca:%s", parameter)+STRING_URI+url);
+		 
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmparepSerieListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepSerieListResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "repuestos.buscarSeriesPorMarca");
+		ApiValidationUtil.checkError(response.getBody(), "repuestos.buscarSeriesPorMarca");
+		
+		return response.getBody().getData();					
+	}
+	
+
+
+	private static final String URI_REQUEST_BUSCARSUBSISTEMAPORSISTEMA = "buscarSubsistemaPorSistema";
+
+	public static List<SmparepSubsistemaApi> buscarSubsistemaPorSistema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, BuscarSubsistemaPorSistemaParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_BUSCARSUBSISTEMAPORSISTEMA));		
+		if(logger.isDebugEnabled())logger.debug(String.format("buscarSubsistemaPorSistema:%s", parameter)+STRING_URI+url);
+		 
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmparepSubsistemaListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepSubsistemaListResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "repuestos.buscarSubsistemaPorSistema");
+		ApiValidationUtil.checkError(response.getBody(), "repuestos.buscarSubsistemaPorSistema");
+		
+		return response.getBody().getData();					
+	}
+	
+
+
+	private static final String URI_REQUEST_GETREPUESTOPORCODIGO = "getRepuestoPorCodigo";
+
+	public static SmparepRepuestoApi getRepuestoPorCodigo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, StringParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_GETREPUESTOPORCODIGO));		
+		if(logger.isDebugEnabled())logger.debug(String.format("getRepuestoPorCodigo:%s", parameter)+STRING_URI+url);
+		 
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmparepRepuestoResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmparepRepuestoResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "repuestos.getRepuestoPorCodigo");
+		ApiValidationUtil.checkError(response.getBody(), "repuestos.getRepuestoPorCodigo");
 		
 		return response.getBody().getData();					
 	}

@@ -1,23 +1,25 @@
 package com.ospinternational.sm.smpa.service.domain.reportes;
 
-import java.io.Serializable;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
-
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import com.ospinternational.sm.util.date.DateUtils;
-import javax.persistence.JoinColumn;
+import javax.persistence.SequenceGenerator;
 import javax.persistence.ManyToOne;
-import javax.persistence.FetchType;
-import java.time.LocalDateTime;
-import com.ospinternational.sm.service.converter.common.LocalDateTimePersistenceConverter;
-import javax.persistence.Convert;
+import javax.persistence.JoinColumn;
 import javax.persistence.Index;
+import javax.persistence.Id;
+import javax.persistence.GenerationType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.FetchType;
+import javax.persistence.Enumerated;
+import javax.persistence.EnumType;
+import javax.persistence.Entity;
+import javax.persistence.Convert;
+import javax.persistence.Column;
+import java.time.LocalDateTime;
+import java.io.Serializable;
+import com.ospinternational.sm.util.date.DateTimeUtils;
+import com.ospinternational.sm.smpa.service.domain.enums.reportes.SmpadataTipoNotificacion;
+import com.ospinternational.sm.service.converter.common.LocalDateTimePersistenceConverter;
+
 
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
@@ -55,9 +57,18 @@ public class SmpadataNotificacion implements Serializable {
 	@JoinColumn (name="n_mensaje_id", referencedColumnName="n_id", insertable=false, updatable=false)
 	private SmpadataMensaje mensaje;
 
+	/** Tipo notificación */
+	@Column (name="e_tiponotificacion", nullable = true)
+	@Enumerated(EnumType.STRING)
+	private SmpadataTipoNotificacion tipoNotificacion;
+
 	/** Usuario */
 	@Column (name="n_usuarioid", nullable = true)
 	private Long usuarioId;
+
+	/** Correo o Email */
+	@Column (name="s_correo", nullable = true)
+	private String correo;
 
 	/** Fecha */
 	@Column (name="d_fecha", nullable = true)
@@ -81,6 +92,10 @@ public class SmpadataNotificacion implements Serializable {
 	@Column (name="d_fechaleido", nullable = true)
 	@Convert(converter = LocalDateTimePersistenceConverter.class)
 	private LocalDateTime fechaLeido;
+
+	/** Mensajes del sistema */
+	@Column (name="s_log", nullable = true)
+	private String log;
 
 	public SmpadataNotificacion() {
 		super();
@@ -174,6 +189,22 @@ public class SmpadataNotificacion implements Serializable {
 
 	/**
 	 * Get Value
+	 * @return {@link SmpadataNotificacion#tipoNotificacion}
+	 */
+	public SmpadataTipoNotificacion getTipoNotificacion() {
+		return tipoNotificacion;
+	}
+
+	/**
+	 * Set Value
+	 * @param tipoNotificacion {@link SmpadataNotificacion#tipoNotificacion}
+	 */
+	public void setTipoNotificacion(SmpadataTipoNotificacion tipoNotificacion) {
+		this.tipoNotificacion = tipoNotificacion;
+	}
+
+	/**
+	 * Get Value
 	 * @return {@link SmpadataNotificacion#usuarioId}
 	 */
 	public Long getUsuarioId() {
@@ -186,6 +217,22 @@ public class SmpadataNotificacion implements Serializable {
 	 */
 	public void setUsuarioId(Long usuarioId) {
 		this.usuarioId = usuarioId;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmpadataNotificacion#correo}
+	 */
+	public String getCorreo() {
+		return correo;
+	}
+
+	/**
+	 * Set Value
+	 * @param correo {@link SmpadataNotificacion#correo}
+	 */
+	public void setCorreo(String correo) {
+		this.correo = correo;
 	}
 
 	/**
@@ -266,6 +313,22 @@ public class SmpadataNotificacion implements Serializable {
 	 */
 	public void setFechaLeido(LocalDateTime fechaLeido) {
 		this.fechaLeido = fechaLeido;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmpadataNotificacion#log}
+	 */
+	public String getLog() {
+		return log;
+	}
+
+	/**
+	 * Set Value
+	 * @param log {@link SmpadataNotificacion#log}
+	 */
+	public void setLog(String log) {
+		this.log = log;
 	}
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:end: ***

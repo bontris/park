@@ -30,11 +30,22 @@ public interface SmpaotOrdenTrabajoRepository extends SmCrudRepository<SmpaotOrd
 	
 	public List<SmpaotOrdenTrabajo> findByPlacaAndCierreIsNull(String placa);
 	
+	public int countByPlacaAndCierreIsNull(String placa);
+	
+	public List<SmpaotOrdenTrabajo> findByEntidadIdAndCreacionIsBetween(Long entidadId, LocalDateTime inicio, LocalDateTime fin);
+	
+	public List<SmpaotOrdenTrabajo> findByTallerIdAndCreacionIsBetween(Long entidadId, LocalDateTime inicio, LocalDateTime fin);
+
+	public List<SmpaotOrdenTrabajo> findByEntidadIdAndTallerIdAndCreacionIsBetween(Long entidadId, Long tallerId, LocalDateTime inicio, LocalDateTime fin);	
+		
 	@Transactional
 	@Modifying
 	@Query("update SmpaotOrdenTrabajo set alarma = ?2 where id = ?1")
 	public void updateAlarma(Long id, Boolean alarma);
-		
+	
+	public List<SmpaotOrdenTrabajo> findByCierreNullAndFechaAnsEstadoBefore(LocalDateTime fecha);
+	
+	public List<SmpaotOrdenTrabajo> findByCierreNullAndFechaAnsCancelacionBefore(LocalDateTime fecha);
 	
 	//*******************************************************/
 	//Metodos para tablero de control
@@ -196,7 +207,7 @@ public interface SmpaotOrdenTrabajoRepository extends SmCrudRepository<SmpaotOrd
 			"sum(pr.valorReservado) as valorreservado, " + 
 			"sum(0.0) as totalcotizado) " + 
 			"FROM SmpaotPresupuesto pr INNER JOIN SmpaotTaller t ON t.id = pr.tallerId " + 
-			"WHERE pr.estado like 'ACTIVO' and pr.tallerId=?1 " + 
+			"WHERE pr.estado like 'ACTIVO' and pr.tallerId=?1 AND pr.categoria = 'TALLER_ENTIDAD' " + 
 			"group by t.id,  t.codigo"
 			)	
 	public List<AgregatedData> presupuestoxTaller(Long tallerId);
@@ -208,15 +219,130 @@ public interface SmpaotOrdenTrabajoRepository extends SmCrudRepository<SmpaotOrd
 			"sum(pr.valorReservado) as valorreservado, " + 
 			"sum(0.0) as totalcotizado) " + 
 			"FROM SmpaotPresupuesto pr INNER JOIN SmpaotEntidad t ON t.id = pr.entidadId " + 
-			"WHERE pr.estado like 'ACTIVO' and pr.entidadId=?1 " + 
+			"WHERE pr.estado like 'ACTIVO' and pr.entidadId=?1 AND pr.categoria = 'ENTIDAD'" + 
 			"group by t.id,  t.codigo"
 			)	
 	public List<AgregatedData> presupuestoxEntidad(Long entidadId);
+	
+	
+	/**valores suma presupuesto por entidad*/
+	@Query("SELECT NEW com.ospinternational.sm.api.data.AgregatedData(" + 
+			"t.codigo as entidad," + 
+			"sum(pr.valorPresupuesto) as valorpresupuesto, " + 
+			"sum(pr.valorReservado) as valorreservado, " + 
+			"sum(pr.valorCerrado) as valorcerrado, " + 			
+			"sum(0.0) as totalcotizado)" + 
+			"FROM SmpaotPresupuesto pr INNER JOIN SmpaotEntidad t ON t.id = pr.entidadId " + 
+			"WHERE pr.estado like 'ACTIVO' AND pr.categoria = 'ENTIDAD' " + 
+			"group by t.codigo"
+			)	
+	public List<AgregatedData> presupuestoEntidades();
+	
+	
+	/** presupuesto por taller */
+	@Query("SELECT NEW com.ospinternational.sm.api.data.AgregatedData(" + 
+			"t.codigo as taller," + 
+			"sum(pr.valorPresupuesto) as valorpresupuesto, " + 
+			"sum(pr.valorReservado) as valorreservado, " + 
+			"sum(pr.valorCerrado) as valorcerrado, " + 			
+			"sum(0.0) as totalcotizado)" + 
+			"FROM SmpaotPresupuesto pr INNER JOIN SmpaotTaller t ON t.id = pr.tallerId " + 
+			"WHERE pr.estado like 'ACTIVO' AND pr.categoria = 'TALLER_ENTIDAD' " + 
+			"group by t.codigo"
+			)	
+	public List<AgregatedData> presupuestoTalleres();
+	
+	/** presupuesto por contrato */
+	@Query("SELECT NEW com.ospinternational.sm.api.data.AgregatedData(" + 
+			"t.codigo as taller," + 
+			"sum(pr.valorPresupuesto) as valorpresupuesto, " + 
+			"sum(pr.valorReservado) as valorreservado, " + 
+			"sum(pr.valorCerrado) as valorcerrado, " + 			
+			"sum(0.0) as totalcotizado)" + 
+			"FROM SmpaotPresupuesto pr INNER JOIN SmpaotContrato t ON t.id = pr.contratoId " + 
+			"WHERE pr.estado like 'ACTIVO' AND pr.categoria = 'ENTIDAD' " + 
+			"group by t.codigo"
+			)	
+	public List<AgregatedData> presupuestoContratos();
+	
+	/** presupuesto por entidadId */
+	@Query("SELECT NEW com.ospinternational.sm.api.data.AgregatedData(" + 
+			"CASE WHEN t.codigo IS NULL THEN 'N/A' ELSE t.codigo end ," + 
+			"sum(pr.valorPresupuesto) as valorpresupuesto, " + 
+			"sum(pr.valorReservado) as valorreservado, " + 
+			"sum(pr.valorCerrado) as valorcerrado, " + 			
+			"sum(0.0) as totalcotizado)" + 
+			"FROM SmpaotPresupuesto pr INNER JOIN SmpaotEntidad e ON e.id = pr.entidadId LEFT OUTER JOIN SmpaotTaller t ON t.id = pr.tallerId  " + 
+			"WHERE pr.estado like 'ACTIVO' AND pr.entidadId=?1 AND pr.categoria = 'ENTIDAD'" + 
+			"group by t.codigo"
+			)	
+	public List<AgregatedData> presupuestoEntidadId(Long entidadId);
+	
+	/** presupuesto por TALLERId */
+	@Query("SELECT NEW com.ospinternational.sm.api.data.AgregatedData(" + 
+			"e.codigo as entidad," + 
+			"sum(pr.valorPresupuesto) as valorpresupuesto, " + 
+			"sum(pr.valorReservado) as valorreservado, " + 
+			"sum(pr.valorCerrado) as valorcerrado, " + 			
+			"sum(0.0) as totalcotizado)" + 
+			"FROM SmpaotPresupuesto pr INNER JOIN SmpaotEntidad e ON e.id = pr.entidadId INNER JOIN SmpaotTaller t ON t.id = pr.tallerId  " + 
+			"WHERE pr.estado like 'ACTIVO' AND pr.tallerId=?1 AND pr.categoria = 'TALLER_ENTIDAD'" + 
+			"group by e.codigo"
+			)	
+	public List<AgregatedData> presupuestoTallerId(Long tallerId);
+	
+	
+	/** presupuesto por contrato Id */
+	@Query("SELECT NEW com.ospinternational.sm.api.data.AgregatedData(" + 
+			"t.codigo as contrato," + 
+			"sum(pr.valorPresupuesto) as valorpresupuesto, " + 
+			"sum(pr.valorReservado) as valorreservado, " + 
+			"sum(pr.valorCerrado) as valorcerrado, " + 			
+			"sum(0.0) as totalcotizado)" + 
+			"FROM SmpaotPresupuesto pr INNER JOIN SmpaotContrato t ON t.id = pr.contratoId " + 
+			"WHERE pr.estado = 'ACTIVO' AND pr.contratoId=?1 AND pr.categoria = 'ENTIDAD'" + 
+			"group by t.codigo"
+			)	
+	public List<AgregatedData> presupuestoContratosId(Long contratoId);
+
+	
+	/** Suma valores para presupuesto*/
+	@Query("SELECT NEW com.ospinternational.sm.api.data.AgregatedData(" + 
+		"sum(ot.totalCotizado) as totalCotizado, " + 
+		"sum(ot.totalCerrado) as totalCerrado " + 
+		") FROM SmpaotOrdenTrabajo ot  " + 
+		"WHERE ot.contratoId=?1 AND ot.tallerId=?2 AND ot.entidadId=?3 AND ot.estado NOT IN ('CANCELADA')"
+		)	
+	public List<AgregatedData> sumValoresOtPresupuestoTallerEntidad(Long contratoId, Long tallerId, Long entidadId);
+	
+	/** Suma valores para presupuesto*/
+	@Query("SELECT NEW com.ospinternational.sm.api.data.AgregatedData(" + 
+		"sum(ot.totalCotizado) as totalCotizado, " + 
+		"sum(ot.totalCerrado) as totalCerrado " + 
+		") FROM SmpaotOrdenTrabajo ot  " + 
+		"WHERE ot.contratoId=?1 AND ot.tallerId=?2 AND ot.estado NOT IN ('CANCELADA')"
+		)	
+	public List<AgregatedData> sumValoresOtPresupuestoTaller(Long contratoId, Long tallerId);
+	
+	/** Suma valores para presupuesto*/
+	@Query("SELECT NEW com.ospinternational.sm.api.data.AgregatedData(" + 
+		"sum(ot.totalCotizado) as totalCotizado, " + 
+		"sum(ot.totalCerrado) as totalCerrado " + 
+		") FROM SmpaotOrdenTrabajo ot  " + 
+		"WHERE ot.contratoId=?1 AND ot.entidadId=?2 AND ot.estado NOT IN ('CANCELADA')"
+		)	
+	public List<AgregatedData> sumValoresOtPresupuestoEntidad(Long contratoId, Long entidadId);	
+	
+	
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
+	public int countByTipoMantenimientoId(Long id);
+
 	public int countByEntidadId(Long id);
 
 	public int countByTallerId(Long id);
+
+	public int countByContratoId(Long id);
 
 	/**
 	 * Equivalente a un findAll.Se utiliza para el listado en web
@@ -235,6 +361,8 @@ public interface SmpaotOrdenTrabajoRepository extends SmCrudRepository<SmpaotOrd
 
 	public List<SmpaotOrdenTrabajo> findAll();
 	
+	public boolean existsByTipoMantenimientoId(Long id);
 	public boolean existsByEntidadId(Long id);
 	public boolean existsByTallerId(Long id);
+	public boolean existsByContratoId(Long id);
 }

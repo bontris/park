@@ -45,6 +45,26 @@ import liquibase.integration.spring.SpringLiquibase;
 import com.ospinternational.sm.smpa.api.client.impl.seguridad.SeguridadClientDummyImpl;
 import com.ospinternational.sm.smpa.api.client.impl.seguridad.SeguridadClientImpl;
 import com.ospinternational.sm.smpa.api.client.seguridad.SeguridadClient;
+
+import com.ospinternational.sm.smpa.api.client.impl.media.MediaClientDummyImpl;
+import com.ospinternational.sm.smpa.api.client.impl.media.MediaClientImpl;
+import com.ospinternational.sm.smpa.api.client.media.MediaClient;
+
+import com.ospinternational.sm.smpa.api.client.impl.parametros.ParametrosClientDummyImpl;
+import com.ospinternational.sm.smpa.api.client.impl.parametros.ParametrosClientImpl;
+import com.ospinternational.sm.smpa.api.client.parametros.ParametrosClient;
+
+import com.ospinternational.sm.smpa.api.client.impl.repuestos.RepuestosClientDummyImpl;
+import com.ospinternational.sm.smpa.api.client.impl.repuestos.RepuestosClientImpl;
+import com.ospinternational.sm.smpa.api.client.repuestos.RepuestosClient;
+
+import com.ospinternational.sm.smpa.api.client.impl.entidades.EntidadesClientDummyImpl;
+import com.ospinternational.sm.smpa.api.client.impl.entidades.EntidadesClientImpl;
+import com.ospinternational.sm.smpa.api.client.entidades.EntidadesClient;
+
+import com.ospinternational.sm.smpa.api.client.impl.ot.OtClientDummyImpl;
+import com.ospinternational.sm.smpa.api.client.impl.ot.OtClientImpl;
+import com.ospinternational.sm.smpa.api.client.ot.OtClient;
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -80,6 +100,105 @@ public class ReportesCoreBeanConfigTest {
 		
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:microservice2_bean_media: ***
+
+
+	/**
+	 * Crea mediaClient para peticiones al CORE (REST)
+	 * @return Objeto correspondiente al Bean
+	 */
+	@Bean
+	public MediaClient mediaClient(){
+		MediaClient client = new MediaClientDummyImpl();
+		return client;
+	}
+	
+		
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:microservice2_bean_parametros: ***
+
+
+	/**
+	 * Crea parametrosClient para peticiones al CORE (REST)
+	 * @return Objeto correspondiente al Bean
+	 */
+	@Bean
+	public ParametrosClient parametrosClient(){
+		ParametrosClient client = new ParametrosClientDummyImpl();
+		return client;
+	}
+	
+		
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:microservice2_bean_repuestos: ***
+
+
+	/**
+	 * Crea repuestosClient para peticiones al CORE (REST)
+	 * @return Objeto correspondiente al Bean
+	 */
+	@Bean
+	public RepuestosClient repuestosClient(){
+		RepuestosClient client = new RepuestosClientDummyImpl();
+		return client;
+	}
+	
+		
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:microservice2_bean_entidades: ***
+
+
+	/**
+	 * Crea entidadesClient para peticiones al CORE (REST)
+	 * @return Objeto correspondiente al Bean
+	 */
+	@Bean
+	public EntidadesClient entidadesClient(){
+		EntidadesClient client = new EntidadesClientDummyImpl();
+		return client;
+	}
+	
+		
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:microservice2_bean_ot: ***
+
+
+	/**
+	 * Crea otClient para peticiones al CORE (REST)
+	 * @return Objeto correspondiente al Bean
+	 */
+	@Bean
+	public OtClient otClient(){
+		OtClient client = new OtClientDummyImpl();
+		return client;
+	}
+	
+	
+	/** Indica la ruta donde se guardará los archivos CSV para poder exportar las OT */
+	@Value("${repo.url_path_export_csv}")
+	private String UrlPathExportCsv;
+	
+	/**
+	 * @return the urlPathExportCsv
+	 */
+	public String getUrlPathExportCsv() {
+		return UrlPathExportCsv;
+	}
+
+	/**
+	 * @param urlPathExportCsv the urlPathExportCsv to set
+	 */
+	public void setUrlPathExportCsv(String urlPathExportCsv) {
+		UrlPathExportCsv = urlPathExportCsv;
+	}
+	
+		
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
 	//Requerido para el bean de liquibase
 	@Autowired
 	private DataSource datasource;
@@ -106,7 +225,7 @@ public class ReportesCoreBeanConfigTest {
 	public SmReloadableResourceBundleMessageSource messageSource() {
 		SmReloadableResourceBundleMessageSource smReloadableResourceBundleMessageSource = 
 				new SmReloadableResourceBundleMessageSource();
-		String[] messagesArray = { "classpath*:/META-INF/messages-service" };
+		String[] messagesArray = { "classpath*:/META-INF/messages-service", "classpath*:/META-INF/messages-common" };
 		smReloadableResourceBundleMessageSource.setBasenames(messagesArray);
 		return smReloadableResourceBundleMessageSource;
 	}

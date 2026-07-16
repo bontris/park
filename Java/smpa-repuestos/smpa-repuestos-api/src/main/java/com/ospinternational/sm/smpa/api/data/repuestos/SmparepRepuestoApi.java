@@ -3,6 +3,7 @@ package com.ospinternational.sm.smpa.api.data.repuestos;
 import java.io.Serializable;
 import com.ospinternational.sm.smpa.api.data.enums.repuestos.SmparepUnidadesApi;
 
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -16,6 +17,12 @@ import com.ospinternational.sm.smpa.api.data.enums.repuestos.SmparepUnidadesApi;
 public class SmparepRepuestoApi implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	/** Id en DB del registro */
+	private Long id;
+
+	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
+	private Boolean canDelete;	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -34,6 +41,9 @@ public class SmparepRepuestoApi implements Serializable {
 	/** Tipo Respuesta */
 	private SmparepTipoRepuestoApi tipo;
 
+	/** Relaciona repuesto a un taller determinado */
+	private SmparepCategoriaTallerApi categoriaTaller;
+
 	/** Tipo Unidad */
 	private SmparepUnidadesApi unidad;
 
@@ -45,6 +55,12 @@ public class SmparepRepuestoApi implements Serializable {
 
 	/** Dias garantia */
 	private Integer periodoGarantia;
+
+	/** Notas */
+	private String notas;
+
+	/** Aprobado */
+	private Boolean aprobado;
 
 
 	/**
@@ -124,6 +140,21 @@ public class SmparepRepuestoApi implements Serializable {
 	}
 	/**
 	 * Get Value
+	 * @return {@link SmparepRepuestoApi#categoriaTaller}
+	 */
+	public SmparepCategoriaTallerApi getCategoriaTaller() {
+		return categoriaTaller;
+	}
+
+	/**
+	 * Set Value
+	 * @param categoriaTaller {@link SmparepRepuestoApi#categoriaTaller}
+	 */
+	public void setCategoriaTaller(SmparepCategoriaTallerApi categoriaTaller) {
+		this.categoriaTaller = categoriaTaller;
+	}
+	/**
+	 * Get Value
 	 * @return {@link SmparepRepuestoApi#unidad}
 	 */
 	public SmparepUnidadesApi getUnidad() {
@@ -182,19 +213,42 @@ public class SmparepRepuestoApi implements Serializable {
 	public void setPeriodoGarantia(Integer periodoGarantia) {
 		this.periodoGarantia = periodoGarantia;
 	}
+	/**
+	 * Get Value
+	 * @return {@link SmparepRepuestoApi#notas}
+	 */
+	public String getNotas() {
+		return notas;
+	}
+
+	/**
+	 * Set Value
+	 * @param notas {@link SmparepRepuestoApi#notas}
+	 */
+	public void setNotas(String notas) {
+		this.notas = notas;
+	}
+	/**
+	 * Get Value
+	 * @return {@link SmparepRepuestoApi#aprobado}
+	 */
+	public Boolean getAprobado() {
+		return aprobado;
+	}
+
+	/**
+	 * Set Value
+	 * @param aprobado {@link SmparepRepuestoApi#aprobado}
+	 */
+	public void setAprobado(Boolean aprobado) {
+		this.aprobado = aprobado;
+	}
 
 	/*
 	 * ********************************************************************************************
 	 * Codigo comun
 	 * ********************************************************************************************
 	 */
-	 
-	 
-	/** Id en DB del registro */
-	private Long id;
-
-	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
-	private Boolean canDelete;
 
 
 	/**
@@ -265,6 +319,7 @@ public class SmparepRepuestoApi implements Serializable {
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
 		builder.append("RepuestoApi [id=").append(id)
+		.append(", aprobado=").append(aprobado)
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:toString: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***

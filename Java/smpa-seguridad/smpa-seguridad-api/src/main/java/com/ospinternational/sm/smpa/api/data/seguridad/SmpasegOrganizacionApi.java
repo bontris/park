@@ -3,6 +3,7 @@ package com.ospinternational.sm.smpa.api.data.seguridad;
 import java.io.Serializable;
 import com.ospinternational.sm.smpa.api.data.enums.seguridad.SmpasegCategoriaRolApi;
 
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -16,6 +17,12 @@ import com.ospinternational.sm.smpa.api.data.enums.seguridad.SmpasegCategoriaRol
 public class SmpasegOrganizacionApi implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	/** Id en DB del registro */
+	private Long id;
+
+	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
+	private Boolean canDelete;	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -27,6 +34,9 @@ public class SmpasegOrganizacionApi implements Serializable {
 
 	/** Categoria Organizacion - Debe coincidrr con los roles */
 	private SmpasegCategoriaRolApi categoria;
+
+	/** Categoria del taller. Permite crear listas de repuestos */
+	private SmpasegCategoriaTallerApi categoriaTaller;
 
 	/** Ruta para descargar logo */
 	private String logo;
@@ -42,6 +52,9 @@ public class SmpasegOrganizacionApi implements Serializable {
 
 	/** Observaciones */
 	private String observaciones;
+
+	/** Correos Notificación */
+	private String correosNotificacion;
 
 
 	/**
@@ -88,6 +101,21 @@ public class SmpasegOrganizacionApi implements Serializable {
 	 */
 	public void setCategoria(SmpasegCategoriaRolApi categoria) {
 		this.categoria = categoria;
+	}
+	/**
+	 * Get Value
+	 * @return {@link SmpasegOrganizacionApi#categoriaTaller}
+	 */
+	public SmpasegCategoriaTallerApi getCategoriaTaller() {
+		return categoriaTaller;
+	}
+
+	/**
+	 * Set Value
+	 * @param categoriaTaller {@link SmpasegOrganizacionApi#categoriaTaller}
+	 */
+	public void setCategoriaTaller(SmpasegCategoriaTallerApi categoriaTaller) {
+		this.categoriaTaller = categoriaTaller;
 	}
 	/**
 	 * Get Value
@@ -164,19 +192,27 @@ public class SmpasegOrganizacionApi implements Serializable {
 	public void setObservaciones(String observaciones) {
 		this.observaciones = observaciones;
 	}
+	/**
+	 * Get Value
+	 * @return {@link SmpasegOrganizacionApi#correosNotificacion}
+	 */
+	public String getCorreosNotificacion() {
+		return correosNotificacion;
+	}
+
+	/**
+	 * Set Value
+	 * @param correosNotificacion {@link SmpasegOrganizacionApi#correosNotificacion}
+	 */
+	public void setCorreosNotificacion(String correosNotificacion) {
+		this.correosNotificacion = correosNotificacion;
+	}
 
 	/*
 	 * ********************************************************************************************
 	 * Codigo comun
 	 * ********************************************************************************************
 	 */
-	 
-	 
-	/** Id en DB del registro */
-	private Long id;
-
-	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
-	private Boolean canDelete;
 
 
 	/**

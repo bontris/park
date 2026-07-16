@@ -1,88 +1,41 @@
 package com.ospinternational.sm.smpa.service.bean.dao.impl.ot;
 
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Locale;
-import java.util.Set;
-
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
-
-import org.hibernate.Criteria;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.hibernate.sql.JoinType;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
-
-import com.ospinternational.sm.api.data.list.FilterCondition;
-import com.ospinternational.sm.api.data.list.FilterItem;
-import com.ospinternational.sm.smpa.api.defaults.enums.ot.FilterOtApi;
-import com.ospinternational.sm.smpa.service.bean.dao.ot.SmpaotOtDao;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.exception.codes.SmExceptionCodes;
-import com.ospinternational.sm.service.common.SmBaseDao;
+import org.springframework.data.domain.Pageable;
+import org.hibernate.sql.JoinType;
+import org.hibernate.criterion.Restrictions;
+import org.hibernate.criterion.Projections;
+import org.hibernate.criterion.MatchMode;
+import org.hibernate.Criteria;
+import javax.persistence.PersistenceContext;
+import javax.persistence.EntityManager;
+import java.util.Set;
+import java.util.List;
+import java.util.HashSet;
+import java.util.ArrayList;
 import com.ospinternational.sm.util.string.SmStringUtils;
-import com.ospinternational.sm.smpa.service.domain.ot.SmpaotOrdenTrabajo;
-import org.hibernate.criterion.MatchMode;
-import java.text.ParseException;
-import java.time.LocalDateTime;
-import java.util.Calendar;
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotPrioridadOt;
-import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotEstadoOt;
-import com.ospinternational.sm.smpa.service.domain.ot.SmpaotEntidad;
-import org.hibernate.criterion.MatchMode;
-import com.ospinternational.sm.smpa.service.domain.ot.SmpaotTaller;
-import org.hibernate.criterion.MatchMode;
 import com.ospinternational.sm.smpa.service.domain.ot.SmpaotTrazabilidadOt;
-import java.text.ParseException;
-import java.time.LocalDateTime;
-import java.util.Calendar;
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import org.hibernate.criterion.MatchMode;
-import com.ospinternational.sm.smpa.service.domain.ot.SmpaotFormularioIngreso;
-import java.text.ParseException;
-import java.time.LocalDateTime;
-import java.util.Calendar;
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import org.hibernate.criterion.MatchMode;
-import com.ospinternational.sm.smpa.service.domain.ot.SmpaotFormularioSalida;
-import java.text.ParseException;
-import java.time.LocalDateTime;
-import java.util.Calendar;
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import org.hibernate.criterion.MatchMode;
-import com.ospinternational.sm.smpa.service.domain.ot.SmpaotRepuestosOt;
-import java.text.ParseException;
-import java.time.LocalDateTime;
-import java.util.Calendar;
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import org.hibernate.criterion.MatchMode;
-import java.time.LocalDate;
-import com.ospinternational.sm.util.date.DateUtils;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotTipoMantenimiento;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotTaller;
 import com.ospinternational.sm.smpa.service.domain.ot.SmpaotServiciosOt;
-import java.text.ParseException;
-import java.time.LocalDateTime;
-import java.util.Calendar;
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import org.hibernate.criterion.MatchMode;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotRepuestosOt;
 import com.ospinternational.sm.smpa.service.domain.ot.SmpaotPresupuesto;
-import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotCategoriaPresupuesto;
-import java.time.LocalDate;
-import com.ospinternational.sm.util.date.DateUtils;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotOrdenTrabajo;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotFormularioSalida;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotFormularioIngreso;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotEntidad;
+import com.ospinternational.sm.smpa.service.domain.ot.SmpaotContrato;
+import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotPrioridadOt;
 import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotEstadoPresupuesto;
-import org.hibernate.criterion.MatchMode;
-import java.text.ParseException;
-import java.time.LocalDateTime;
-import java.util.Calendar;
-import com.ospinternational.sm.util.date.DateTimeUtils;
+import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotEstadoOt;
+import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotCategoriaPresupuesto;
+import com.ospinternational.sm.smpa.service.bean.dao.ot.SmpaotOtDao;
+import com.ospinternational.sm.smpa.api.defaults.enums.ot.FilterOtApi;
+import com.ospinternational.sm.service.common.SmBaseDao;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.data.list.FilterItem;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -90,6 +43,14 @@ import com.ospinternational.sm.util.date.DateTimeUtils;
 //*** SM-APPBUILDER:USER-CONTENT:END ******************************************
 @Repository("otDao")
 public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
+	
+	//Constantes para alias de criteria
+	private static final String ALIAS_TALLER = "taller";
+	private static final String ALIAS_TIPOMANTENIMIENTO = "tipoMantenimiento";
+	private static final String ALIAS_ENTIDAD = "entidad";
+	private static final String ALIAS_CONTRATO = "contrato";
+	private static final String ALIAS_FORMULARIOINGRESO = "formularioIngreso";
+
 	@PersistenceContext(unitName="customEntityManagerFactory")
 	/** Necesario por extension del SmBaseDao*/
 	private EntityManager entityManager;
@@ -114,7 +75,7 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	
 		Criteria criteria = getCriteriaForOrdenTrabajoCompositeFilter(filterList);
 		getPaginationSortDirection(criteria, pageable);
-		return (List<SmpaotOrdenTrabajo>) criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
+		return criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
 	}
 	
 	@Override
@@ -135,15 +96,15 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	 * @param genericFilter
 	 * @return
 	 */
-	@SuppressWarnings("rawtypes")
+	@SuppressWarnings({"rawtypes", "java:S3776"}) //Excluye error SONAR de complejidad
 	private Criteria getCriteriaForOrdenTrabajoCompositeFilter(List<FilterItem> genericFilter) throws SmException{
 		
 		Criteria criteria = createCriteria(SmpaotOrdenTrabajo.class);	
-		Set<String> setAlias = new HashSet<String>();
+		Set<String> setAlias = new HashSet<>();
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteriaStart_OrdenTrabajo: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
-		for (FilterItem item : genericFilter) {
+		for (FilterItem item : genericFilter) { ////NOSONAR java:S135
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteria_OrdenTrabajo: ***
 
@@ -157,8 +118,12 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 					String filter = (String) item.getValue();
 								
 					if(SmStringUtils.isNumeric(filter)){
-						criteria.add(Restrictions.eq("id", Long.valueOf(filter)));
-						return criteria;
+						criteria.add(Restrictions.or(
+								Restrictions.eq("id", Long.valueOf(filter)),
+								Restrictions.ilike("placa", filter, MatchMode.ANYWHERE),
+								Restrictions.ilike("alias", filter, MatchMode.ANYWHERE)
+						));
+						//return criteria;
 					}
 					else
 					{	
@@ -167,7 +132,7 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 								Restrictions.ilike("alias", filter, MatchMode.ANYWHERE),
 								Restrictions.ilike("marca", filter, MatchMode.ANYWHERE),
 								Restrictions.ilike("serie", filter, MatchMode.ANYWHERE),
-								Restrictions.ilike("claseVehiculo", filter, MatchMode.ANYWHERE)								
+								Restrictions.ilike("claseVehiculo", filter, MatchMode.ANYWHERE)
 							));											
 					}
 
@@ -175,1126 +140,183 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_ID)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-						
-					if( item.getCondition().equals(FilterCondition.IN)) {
-						Object[] idArray = convertJsonStringToObjectArray((String) item.getValue());
-						List<Long> idContainer = new ArrayList<Long>();
-						for (int i = 0; i < idArray.length; i++) {
-							idContainer.add(Long.parseLong((String) idArray[i]));
-						}
-						criteria.add(Restrictions.in(item.getField(), idContainer ));
-						continue;
-					}						
-						
-					Long value = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-																	
-					}
-				} catch (NumberFormatException e) {
-					logger.error("getCriteriaForOrdenTrabajoCompositeFilter:" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.ot_numeric_id"));
-				}
+				addCriteriaForFilterId(criteria, item);
+				continue;
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_PLACA)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_ALIAS)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_MARCA)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_SERIE)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_CLASEVEHICULO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_DATOSEXTRAVEHICULO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
+			if (item.getField().equals(FilterOtApi.FIELD_TIPOMANTENIMIENTO)) {
+				criteriaSetAlias(ALIAS_TIPOMANTENIMIENTO, setAlias, criteria, JoinType.LEFT_OUTER_JOIN);
+				if(addCriteriaForFilterNone(criteria, item)) continue;
+				addCriteriaForFilterEntity(criteria, item);
+				continue;
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_CREACION)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Calendar calendar = Calendar.getInstance();
-					Date initial = new Date();
-					Date end = new Date();
-
-					DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ENGLISH);
-					
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_BETWEEN:
-						Date[] dateArray = convertJsonStringToDateArray((String) item.getValue());
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(dateArray[0]),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime((dateArray[1]))));
-						break;
-					
-					case FilterCondition.FIRST_TODAY:
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, +1);
-						calendar.set(Calendar.HOUR_OF_DAY, 23);
-					    calendar.set(Calendar.MINUTE, 59);
-					    calendar.set(Calendar.SECOND, 59);
-					    calendar.set(Calendar.MILLISECOND, 999);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.FIRST_YESTERDAY:
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.THIS_WEEK:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.FIRST_LAST_WEEK:
-						calendar.add(Calendar.DATE, -7);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;	
-						
-					case FilterCondition.LAST_TWO_WEEKS:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -15);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_MONTH:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						int today = calendar.get(Calendar.DATE);
-						calendar.add(Calendar.DAY_OF_MONTH,-today);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.LAST_MONTH:
-						calendar.add(Calendar.MONTH, -1);
-						int maxdays = calendar.getActualMaximum(Calendar.DATE);
-						calendar.set(Calendar.DATE, maxdays);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_YEAR:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.set(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-
-					}
-				} catch (ParseException e) {
-					logger.error("getCriteriaForOrdenTrabajoCompositeFilter" + e.getMessage());
-				}
+				addCriteriaForFilterDateTime(criteria, item);
+				continue;
 			}
 				
 			
 			if (item.getField().equals(FilterOtApi.FIELD_USUARIOCREACION)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_ENTIDAD)) {
-				if(!setAlias.contains("entidad")){
-					criteria.createAlias("entidad", "entidad", JoinType.LEFT_OUTER_JOIN);
-					setAlias.add("entidad");
-				}
-				if (item.getCondition() == null) continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}
-				
-				try {
-					Object[] idArray = convertJsonStringToObjectArray((String) item.getValue());
-					List<Long> idContainer = new ArrayList<Long>();
-					JSONArray storeIdJson = (JSONArray) idArray[0];
-					for (int i = 0; i < storeIdJson.length(); i++) {
-						idContainer.add(Long.parseLong((String) storeIdJson.getString(i)));
-					}
-				
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), idContainer.get(0)));
-						break;					
-					case FilterCondition.FIRST_ONE_OR_MORE:
-						criteria.add(Restrictions.in(item.getField(), idContainer));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.not(Restrictions.in(item.getField(), idContainer)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;	
-					}
-				}
-			catch (NumberFormatException e) {/*Not a number*/}
+				criteriaSetAlias(ALIAS_ENTIDAD, setAlias, criteria, JoinType.LEFT_OUTER_JOIN);
+				if(addCriteriaForFilterNone(criteria, item)) continue;
+				addCriteriaForFilterEntity(criteria, item);
+				continue;
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_PRIORIDAD)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-				String[] tagCodes = convertStringJsonToStringArray((String) item.getValue());
-				List<Enum> tagList = new ArrayList<Enum>();
+				if(addCriteriaForFilterNone(criteria, item)) continue;	
+								
+				String[] tagCodes = jsonStringToStringArray(item.getValue());
+				List<Enum> tagList = new ArrayList<>();
 				for (int i = 0; i < tagCodes.length; i++) {
 					tagList.add(SmpaotPrioridadOt.valueOf(tagCodes[i]));
 				}
 				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_ONE_OR_MORE:
-					criteria.add(Restrictions.in(item.getField(), tagList));
-					break;
-
-				case FilterCondition.FIRST_NOT_EQUALS:
-					criteria.add(Restrictions.not(Restrictions.in(item.getField(), tagList)));
-					break;
-					
-				case FilterCondition.NONE:
-					criteria.add(Restrictions.isNull(item.getField()));
-					break;
-				}
+				addCriteriaForFilterEnum(criteria, item, tagList);
+				continue;
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_ESTADO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-				String[] tagCodes = convertStringJsonToStringArray((String) item.getValue());
-				List<Enum> tagList = new ArrayList<Enum>();
+				if(addCriteriaForFilterNone(criteria, item)) continue;	
+								
+				String[] tagCodes = jsonStringToStringArray(item.getValue());
+				List<Enum> tagList = new ArrayList<>();
 				for (int i = 0; i < tagCodes.length; i++) {
 					tagList.add(SmpaotEstadoOt.valueOf(tagCodes[i]));
 				}
 				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_ONE_OR_MORE:
-					criteria.add(Restrictions.in(item.getField(), tagList));
-					break;
-
-				case FilterCondition.FIRST_NOT_EQUALS:
-					criteria.add(Restrictions.not(Restrictions.in(item.getField(), tagList)));
-					break;
-					
-				case FilterCondition.NONE:
-					criteria.add(Restrictions.isNull(item.getField()));
-					break;
-				}
+				addCriteriaForFilterEnum(criteria, item, tagList);
+				continue;
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_DESCRIPCION)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_TALLER)) {
-				if(!setAlias.contains("taller")){
-					criteria.createAlias("taller", "taller", JoinType.LEFT_OUTER_JOIN);
-					setAlias.add("taller");
-				}
-				if (item.getCondition() == null) continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}
-				
-				try {
-					Object[] idArray = convertJsonStringToObjectArray((String) item.getValue());
-					List<Long> idContainer = new ArrayList<Long>();
-					JSONArray storeIdJson = (JSONArray) idArray[0];
-					for (int i = 0; i < storeIdJson.length(); i++) {
-						idContainer.add(Long.parseLong((String) storeIdJson.getString(i)));
-					}
-				
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), idContainer.get(0)));
-						break;					
-					case FilterCondition.FIRST_ONE_OR_MORE:
-						criteria.add(Restrictions.in(item.getField(), idContainer));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.not(Restrictions.in(item.getField(), idContainer)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;	
-					}
-				}
-			catch (NumberFormatException e) {/*Not a number*/}
+				criteriaSetAlias(ALIAS_TALLER, setAlias, criteria, JoinType.LEFT_OUTER_JOIN);
+				if(addCriteriaForFilterNone(criteria, item)) continue;
+				addCriteriaForFilterEntity(criteria, item);
+				continue;
+			}
+			if (item.getField().equals(FilterOtApi.FIELD_CONTRATO)) {
+				criteriaSetAlias(ALIAS_CONTRATO, setAlias, criteria, JoinType.LEFT_OUTER_JOIN);
+				if(addCriteriaForFilterNone(criteria, item)) continue;
+				addCriteriaForFilterEntity(criteria, item);
+				continue;
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_FORMULARIOINGRESOID)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-						
-					Long initValue = null;
-					Long endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-					
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						initValue = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-										
-					switch ((String) item.getCondition()) {
+				addCriteriaForFilterLong(criteria, item);
+				continue;
 
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-						
-					case FilterCondition.FIRST_ONE_OR_MORE:
-						criteria.add(Restrictions.in(item.getField(), initValue));
-						break;						
-						
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForOrdenTrabajoCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.ordentrabajo_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_FORMULARIOSALIDAID)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-						
-					Long initValue = null;
-					Long endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-					
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						initValue = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-										
-					switch ((String) item.getCondition()) {
+				addCriteriaForFilterLong(criteria, item);
+				continue;
 
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-						
-					case FilterCondition.FIRST_ONE_OR_MORE:
-						criteria.add(Restrictions.in(item.getField(), initValue));
-						break;						
-						
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForOrdenTrabajoCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.ordentrabajo_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_CIERRE)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Calendar calendar = Calendar.getInstance();
-					Date initial = new Date();
-					Date end = new Date();
-
-					DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ENGLISH);
-					
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_BETWEEN:
-						Date[] dateArray = convertJsonStringToDateArray((String) item.getValue());
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(dateArray[0]),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime((dateArray[1]))));
-						break;
-					
-					case FilterCondition.FIRST_TODAY:
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, +1);
-						calendar.set(Calendar.HOUR_OF_DAY, 23);
-					    calendar.set(Calendar.MINUTE, 59);
-					    calendar.set(Calendar.SECOND, 59);
-					    calendar.set(Calendar.MILLISECOND, 999);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.FIRST_YESTERDAY:
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.THIS_WEEK:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.FIRST_LAST_WEEK:
-						calendar.add(Calendar.DATE, -7);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;	
-						
-					case FilterCondition.LAST_TWO_WEEKS:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -15);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_MONTH:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						int today = calendar.get(Calendar.DATE);
-						calendar.add(Calendar.DAY_OF_MONTH,-today);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.LAST_MONTH:
-						calendar.add(Calendar.MONTH, -1);
-						int maxdays = calendar.getActualMaximum(Calendar.DATE);
-						calendar.set(Calendar.DATE, maxdays);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_YEAR:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.set(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-
-					}
-				} catch (ParseException e) {
-					logger.error("getCriteriaForOrdenTrabajoCompositeFilter" + e.getMessage());
-				}
+				addCriteriaForFilterDateTime(criteria, item);
+				continue;
 			}
 				
 			
 			if (item.getField().equals(FilterOtApi.FIELD_NOTAS)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_ALARMA)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Boolean value = Boolean.parseBoolean((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
+				addCriteriaForFilterBoolean(criteria, item);
+				continue;
 
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForSmEntityMasterCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("appcode_smentity_service.exception.smentity_master_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_SUBTOTALREPUESTOS)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
+				addCriteriaForFilterDouble(criteria, item);
+				continue;
 
-					Double initValue = null;
-					Double endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						
-						initValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-										
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-							
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForOrdenTrabajoCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.ordentrabajo_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_SUBTOTALSERVICIOS)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
+				addCriteriaForFilterDouble(criteria, item);
+				continue;
 
-					Double initValue = null;
-					Double endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						
-						initValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-										
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-							
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForOrdenTrabajoCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.ordentrabajo_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_TOTALCOTIZADO)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
+				addCriteriaForFilterDouble(criteria, item);
+				continue;
 
-					Double initValue = null;
-					Double endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						
-						initValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-										
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-							
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForOrdenTrabajoCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.ordentrabajo_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_TOTALCERRADO)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
+				addCriteriaForFilterDouble(criteria, item);
+				continue;
 
-					Double initValue = null;
-					Double endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						
-						initValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-										
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-							
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForOrdenTrabajoCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.ordentrabajo_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_FACTURAREPUESTOS)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_FACTURASERVICIOS)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
+			
+			if (item.getField().equals(FilterOtApi.FIELD_REINCIDENTE)) {
+
+				addCriteriaForFilterInteger(criteria, item);
+				continue;
+
+			}
+			if (item.getField().equals(FilterOtApi.FIELD_FECHAANSESTADO)) {
+				addCriteriaForFilterDateTime(criteria, item);
+				continue;
+			}
+				
+			
+			if (item.getField().equals(FilterOtApi.FIELD_FECHAANSCANCELACION)) {
+				addCriteriaForFilterDateTime(criteria, item);
+				continue;
+			}
+				
 			
 		}
 		return criteria;
@@ -1311,7 +333,7 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	
 		Criteria criteria = getCriteriaForEntidadCompositeFilter(filterList);
 		getPaginationSortDirection(criteria, pageable);
-		return (List<SmpaotEntidad>) criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
+		return criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
 	}
 	
 	@Override
@@ -1332,15 +354,14 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	 * @param genericFilter
 	 * @return
 	 */
-	@SuppressWarnings("rawtypes")
+	@SuppressWarnings({"rawtypes", "java:S3776"}) //Excluye error SONAR de complejidad
 	private Criteria getCriteriaForEntidadCompositeFilter(List<FilterItem> genericFilter) throws SmException{
 		
 		Criteria criteria = createCriteria(SmpaotEntidad.class);	
-		Set<String> setAlias = new HashSet<String>();
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteriaStart_Entidad: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
-		for (FilterItem item : genericFilter) {
+		for (FilterItem item : genericFilter) { ////NOSONAR java:S135
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteria_Entidad: ***
 
@@ -1372,94 +393,17 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_ID)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-						
-					if( item.getCondition().equals(FilterCondition.IN)) {
-						Object[] idArray = convertJsonStringToObjectArray((String) item.getValue());
-						List<Long> idContainer = new ArrayList<Long>();
-						for (int i = 0; i < idArray.length; i++) {
-							idContainer.add(Long.parseLong((String) idArray[i]));
-						}
-						criteria.add(Restrictions.in(item.getField(), idContainer ));
-						continue;
-					}						
-						
-					Long value = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-																	
-					}
-				} catch (NumberFormatException e) {
-					logger.error("getCriteriaForEntidadCompositeFilter:" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.ot_numeric_id"));
-				}
+				addCriteriaForFilterId(criteria, item);
+				continue;
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_CODIGO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_NOMBRE)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 		}
@@ -1477,7 +421,7 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	
 		Criteria criteria = getCriteriaForTallerCompositeFilter(filterList);
 		getPaginationSortDirection(criteria, pageable);
-		return (List<SmpaotTaller>) criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
+		return criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
 	}
 	
 	@Override
@@ -1498,15 +442,14 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	 * @param genericFilter
 	 * @return
 	 */
-	@SuppressWarnings("rawtypes")
+	@SuppressWarnings({"rawtypes", "java:S3776"}) //Excluye error SONAR de complejidad
 	private Criteria getCriteriaForTallerCompositeFilter(List<FilterItem> genericFilter) throws SmException{
 		
 		Criteria criteria = createCriteria(SmpaotTaller.class);	
-		Set<String> setAlias = new HashSet<String>();
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteriaStart_Taller: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
-		for (FilterItem item : genericFilter) {
+		for (FilterItem item : genericFilter) { ////NOSONAR java:S135
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteria_Taller: ***
 
@@ -1538,96 +481,112 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_ID)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-						
-					if( item.getCondition().equals(FilterCondition.IN)) {
-						Object[] idArray = convertJsonStringToObjectArray((String) item.getValue());
-						List<Long> idContainer = new ArrayList<Long>();
-						for (int i = 0; i < idArray.length; i++) {
-							idContainer.add(Long.parseLong((String) idArray[i]));
-						}
-						criteria.add(Restrictions.in(item.getField(), idContainer ));
-						continue;
-					}						
-						
-					Long value = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-																	
-					}
-				} catch (NumberFormatException e) {
-					logger.error("getCriteriaForTallerCompositeFilter:" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.ot_numeric_id"));
-				}
+				addCriteriaForFilterId(criteria, item);
+				continue;
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_CODIGO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_NOMBRE)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
+		}
+		return criteria;
+	}
+	@SuppressWarnings("unchecked")
+	@Override
+	/**
+	 * Realiza busquedas en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param genericFilter
+	 * @param pageable
+	 * @return
+	 */
+	public List<SmpaotTipoMantenimiento> findEntriesTipoMantenimiento(List<FilterItem> filterList, Pageable pageable) throws SmException{
+	
+		Criteria criteria = getCriteriaForTipoMantenimientoCompositeFilter(filterList);
+		getPaginationSortDirection(criteria, pageable);
+		return criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
+	}
+	
+	@Override
+	/**
+	 * Realiza el conteo de datos en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param genericFilter
+	 * @param pageable
+	 * @return
+	 */
+	public int countTipoMantenimiento(List<FilterItem> filterList) throws SmException{
+		Criteria criteria = getCriteriaForTipoMantenimientoCompositeFilter(filterList);
+		return ((Long) criteria.setProjection(Projections.count("id")).uniqueResult()).intValue();
+	}
+	
+	/**
+	 * Metodo en donde se declaran las busquedas avanzadas del filtro generico.
+	 * Aqui se encuentran los criterios de busqueda
+	 * @param genericFilter
+	 * @return
+	 */
+	@SuppressWarnings({"rawtypes", "java:S3776"}) //Excluye error SONAR de complejidad
+	private Criteria getCriteriaForTipoMantenimientoCompositeFilter(List<FilterItem> genericFilter) throws SmException{
+		
+		Criteria criteria = createCriteria(SmpaotTipoMantenimiento.class);	
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteriaStart_TipoMantenimiento: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		for (FilterItem item : genericFilter) { ////NOSONAR java:S135
+
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteria_TipoMantenimiento: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+			if (item.getField().equals(FilterOtApi.FILTER)) {
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:findFilter_TipoMantenimiento: ***
+
+
+				if(!SmStringUtils.isEmpty(item.getValue()))
+				{
+					String filter = item.getValue();
+								
+					if(SmStringUtils.isNumeric(filter)){
+						criteria.add(Restrictions.eq("id", Long.valueOf(filter)));
+						return criteria;
+					}
+					else
+					{	
+						//TODO Validar filtro general
+						criteria.add(Restrictions.or(
+							Restrictions.ilike("nombre", filter, MatchMode.ANYWHERE),
+							Restrictions.ilike("codigo", filter, MatchMode.ANYWHERE)
+
+						));										
+					}
+
+				}
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+			}
+			if (item.getField().equals(FilterOtApi.FIELD_ID)) {
+				addCriteriaForFilterId(criteria, item);
+				continue;
+			}
+			if (item.getField().equals(FilterOtApi.FIELD_CODIGO)) {
+				addCriteriaForFilterString(criteria, item);
+				continue;
+			}
+			
+			if (item.getField().equals(FilterOtApi.FIELD_NOMBRE)) {
+				addCriteriaForFilterString(criteria, item);
+				continue;
+			}
+			
+			if (item.getField().equals(FilterOtApi.FIELD_ANSENPROCESO)) {
+
+				addCriteriaForFilterInteger(criteria, item);
+				continue;
+
+			}
 		}
 		return criteria;
 	}
@@ -1643,7 +602,7 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	
 		Criteria criteria = getCriteriaForTrazabilidadOtCompositeFilter(filterList);
 		getPaginationSortDirection(criteria, pageable);
-		return (List<SmpaotTrazabilidadOt>) criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
+		return criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
 	}
 	
 	@Override
@@ -1664,15 +623,14 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	 * @param genericFilter
 	 * @return
 	 */
-	@SuppressWarnings("rawtypes")
+	@SuppressWarnings({"rawtypes", "java:S3776"}) //Excluye error SONAR de complejidad
 	private Criteria getCriteriaForTrazabilidadOtCompositeFilter(List<FilterItem> genericFilter) throws SmException{
 		
 		Criteria criteria = createCriteria(SmpaotTrazabilidadOt.class);	
-		Set<String> setAlias = new HashSet<String>();
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteriaStart_TrazabilidadOt: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
-		for (FilterItem item : genericFilter) {
+		for (FilterItem item : genericFilter) { ////NOSONAR java:S135
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteria_TrazabilidadOt: ***
 
@@ -1704,545 +662,45 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_ID)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-						
-					if( item.getCondition().equals(FilterCondition.IN)) {
-						Object[] idArray = convertJsonStringToObjectArray((String) item.getValue());
-						List<Long> idContainer = new ArrayList<Long>();
-						for (int i = 0; i < idArray.length; i++) {
-							idContainer.add(Long.parseLong((String) idArray[i]));
-						}
-						criteria.add(Restrictions.in(item.getField(), idContainer ));
-						continue;
-					}						
-						
-					Long value = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-																	
-					}
-				} catch (NumberFormatException e) {
-					logger.error("getCriteriaForTrazabilidadOtCompositeFilter:" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.ot_numeric_id"));
-				}
+				addCriteriaForFilterId(criteria, item);
+				continue;
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_OTID)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-						
-					Long initValue = null;
-					Long endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-					
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						initValue = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-										
-					switch ((String) item.getCondition()) {
+				addCriteriaForFilterLong(criteria, item);
+				continue;
 
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-						
-					case FilterCondition.FIRST_ONE_OR_MORE:
-						criteria.add(Restrictions.in(item.getField(), initValue));
-						break;						
-						
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForTrazabilidadOtCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.trazabilidadot_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_FECHA)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Calendar calendar = Calendar.getInstance();
-					Date initial = new Date();
-					Date end = new Date();
-
-					DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ENGLISH);
-					
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_BETWEEN:
-						Date[] dateArray = convertJsonStringToDateArray((String) item.getValue());
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(dateArray[0]),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime((dateArray[1]))));
-						break;
-					
-					case FilterCondition.FIRST_TODAY:
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, +1);
-						calendar.set(Calendar.HOUR_OF_DAY, 23);
-					    calendar.set(Calendar.MINUTE, 59);
-					    calendar.set(Calendar.SECOND, 59);
-					    calendar.set(Calendar.MILLISECOND, 999);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.FIRST_YESTERDAY:
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.THIS_WEEK:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.FIRST_LAST_WEEK:
-						calendar.add(Calendar.DATE, -7);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;	
-						
-					case FilterCondition.LAST_TWO_WEEKS:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -15);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_MONTH:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						int today = calendar.get(Calendar.DATE);
-						calendar.add(Calendar.DAY_OF_MONTH,-today);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.LAST_MONTH:
-						calendar.add(Calendar.MONTH, -1);
-						int maxdays = calendar.getActualMaximum(Calendar.DATE);
-						calendar.set(Calendar.DATE, maxdays);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_YEAR:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.set(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-
-					}
-				} catch (ParseException e) {
-					logger.error("getCriteriaForTrazabilidadOtCompositeFilter" + e.getMessage());
-				}
+				addCriteriaForFilterDateTime(criteria, item);
+				continue;
 			}
 				
 			
 			if (item.getField().equals(FilterOtApi.FIELD_FECHAFIN)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Calendar calendar = Calendar.getInstance();
-					Date initial = new Date();
-					Date end = new Date();
-
-					DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ENGLISH);
-					
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_BETWEEN:
-						Date[] dateArray = convertJsonStringToDateArray((String) item.getValue());
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(dateArray[0]),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime((dateArray[1]))));
-						break;
-					
-					case FilterCondition.FIRST_TODAY:
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, +1);
-						calendar.set(Calendar.HOUR_OF_DAY, 23);
-					    calendar.set(Calendar.MINUTE, 59);
-					    calendar.set(Calendar.SECOND, 59);
-					    calendar.set(Calendar.MILLISECOND, 999);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.FIRST_YESTERDAY:
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.THIS_WEEK:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.FIRST_LAST_WEEK:
-						calendar.add(Calendar.DATE, -7);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;	
-						
-					case FilterCondition.LAST_TWO_WEEKS:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -15);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_MONTH:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						int today = calendar.get(Calendar.DATE);
-						calendar.add(Calendar.DAY_OF_MONTH,-today);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.LAST_MONTH:
-						calendar.add(Calendar.MONTH, -1);
-						int maxdays = calendar.getActualMaximum(Calendar.DATE);
-						calendar.set(Calendar.DATE, maxdays);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_YEAR:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.set(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-
-					}
-				} catch (ParseException e) {
-					logger.error("getCriteriaForTrazabilidadOtCompositeFilter" + e.getMessage());
-				}
+				addCriteriaForFilterDateTime(criteria, item);
+				continue;
 			}
 				
 			
 			if (item.getField().equals(FilterOtApi.FIELD_USUARIO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_DESCRIPCION)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_NOTAS)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_FECHALIMITE)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Calendar calendar = Calendar.getInstance();
-					Date initial = new Date();
-					Date end = new Date();
-
-					DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ENGLISH);
-					
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_BETWEEN:
-						Date[] dateArray = convertJsonStringToDateArray((String) item.getValue());
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(dateArray[0]),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime((dateArray[1]))));
-						break;
-					
-					case FilterCondition.FIRST_TODAY:
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, +1);
-						calendar.set(Calendar.HOUR_OF_DAY, 23);
-					    calendar.set(Calendar.MINUTE, 59);
-					    calendar.set(Calendar.SECOND, 59);
-					    calendar.set(Calendar.MILLISECOND, 999);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.FIRST_YESTERDAY:
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.THIS_WEEK:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.FIRST_LAST_WEEK:
-						calendar.add(Calendar.DATE, -7);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;	
-						
-					case FilterCondition.LAST_TWO_WEEKS:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -15);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_MONTH:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						int today = calendar.get(Calendar.DATE);
-						calendar.add(Calendar.DAY_OF_MONTH,-today);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.LAST_MONTH:
-						calendar.add(Calendar.MONTH, -1);
-						int maxdays = calendar.getActualMaximum(Calendar.DATE);
-						calendar.set(Calendar.DATE, maxdays);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_YEAR:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.set(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-
-					}
-				} catch (ParseException e) {
-					logger.error("getCriteriaForTrazabilidadOtCompositeFilter" + e.getMessage());
-				}
+				addCriteriaForFilterDateTime(criteria, item);
+				continue;
 			}
 				
 			
@@ -2261,7 +719,7 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	
 		Criteria criteria = getCriteriaForFormularioIngresoCompositeFilter(filterList);
 		getPaginationSortDirection(criteria, pageable);
-		return (List<SmpaotFormularioIngreso>) criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
+		return criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
 	}
 	
 	@Override
@@ -2282,15 +740,14 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	 * @param genericFilter
 	 * @return
 	 */
-	@SuppressWarnings("rawtypes")
+	@SuppressWarnings({"rawtypes", "java:S3776"}) //Excluye error SONAR de complejidad
 	private Criteria getCriteriaForFormularioIngresoCompositeFilter(List<FilterItem> genericFilter) throws SmException{
 		
 		Criteria criteria = createCriteria(SmpaotFormularioIngreso.class);	
-		Set<String> setAlias = new HashSet<String>();
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteriaStart_FormularioIngreso: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
-		for (FilterItem item : genericFilter) {
+		for (FilterItem item : genericFilter) { ////NOSONAR java:S135
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteria_FormularioIngreso: ***
 
@@ -2322,695 +779,98 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_ID)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-						
-					if( item.getCondition().equals(FilterCondition.IN)) {
-						Object[] idArray = convertJsonStringToObjectArray((String) item.getValue());
-						List<Long> idContainer = new ArrayList<Long>();
-						for (int i = 0; i < idArray.length; i++) {
-							idContainer.add(Long.parseLong((String) idArray[i]));
-						}
-						criteria.add(Restrictions.in(item.getField(), idContainer ));
-						continue;
-					}						
-						
-					Long value = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-																	
-					}
-				} catch (NumberFormatException e) {
-					logger.error("getCriteriaForFormularioIngresoCompositeFilter:" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.ot_numeric_id"));
-				}
+				addCriteriaForFilterId(criteria, item);
+				continue;
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_OTID)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-						
-					Long initValue = null;
-					Long endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-					
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						initValue = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-										
-					switch ((String) item.getCondition()) {
+				addCriteriaForFilterLong(criteria, item);
+				continue;
 
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-						
-					case FilterCondition.FIRST_ONE_OR_MORE:
-						criteria.add(Restrictions.in(item.getField(), initValue));
-						break;						
-						
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForFormularioIngresoCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.formularioingreso_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_FECHA)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Calendar calendar = Calendar.getInstance();
-					Date initial = new Date();
-					Date end = new Date();
-
-					DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ENGLISH);
-					
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_BETWEEN:
-						Date[] dateArray = convertJsonStringToDateArray((String) item.getValue());
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(dateArray[0]),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime((dateArray[1]))));
-						break;
-					
-					case FilterCondition.FIRST_TODAY:
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, +1);
-						calendar.set(Calendar.HOUR_OF_DAY, 23);
-					    calendar.set(Calendar.MINUTE, 59);
-					    calendar.set(Calendar.SECOND, 59);
-					    calendar.set(Calendar.MILLISECOND, 999);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.FIRST_YESTERDAY:
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.THIS_WEEK:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.FIRST_LAST_WEEK:
-						calendar.add(Calendar.DATE, -7);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;	
-						
-					case FilterCondition.LAST_TWO_WEEKS:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -15);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_MONTH:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						int today = calendar.get(Calendar.DATE);
-						calendar.add(Calendar.DAY_OF_MONTH,-today);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.LAST_MONTH:
-						calendar.add(Calendar.MONTH, -1);
-						int maxdays = calendar.getActualMaximum(Calendar.DATE);
-						calendar.set(Calendar.DATE, maxdays);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_YEAR:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.set(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-
-					}
-				} catch (ParseException e) {
-					logger.error("getCriteriaForFormularioIngresoCompositeFilter" + e.getMessage());
-				}
+				addCriteriaForFilterDateTime(criteria, item);
+				continue;
 			}
 				
 			
 			if (item.getField().equals(FilterOtApi.FIELD_USUARIO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_PLACA)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_MARCA)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_SERIE)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_CLASEVEHICULO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_TIPOCOMBUSTIBLE)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_RESPONSABLE)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_CELULARRESPONSABLE)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_EMAILRESPONSABLE)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_KILOMETRAJE)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					
-					Integer initValue = null;
-					Integer endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
+				addCriteriaForFilterInteger(criteria, item);
+				continue;
 
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-					
-						initValue = Integer.parseInt((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-					
-						if(array.length > 1)
-							endValue = Integer.parseInt((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}					
-
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-					
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-						
-					case FilterCondition.FIRST_ONE_OR_MORE:
-						criteria.add(Restrictions.in(item.getField(), initValue));
-						break;							
-						
-					}
-						
-				} catch (Exception e) {
-					logger.error("getCriteriaForFormularioIngresoCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.formularioingreso_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_FOTOPLACA)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_FOTOKILOMETRAJE)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_NOTAS)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_FIRMA)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_TIENEHERRAMIENTAS)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Boolean value = Boolean.parseBoolean((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
+				addCriteriaForFilterBoolean(criteria, item);
+				continue;
 
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForSmEntityMasterCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("appcode_smentity_service.exception.smentity_master_numeric_id"));
-				}
-
-				}
+			}
 		}
 		return criteria;
 	}
@@ -3026,7 +886,7 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	
 		Criteria criteria = getCriteriaForFormularioSalidaCompositeFilter(filterList);
 		getPaginationSortDirection(criteria, pageable);
-		return (List<SmpaotFormularioSalida>) criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
+		return criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
 	}
 	
 	@Override
@@ -3047,15 +907,15 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	 * @param genericFilter
 	 * @return
 	 */
-	@SuppressWarnings("rawtypes")
+	@SuppressWarnings({"rawtypes", "java:S3776"}) //Excluye error SONAR de complejidad
 	private Criteria getCriteriaForFormularioSalidaCompositeFilter(List<FilterItem> genericFilter) throws SmException{
 		
 		Criteria criteria = createCriteria(SmpaotFormularioSalida.class);	
-		Set<String> setAlias = new HashSet<String>();
+		Set<String> setAlias = new HashSet<>();
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteriaStart_FormularioSalida: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
-		for (FilterItem item : genericFilter) {
+		for (FilterItem item : genericFilter) { ////NOSONAR java:S135
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteria_FormularioSalida: ***
 
@@ -3087,378 +947,48 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_ID)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-						
-					if( item.getCondition().equals(FilterCondition.IN)) {
-						Object[] idArray = convertJsonStringToObjectArray((String) item.getValue());
-						List<Long> idContainer = new ArrayList<Long>();
-						for (int i = 0; i < idArray.length; i++) {
-							idContainer.add(Long.parseLong((String) idArray[i]));
-						}
-						criteria.add(Restrictions.in(item.getField(), idContainer ));
-						continue;
-					}						
-						
-					Long value = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-																	
-					}
-				} catch (NumberFormatException e) {
-					logger.error("getCriteriaForFormularioSalidaCompositeFilter:" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.ot_numeric_id"));
-				}
+				addCriteriaForFilterId(criteria, item);
+				continue;
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_OTID)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-						
-					Long initValue = null;
-					Long endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-					
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						initValue = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-										
-					switch ((String) item.getCondition()) {
+				addCriteriaForFilterLong(criteria, item);
+				continue;
 
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-						
-					case FilterCondition.FIRST_ONE_OR_MORE:
-						criteria.add(Restrictions.in(item.getField(), initValue));
-						break;						
-						
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForFormularioSalidaCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.formulariosalida_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_FECHA)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Calendar calendar = Calendar.getInstance();
-					Date initial = new Date();
-					Date end = new Date();
-
-					DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ENGLISH);
-					
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_BETWEEN:
-						Date[] dateArray = convertJsonStringToDateArray((String) item.getValue());
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(dateArray[0]),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime((dateArray[1]))));
-						break;
-					
-					case FilterCondition.FIRST_TODAY:
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, +1);
-						calendar.set(Calendar.HOUR_OF_DAY, 23);
-					    calendar.set(Calendar.MINUTE, 59);
-					    calendar.set(Calendar.SECOND, 59);
-					    calendar.set(Calendar.MILLISECOND, 999);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.FIRST_YESTERDAY:
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.THIS_WEEK:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.FIRST_LAST_WEEK:
-						calendar.add(Calendar.DATE, -7);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;	
-						
-					case FilterCondition.LAST_TWO_WEEKS:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -15);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_MONTH:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						int today = calendar.get(Calendar.DATE);
-						calendar.add(Calendar.DAY_OF_MONTH,-today);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.LAST_MONTH:
-						calendar.add(Calendar.MONTH, -1);
-						int maxdays = calendar.getActualMaximum(Calendar.DATE);
-						calendar.set(Calendar.DATE, maxdays);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_YEAR:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.set(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-
-					}
-				} catch (ParseException e) {
-					logger.error("getCriteriaForFormularioSalidaCompositeFilter" + e.getMessage());
-				}
+				addCriteriaForFilterDateTime(criteria, item);
+				continue;
 			}
 				
 			
 			if (item.getField().equals(FilterOtApi.FIELD_USUARIO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_FORMULARIOINGRESO)) {
-				if(!setAlias.contains("formularioIngreso")){
-					criteria.createAlias("formularioIngreso", "formularioIngreso", JoinType.LEFT_OUTER_JOIN);
-					setAlias.add("formularioIngreso");
-				}
-				if (item.getCondition() == null) continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}
-				
-				try {
-					Object[] idArray = convertJsonStringToObjectArray((String) item.getValue());
-					List<Long> idContainer = new ArrayList<Long>();
-					JSONArray storeIdJson = (JSONArray) idArray[0];
-					for (int i = 0; i < storeIdJson.length(); i++) {
-						idContainer.add(Long.parseLong((String) storeIdJson.getString(i)));
-					}
-				
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), idContainer.get(0)));
-						break;					
-					case FilterCondition.FIRST_ONE_OR_MORE:
-						criteria.add(Restrictions.in(item.getField(), idContainer));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.not(Restrictions.in(item.getField(), idContainer)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;	
-					}
-				}
-			catch (NumberFormatException e) {/*Not a number*/}
+				criteriaSetAlias(ALIAS_FORMULARIOINGRESO, setAlias, criteria, JoinType.LEFT_OUTER_JOIN);
+				if(addCriteriaForFilterNone(criteria, item)) continue;
+				addCriteriaForFilterEntity(criteria, item);
+				continue;
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_NOTAS)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_FIRMA)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_RECIBEASATISFACCION)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Boolean value = Boolean.parseBoolean((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
+				addCriteriaForFilterBoolean(criteria, item);
+				continue;
 
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForSmEntityMasterCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("appcode_smentity_service.exception.smentity_master_numeric_id"));
-				}
-
-				}
+			}
 		}
 		return criteria;
 	}
@@ -3474,7 +1004,7 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	
 		Criteria criteria = getCriteriaForRepuestosOtCompositeFilter(filterList);
 		getPaginationSortDirection(criteria, pageable);
-		return (List<SmpaotRepuestosOt>) criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
+		return criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
 	}
 	
 	@Override
@@ -3495,15 +1025,14 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	 * @param genericFilter
 	 * @return
 	 */
-	@SuppressWarnings("rawtypes")
+	@SuppressWarnings({"rawtypes", "java:S3776"}) //Excluye error SONAR de complejidad
 	private Criteria getCriteriaForRepuestosOtCompositeFilter(List<FilterItem> genericFilter) throws SmException{
 		
 		Criteria criteria = createCriteria(SmpaotRepuestosOt.class);	
-		Set<String> setAlias = new HashSet<String>();
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteriaStart_RepuestosOt: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
-		for (FilterItem item : genericFilter) {
+		for (FilterItem item : genericFilter) { ////NOSONAR java:S135
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteria_RepuestosOt: ***
 
@@ -3535,732 +1064,79 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_ID)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-						
-					if( item.getCondition().equals(FilterCondition.IN)) {
-						Object[] idArray = convertJsonStringToObjectArray((String) item.getValue());
-						List<Long> idContainer = new ArrayList<Long>();
-						for (int i = 0; i < idArray.length; i++) {
-							idContainer.add(Long.parseLong((String) idArray[i]));
-						}
-						criteria.add(Restrictions.in(item.getField(), idContainer ));
-						continue;
-					}						
-						
-					Long value = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-																	
-					}
-				} catch (NumberFormatException e) {
-					logger.error("getCriteriaForRepuestosOtCompositeFilter:" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.ot_numeric_id"));
-				}
+				addCriteriaForFilterId(criteria, item);
+				continue;
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_OTID)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-						
-					Long initValue = null;
-					Long endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-					
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						initValue = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-										
-					switch ((String) item.getCondition()) {
+				addCriteriaForFilterLong(criteria, item);
+				continue;
 
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-						
-					case FilterCondition.FIRST_ONE_OR_MORE:
-						criteria.add(Restrictions.in(item.getField(), initValue));
-						break;						
-						
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForRepuestosOtCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.repuestosot_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_FECHA)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Calendar calendar = Calendar.getInstance();
-					Date initial = new Date();
-					Date end = new Date();
-
-					DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ENGLISH);
-					
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_BETWEEN:
-						Date[] dateArray = convertJsonStringToDateArray((String) item.getValue());
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(dateArray[0]),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime((dateArray[1]))));
-						break;
-					
-					case FilterCondition.FIRST_TODAY:
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, +1);
-						calendar.set(Calendar.HOUR_OF_DAY, 23);
-					    calendar.set(Calendar.MINUTE, 59);
-					    calendar.set(Calendar.SECOND, 59);
-					    calendar.set(Calendar.MILLISECOND, 999);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.FIRST_YESTERDAY:
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.THIS_WEEK:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.FIRST_LAST_WEEK:
-						calendar.add(Calendar.DATE, -7);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;	
-						
-					case FilterCondition.LAST_TWO_WEEKS:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -15);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_MONTH:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						int today = calendar.get(Calendar.DATE);
-						calendar.add(Calendar.DAY_OF_MONTH,-today);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.LAST_MONTH:
-						calendar.add(Calendar.MONTH, -1);
-						int maxdays = calendar.getActualMaximum(Calendar.DATE);
-						calendar.set(Calendar.DATE, maxdays);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_YEAR:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.set(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-
-					}
-				} catch (ParseException e) {
-					logger.error("getCriteriaForRepuestosOtCompositeFilter" + e.getMessage());
-				}
+				addCriteriaForFilterDateTime(criteria, item);
+				continue;
 			}
 				
 			
 			if (item.getField().equals(FilterOtApi.FIELD_USUARIO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_CODIGOREPUESTO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_NOMBREREPUESTO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_UNIDADES)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					
-					Integer initValue = null;
-					Integer endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
+				addCriteriaForFilterInteger(criteria, item);
+				continue;
 
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-					
-						initValue = Integer.parseInt((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-					
-						if(array.length > 1)
-							endValue = Integer.parseInt((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}					
-
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-					
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-						
-					case FilterCondition.FIRST_ONE_OR_MORE:
-						criteria.add(Restrictions.in(item.getField(), initValue));
-						break;							
-						
-					}
-						
-				} catch (Exception e) {
-					logger.error("getCriteriaForRepuestosOtCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.repuestosot_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_VALORSINIVA)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
+				addCriteriaForFilterDouble(criteria, item);
+				continue;
 
-					Double initValue = null;
-					Double endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						
-						initValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-										
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-							
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForRepuestosOtCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.repuestosot_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_VALORIVA)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
+				addCriteriaForFilterDouble(criteria, item);
+				continue;
 
-					Double initValue = null;
-					Double endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						
-						initValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-										
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-							
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForRepuestosOtCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.repuestosot_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_FECHAFINGARANTIA)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Calendar calendar = Calendar.getInstance();
-					Date initial = new Date();
-					Date end = new Date();
-
-					DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ENGLISH);
-					
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_BETWEEN:
-						Date[] dateArray = convertJsonStringToDateArray((String) item.getValue());
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(dateArray[0]),
-								(LocalDate) DateUtils.date2LocalDate((dateArray[1]))));
-						break;
-					
-					case FilterCondition.FIRST_TODAY:
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, +1);
-						calendar.set(Calendar.HOUR_OF_DAY, 23);
-					    calendar.set(Calendar.MINUTE, 59);
-					    calendar.set(Calendar.SECOND, 59);
-					    calendar.set(Calendar.MILLISECOND, 999);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-
-					case FilterCondition.FIRST_YESTERDAY:
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-
-					case FilterCondition.THIS_WEEK:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-						
-					case FilterCondition.FIRST_LAST_WEEK:
-						calendar.add(Calendar.DATE, -7);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;	
-						
-					case FilterCondition.LAST_TWO_WEEKS:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -15);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-						
-					case FilterCondition.THIS_MONTH:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						int today = calendar.get(Calendar.DATE);
-						calendar.add(Calendar.DAY_OF_MONTH,-today);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-						
-					case FilterCondition.LAST_MONTH:
-						calendar.add(Calendar.MONTH, -1);
-						int maxdays = calendar.getActualMaximum(Calendar.DATE);
-						calendar.set(Calendar.DATE, maxdays);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-						
-					case FilterCondition.THIS_YEAR:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.set(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-
-					}
-				} catch (ParseException e) {
-					logger.error("getCriteriaForRepuestosOtCompositeFilter" + e.getMessage());
-				}
+				addCriteriaForFilterDate(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_NOTAS)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_ADICIONAL)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Boolean value = Boolean.parseBoolean((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
+				addCriteriaForFilterBoolean(criteria, item);
+				continue;
 
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForSmEntityMasterCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("appcode_smentity_service.exception.smentity_master_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_APROBADO)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Boolean value = Boolean.parseBoolean((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
+				addCriteriaForFilterBoolean(criteria, item);
+				continue;
 
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForSmEntityMasterCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("appcode_smentity_service.exception.smentity_master_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_EVIDENCIA)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 		}
@@ -4278,7 +1154,7 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	
 		Criteria criteria = getCriteriaForServiciosOtCompositeFilter(filterList);
 		getPaginationSortDirection(criteria, pageable);
-		return (List<SmpaotServiciosOt>) criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
+		return criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
 	}
 	
 	@Override
@@ -4299,15 +1175,14 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	 * @param genericFilter
 	 * @return
 	 */
-	@SuppressWarnings("rawtypes")
+	@SuppressWarnings({"rawtypes", "java:S3776"}) //Excluye error SONAR de complejidad
 	private Criteria getCriteriaForServiciosOtCompositeFilter(List<FilterItem> genericFilter) throws SmException{
 		
 		Criteria criteria = createCriteria(SmpaotServiciosOt.class);	
-		Set<String> setAlias = new HashSet<String>();
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteriaStart_ServiciosOt: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
-		for (FilterItem item : genericFilter) {
+		for (FilterItem item : genericFilter) { ////NOSONAR java:S135
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteria_ServiciosOt: ***
 
@@ -4339,548 +1214,74 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_ID)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-						
-					if( item.getCondition().equals(FilterCondition.IN)) {
-						Object[] idArray = convertJsonStringToObjectArray((String) item.getValue());
-						List<Long> idContainer = new ArrayList<Long>();
-						for (int i = 0; i < idArray.length; i++) {
-							idContainer.add(Long.parseLong((String) idArray[i]));
-						}
-						criteria.add(Restrictions.in(item.getField(), idContainer ));
-						continue;
-					}						
-						
-					Long value = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-																	
-					}
-				} catch (NumberFormatException e) {
-					logger.error("getCriteriaForServiciosOtCompositeFilter:" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.ot_numeric_id"));
-				}
+				addCriteriaForFilterId(criteria, item);
+				continue;
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_OTID)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-						
-					Long initValue = null;
-					Long endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-					
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						initValue = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-										
-					switch ((String) item.getCondition()) {
+				addCriteriaForFilterLong(criteria, item);
+				continue;
 
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-						
-					case FilterCondition.FIRST_ONE_OR_MORE:
-						criteria.add(Restrictions.in(item.getField(), initValue));
-						break;						
-						
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForServiciosOtCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.serviciosot_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_FECHA)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Calendar calendar = Calendar.getInstance();
-					Date initial = new Date();
-					Date end = new Date();
-
-					DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ENGLISH);
-					
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_BETWEEN:
-						Date[] dateArray = convertJsonStringToDateArray((String) item.getValue());
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(dateArray[0]),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime((dateArray[1]))));
-						break;
-					
-					case FilterCondition.FIRST_TODAY:
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, +1);
-						calendar.set(Calendar.HOUR_OF_DAY, 23);
-					    calendar.set(Calendar.MINUTE, 59);
-					    calendar.set(Calendar.SECOND, 59);
-					    calendar.set(Calendar.MILLISECOND, 999);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.FIRST_YESTERDAY:
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.THIS_WEEK:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.FIRST_LAST_WEEK:
-						calendar.add(Calendar.DATE, -7);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;	
-						
-					case FilterCondition.LAST_TWO_WEEKS:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -15);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_MONTH:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						int today = calendar.get(Calendar.DATE);
-						calendar.add(Calendar.DAY_OF_MONTH,-today);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.LAST_MONTH:
-						calendar.add(Calendar.MONTH, -1);
-						int maxdays = calendar.getActualMaximum(Calendar.DATE);
-						calendar.set(Calendar.DATE, maxdays);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_YEAR:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.set(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-
-					}
-				} catch (ParseException e) {
-					logger.error("getCriteriaForServiciosOtCompositeFilter" + e.getMessage());
-				}
+				addCriteriaForFilterDateTime(criteria, item);
+				continue;
 			}
 				
 			
 			if (item.getField().equals(FilterOtApi.FIELD_USUARIO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_CODIGOSERVICIO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_NOMBRESERVICIO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_VALORSINIVA)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
+				addCriteriaForFilterDouble(criteria, item);
+				continue;
 
-					Double initValue = null;
-					Double endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						
-						initValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-										
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-							
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForServiciosOtCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.serviciosot_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_VALORIVA)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
+				addCriteriaForFilterDouble(criteria, item);
+				continue;
 
-					Double initValue = null;
-					Double endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						
-						initValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-										
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-							
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForServiciosOtCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.serviciosot_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_NOTAS)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_ADICIONAL)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Boolean value = Boolean.parseBoolean((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
+				addCriteriaForFilterBoolean(criteria, item);
+				continue;
 
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForSmEntityMasterCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("appcode_smentity_service.exception.smentity_master_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_APROBADO)) {
 
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Boolean value = Boolean.parseBoolean((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
+				addCriteriaForFilterBoolean(criteria, item);
+				continue;
 
-					switch ((String) item.getCondition()) {
+			}
+			if (item.getField().equals(FilterOtApi.FIELD_UNIDADES)) {
 
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
+				addCriteriaForFilterInteger(criteria, item);
+				continue;
 
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForSmEntityMasterCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("appcode_smentity_service.exception.smentity_master_numeric_id"));
-				}
-
-				}
+			}
 			if (item.getField().equals(FilterOtApi.FIELD_EVIDENCIA)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 		}
@@ -4894,11 +1295,11 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	 * @param pageable
 	 * @return
 	 */
-	public List<SmpaotPresupuesto> findEntriesPresupuesto(List<FilterItem> filterList, Pageable pageable) throws SmException{
+	public List<SmpaotContrato> findEntriesContrato(List<FilterItem> filterList, Pageable pageable) throws SmException{
 	
-		Criteria criteria = getCriteriaForPresupuestoCompositeFilter(filterList);
+		Criteria criteria = getCriteriaForContratoCompositeFilter(filterList);
 		getPaginationSortDirection(criteria, pageable);
-		return (List<SmpaotPresupuesto>) criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
+		return criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
 	}
 	
 	@Override
@@ -4908,8 +1309,8 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	 * @param pageable
 	 * @return
 	 */
-	public int countPresupuesto(List<FilterItem> filterList) throws SmException{
-		Criteria criteria = getCriteriaForPresupuestoCompositeFilter(filterList);
+	public int countContrato(List<FilterItem> filterList) throws SmException{
+		Criteria criteria = getCriteriaForContratoCompositeFilter(filterList);
 		return ((Long) criteria.setProjection(Projections.count("id")).uniqueResult()).intValue();
 	}
 	
@@ -4919,21 +1320,20 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 	 * @param genericFilter
 	 * @return
 	 */
-	@SuppressWarnings("rawtypes")
-	private Criteria getCriteriaForPresupuestoCompositeFilter(List<FilterItem> genericFilter) throws SmException{
+	@SuppressWarnings({"rawtypes", "java:S3776"}) //Excluye error SONAR de complejidad
+	private Criteria getCriteriaForContratoCompositeFilter(List<FilterItem> genericFilter) throws SmException{
 		
-		Criteria criteria = createCriteria(SmpaotPresupuesto.class);	
-		Set<String> setAlias = new HashSet<String>();
-//*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteriaStart_Presupuesto: ***
+		Criteria criteria = createCriteria(SmpaotContrato.class);	
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteriaStart_Contrato: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
-		for (FilterItem item : genericFilter) {
+		for (FilterItem item : genericFilter) { ////NOSONAR java:S135
 
-//*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteria_Presupuesto: ***
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteria_Contrato: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 			if (item.getField().equals(FilterOtApi.FILTER)) {
-//*** SM-APPBUILDER:USER-CONTENT:START:BODY:findFilter_Presupuesto: ***
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:findFilter_Contrato: ***
 
 
 				if(!SmStringUtils.isEmpty((String)item.getValue()))
@@ -4959,830 +1359,216 @@ public class SmpaotOtDaoImpl extends SmBaseDao implements SmpaotOtDao{
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 			}
 			if (item.getField().equals(FilterOtApi.FIELD_ID)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-						
-					if( item.getCondition().equals(FilterCondition.IN)) {
-						Object[] idArray = convertJsonStringToObjectArray((String) item.getValue());
-						List<Long> idContainer = new ArrayList<Long>();
-						for (int i = 0; i < idArray.length; i++) {
-							idContainer.add(Long.parseLong((String) idArray[i]));
-						}
-						criteria.add(Restrictions.in(item.getField(), idContainer ));
-						continue;
-					}						
-						
-					Long value = Long.parseLong((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), value));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), value));
-						break;
-																	
-					}
-				} catch (NumberFormatException e) {
-					logger.error("getCriteriaForPresupuestoCompositeFilter:" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.ot_numeric_id"));
-				}
+				addCriteriaForFilterId(criteria, item);
+				continue;
 			}
-			if (item.getField().equals(FilterOtApi.FIELD_CATEGORIA)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-				String[] tagCodes = convertStringJsonToStringArray((String) item.getValue());
-				List<Enum> tagList = new ArrayList<Enum>();
-				for (int i = 0; i < tagCodes.length; i++) {
-					tagList.add(SmpaotCategoriaPresupuesto.valueOf(tagCodes[i]));
-				}
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_ONE_OR_MORE:
-					criteria.add(Restrictions.in(item.getField(), tagList));
-					break;
-
-				case FilterCondition.FIRST_NOT_EQUALS:
-					criteria.add(Restrictions.not(Restrictions.in(item.getField(), tagList)));
-					break;
-					
-				case FilterCondition.NONE:
-					criteria.add(Restrictions.isNull(item.getField()));
-					break;
-				}
+			if (item.getField().equals(FilterOtApi.FIELD_CODIGO)) {
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
-			if (item.getField().equals(FilterOtApi.FIELD_ENTIDAD)) {
-				if(!setAlias.contains("entidad")){
-					criteria.createAlias("entidad", "entidad", JoinType.LEFT_OUTER_JOIN);
-					setAlias.add("entidad");
-				}
-				if (item.getCondition() == null) continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}
-				
-				try {
-					Object[] idArray = convertJsonStringToObjectArray((String) item.getValue());
-					List<Long> idContainer = new ArrayList<Long>();
-					JSONArray storeIdJson = (JSONArray) idArray[0];
-					for (int i = 0; i < storeIdJson.length(); i++) {
-						idContainer.add(Long.parseLong((String) storeIdJson.getString(i)));
-					}
-				
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), idContainer.get(0)));
-						break;					
-					case FilterCondition.FIRST_ONE_OR_MORE:
-						criteria.add(Restrictions.in(item.getField(), idContainer));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.not(Restrictions.in(item.getField(), idContainer)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;	
-					}
-				}
-			catch (NumberFormatException e) {/*Not a number*/}
+			
+			if (item.getField().equals(FilterOtApi.FIELD_DESCRIPCION)) {
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
-			if (item.getField().equals(FilterOtApi.FIELD_TALLER)) {
-				if(!setAlias.contains("taller")){
-					criteria.createAlias("taller", "taller", JoinType.LEFT_OUTER_JOIN);
-					setAlias.add("taller");
-				}
-				if (item.getCondition() == null) continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}
-				
-				try {
-					Object[] idArray = convertJsonStringToObjectArray((String) item.getValue());
-					List<Long> idContainer = new ArrayList<Long>();
-					JSONArray storeIdJson = (JSONArray) idArray[0];
-					for (int i = 0; i < storeIdJson.length(); i++) {
-						idContainer.add(Long.parseLong((String) storeIdJson.getString(i)));
-					}
-				
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), idContainer.get(0)));
-						break;					
-					case FilterCondition.FIRST_ONE_OR_MORE:
-						criteria.add(Restrictions.in(item.getField(), idContainer));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.not(Restrictions.in(item.getField(), idContainer)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;	
-					}
-				}
-			catch (NumberFormatException e) {/*Not a number*/}
-			}
-			if (item.getField().equals(FilterOtApi.FIELD_VALORPRESUPUESTO)) {
-
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-
-					Double initValue = null;
-					Double endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						
-						initValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-										
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-							
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForPresupuestoCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.presupuesto_numeric_id"));
-				}
-
-				}
+			
 			if (item.getField().equals(FilterOtApi.FIELD_FECHAINICIO)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Calendar calendar = Calendar.getInstance();
-					Date initial = new Date();
-					Date end = new Date();
-
-					DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ENGLISH);
-					
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_BETWEEN:
-						Date[] dateArray = convertJsonStringToDateArray((String) item.getValue());
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(dateArray[0]),
-								(LocalDate) DateUtils.date2LocalDate((dateArray[1]))));
-						break;
-					
-					case FilterCondition.FIRST_TODAY:
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, +1);
-						calendar.set(Calendar.HOUR_OF_DAY, 23);
-					    calendar.set(Calendar.MINUTE, 59);
-					    calendar.set(Calendar.SECOND, 59);
-					    calendar.set(Calendar.MILLISECOND, 999);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-
-					case FilterCondition.FIRST_YESTERDAY:
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-
-					case FilterCondition.THIS_WEEK:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-						
-					case FilterCondition.FIRST_LAST_WEEK:
-						calendar.add(Calendar.DATE, -7);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;	
-						
-					case FilterCondition.LAST_TWO_WEEKS:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -15);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-						
-					case FilterCondition.THIS_MONTH:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						int today = calendar.get(Calendar.DATE);
-						calendar.add(Calendar.DAY_OF_MONTH,-today);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-						
-					case FilterCondition.LAST_MONTH:
-						calendar.add(Calendar.MONTH, -1);
-						int maxdays = calendar.getActualMaximum(Calendar.DATE);
-						calendar.set(Calendar.DATE, maxdays);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-						
-					case FilterCondition.THIS_YEAR:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.set(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-
-					}
-				} catch (ParseException e) {
-					logger.error("getCriteriaForPresupuestoCompositeFilter" + e.getMessage());
-				}
+				addCriteriaForFilterDate(criteria, item);
+				continue;
 			}
 			
 			if (item.getField().equals(FilterOtApi.FIELD_FECHAFIN)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Calendar calendar = Calendar.getInstance();
-					Date initial = new Date();
-					Date end = new Date();
-
-					DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ENGLISH);
-					
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_BETWEEN:
-						Date[] dateArray = convertJsonStringToDateArray((String) item.getValue());
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(dateArray[0]),
-								(LocalDate) DateUtils.date2LocalDate((dateArray[1]))));
-						break;
-					
-					case FilterCondition.FIRST_TODAY:
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, +1);
-						calendar.set(Calendar.HOUR_OF_DAY, 23);
-					    calendar.set(Calendar.MINUTE, 59);
-					    calendar.set(Calendar.SECOND, 59);
-					    calendar.set(Calendar.MILLISECOND, 999);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-
-					case FilterCondition.FIRST_YESTERDAY:
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-
-					case FilterCondition.THIS_WEEK:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-						
-					case FilterCondition.FIRST_LAST_WEEK:
-						calendar.add(Calendar.DATE, -7);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;	
-						
-					case FilterCondition.LAST_TWO_WEEKS:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -15);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-						
-					case FilterCondition.THIS_MONTH:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						int today = calendar.get(Calendar.DATE);
-						calendar.add(Calendar.DAY_OF_MONTH,-today);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-						
-					case FilterCondition.LAST_MONTH:
-						calendar.add(Calendar.MONTH, -1);
-						int maxdays = calendar.getActualMaximum(Calendar.DATE);
-						calendar.set(Calendar.DATE, maxdays);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-						
-					case FilterCondition.THIS_YEAR:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.set(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDate) DateUtils.date2LocalDate(initial),
-								(LocalDate) DateUtils.date2LocalDate(end)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-
-					}
-				} catch (ParseException e) {
-					logger.error("getCriteriaForPresupuestoCompositeFilter" + e.getMessage());
-				}
+				addCriteriaForFilterDate(criteria, item);
+				continue;
 			}
 			
-			if (item.getField().equals(FilterOtApi.FIELD_ESTADO)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-				String[] tagCodes = convertStringJsonToStringArray((String) item.getValue());
-				List<Enum> tagList = new ArrayList<Enum>();
-				for (int i = 0; i < tagCodes.length; i++) {
-					tagList.add(SmpaotEstadoPresupuesto.valueOf(tagCodes[i]));
-				}
-				
-				switch ((String) item.getCondition()) {
+			if (item.getField().equals(FilterOtApi.FIELD_ACTIVO)) {
 
-				case FilterCondition.FIRST_ONE_OR_MORE:
-					criteria.add(Restrictions.in(item.getField(), tagList));
-					break;
+				addCriteriaForFilterBoolean(criteria, item);
+				continue;
 
-				case FilterCondition.FIRST_NOT_EQUALS:
-					criteria.add(Restrictions.not(Restrictions.in(item.getField(), tagList)));
-					break;
-					
-				case FilterCondition.NONE:
-					criteria.add(Restrictions.isNull(item.getField()));
-					break;
-				}
 			}
-			if (item.getField().equals(FilterOtApi.FIELD_NOTAS)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
-			}
-			
-			if (item.getField().equals(FilterOtApi.FIELD_ULTIMAACTUALIZACION)) {
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-					Calendar calendar = Calendar.getInstance();
-					Date initial = new Date();
-					Date end = new Date();
-
-					DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ENGLISH);
-					
-					switch ((String) item.getCondition()) {
-					case FilterCondition.FIRST_BETWEEN:
-						Date[] dateArray = convertJsonStringToDateArray((String) item.getValue());
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(dateArray[0]),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime((dateArray[1]))));
-						break;
-					
-					case FilterCondition.FIRST_TODAY:
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, +1);
-						calendar.set(Calendar.HOUR_OF_DAY, 23);
-					    calendar.set(Calendar.MINUTE, 59);
-					    calendar.set(Calendar.SECOND, 59);
-					    calendar.set(Calendar.MILLISECOND, 999);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.FIRST_YESTERDAY:
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-
-					case FilterCondition.THIS_WEEK:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.FIRST_LAST_WEEK:
-						calendar.add(Calendar.DATE, -7);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -7);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;	
-						
-					case FilterCondition.LAST_TWO_WEEKS:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.DATE, -15);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_MONTH:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						int today = calendar.get(Calendar.DATE);
-						calendar.add(Calendar.DAY_OF_MONTH,-today);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.LAST_MONTH:
-						calendar.add(Calendar.MONTH, -1);
-						int maxdays = calendar.getActualMaximum(Calendar.DATE);
-						calendar.set(Calendar.DATE, maxdays);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.add(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.THIS_YEAR:
-						calendar.add(Calendar.DATE, +1);
-						end = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						calendar.set(Calendar.MONTH, 0);
-						calendar.set(Calendar.DATE, 1);
-						initial = (dateFormat.parse(dateFormat.format(calendar.getTime())));
-						criteria.add(Restrictions.between(item.getField(),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(initial),
-								(LocalDateTime) DateTimeUtils.date2LocalDateTime(end)));
-						break;
-						
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-
-					}
-				} catch (ParseException e) {
-					logger.error("getCriteriaForPresupuestoCompositeFilter" + e.getMessage());
-				}
-			}
-				
-			
-			if (item.getField().equals(FilterOtApi.FIELD_VALORCERRADO)) {
-
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-
-					Double initValue = null;
-					Double endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						
-						initValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-										
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-							
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForPresupuestoCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.presupuesto_numeric_id"));
-				}
-
-				}
-			if (item.getField().equals(FilterOtApi.FIELD_VALORRESERVADO)) {
-
-				try {
-					if (item.getCondition() == null)
-						continue;
-					if(FilterCondition.NONE.equals(item.getCondition())) {
-						criteria.add(Restrictions.isNull(item.getField()));
-						continue;
-					}						
-
-					Double initValue = null;
-					Double endValue = null;
-					
-					JSONObject jsonObject = new JSONObject((String) item.getValue());
-					JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-
-					if(genericArray.length() != 0)
-					{
-						Object[] array = convertJsonStringToObjectArray((String) item.getValue());
-						
-						initValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[0]);
-						
-						if(array.length > 1)
-							endValue = Double.parseDouble((String) convertJsonStringToObjectArray((String) item.getValue())[1]);
-					}
-
-					switch ((String) item.getCondition()) {
-
-					case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), initValue));
-						break;
-
-					case FilterCondition.FIRST_NOT_EQUALS:
-						criteria.add(Restrictions.ne(item.getField(), initValue));
-						break;
-										
-					case FilterCondition.MORE_THAN_OR_EQUAL:
-						criteria.add(Restrictions.ge(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.LESS_THAN_OR_EQUAL:
-						criteria.add(Restrictions.le(item.getField(), initValue));
-						break;
-						
-					case FilterCondition.FIRST_BETWEEN:
-						criteria.add(Restrictions.between(item.getField(), initValue, endValue));
-						break;
-
-					case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-							
-					}
-				} catch (Exception e) {
-					logger.error("getCriteriaForPresupuestoCompositeFilter" + e.getMessage());
-					throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-							getMessage("smpa_ot_service.exception.presupuesto_numeric_id"));
-				}
-
-				}
-			if (item.getField().equals(FilterOtApi.FIELD_MENSAJESSISTEMA)) {
-				if (item.getCondition() == null)
-					continue;
-				if(FilterCondition.NONE.equals(item.getCondition())) {
-					criteria.add(Restrictions.isNull(item.getField()));
-					continue;
-				}					
-					
-				String value = (String) convertJsonStringToObjectArray((String) item.getValue())[0];
-				
-				switch ((String) item.getCondition()) {
-
-				case FilterCondition.FIRST_CONTAINS:
-					criteria.add(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE));
-					break;
-				case FilterCondition.FIRST_NOT_CONTAINS:
-					criteria.add(Restrictions.not(Restrictions.ilike(item.getField(), String.valueOf(value), MatchMode.ANYWHERE)));
-					break;
-					
-				case FilterCondition.FIRST_EQUAL:
-						criteria.add(Restrictions.eq(item.getField(), String.valueOf(value)));
-						break;	
-						
-				case FilterCondition.NONE:
-						criteria.add(Restrictions.isNull(item.getField()));
-						break;
-				}
+			if (item.getField().equals(FilterOtApi.FIELD_CORREOSNOTIFICACION)) {
+				addCriteriaForFilterString(criteria, item);
+				continue;
 			}
 			
 		}
 		return criteria;
 	}
-	private String[] convertStringJsonToStringArray(String value) throws SmException {
-
-		if (value == null)
-			return new String[0];
-
-		JSONObject jsonObject = new JSONObject(value);
-
-		JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-		if (genericArray.length() > 0) {
-			String[] response = new String[((JSONArray) genericArray.get(0)).length()];
-			for (int i = 0; i < ((JSONArray) genericArray.get(0)).length(); i++) {
-				response[i] = (String) ((JSONArray) genericArray.get(0)).getString(i);
-			}
-			return response;
-		}
-		throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-				getMessage("smpa_ot_service.exception.ot_parameters_null"));
-	}
-
+	@SuppressWarnings("unchecked")
+	@Override
+	/**
+	 * Realiza busquedas en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param genericFilter
+	 * @param pageable
+	 * @return
+	 */
+	public List<SmpaotPresupuesto> findEntriesPresupuesto(List<FilterItem> filterList, Pageable pageable) throws SmException{
 	
-	private Object[] convertJsonStringToObjectArray(String value) throws SmException {
-
-		if (value == null)
-			return new Object[0];
-
-		JSONObject jsonObject = new JSONObject(value);
-
-		JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-		if (genericArray.length() > 0) {
-			Object[] response = new Object[genericArray.length()];
-			for (int i = 0; i < genericArray.length(); i++) {
-				response[i] = (genericArray.get(i));
-			}
-			return response;
-		}
-		throw new SmException(SmExceptionCodes.PARAMETER_INVALID,
-				getMessage("smpa_ot_service.exception.ot_parameters_null"));
+		Criteria criteria = getCriteriaForPresupuestoCompositeFilter(filterList);
+		getPaginationSortDirection(criteria, pageable);
+		return criteria.setFirstResult((int)pageable.getOffset()).setMaxResults(pageable.getPageSize()).list();
 	}
 	
+	@Override
+	/**
+	 * Realiza el conteo de datos en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param genericFilter
+	 * @param pageable
+	 * @return
+	 */
+	public int countPresupuesto(List<FilterItem> filterList) throws SmException{
+		Criteria criteria = getCriteriaForPresupuestoCompositeFilter(filterList);
+		return ((Long) criteria.setProjection(Projections.count("id")).uniqueResult()).intValue();
+	}
 	
-	private Date[] convertJsonStringToDateArray(String value) throws SmException {
-		if (value == null)
-			return new Date[0];
+	/**
+	 * Metodo en donde se declaran las busquedas avanzadas del filtro generico.
+	 * Aqui se encuentran los criterios de busqueda
+	 * @param genericFilter
+	 * @return
+	 */
+	@SuppressWarnings({"rawtypes", "java:S3776"}) //Excluye error SONAR de complejidad
+	private Criteria getCriteriaForPresupuestoCompositeFilter(List<FilterItem> genericFilter) throws SmException{
+		
+		Criteria criteria = createCriteria(SmpaotPresupuesto.class);	
+		Set<String> setAlias = new HashSet<>();
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteriaStart_Presupuesto: ***
 
-		JSONObject jsonObject = new JSONObject(value);
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		for (FilterItem item : genericFilter) { ////NOSONAR java:S135
 
-		JSONArray genericArray = jsonObject.getJSONArray(FilterOtApi.FILTER);
-		if (genericArray.length() > 0) {
-			Date[] response = new Date[genericArray.length()];
-			DateFormat df = new SimpleDateFormat("EEE MMM dd kk:mm:ss z yyyy", Locale.ENGLISH);
-			for (int i = 0; i < genericArray.length(); i++) {
-				try {
-					response[i] = (df.parse((String) genericArray.get(i)));
-				} catch (Exception e) {
-					logger.error("convertJsonStringToDateArray" + e.getMessage());
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:getCriteria_Presupuesto: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+			if (item.getField().equals(FilterOtApi.FILTER)) {
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:findFilter_Presupuesto: ***
+
+
+				if(!SmStringUtils.isEmpty((String)item.getValue()))
+				{
+					String filter = (String) item.getValue();
+								
+					if(SmStringUtils.isNumeric(filter)){
+						criteria.add(Restrictions.eq("id", Long.valueOf(filter)));
+						return criteria;
+					}
+					else
+					{	
+						if(!setAlias.contains("entidad")){
+							criteria.createAlias("entidad", "entidad", JoinType.LEFT_OUTER_JOIN);
+							setAlias.add("entidad");
+						}	
+						if(!setAlias.contains("taller")){
+							criteria.createAlias("taller", "taller", JoinType.LEFT_OUTER_JOIN);
+							setAlias.add("taller");
+						}						
+
+						criteria.add(Restrictions.or(
+								Restrictions.ilike("taller.codigo", filter, MatchMode.ANYWHERE),
+								Restrictions.ilike("taller.nombre", filter, MatchMode.ANYWHERE),
+								Restrictions.ilike("entidad.codigo", filter, MatchMode.ANYWHERE),
+								Restrictions.ilike("entidad.nombre", filter, MatchMode.ANYWHERE)
+							));
+										
+					}
+
 				}
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 			}
-			return response;
+			if (item.getField().equals(FilterOtApi.FIELD_ID)) {
+				addCriteriaForFilterId(criteria, item);
+				continue;
+			}
+			if (item.getField().equals(FilterOtApi.FIELD_CONTRATO)) {
+				criteriaSetAlias(ALIAS_CONTRATO, setAlias, criteria, JoinType.LEFT_OUTER_JOIN);
+				if(addCriteriaForFilterNone(criteria, item)) continue;
+				addCriteriaForFilterEntity(criteria, item);
+				continue;
+			}
+			if (item.getField().equals(FilterOtApi.FIELD_CATEGORIA)) {
+				if(addCriteriaForFilterNone(criteria, item)) continue;	
+								
+				String[] tagCodes = jsonStringToStringArray(item.getValue());
+				List<Enum> tagList = new ArrayList<>();
+				for (int i = 0; i < tagCodes.length; i++) {
+					tagList.add(SmpaotCategoriaPresupuesto.valueOf(tagCodes[i]));
+				}
+				
+				addCriteriaForFilterEnum(criteria, item, tagList);
+				continue;
+			}
+			if (item.getField().equals(FilterOtApi.FIELD_ENTIDAD)) {
+				criteriaSetAlias(ALIAS_ENTIDAD, setAlias, criteria, JoinType.LEFT_OUTER_JOIN);
+				if(addCriteriaForFilterNone(criteria, item)) continue;
+				addCriteriaForFilterEntity(criteria, item);
+				continue;
+			}
+			if (item.getField().equals(FilterOtApi.FIELD_TALLER)) {
+				criteriaSetAlias(ALIAS_TALLER, setAlias, criteria, JoinType.LEFT_OUTER_JOIN);
+				if(addCriteriaForFilterNone(criteria, item)) continue;
+				addCriteriaForFilterEntity(criteria, item);
+				continue;
+			}
+			if (item.getField().equals(FilterOtApi.FIELD_VALORPRESUPUESTO)) {
+
+				addCriteriaForFilterDouble(criteria, item);
+				continue;
+
+			}
+			if (item.getField().equals(FilterOtApi.FIELD_ESTADO)) {
+				if(addCriteriaForFilterNone(criteria, item)) continue;	
+								
+				String[] tagCodes = jsonStringToStringArray(item.getValue());
+				List<Enum> tagList = new ArrayList<>();
+				for (int i = 0; i < tagCodes.length; i++) {
+					tagList.add(SmpaotEstadoPresupuesto.valueOf(tagCodes[i]));
+				}
+				
+				addCriteriaForFilterEnum(criteria, item, tagList);
+				continue;
+			}
+			if (item.getField().equals(FilterOtApi.FIELD_NOTAS)) {
+				addCriteriaForFilterString(criteria, item);
+				continue;
+			}
+			
+			if (item.getField().equals(FilterOtApi.FIELD_ULTIMAACTUALIZACION)) {
+				addCriteriaForFilterDateTime(criteria, item);
+				continue;
+			}
+				
+			
+			if (item.getField().equals(FilterOtApi.FIELD_VALORCERRADO)) {
+
+				addCriteriaForFilterDouble(criteria, item);
+				continue;
+
+			}
+			if (item.getField().equals(FilterOtApi.FIELD_VALORRESERVADO)) {
+
+				addCriteriaForFilterDouble(criteria, item);
+				continue;
+
+			}
+			if (item.getField().equals(FilterOtApi.FIELD_MENSAJESSISTEMA)) {
+				addCriteriaForFilterString(criteria, item);
+				continue;
+			}
+			
+			if (item.getField().equals(FilterOtApi.FIELD_ALARMAGENERADA)) {
+
+				addCriteriaForFilterBoolean(criteria, item);
+				continue;
+
+			}
 		}
-		return new Date[0];
+		return criteria;
 	}
+
+	
+
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:DaoImplEnd: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***

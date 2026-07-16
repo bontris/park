@@ -1,27 +1,26 @@
 package com.ospinternational.sm.smpa.service.domain.ot;
 
-import java.io.Serializable;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
-
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import com.ospinternational.sm.util.date.DateUtils;
-import java.time.LocalDateTime;
-import com.ospinternational.sm.service.converter.common.LocalDateTimePersistenceConverter;
-import javax.persistence.Convert;
-import javax.persistence.JoinColumn;
+import javax.persistence.SequenceGenerator;
 import javax.persistence.ManyToOne;
-import javax.persistence.FetchType;
-import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotPrioridadOt;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
-import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotEstadoOt;
+import javax.persistence.JoinColumn;
 import javax.persistence.Index;
+import javax.persistence.Id;
+import javax.persistence.GenerationType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.FetchType;
+import javax.persistence.Enumerated;
+import javax.persistence.EnumType;
+import javax.persistence.Entity;
+import javax.persistence.Convert;
+import javax.persistence.Column;
+import java.time.LocalDateTime;
+import java.io.Serializable;
+import com.ospinternational.sm.util.date.DateTimeUtils;
+import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotPrioridadOt;
+import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotEstadoOt;
+import com.ospinternational.sm.service.converter.common.LocalDateTimePersistenceConverter;
+
 
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
@@ -37,13 +36,17 @@ import javax.persistence.Index;
 			@Index(columnList = "s_placa",name="smpaot_ordentrabajo_placa")
 			,@Index(columnList = "s_alias",name="smpaot_ordentrabajo_alias")
 			,@Index(columnList = "s_clasevehiculo",name="smpaot_ordentrabajo_clasevehiculo")
+			,@Index(columnList = "n_tipomantenimiento_id",name="smpaot_ordentrabajo_tipomantenimiento")
 			,@Index(columnList = "d_creacion",name="smpaot_ordentrabajo_creacion")
 			,@Index(columnList = "n_entidad_id",name="smpaot_ordentrabajo_entidad")
 			,@Index(columnList = "e_estado",name="smpaot_ordentrabajo_estado")
 			,@Index(columnList = "n_taller_id",name="smpaot_ordentrabajo_taller")
+			,@Index(columnList = "n_contrato_id",name="smpaot_ordentrabajo_contrato")
 			,@Index(columnList = "d_cierre",name="smpaot_ordentrabajo_cierre")
 			,@Index(columnList = "s_facturarepuestos",name="smpaot_ordentrabajo_facturarepuestos")
 			,@Index(columnList = "s_facturaservicios",name="smpaot_ordentrabajo_facturaservicios")
+			,@Index(columnList = "d_fechaansestado",name="smpaot_ordentrabajo_fechaansestado")
+			,@Index(columnList = "d_fechaanscancelacion",name="smpaot_ordentrabajo_fechaanscancelacion")
 })
 @SequenceGenerator(name = "seq_id", sequenceName = "smpaot_ordentrabajo_seq", allocationSize = 1)
 public class SmpaotOrdenTrabajo implements Serializable {
@@ -63,6 +66,10 @@ public class SmpaotOrdenTrabajo implements Serializable {
 	@Column (name="s_placa", nullable = false)
 	private String placa;
 
+	/** Código unico. Controla que no se repitan registros */
+	@Column (name="s_codigounico", nullable = true, unique = true)
+	private String codigoUnico;
+
 	/** Alias del Vehiculo de la orden de trabajo */
 	@Column (name="s_alias", nullable = true)
 	private String alias;
@@ -75,6 +82,10 @@ public class SmpaotOrdenTrabajo implements Serializable {
 	@Column (name="s_serie", nullable = true)
 	private String serie;
 
+	/** Modelo */
+	@Column (name="n_modelo", nullable = true)
+	private Integer modelo;
+
 	/** Clase Vehiculo */
 	@Column (name="s_clasevehiculo", nullable = true)
 	private String claseVehiculo;
@@ -82,6 +93,14 @@ public class SmpaotOrdenTrabajo implements Serializable {
 	/** Datos Extra Vehiculo */
 	@Column (name="s_datosextravehiculo", nullable = true)
 	private String datosExtraVehiculo;
+
+	/** Tipo Mantenimiento */
+	@Column (name="n_tipomantenimiento_id", nullable = true)
+	private Long tipoMantenimientoId;
+
+	@ManyToOne (fetch=FetchType.EAGER)
+	@JoinColumn (name="n_tipomantenimiento_id", referencedColumnName="n_id", insertable=false, updatable=false)
+	private SmpaotTipoMantenimiento tipoMantenimiento;
 
 	/** Fecha Creación */
 	@Column (name="d_creacion", nullable = false)
@@ -122,6 +141,14 @@ public class SmpaotOrdenTrabajo implements Serializable {
 	@JoinColumn (name="n_taller_id", referencedColumnName="n_id", insertable=false, updatable=false)
 	private SmpaotTaller taller;
 
+	/** Contrato */
+	@Column (name="n_contrato_id", nullable = true)
+	private Long contratoId;
+
+	@ManyToOne (fetch=FetchType.EAGER)
+	@JoinColumn (name="n_contrato_id", referencedColumnName="n_id", insertable=false, updatable=false)
+	private SmpaotContrato contrato;
+
 	/** Id Formulario Ingreso */
 	@Column (name="n_formularioingresoid", nullable = true)
 	private Long formularioIngresoId;
@@ -159,6 +186,14 @@ public class SmpaotOrdenTrabajo implements Serializable {
 	@Column (name="n_totalcerrado", nullable = true)
 	private Double totalCerrado;
 
+	/** Total sumado a presupuesto */
+	@Column (name="n_totalsumadoapresupuesto", nullable = true)
+	private Double totalSumadoAPresupuesto;
+
+	/** Total sumado a presupuesto cerrado */
+	@Column (name="n_totalsumadoapresupuestocerrado", nullable = true)
+	private Double totalSumadoAPresupuestoCerrado;
+
 	/** Factura Repuestos */
 	@Column (name="s_facturarepuestos", nullable = true)
 	private String facturaRepuestos;
@@ -166,6 +201,20 @@ public class SmpaotOrdenTrabajo implements Serializable {
 	/** Factura Servicios */
 	@Column (name="s_facturaservicios", nullable = true)
 	private String facturaServicios;
+
+	/**  Numero de oTs creadas a la misma placa en los ultimos 6 meses */
+	@Column (name="n_reincidente", nullable = true)
+	private Integer reincidente;
+
+	/** Fecha limite del ANS al estado actual */
+	@Column (name="d_fechaansestado", nullable = true)
+	@Convert(converter = LocalDateTimePersistenceConverter.class)
+	private LocalDateTime fechaAnsEstado;
+
+	/** Fecha Ans Cancelación */
+	@Column (name="d_fechaanscancelacion", nullable = true)
+	@Convert(converter = LocalDateTimePersistenceConverter.class)
+	private LocalDateTime fechaAnsCancelacion;
 
 	public SmpaotOrdenTrabajo() {
 		super();
@@ -179,7 +228,13 @@ public class SmpaotOrdenTrabajo implements Serializable {
 		StringBuilder builder = new StringBuilder();
 		builder.append("OrdenTrabajo [id=").append(id)
 		.append(", placa=").append(placa)
+		.append(", codigoUnico=").append(codigoUnico)
+		.append(", marca=").append(marca)
+		.append(", serie=").append(serie)
+		.append(", modelo=").append(modelo)
+		.append(", claseVehiculo=").append(claseVehiculo)
 		.append(", creacion=").append(creacion)
+		.append(", entidad=").append(entidad)
 		.append(", estado=").append(estado)
 		.append(", formularioIngresoId=").append(formularioIngresoId)
 		.append(", formularioSalidaId=").append(formularioSalidaId)
@@ -189,6 +244,10 @@ public class SmpaotOrdenTrabajo implements Serializable {
 		.append(", subtotalServicios=").append(subtotalServicios)
 		.append(", totalCotizado=").append(totalCotizado)
 		.append(", totalCerrado=").append(totalCerrado)
+		.append(", totalSumadoAPresupuesto=").append(totalSumadoAPresupuesto)
+		.append(", totalSumadoAPresupuestoCerrado=").append(totalSumadoAPresupuestoCerrado)
+		.append(", facturaServicios=").append(facturaServicios)
+		.append(", reincidente=").append(reincidente)
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:toString: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -255,6 +314,22 @@ public class SmpaotOrdenTrabajo implements Serializable {
 
 	/**
 	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajo#codigoUnico}
+	 */
+	public String getCodigoUnico() {
+		return codigoUnico;
+	}
+
+	/**
+	 * Set Value
+	 * @param codigoUnico {@link SmpaotOrdenTrabajo#codigoUnico}
+	 */
+	public void setCodigoUnico(String codigoUnico) {
+		this.codigoUnico = codigoUnico;
+	}
+
+	/**
+	 * Get Value
 	 * @return {@link SmpaotOrdenTrabajo#alias}
 	 */
 	public String getAlias() {
@@ -303,6 +378,22 @@ public class SmpaotOrdenTrabajo implements Serializable {
 
 	/**
 	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajo#modelo}
+	 */
+	public Integer getModelo() {
+		return modelo;
+	}
+
+	/**
+	 * Set Value
+	 * @param modelo {@link SmpaotOrdenTrabajo#modelo}
+	 */
+	public void setModelo(Integer modelo) {
+		this.modelo = modelo;
+	}
+
+	/**
+	 * Get Value
 	 * @return {@link SmpaotOrdenTrabajo#claseVehiculo}
 	 */
 	public String getClaseVehiculo() {
@@ -331,6 +422,37 @@ public class SmpaotOrdenTrabajo implements Serializable {
 	 */
 	public void setDatosExtraVehiculo(String datosExtraVehiculo) {
 		this.datosExtraVehiculo = datosExtraVehiculo;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajo#tipoMantenimientoId}
+	 */
+	public Long getTipoMantenimientoId() {
+		return tipoMantenimientoId;
+	}
+
+	/**
+	 * Set Value
+	 * @param tipoMantenimientoId {@link SmpaotOrdenTrabajo#tipoMantenimientoId}
+	 */
+	public void setTipoMantenimientoId(Long tipoMantenimientoId) {
+		this.tipoMantenimientoId = tipoMantenimientoId;
+	}
+	/**
+	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajo#tipoMantenimiento}
+	 */
+	public SmpaotTipoMantenimiento getTipoMantenimiento() {
+		return tipoMantenimiento;
+	}
+
+	/**
+	 * Set Value
+	 * @param tipoMantenimiento {@link SmpaotOrdenTrabajo#tipoMantenimiento}
+	 */
+	public void setTipoMantenimiento(SmpaotTipoMantenimiento tipoMantenimiento) {
+		this.tipoMantenimiento = tipoMantenimiento;
 	}
 
 	/**
@@ -473,6 +595,37 @@ public class SmpaotOrdenTrabajo implements Serializable {
 	 */
 	public void setTaller(SmpaotTaller taller) {
 		this.taller = taller;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajo#contratoId}
+	 */
+	public Long getContratoId() {
+		return contratoId;
+	}
+
+	/**
+	 * Set Value
+	 * @param contratoId {@link SmpaotOrdenTrabajo#contratoId}
+	 */
+	public void setContratoId(Long contratoId) {
+		this.contratoId = contratoId;
+	}
+	/**
+	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajo#contrato}
+	 */
+	public SmpaotContrato getContrato() {
+		return contrato;
+	}
+
+	/**
+	 * Set Value
+	 * @param contrato {@link SmpaotOrdenTrabajo#contrato}
+	 */
+	public void setContrato(SmpaotContrato contrato) {
+		this.contrato = contrato;
 	}
 
 	/**
@@ -621,6 +774,38 @@ public class SmpaotOrdenTrabajo implements Serializable {
 
 	/**
 	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajo#totalSumadoAPresupuesto}
+	 */
+	public Double getTotalSumadoAPresupuesto() {
+		return totalSumadoAPresupuesto;
+	}
+
+	/**
+	 * Set Value
+	 * @param totalSumadoAPresupuesto {@link SmpaotOrdenTrabajo#totalSumadoAPresupuesto}
+	 */
+	public void setTotalSumadoAPresupuesto(Double totalSumadoAPresupuesto) {
+		this.totalSumadoAPresupuesto = totalSumadoAPresupuesto;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajo#totalSumadoAPresupuestoCerrado}
+	 */
+	public Double getTotalSumadoAPresupuestoCerrado() {
+		return totalSumadoAPresupuestoCerrado;
+	}
+
+	/**
+	 * Set Value
+	 * @param totalSumadoAPresupuestoCerrado {@link SmpaotOrdenTrabajo#totalSumadoAPresupuestoCerrado}
+	 */
+	public void setTotalSumadoAPresupuestoCerrado(Double totalSumadoAPresupuestoCerrado) {
+		this.totalSumadoAPresupuestoCerrado = totalSumadoAPresupuestoCerrado;
+	}
+
+	/**
+	 * Get Value
 	 * @return {@link SmpaotOrdenTrabajo#facturaRepuestos}
 	 */
 	public String getFacturaRepuestos() {
@@ -649,6 +834,54 @@ public class SmpaotOrdenTrabajo implements Serializable {
 	 */
 	public void setFacturaServicios(String facturaServicios) {
 		this.facturaServicios = facturaServicios;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajo#reincidente}
+	 */
+	public Integer getReincidente() {
+		return reincidente;
+	}
+
+	/**
+	 * Set Value
+	 * @param reincidente {@link SmpaotOrdenTrabajo#reincidente}
+	 */
+	public void setReincidente(Integer reincidente) {
+		this.reincidente = reincidente;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajo#fechaAnsEstado}
+	 */
+	public LocalDateTime getFechaAnsEstado() {
+		return fechaAnsEstado;
+	}
+
+	/**
+	 * Set Value
+	 * @param fechaAnsEstado {@link SmpaotOrdenTrabajo#fechaAnsEstado}
+	 */
+	public void setFechaAnsEstado(LocalDateTime fechaAnsEstado) {
+		this.fechaAnsEstado = fechaAnsEstado;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajo#fechaAnsCancelacion}
+	 */
+	public LocalDateTime getFechaAnsCancelacion() {
+		return fechaAnsCancelacion;
+	}
+
+	/**
+	 * Set Value
+	 * @param fechaAnsCancelacion {@link SmpaotOrdenTrabajo#fechaAnsCancelacion}
+	 */
+	public void setFechaAnsCancelacion(LocalDateTime fechaAnsCancelacion) {
+		this.fechaAnsCancelacion = fechaAnsCancelacion;
 	}
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:end: ***

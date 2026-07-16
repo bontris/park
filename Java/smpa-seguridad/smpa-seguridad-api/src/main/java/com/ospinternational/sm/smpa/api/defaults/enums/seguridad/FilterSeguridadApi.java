@@ -20,10 +20,9 @@ public interface FilterSeguridadApi {
 	public static String FILTER = "FILTER";
 	
 	public static final String FIELD_ID = "id";
-
-
 	public static final String FIELD_NIT = "nit"; 
 	public static final String FIELD_ORGANIZACION = "organizacionId"; 
+	public static final String FIELD_CATEGORIATALLER = "categoriaTallerId"; 
 	public static final String FIELD_OBSERVACIONES = "observaciones"; 
 	public static final String FIELD_DOMINIO = "dominioId"; 
 	public static final String FIELD_APELLIDOS = "apellidos"; 
@@ -49,6 +48,7 @@ public interface FilterSeguridadApi {
 	public static final String FIELD_NOMBRE = "nombre"; 
 	public static final String FIELD_HABILITAR = "habilitar"; 
 	public static final String FIELD_LOGO = "logo"; 
+	public static final String FIELD_CORREOSNOTIFICACION = "correosNotificacion"; 
 	public static final String FIELD_FECHA = "fecha"; 
 
 /* Lista complementaria de filtros con key por tabla */
@@ -79,6 +79,8 @@ public interface FilterSeguridadApi {
 	public static final String ORGANIZACION_NOMBRE = "nombre"; 
 /** Organizacion.categoria: Enum*/
 	public static final String ORGANIZACION_CATEGORIA = "categoria"; 
+/** Organizacion.categoriaTaller: Entity*/
+	public static final String ORGANIZACION_CATEGORIATALLER = "categoriaTallerId"; 
 /** Organizacion.logo: String*/
 	public static final String ORGANIZACION_LOGO = "logo"; 
 /** Organizacion.email: String*/
@@ -89,6 +91,8 @@ public interface FilterSeguridadApi {
 	public static final String ORGANIZACION_NIT = "nit"; 
 /** Organizacion.observaciones: String*/
 	public static final String ORGANIZACION_OBSERVACIONES = "observaciones"; 
+/** Organizacion.correosNotificacion: String*/
+	public static final String ORGANIZACION_CORREOSNOTIFICACION = "correosNotificacion"; 
 /** Usuario.email: String*/
 	public static final String USUARIO_EMAIL = "email"; 
 /** Usuario.rol: Entity*/
@@ -131,6 +135,10 @@ public interface FilterSeguridadApi {
 	public static final String AUDITORIAUSUARIOS_FECHA = "fecha"; 
 /** AuditoriaUsuarios.usuario: Entity*/
 	public static final String AUDITORIAUSUARIOS_USUARIO = "usuarioId"; 
+/** CategoriaTaller.codigo: String*/
+	public static final String CATEGORIATALLER_CODIGO = "codigo"; 
+/** CategoriaTaller.descripcion: String*/
+	public static final String CATEGORIATALLER_DESCRIPCION = "descripcion"; 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***

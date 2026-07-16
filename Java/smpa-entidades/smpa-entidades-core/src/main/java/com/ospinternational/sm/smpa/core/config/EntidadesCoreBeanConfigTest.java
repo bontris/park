@@ -42,6 +42,14 @@ import com.ospinternational.sm.api.client.impl.manager.ManagerClientDummyImpl;
 
 import liquibase.integration.spring.SpringLiquibase;
 
+import com.ospinternational.sm.smpa.api.client.impl.repuestos.RepuestosClientDummyImpl;
+import com.ospinternational.sm.smpa.api.client.impl.repuestos.RepuestosClientImpl;
+import com.ospinternational.sm.smpa.api.client.repuestos.RepuestosClient;
+
+import com.ospinternational.sm.smpa.api.client.impl.ot.OtClientDummyImpl;
+import com.ospinternational.sm.smpa.api.client.impl.ot.OtClientImpl;
+import com.ospinternational.sm.smpa.api.client.ot.OtClient;
+
 import com.ospinternational.sm.smpa.api.client.impl.seguridad.SeguridadClientDummyImpl;
 import com.ospinternational.sm.smpa.api.client.impl.seguridad.SeguridadClientImpl;
 import com.ospinternational.sm.smpa.api.client.seguridad.SeguridadClient;
@@ -62,6 +70,38 @@ public class EntidadesCoreBeanConfigTest {
 	protected final transient Logger logger = LoggerFactory.getLogger(getClass());
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:microservice2_bean_repuestos: ***
+
+
+	/**
+	 * Crea repuestosClient para peticiones al CORE (REST)
+	 * @return Objeto correspondiente al Bean
+	 */
+	@Bean
+	public RepuestosClient repuestosClient(){
+		RepuestosClient client = new RepuestosClientDummyImpl();
+		return client;
+	}
+	
+		
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:microservice2_bean_ot: ***
+
+
+	/**
+	 * Crea otClient para peticiones al CORE (REST)
+	 * @return Objeto correspondiente al Bean
+	 */
+	@Bean
+	public OtClient otClient(){
+		OtClient client = new OtClientDummyImpl();
+		return client;
+	}
+	
+		
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:microservice2_bean_seguridad: ***
@@ -106,7 +146,7 @@ public class EntidadesCoreBeanConfigTest {
 	public SmReloadableResourceBundleMessageSource messageSource() {
 		SmReloadableResourceBundleMessageSource smReloadableResourceBundleMessageSource = 
 				new SmReloadableResourceBundleMessageSource();
-		String[] messagesArray = { "classpath*:/META-INF/messages-service" };
+		String[] messagesArray = { "classpath*:/META-INF/messages-service", "classpath*:/META-INF/messages-common" };
 		smReloadableResourceBundleMessageSource.setBasenames(messagesArray);
 		return smReloadableResourceBundleMessageSource;
 	}

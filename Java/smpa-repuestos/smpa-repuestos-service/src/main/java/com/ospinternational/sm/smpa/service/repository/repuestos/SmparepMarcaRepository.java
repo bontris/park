@@ -39,4 +39,7 @@ public interface SmparepMarcaRepository extends SmCrudRepository<SmparepMarca, L
 
 	public SmparepMarca findByCodigo(String codigo);
 	
+
+	public List<SmparepMarca> findAllByOrderByNombreAsc();
+	
 }

@@ -1,20 +1,21 @@
 package com.ospinternational.sm.smpa.service.domain.seguridad;
 
-import java.io.Serializable;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.SequenceGenerator;
-import javax.persistence.Table;
-
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import com.ospinternational.sm.util.date.DateUtils;
 import org.hibernate.annotations.Where;
-import com.ospinternational.sm.smpa.service.domain.enums.seguridad.SmpasegCategoriaRol;
-import javax.persistence.EnumType;
+import javax.persistence.Table;
+import javax.persistence.SequenceGenerator;
+import javax.persistence.ManyToOne;
+import javax.persistence.JoinColumn;
+import javax.persistence.Id;
+import javax.persistence.GenerationType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.FetchType;
 import javax.persistence.Enumerated;
+import javax.persistence.EnumType;
+import javax.persistence.Entity;
+import javax.persistence.Column;
+import java.io.Serializable;
+import com.ospinternational.sm.smpa.service.domain.enums.seguridad.SmpasegCategoriaRol;
+
 
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
@@ -55,6 +56,14 @@ public class SmpasegOrganizacion implements Serializable {
 	@Enumerated(EnumType.STRING)
 	private SmpasegCategoriaRol categoria;
 
+	/** Categoria del taller. Permite crear listas de repuestos */
+	@Column (name="n_categoriataller_id", nullable = true)
+	private Long categoriaTallerId;
+
+	@ManyToOne (fetch=FetchType.EAGER)
+	@JoinColumn (name="n_categoriataller_id", referencedColumnName="n_id", insertable=false, updatable=false)
+	private SmpasegCategoriaTaller categoriaTaller;
+
 	/** Ruta para descargar logo */
 	@Column (name="s_logo", nullable = true)
 	private String logo;
@@ -74,6 +83,10 @@ public class SmpasegOrganizacion implements Serializable {
 	/** Observaciones */
 	@Column (name="s_observaciones", nullable = true)
 	private String observaciones;
+
+	/** Correos Notificación */
+	@Column (name="s_correosnotificacion", nullable = true)
+	private String correosNotificacion;
 
 	/** Borrado logico. Si es verdadero el registro fue borrado */
 	@Column(name = "b_deleted")
@@ -189,6 +202,37 @@ public class SmpasegOrganizacion implements Serializable {
 
 	/**
 	 * Get Value
+	 * @return {@link SmpasegOrganizacion#categoriaTallerId}
+	 */
+	public Long getCategoriaTallerId() {
+		return categoriaTallerId;
+	}
+
+	/**
+	 * Set Value
+	 * @param categoriaTallerId {@link SmpasegOrganizacion#categoriaTallerId}
+	 */
+	public void setCategoriaTallerId(Long categoriaTallerId) {
+		this.categoriaTallerId = categoriaTallerId;
+	}
+	/**
+	 * Get Value
+	 * @return {@link SmpasegOrganizacion#categoriaTaller}
+	 */
+	public SmpasegCategoriaTaller getCategoriaTaller() {
+		return categoriaTaller;
+	}
+
+	/**
+	 * Set Value
+	 * @param categoriaTaller {@link SmpasegOrganizacion#categoriaTaller}
+	 */
+	public void setCategoriaTaller(SmpasegCategoriaTaller categoriaTaller) {
+		this.categoriaTaller = categoriaTaller;
+	}
+
+	/**
+	 * Get Value
 	 * @return {@link SmpasegOrganizacion#logo}
 	 */
 	public String getLogo() {
@@ -265,6 +309,22 @@ public class SmpasegOrganizacion implements Serializable {
 	 */
 	public void setObservaciones(String observaciones) {
 		this.observaciones = observaciones;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmpasegOrganizacion#correosNotificacion}
+	 */
+	public String getCorreosNotificacion() {
+		return correosNotificacion;
+	}
+
+	/**
+	 * Set Value
+	 * @param correosNotificacion {@link SmpasegOrganizacion#correosNotificacion}
+	 */
+	public void setCorreosNotificacion(String correosNotificacion) {
+		this.correosNotificacion = correosNotificacion;
 	}
 
 	/**

@@ -10,9 +10,6 @@ package com.ospinternational.sm.smpa.api.data.enums.ot;
 //*** SM-APPBUILDER:USER-CONTENT:END ******************************************
 public enum SmpaotEstadoPresupuestoApi {
 
-	/**Borrador*/
-	BORRADOR("smpa_ot_service.enum.estadopresupuesto.borrador"
-		),
 	/**Activo*/
 	ACTIVO("smpa_ot_service.enum.estadopresupuesto.activo"
 		),

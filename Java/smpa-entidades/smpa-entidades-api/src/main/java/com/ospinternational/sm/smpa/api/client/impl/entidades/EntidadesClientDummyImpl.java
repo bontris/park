@@ -1,28 +1,20 @@
 package com.ospinternational.sm.smpa.api.client.impl.entidades;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Future;
-
-import org.springframework.util.MultiValueMap;
-
-import com.ospinternational.sm.api.client.SmBaseApiClientDummyImpl;
-import com.ospinternational.sm.api.exception.SmApiException;
-import com.ospinternational.sm.api.parameter.DataParameter;
-import com.ospinternational.sm.api.parameter.ListPageParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
-import com.ospinternational.sm.api.data.ValidationField;
-import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
+import java.util.ArrayList;
+import com.ospinternational.sm.smpa.api.parameter.entidades.SmpaentEntidadCreateParameter;
+import com.ospinternational.sm.smpa.api.data.entidades.SmpaentVehiculoApi;
+import com.ospinternational.sm.smpa.api.data.entidades.SmpaentEntidadApi;
 import com.ospinternational.sm.smpa.api.client.entidades.EntidadesClient;
 import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.api.parameter.ReorderParameter;
-
-import com.ospinternational.sm.smpa.api.data.entidades.SmpaentEntidadApi;
-import com.ospinternational.sm.smpa.api.parameter.entidades.SmpaentEntidadCreateParameter;
-
-import com.ospinternational.sm.smpa.api.data.entidades.SmpaentVehiculoApi;
 import com.ospinternational.sm.api.parameter.StringParameter;
+import com.ospinternational.sm.api.parameter.SmBaseParameter;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.DataParameter;
+import com.ospinternational.sm.api.client.SmBaseApiClientDummyImpl;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -41,15 +33,15 @@ public class EntidadesClientDummyImpl extends SmBaseApiClientDummyImpl  implemen
 	private List<SmpaentEntidadApi> entidadApiList = new ArrayList<SmpaentEntidadApi>();
 
 	@Override
-	public SmpaentEntidadApi findEntidad(LongParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("findEntidad:"+parameter);
+	public SmpaentEntidadApi findEntidad(LongParameter parameter) throws SmException {
+		logger.info(String.format("findEntidad: %s", parameter));
 		
 		return entidadApiList.get(parameter.getData().intValue()-1);
 	}
 
 	@Override
-	public List<SmpaentEntidadApi> findEntriesEntidad(ListPageParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("findEntriesEntidad:"+parameter);
+	public List<SmpaentEntidadApi> findEntriesEntidad(ListPageParameter parameter) throws SmException {
+		logger.info(String.format("findEntriesEntidad: %s", parameter));
 		
 		List<SmpaentEntidadApi> list = entidadApiList; //falta filtrar y paginar
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:findEntriesEntidad: ***
@@ -58,8 +50,8 @@ public class EntidadesClientDummyImpl extends SmBaseApiClientDummyImpl  implemen
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 
 	@Override
-	public Integer countEntidad(ListPageParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("countEntidad:"+parameter);
+	public Integer countEntidad(ListPageParameter parameter) throws SmException {
+		logger.info(String.format("countEntidad: %s", parameter));
 		List<SmpaentEntidadApi> list = entidadApiList; //falta filtrar y paginar
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:countEntidad: ***
 
@@ -67,8 +59,8 @@ public class EntidadesClientDummyImpl extends SmBaseApiClientDummyImpl  implemen
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 	
 	@Override
-	public Long saveEntidad(DataParameter<SmpaentEntidadApi> parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("saveEntidad:"+parameter);
+	public Long saveEntidad(DataParameter<SmpaentEntidadApi> parameter) throws SmException {
+		logger.info(String.format("saveEntidad: %s", parameter));
 		
 		if(parameter.getData().getId() == null){
 			parameter.getData().setId((long) (entidadApiList.size()+1));
@@ -81,18 +73,21 @@ public class EntidadesClientDummyImpl extends SmBaseApiClientDummyImpl  implemen
 	
 
 	@Override
-	public void deleteEntidad(LongParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("deleteEntidad:"+parameter);
+	public void deleteEntidad(LongParameter parameter) throws SmException {
+		logger.info(String.format("deleteEntidad: %s", parameter));
 		
 		entidadApiList.remove(parameter.getData().intValue());	
 	}
 
 	@Override
-	public Long createEntidad(SmpaentEntidadCreateParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("createEntidad:"+parameter);
+	public Long createEntidad(SmpaentEntidadCreateParameter parameter) throws SmException {
+		logger.info(String.format("createEntidad: %s", parameter));
+	
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:create_Entidad: ***
+
 		return null;
 	}
-	
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 	
 	/* **********************************************************************
 	 * Metodos Vehiculo
@@ -101,15 +96,15 @@ public class EntidadesClientDummyImpl extends SmBaseApiClientDummyImpl  implemen
 	private List<SmpaentVehiculoApi> vehiculoApiList = new ArrayList<SmpaentVehiculoApi>();
 
 	@Override
-	public SmpaentVehiculoApi findVehiculo(LongParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("findVehiculo:"+parameter);
+	public SmpaentVehiculoApi findVehiculo(LongParameter parameter) throws SmException {
+		logger.info(String.format("findVehiculo: %s", parameter));
 		
 		return vehiculoApiList.get(parameter.getData().intValue()-1);
 	}
 
 	@Override
-	public List<SmpaentVehiculoApi> findEntriesVehiculo(ListPageParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("findEntriesVehiculo:"+parameter);
+	public List<SmpaentVehiculoApi> findEntriesVehiculo(ListPageParameter parameter) throws SmException {
+		logger.info(String.format("findEntriesVehiculo: %s", parameter));
 		
 		List<SmpaentVehiculoApi> list = vehiculoApiList; //falta filtrar y paginar
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:findEntriesVehiculo: ***
@@ -118,8 +113,8 @@ public class EntidadesClientDummyImpl extends SmBaseApiClientDummyImpl  implemen
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 
 	@Override
-	public Integer countVehiculo(ListPageParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("countVehiculo:"+parameter);
+	public Integer countVehiculo(ListPageParameter parameter) throws SmException {
+		logger.info(String.format("countVehiculo: %s", parameter));
 		List<SmpaentVehiculoApi> list = vehiculoApiList; //falta filtrar y paginar
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:countVehiculo: ***
 
@@ -127,8 +122,8 @@ public class EntidadesClientDummyImpl extends SmBaseApiClientDummyImpl  implemen
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 	
 	@Override
-	public Long saveVehiculo(DataParameter<SmpaentVehiculoApi> parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("saveVehiculo:"+parameter);
+	public Long saveVehiculo(DataParameter<SmpaentVehiculoApi> parameter) throws SmException {
+		logger.info(String.format("saveVehiculo: %s", parameter));
 		
 		if(parameter.getData().getId() == null){
 			parameter.getData().setId((long) (vehiculoApiList.size()+1));
@@ -141,15 +136,15 @@ public class EntidadesClientDummyImpl extends SmBaseApiClientDummyImpl  implemen
 	
 
 	@Override
-	public void deleteVehiculo(LongParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("deleteVehiculo:"+parameter);
+	public void deleteVehiculo(LongParameter parameter) throws SmException {
+		logger.info(String.format("deleteVehiculo: %s", parameter));
 		
 		vehiculoApiList.remove(parameter.getData().intValue());	
 	}
 
 	@Override
-	public SmpaentVehiculoApi getVehiculoPorPlaca(StringParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("getVehiculoPorPlaca:"+parameter);
+	public SmpaentVehiculoApi getVehiculoPorPlaca(StringParameter parameter) throws SmException {
+		logger.info(String.format("getVehiculoPorPlaca: %s", parameter));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:fun_getVehiculoPorPlaca: ***
 
 		return null; }

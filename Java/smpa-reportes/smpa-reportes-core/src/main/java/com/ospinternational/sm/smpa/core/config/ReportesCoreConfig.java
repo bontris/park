@@ -66,7 +66,25 @@ public class ReportesCoreConfig implements SmBaseCoreConfig {
 
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
+	
+	/** Indica la ruta donde se guardará los archivos CSV para poder exportar las OT */
+	@Value("${repo.url_path_export_csv:/sm/files/reportes/smpautomotor/}")
+	private String UrlPathExportCsv;
+	
+	/**
+	 * @return the urlPathExportCsv
+	 */
+	public String getUrlPathExportCsv() {
+		return UrlPathExportCsv;
+	}
 
+	/**
+	 * @param urlPathExportCsv the urlPathExportCsv to set
+	 */
+	public void setUrlPathExportCsv(String urlPathExportCsv) {
+		UrlPathExportCsv = urlPathExportCsv;
+	}
+	
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 
 	/**
@@ -86,11 +104,13 @@ public class ReportesCoreConfig implements SmBaseCoreConfig {
 		return builder.toString();
 	}
 	
+	private static final String CORE_PROPERTIES="/core.properties";
+	
 	/**
 	 * @return Version del proyecto en pom.xml
 	 */
 	public String getCoreVersion(){
-		String path = "/core.properties";
+		String path = CORE_PROPERTIES;
 	    InputStream stream = this.getClass().getResourceAsStream(path);
 	    if (stream == null)
 	        return "UNKNOWN";
@@ -100,7 +120,7 @@ public class ReportesCoreConfig implements SmBaseCoreConfig {
 	        stream.close();
 	        return (String) props.get("core.version");
 	    } catch (IOException e) {
-	    	logger.error("Error en getCoreVersion:"+e);
+	    	logger.error(String.format("Error en getCoreVersion:%s", e));
 	    	return "UNKNOWN";
 	    }
 	}

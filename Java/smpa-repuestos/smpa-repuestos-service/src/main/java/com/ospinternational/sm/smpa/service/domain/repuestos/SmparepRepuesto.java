@@ -1,24 +1,22 @@
 package com.ospinternational.sm.smpa.service.domain.repuestos;
 
-import java.io.Serializable;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.SequenceGenerator;
-import javax.persistence.Table;
-
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import com.ospinternational.sm.util.date.DateUtils;
 import org.hibernate.annotations.Where;
-import javax.persistence.JoinColumn;
+import javax.persistence.Table;
+import javax.persistence.SequenceGenerator;
 import javax.persistence.ManyToOne;
-import javax.persistence.FetchType;
-import com.ospinternational.sm.smpa.service.domain.enums.repuestos.SmparepUnidades;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
+import javax.persistence.JoinColumn;
 import javax.persistence.Index;
+import javax.persistence.Id;
+import javax.persistence.GenerationType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.FetchType;
+import javax.persistence.Enumerated;
+import javax.persistence.EnumType;
+import javax.persistence.Entity;
+import javax.persistence.Column;
+import java.io.Serializable;
+import com.ospinternational.sm.smpa.service.domain.enums.repuestos.SmparepUnidades;
+
 
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
@@ -35,6 +33,7 @@ import javax.persistence.Index;
 			,@Index(columnList = "n_sistema_id",name="smparep_repuesto_sistema")
 			,@Index(columnList = "n_subsistema_id",name="smparep_repuesto_subsistema")
 			,@Index(columnList = "n_tipo_id",name="smparep_repuesto_tipo")
+			,@Index(columnList = "n_categoriataller_id",name="smparep_repuesto_categoriataller")
 })
 @SequenceGenerator(name = "seq_id", sequenceName = "smparep_repuesto_seq", allocationSize = 1)
 @Where(clause="b_deleted='false'")
@@ -83,6 +82,14 @@ public class SmparepRepuesto implements Serializable {
 	@JoinColumn (name="n_tipo_id", referencedColumnName="n_id", insertable=false, updatable=false)
 	private SmparepTipoRepuesto tipo;
 
+	/** Relaciona repuesto a un taller determinado */
+	@Column (name="n_categoriataller_id", nullable = true)
+	private Long categoriaTallerId;
+
+	@ManyToOne (fetch=FetchType.EAGER)
+	@JoinColumn (name="n_categoriataller_id", referencedColumnName="n_id", insertable=false, updatable=false)
+	private SmparepCategoriaTaller categoriaTaller;
+
 	/** Tipo Unidad */
 	@Column (name="e_unidad", nullable = true)
 	@Enumerated(EnumType.STRING)
@@ -100,6 +107,14 @@ public class SmparepRepuesto implements Serializable {
 	@Column (name="n_periodogarantia", nullable = true)
 	private Integer periodoGarantia;
 
+	/** Notas */
+	@Column (name="s_notas", nullable = true)
+	private String notas;
+
+	/** Aprobado */
+	@Column (name="b_aprobado", nullable = true)
+	private Boolean aprobado;
+
 	/** Borrado logico. Si es verdadero el registro fue borrado */
 	@Column(name = "b_deleted")
 	private Boolean deleted;
@@ -116,6 +131,7 @@ public class SmparepRepuesto implements Serializable {
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
 		builder.append("Repuesto [id=").append(id)
+		.append(", aprobado=").append(aprobado)
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:toString: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -291,6 +307,37 @@ public class SmparepRepuesto implements Serializable {
 
 	/**
 	 * Get Value
+	 * @return {@link SmparepRepuesto#categoriaTallerId}
+	 */
+	public Long getCategoriaTallerId() {
+		return categoriaTallerId;
+	}
+
+	/**
+	 * Set Value
+	 * @param categoriaTallerId {@link SmparepRepuesto#categoriaTallerId}
+	 */
+	public void setCategoriaTallerId(Long categoriaTallerId) {
+		this.categoriaTallerId = categoriaTallerId;
+	}
+	/**
+	 * Get Value
+	 * @return {@link SmparepRepuesto#categoriaTaller}
+	 */
+	public SmparepCategoriaTaller getCategoriaTaller() {
+		return categoriaTaller;
+	}
+
+	/**
+	 * Set Value
+	 * @param categoriaTaller {@link SmparepRepuesto#categoriaTaller}
+	 */
+	public void setCategoriaTaller(SmparepCategoriaTaller categoriaTaller) {
+		this.categoriaTaller = categoriaTaller;
+	}
+
+	/**
+	 * Get Value
 	 * @return {@link SmparepRepuesto#unidad}
 	 */
 	public SmparepUnidades getUnidad() {
@@ -351,6 +398,38 @@ public class SmparepRepuesto implements Serializable {
 	 */
 	public void setPeriodoGarantia(Integer periodoGarantia) {
 		this.periodoGarantia = periodoGarantia;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmparepRepuesto#notas}
+	 */
+	public String getNotas() {
+		return notas;
+	}
+
+	/**
+	 * Set Value
+	 * @param notas {@link SmparepRepuesto#notas}
+	 */
+	public void setNotas(String notas) {
+		this.notas = notas;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmparepRepuesto#aprobado}
+	 */
+	public Boolean getAprobado() {
+		return aprobado;
+	}
+
+	/**
+	 * Set Value
+	 * @param aprobado {@link SmparepRepuesto#aprobado}
+	 */
+	public void setAprobado(Boolean aprobado) {
+		this.aprobado = aprobado;
 	}
 
 	/**

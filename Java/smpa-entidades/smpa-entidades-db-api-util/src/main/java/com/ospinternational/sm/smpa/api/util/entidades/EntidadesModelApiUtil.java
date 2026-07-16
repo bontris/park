@@ -35,17 +35,19 @@ import com.ospinternational.sm.smpa.service.domain.entidades.SmpaentVehiculo;
  */
 public class EntidadesModelApiUtil {
 
-
-
+	private EntidadesModelApiUtil() {
+		throw new IllegalStateException("Utility class");
+	}
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
-	public static  SmpaentEntidad bindSmpaentEntidadApi2Db(SmpaentEntidadApi itemApi){
+	public static  SmpaentEntidad bindSmpaentEntidadApi2Db(SmpaentEntidadApi itemApi) throws SmException{
 		return bindSmpaentEntidadApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmpaentEntidad bindSmpaentEntidadApi2Db(SmpaentEntidadApi itemApi, int level){
+	public static  SmpaentEntidad bindSmpaentEntidadApi2Db(SmpaentEntidadApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmpaentEntidad itemDb = new SmpaentEntidad();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -66,6 +68,7 @@ public class EntidadesModelApiUtil {
 	}	 
 
 	public static SmpaentEntidadApi bindSmpaentEntidadDb2Api(SmpaentEntidad itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmpaentEntidadApi itemApi = new SmpaentEntidadApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -82,6 +85,9 @@ public class EntidadesModelApiUtil {
 		SmpaentEntidadApi itemApi = new SmpaentEntidadApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitEntidad: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setCodigo( (String) map.get("codigo"));
 		itemApi.setNombre( (String) map.get("nombre"));
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiEntidad: ***
@@ -89,12 +95,13 @@ public class EntidadesModelApiUtil {
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		return itemApi;
 	}
-	public static  SmpaentVehiculo bindSmpaentVehiculoApi2Db(SmpaentVehiculoApi itemApi){
+	public static  SmpaentVehiculo bindSmpaentVehiculoApi2Db(SmpaentVehiculoApi itemApi) throws SmException{
 		return bindSmpaentVehiculoApi2Db(itemApi, 0);
 	}
 
 
-	public static  SmpaentVehiculo bindSmpaentVehiculoApi2Db(SmpaentVehiculoApi itemApi, int level){
+	public static  SmpaentVehiculo bindSmpaentVehiculoApi2Db(SmpaentVehiculoApi itemApi, int level) throws SmException{
+		if(itemApi==null)return null;
 		SmpaentVehiculo itemDb = new SmpaentVehiculo();
 		itemDb.setId(itemApi.getId());
 		if(level++ > 2) return itemDb;
@@ -130,6 +137,7 @@ public class EntidadesModelApiUtil {
 	}	 
 
 	public static SmpaentVehiculoApi bindSmpaentVehiculoDb2Api(SmpaentVehiculo itemDb, int level) throws SmException{
+		if(itemDb==null)return null;
 		SmpaentVehiculoApi itemApi = new SmpaentVehiculoApi();
 		itemApi.setId(itemDb.getId());
 		if(level++ > 2) return itemApi;
@@ -159,6 +167,9 @@ public class EntidadesModelApiUtil {
 		SmpaentVehiculoApi itemApi = new SmpaentVehiculoApi();
 		itemApi.setId(ConvertionUtils.objectToLongExceptionNull( map.get("id")));
 
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:map2apiInitVehiculo: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
 		itemApi.setPlaca( (String) map.get("placa"));
 		if(map.get("entidad") != null){
 			itemApi.setEntidad(new SmpaentEntidadApi());

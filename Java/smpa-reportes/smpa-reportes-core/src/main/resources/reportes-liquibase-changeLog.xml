@@ -59,12 +59,15 @@ ALTER TABLE ${smSchema}.smpadata_mensaje_seq OWNER TO sm;
 
 CREATE TABLE ${smSchema}.smpadata_notificacion (
     n_id bigint NOT NULL,
+    s_correo character varying(255),
     b_entregado boolean,
     d_fecha timestamp without time zone,
     d_fechaentregado timestamp without time zone,
     d_fechaleido timestamp without time zone,
     b_leido boolean,
+    s_log character varying(255),
     n_mensaje_id bigint,
+    e_tiponotificacion character varying(255),
     n_usuarioid bigint
 );
 
@@ -81,6 +84,32 @@ CREATE SEQUENCE ${smSchema}.smpadata_notificacion_seq
 
 
 ALTER TABLE ${smSchema}.smpadata_notificacion_seq OWNER TO sm;
+
+
+CREATE TABLE ${smSchema}.smpadata_reportes (
+    n_id bigint NOT NULL,
+    n_avance integer,
+    s_codigo character varying(255),
+    s_codigomedia character varying(255),
+    d_creacion timestamp without time zone,
+    s_error character varying(255),
+    s_parametros text,
+    s_tipo character varying(255)
+);
+
+
+ALTER TABLE ${smSchema}.smpadata_reportes OWNER TO sm;
+
+
+CREATE SEQUENCE ${smSchema}.smpadata_reportes_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE ${smSchema}.smpadata_reportes_seq OWNER TO sm;
 
 
 CREATE TABLE ${smSchema}.smpadata_suscripciontema (
@@ -144,6 +173,11 @@ ALTER TABLE ONLY ${smSchema}.smpadata_notificacion
 
 
 
+ALTER TABLE ONLY ${smSchema}.smpadata_reportes
+    ADD CONSTRAINT smpadata_reportes_pkey PRIMARY KEY (n_id);
+
+
+
 ALTER TABLE ONLY ${smSchema}.smpadata_suscripciontema
     ADD CONSTRAINT smpadata_suscripciontema_pkey PRIMARY KEY (n_id);
 
@@ -167,6 +201,14 @@ CREATE INDEX smpadata_notificacion_fecha ON ${smSchema}.smpadata_notificacion US
 
 
 CREATE INDEX smpadata_notificacion_usuarioid ON ${smSchema}.smpadata_notificacion USING btree (n_usuarioid);
+
+
+
+CREATE INDEX smpadata_reportes_codigo ON ${smSchema}.smpadata_reportes USING btree (s_codigo);
+
+
+
+CREATE INDEX smpadata_reportes_tipo ON ${smSchema}.smpadata_reportes USING btree (s_tipo);
 
 
 

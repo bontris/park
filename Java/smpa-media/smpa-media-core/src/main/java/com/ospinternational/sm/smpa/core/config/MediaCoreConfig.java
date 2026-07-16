@@ -95,11 +95,13 @@ public class MediaCoreConfig implements SmBaseCoreConfig {
 		return builder.toString();
 	}
 	
+	private static final String CORE_PROPERTIES="/core.properties";
+	
 	/**
 	 * @return Version del proyecto en pom.xml
 	 */
 	public String getCoreVersion(){
-		String path = "/core.properties";
+		String path = CORE_PROPERTIES;
 	    InputStream stream = this.getClass().getResourceAsStream(path);
 	    if (stream == null)
 	        return "UNKNOWN";
@@ -109,7 +111,7 @@ public class MediaCoreConfig implements SmBaseCoreConfig {
 	        stream.close();
 	        return (String) props.get("core.version");
 	    } catch (IOException e) {
-	    	logger.error("Error en getCoreVersion:"+e);
+	    	logger.error(String.format("Error en getCoreVersion:%s", e));
 	    	return "UNKNOWN";
 	    }
 	}

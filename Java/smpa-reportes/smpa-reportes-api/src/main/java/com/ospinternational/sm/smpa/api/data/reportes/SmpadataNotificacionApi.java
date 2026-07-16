@@ -1,7 +1,10 @@
 package com.ospinternational.sm.smpa.api.data.reportes;
 
-import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.io.Serializable;
+import com.ospinternational.sm.smpa.api.data.enums.reportes.SmpadataTipoNotificacionApi;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -15,14 +18,26 @@ import java.time.LocalDateTime;
 public class SmpadataNotificacionApi implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	/** Id en DB del registro */
+	private Long id;
+
+	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
+	private Boolean canDelete;	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 	/** Mensaje */
 	private SmpadataMensajeApi mensaje;
 
+	/** Tipo notificación */
+	private SmpadataTipoNotificacionApi tipoNotificacion;
+
 	/** Usuario */
 	private Long usuarioId;
+
+	/** Correo o Email */
+	private String correo;
 
 	/** Fecha */
 	private LocalDateTime fecha;
@@ -38,6 +53,9 @@ public class SmpadataNotificacionApi implements Serializable {
 
 	/** Fecha Leido */
 	private LocalDateTime fechaLeido;
+
+	/** Mensajes del sistema */
+	private String log;
 
 
 	/**
@@ -57,6 +75,21 @@ public class SmpadataNotificacionApi implements Serializable {
 	}
 	/**
 	 * Get Value
+	 * @return {@link SmpadataNotificacionApi#tipoNotificacion}
+	 */
+	public SmpadataTipoNotificacionApi getTipoNotificacion() {
+		return tipoNotificacion;
+	}
+
+	/**
+	 * Set Value
+	 * @param tipoNotificacion {@link SmpadataNotificacionApi#tipoNotificacion}
+	 */
+	public void setTipoNotificacion(SmpadataTipoNotificacionApi tipoNotificacion) {
+		this.tipoNotificacion = tipoNotificacion;
+	}
+	/**
+	 * Get Value
 	 * @return {@link SmpadataNotificacionApi#usuarioId}
 	 */
 	public Long getUsuarioId() {
@@ -69,6 +102,21 @@ public class SmpadataNotificacionApi implements Serializable {
 	 */
 	public void setUsuarioId(Long usuarioId) {
 		this.usuarioId = usuarioId;
+	}
+	/**
+	 * Get Value
+	 * @return {@link SmpadataNotificacionApi#correo}
+	 */
+	public String getCorreo() {
+		return correo;
+	}
+
+	/**
+	 * Set Value
+	 * @param correo {@link SmpadataNotificacionApi#correo}
+	 */
+	public void setCorreo(String correo) {
+		this.correo = correo;
 	}
 	/**
 	 * Get Value
@@ -145,19 +193,27 @@ public class SmpadataNotificacionApi implements Serializable {
 	public void setFechaLeido(LocalDateTime fechaLeido) {
 		this.fechaLeido = fechaLeido;
 	}
+	/**
+	 * Get Value
+	 * @return {@link SmpadataNotificacionApi#log}
+	 */
+	public String getLog() {
+		return log;
+	}
+
+	/**
+	 * Set Value
+	 * @param log {@link SmpadataNotificacionApi#log}
+	 */
+	public void setLog(String log) {
+		this.log = log;
+	}
 
 	/*
 	 * ********************************************************************************************
 	 * Codigo comun
 	 * ********************************************************************************************
 	 */
-	 
-	 
-	/** Id en DB del registro */
-	private Long id;
-
-	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
-	private Boolean canDelete;
 
 
 	/**

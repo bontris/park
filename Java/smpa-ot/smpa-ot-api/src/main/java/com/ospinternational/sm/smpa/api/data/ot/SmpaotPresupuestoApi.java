@@ -1,11 +1,10 @@
 package com.ospinternational.sm.smpa.api.data.ot;
 
-import java.io.Serializable;
 import java.time.LocalDateTime;
-import java.time.LocalDate;
+import java.io.Serializable;
+import com.ospinternational.sm.smpa.api.data.enums.ot.SmpaotEstadoPresupuestoApi;
 import com.ospinternational.sm.smpa.api.data.enums.ot.SmpaotCategoriaPresupuestoApi;
 
-import com.ospinternational.sm.smpa.api.data.enums.ot.SmpaotEstadoPresupuestoApi;
 
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
@@ -20,9 +19,18 @@ import com.ospinternational.sm.smpa.api.data.enums.ot.SmpaotEstadoPresupuestoApi
 public class SmpaotPresupuestoApi implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	/** Id en DB del registro */
+	private Long id;
+
+	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
+	private Boolean canDelete;	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
+	/** Contrato */
+	private SmpaotContratoApi contrato;
+
 	/** Categoria del presupuesto */
 	private SmpaotCategoriaPresupuestoApi categoria;
 
@@ -34,12 +42,6 @@ public class SmpaotPresupuestoApi implements Serializable {
 
 	/** Valor presupuesto */
 	private Double valorPresupuesto;
-
-	/** Fecha Inicio */
-	private LocalDate fechaInicio;
-
-	/** Fecha Fin */
-	private LocalDate fechaFin;
 
 	/** Estado del presupuesto */
 	private SmpaotEstadoPresupuestoApi estado;
@@ -59,7 +61,25 @@ public class SmpaotPresupuestoApi implements Serializable {
 	/** Mensajes Sistema */
 	private String mensajesSistema;
 
+	/** Indica que se genero alarma d epresupuesto */
+	private Boolean alarmaGenerada;
 
+
+	/**
+	 * Get Value
+	 * @return {@link SmpaotPresupuestoApi#contrato}
+	 */
+	public SmpaotContratoApi getContrato() {
+		return contrato;
+	}
+
+	/**
+	 * Set Value
+	 * @param contrato {@link SmpaotPresupuestoApi#contrato}
+	 */
+	public void setContrato(SmpaotContratoApi contrato) {
+		this.contrato = contrato;
+	}
 	/**
 	 * Get Value
 	 * @return {@link SmpaotPresupuestoApi#categoria}
@@ -119,36 +139,6 @@ public class SmpaotPresupuestoApi implements Serializable {
 	 */
 	public void setValorPresupuesto(Double valorPresupuesto) {
 		this.valorPresupuesto = valorPresupuesto;
-	}
-	/**
-	 * Get Value
-	 * @return {@link SmpaotPresupuestoApi#fechaInicio}
-	 */
-	public LocalDate getFechaInicio() {
-		return fechaInicio;
-	}
-
-	/**
-	 * Set Value
-	 * @param fechaInicio {@link SmpaotPresupuestoApi#fechaInicio}
-	 */
-	public void setFechaInicio(LocalDate fechaInicio) {
-		this.fechaInicio = fechaInicio;
-	}
-	/**
-	 * Get Value
-	 * @return {@link SmpaotPresupuestoApi#fechaFin}
-	 */
-	public LocalDate getFechaFin() {
-		return fechaFin;
-	}
-
-	/**
-	 * Set Value
-	 * @param fechaFin {@link SmpaotPresupuestoApi#fechaFin}
-	 */
-	public void setFechaFin(LocalDate fechaFin) {
-		this.fechaFin = fechaFin;
 	}
 	/**
 	 * Get Value
@@ -240,19 +230,27 @@ public class SmpaotPresupuestoApi implements Serializable {
 	public void setMensajesSistema(String mensajesSistema) {
 		this.mensajesSistema = mensajesSistema;
 	}
+	/**
+	 * Get Value
+	 * @return {@link SmpaotPresupuestoApi#alarmaGenerada}
+	 */
+	public Boolean getAlarmaGenerada() {
+		return alarmaGenerada;
+	}
+
+	/**
+	 * Set Value
+	 * @param alarmaGenerada {@link SmpaotPresupuestoApi#alarmaGenerada}
+	 */
+	public void setAlarmaGenerada(Boolean alarmaGenerada) {
+		this.alarmaGenerada = alarmaGenerada;
+	}
 
 	/*
 	 * ********************************************************************************************
 	 * Codigo comun
 	 * ********************************************************************************************
 	 */
-	 
-	 
-	/** Id en DB del registro */
-	private Long id;
-
-	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
-	private Boolean canDelete;
 
 
 	/**
@@ -323,6 +321,12 @@ public class SmpaotPresupuestoApi implements Serializable {
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
 		builder.append("PresupuestoApi [id=").append(id)
+		.append(", categoria=").append(categoria)
+		.append(", estado=").append(estado)
+		.append(", valorCerrado=").append(valorCerrado)
+		.append(", valorReservado=").append(valorReservado)
+		.append(", mensajesSistema=").append(mensajesSistema)
+		.append(", alarmaGenerada=").append(alarmaGenerada)
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:toString: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***

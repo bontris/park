@@ -29,7 +29,6 @@ public class ApigatewayCoreMain {
 	// tag::route-locator[]
 	@Bean
 	public RouteLocator myRoutes(RouteLocatorBuilder builder, RoutesConfiguration uriConfiguration) {
-
 		return builder.routes()
         	//****************************************************************************************	
         	// seguridad	

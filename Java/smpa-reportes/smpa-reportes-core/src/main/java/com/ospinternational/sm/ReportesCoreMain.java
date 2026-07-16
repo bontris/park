@@ -9,8 +9,6 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
-import com.ospinternational.sm.api.data.ApiHeader;
-import com.ospinternational.sm.api.parameter.StringParameter;
 import com.ospinternational.sm.smpa.core.config.ReportesCoreConfig;
 import com.ospinternational.sm.smpa.core.initdata.LoadInitData;
 import com.ospinternational.sm.application.common.ContextUtil;
@@ -46,15 +44,10 @@ public class ReportesCoreMain {
     	try {
 			startup();
 			setCoreEnable();
-			notifyStartEvent(null);
-		} catch (SmException e) {
-			logger.error("Error iniciando Microservicio:"+e);
-			notifyStartEvent(e.toString());
 		} catch (Exception e) {
-			logger.error("Error iniciando Microservicio:",e);
-			notifyStartEvent(e.getMessage());
+			logger.error("Exc iniciando Microservicio:",e);
 		}
-    	logger.info("********** "+reportesCoreConfig.getCoreName()+"-("+reportesCoreConfig.getCoreVersion()+") STARTED!!! **********");
+    	if(logger.isInfoEnabled())logger.info(String.format("********** %s-(%s) STARTED!!! **********", reportesCoreConfig.getCoreName(), reportesCoreConfig.getCoreVersion() ));
         
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:main: ***
 
@@ -64,9 +57,8 @@ public class ReportesCoreMain {
 	/**
      * Acciones de configuracion e inicio de la funcionalidad del microservicio
      * @throws SmException
-     * @throws Exception
      */
-	private static void startup() throws SmException{
+	private static void startup(){
 		
 		//Deshabilita Veroificacion Certificado SSL
 		SecurityUtil.disableSslVerification();
@@ -84,20 +76,11 @@ public class ReportesCoreMain {
 	
 	/**
 	 * Habilita el CORE para desarrollar sus funcionalidades
-	 * @throws SmException
-	 * @throws Exception
 	 */
-    private static void setCoreEnable() throws SmException{
-		//TODO Realiza alguna validacion para habilitar o no el CORE
+    private static void setCoreEnable(){
     	reportesCoreConfig.setCoreEnable(true);
 	}	
 	
-	/**
-	 * Notifica una alarma tipo INFO indicando arramque de la aplicacion
-	 */
-	private static void notifyStartEvent(String error) {
-		//TODO notifica a algun servicio
-	}	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:methods: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***

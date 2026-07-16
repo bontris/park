@@ -1,19 +1,18 @@
 package com.ospinternational.sm.smpa.service.domain.ot;
 
-import java.io.Serializable;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
-
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import com.ospinternational.sm.util.date.DateUtils;
-import java.time.LocalDateTime;
-import com.ospinternational.sm.service.converter.common.LocalDateTimePersistenceConverter;
+import javax.persistence.SequenceGenerator;
+import javax.persistence.Id;
+import javax.persistence.GenerationType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Entity;
 import javax.persistence.Convert;
+import javax.persistence.Column;
+import java.time.LocalDateTime;
+import java.io.Serializable;
+import com.ospinternational.sm.util.date.DateTimeUtils;
+import com.ospinternational.sm.service.converter.common.LocalDateTimePersistenceConverter;
+
 
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################

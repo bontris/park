@@ -1,14 +1,13 @@
 package com.ospinternational.sm.smpa.service.bean.entidades;
 
 import java.util.List;
-import java.time.LocalDateTime;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import com.ospinternational.sm.api.data.list.FilterItem;
-import com.ospinternational.sm.api.data.list.SmPagination;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.smpa.service.domain.entidades.SmpaentEntidad;
 import com.ospinternational.sm.smpa.service.domain.entidades.SmpaentVehiculo;
+import com.ospinternational.sm.smpa.service.domain.entidades.SmpaentEntidad;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.data.list.SmPagination;
+import com.ospinternational.sm.api.data.list.FilterItem;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -16,7 +15,7 @@ import com.ospinternational.sm.smpa.service.domain.entidades.SmpaentVehiculo;
 //*** SM-APPBUILDER:USER-CONTENT:END ******************************************
 
 /**
- * Servicio Transaccional para manejar Entidad Entidades Siplex Management
+ * Servicio Transaccional para manejar Entidad Entidades
  * @author OSP International
  *
  */
@@ -64,13 +63,6 @@ public interface EntidadesService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteEntidad(Long id) throws SmException;	
-		
-	/**
-	 * Crea Entidad a partir de una lista de datos. 
-	 * @param entidadArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadEntidadData(SmpaentEntidad[] entidadArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Entidad
@@ -132,13 +124,6 @@ public interface EntidadesService {
 	 * @throws SmException {@link SmException}
 	 */
 	public void deleteVehiculo(Long id) throws SmException;	
-		
-	/**
-	 * Crea Vehiculo a partir de una lista de datos. 
-	 * @param vehiculoArray arreglo de entidades para realizar el filtro
-	 * @throws SmException {@link SmException}
-	 */
-	public void loadVehiculoData(SmpaentVehiculo[] vehiculoArray) throws SmException;
 	
 	/* **********************************************************************
 	 * Metodos para Listar Vehiculo
@@ -174,16 +159,6 @@ public interface EntidadesService {
 	public Long createEntidad(
 			String codigo
 			,String nombre
-	) throws SmException;
-
-	/**
-	 * Crea un registro nuevo en la BD de la entidad SmpaentVehiculo
-	 * @param placa {@link SmpaentVehiculo#placa}
-	 * @return {@link SmpaentVehiculo#id}
-	 * @throws SmException {@link SmException}
-	 */
-	public Long createVehiculo(
-			String placa
 	) throws SmException;
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:ServiceEnd: ***

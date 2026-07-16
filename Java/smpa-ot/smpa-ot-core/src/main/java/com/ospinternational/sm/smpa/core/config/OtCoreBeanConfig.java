@@ -64,7 +64,7 @@ import com.ospinternational.sm.smpa.api.client.media.MediaClient;
  *
  */
 @Configuration
-@Profile({ "local", "docker" })
+@Profile({ "local", "qa", "preprod", "docker", "production" })
 public class OtCoreBeanConfig {
 
 	protected final transient Logger logger = LoggerFactory.getLogger(getClass());
@@ -349,7 +349,7 @@ public class OtCoreBeanConfig {
 	public SmReloadableResourceBundleMessageSource messageSource() {
 		SmReloadableResourceBundleMessageSource smReloadableResourceBundleMessageSource = 
 				new SmReloadableResourceBundleMessageSource();
-		String[] messagesArray = { "classpath*:/META-INF/messages-service" };
+		String[] messagesArray = { "classpath*:/META-INF/messages-service", "classpath*:/META-INF/messages-common" };
 		smReloadableResourceBundleMessageSource.setBasenames(messagesArray);
 		return smReloadableResourceBundleMessageSource;
 	}

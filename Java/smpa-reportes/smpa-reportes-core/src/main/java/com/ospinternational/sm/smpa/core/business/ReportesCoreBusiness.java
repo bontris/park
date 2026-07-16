@@ -1,52 +1,37 @@
 package com.ospinternational.sm.smpa.core.business;
 
-import com.ospinternational.sm.api.parameter.DataParameter;
-import com.ospinternational.sm.api.parameter.ListPageParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
-import com.ospinternational.sm.api.parameter.StringParameter;
-import com.ospinternational.sm.api.response.IntegerResponse;
-import com.ospinternational.sm.api.response.CountResponse;
-import com.ospinternational.sm.api.response.DataListResponse;
-import com.ospinternational.sm.api.response.DataResponse;
-import com.ospinternational.sm.api.response.IdResponse;
-import com.ospinternational.sm.api.response.SmBaseResponse;
-import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
-import com.ospinternational.sm.api.parameter.manager.SmDataSetParameter;
-import com.ospinternational.sm.api.response.manager.SmDataSetResponse;
-import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
-import com.ospinternational.sm.api.response.ValidationFieldResponse;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.api.parameter.ReorderParameter;
-
-import org.springframework.web.multipart.MultipartFile;
-
-
-
-import com.ospinternational.sm.smpa.api.data.reportes.SmpadataTemaApi;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataTemaResponse;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataTemaListResponse;
-import com.ospinternational.sm.smpa.api.parameter.reportes.SmpadataTemaCreateParameter;
-
-import com.ospinternational.sm.smpa.api.data.reportes.SmpadataSuscripcionTemaApi;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataSuscripcionTemaResponse;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataSuscripcionTemaListResponse;
-import com.ospinternational.sm.smpa.api.data.reportes.SmpadataMensajeApi;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataMensajeResponse;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataMensajeListResponse;
-import com.ospinternational.sm.smpa.api.parameter.reportes.SmpadataMensajeCreateParameter;
-
-import com.ospinternational.sm.smpa.api.data.reportes.SmpadataNotificacionApi;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataNotificacionResponse;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataNotificacionListResponse;
-import com.ospinternational.sm.api.parameter.StringParameter;
-import com.ospinternational.sm.smpa.api.data.pojo.reportes.SuscripcionesData;
 import com.ospinternational.sm.smpa.api.response.reportes.SuscripcionesDataResponse;
-import com.ospinternational.sm.smpa.api.parameter.reportes.ActualizarSuscripcionesParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
+import com.ospinternational.sm.smpa.api.response.reportes.SmpadataNotificacionListResponse;
+import com.ospinternational.sm.smpa.api.response.reportes.GenerarReporteDataResponse;
+import com.ospinternational.sm.smpa.api.parameter.reportes.SmpadataTemaCreateParameter;
+import com.ospinternational.sm.smpa.api.parameter.reportes.SmpadataMensajeCreateParameter;
+import com.ospinternational.sm.smpa.api.parameter.reportes.GenerarReporteParameter;
+import com.ospinternational.sm.smpa.api.parameter.reportes.EnviarNotificacionEmailParameter;
 import com.ospinternational.sm.smpa.api.parameter.reportes.CambiarEstadoNotificacionesParameter;
+import com.ospinternational.sm.smpa.api.parameter.reportes.ActualizarSuscripcionesParameter;
+import com.ospinternational.sm.smpa.api.data.reportes.SmpadataTemaApi;
+import com.ospinternational.sm.smpa.api.data.reportes.SmpadataSuscripcionTemaApi;
+import com.ospinternational.sm.smpa.api.data.reportes.SmpadataReportesApi;
+import com.ospinternational.sm.smpa.api.data.reportes.SmpadataNotificacionApi;
+import com.ospinternational.sm.smpa.api.data.reportes.SmpadataMensajeApi;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.response.SmBaseResponse;
+import com.ospinternational.sm.api.response.IdResponse;
+import com.ospinternational.sm.api.response.DataResponse;
+import com.ospinternational.sm.api.response.DataListResponse;
+import com.ospinternational.sm.api.response.CountResponse;
+import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
+import com.ospinternational.sm.api.parameter.StringParameter;
+import com.ospinternational.sm.api.parameter.SmBaseParameter;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.DataParameter;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
+
+import com.ospinternational.sm.smpa.api.data.pojo.reportes.GenerarReporteData;
 
 
 //*** SM-APPBUILDER:USER-CONTENT:END ******************************************
@@ -60,6 +45,11 @@ public interface ReportesCoreBusiness {
 
 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
+	
+	/**
+	 * Verifica si Reporte ya esta creado
+	*/
+	public GenerarReporteData verificarReporte(GenerarReporteParameter parameter) throws SmException;	
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 
@@ -121,6 +111,18 @@ public interface ReportesCoreBusiness {
 
 	public SmBaseResponse deleteNotificacion(LongParameter parameter) throws SmException;
 
+	/* **********************************************************************
+	 * Metodos Reportes
+	 * ******************************************************************* */
+	
+	public DataResponse<SmpadataReportesApi> findReportes(LongParameter parameter) throws SmException ;	
+	
+	public CountResponse countReportes(ListPageParameter parameter) throws SmException ;
+	
+	public DataListResponse<SmpadataReportesApi> findEntriesReportes(ListPageParameter parameter) throws SmException ;
+
+	public SmBaseResponse deleteReportes(LongParameter parameter) throws SmException;
+
 	/**
 	 * Consulta Suscripciones Notificaciones	
 	*/
@@ -144,6 +146,26 @@ public interface ReportesCoreBusiness {
 	*/
 	public SmBaseResponse cambiarEstadoNotificaciones(CambiarEstadoNotificacionesParameter parameter) throws SmException;
 	
+
+	/**
+	 * Generar Reporte	
+	*/
+	public GenerarReporteDataResponse generarReporte(GenerarReporteParameter parameter) throws SmException;
+	
+
+	/**
+	 * Enviar notificacion email	
+	*/
+	public SmBaseResponse enviarNotificacionEmail(EnviarNotificacionEmailParameter parameter) throws SmException;
+	
+	
+	/**
+	 * Metodo que ejecuta script sql por demanda
+	 * @param parameter
+	 * @return
+	 * @throws SmException
+	 */
+	public SmBaseResponse updateSchema(StringParameter parameter) throws SmException;
 	/**
 	 * Retorna información de estado del microservicio: configuración, estado
 	 * @param option tipo de datos a retornar
@@ -155,16 +177,15 @@ public interface ReportesCoreBusiness {
 	 * Cambia configuración o estado del microservicio
 	 * @param parameter parametros 
 	 */
-	public void smManagerSet(ManagerParameter parameter) throws SmException, Exception;
+	public void smManagerSet(ManagerParameter parameter) throws SmException;
 	
 	/**
 	 * Carga datos iniciales o por defecto
 	 * @param parameter
 	 * @return
 	 * @throws SmException
-	 * @throws Exception
 	 */
-	public SmBaseResponse loadInitData(StringParameter parameter) throws SmException, Exception;	
+	public SmBaseResponse loadInitData(StringParameter parameter) throws SmException;	
 	
 	
 	/**
@@ -172,26 +193,6 @@ public interface ReportesCoreBusiness {
 	 * @param parameter
 	 * @return
 	 * @throws SmException
-	 * @throws Exception
 	 */
-	public SmBaseResponse processTask(StringParameter parameter) throws SmException, Exception;	
-	
-	/**
-	 * Guarda datos envisdos desde el componente ETL
-	 * @param parameter
-	 * @return
-	 * @throws SmException
-	 * @throws Exception
-	 */
-	public SmDataSetResponse saveEtlData(SmDataSetParameter parameter) throws SmException, Exception;
-	
-	/**
-	 * Metodo que ejecuta script sql por demanda
-	 * @param parameter
-	 * @return
-	 * @throws SmException
-	 * @throws Exception
-	 */
-	public SmBaseResponse updateSchema(StringParameter parameter) throws SmException, Exception;
-			
+	public SmBaseResponse processTask(StringParameter parameter) throws SmException;	
 }

@@ -1,110 +1,88 @@
 package com.ospinternational.sm.smpa.core.business.impl;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-
-import org.springframework.web.multipart.MultipartFile;
-import com.ospinternational.sm.SmFileSystemMng;
-import java.nio.file.Path;
-
-import liquibase.exception.LiquibaseException;
-import liquibase.integration.spring.SpringLiquibase;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.Async;
-
-import com.ospinternational.sm.api.parameter.DataParameter;
-import com.ospinternational.sm.api.parameter.ListPageParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
-import com.ospinternational.sm.api.parameter.StringParameter;
-import com.ospinternational.sm.api.response.IntegerResponse;
-import com.ospinternational.sm.api.response.CountResponse;
-import com.ospinternational.sm.api.response.DataListResponse;
-import com.ospinternational.sm.api.response.DataResponse;
-import com.ospinternational.sm.api.response.IdResponse;
-import com.ospinternational.sm.api.response.SmBaseResponse;
-import com.ospinternational.sm.api.parameter.manager.SmDataSetParameter;
-import com.ospinternational.sm.api.response.manager.SmDataSetResponse;
-import com.ospinternational.sm.api.util.ResponseValues;
-import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
-import com.ospinternational.sm.api.data.ValidationField;
-import com.ospinternational.sm.api.response.ValidationFieldResponse;
-import com.ospinternational.sm.api.parameter.ReorderParameter;
-
-import com.ospinternational.sm.api.data.ApiHeader;
-
-import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
-import com.ospinternational.sm.api.enums.manager.ManagerGetOptions;
-import com.ospinternational.sm.api.enums.manager.ManagerSetOptions;
-
-import com.ospinternational.sm.json.common.JsonUtil;
-import com.ospinternational.sm.core.business.common.SmBaseCoreBusiness;
-import com.ospinternational.sm.core.config.multitenant.async.TenantContext;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.exception.codes.SmExceptionCodes;
-import com.ospinternational.sm.smpa.api.util.seguridad.SeguridadModelApiUtil;
-import com.ospinternational.sm.smpa.core.business.SeguridadCoreBusiness;
-import com.ospinternational.sm.smpa.core.config.SeguridadCoreConfig;
-import com.ospinternational.sm.smpa.service.bean.seguridad.SeguridadService;
-import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegDominioApi;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegDominioResponse;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegDominioListResponse;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegDominio;
-import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegDominioRepository;
-import com.ospinternational.sm.smpa.api.parameter.seguridad.SmpasegDominioCreateParameter;
-
-import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegRolApi;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegRolResponse;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegRolListResponse;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegRol;
+import org.springframework.beans.factory.annotation.Autowired;
+import liquibase.integration.spring.SpringLiquibase;
+import liquibase.exception.LiquibaseException;
+import java.util.Map;
+import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.HashMap;
+import java.util.ArrayList;
+import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegUsuarioRepository;
 import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegRolRepository;
-import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegOrganizacionApi;
+import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegPermisoRolRepository;
+import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegPermisoRepository;
+import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegOrganizacionRepository;
+import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegDominioRepository;
+import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegCategoriaTallerRepository;
+import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegAuditoriaUsuariosRepository;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegUsuario;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegRol;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegPermisoRol;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegPermiso;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegOrganizacion;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegDominio;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegCategoriaTaller;
+import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegAuditoriaUsuarios;
+import com.ospinternational.sm.smpa.service.bean.seguridad.SeguridadService;
+import com.ospinternational.sm.smpa.core.config.SeguridadCoreConfig;
+import com.ospinternational.sm.smpa.core.business.SeguridadCoreBusiness;
+import com.ospinternational.sm.smpa.api.util.seguridad.SeguridadModelApiUtil;
+import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegUsuarioResponse;
+import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegRolListResponse;
+import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegPermisoRolResponse;
+import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegPermisoListResponse;
 import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegOrganizacionResponse;
 import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegOrganizacionListResponse;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegOrganizacion;
-import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegOrganizacionRepository;
-import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegUsuarioApi;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegUsuarioResponse;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegUsuarioListResponse;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegUsuario;
-import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegUsuarioRepository;
-import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegPermisoApi;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegPermisoResponse;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegPermisoListResponse;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegPermiso;
-import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegPermisoRepository;
-import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegPermisoRolApi;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegPermisoRolResponse;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegPermisoRolListResponse;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegPermisoRol;
-import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegPermisoRolRepository;
-import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegAuditoriaUsuariosApi;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegAuditoriaUsuariosResponse;
-import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegAuditoriaUsuariosListResponse;
-import com.ospinternational.sm.smpa.service.domain.seguridad.SmpasegAuditoriaUsuarios;
-import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegAuditoriaUsuariosRepository;
+import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegDominioListResponse;
+import com.ospinternational.sm.smpa.api.response.seguridad.SmpasegCategoriaTallerListResponse;
+import com.ospinternational.sm.smpa.api.response.seguridad.PermisoDtoListResponse;
+import com.ospinternational.sm.smpa.api.response.seguridad.DatosTokenResponse;
+import com.ospinternational.sm.smpa.api.parameter.seguridad.ValidarTokenParameter;
+import com.ospinternational.sm.smpa.api.parameter.seguridad.SmpasegDominioCreateParameter;
 import com.ospinternational.sm.smpa.api.parameter.seguridad.SmpasegAuditoriaUsuariosCreateParameter;
-
-import com.ospinternational.sm.smpa.api.parameter.seguridad.AutenticacionParameter;
-import com.ospinternational.sm.smpa.api.parameter.seguridad.CambiarPasswordParameter;
 import com.ospinternational.sm.smpa.api.parameter.seguridad.ResetPasswordParameter;
 import com.ospinternational.sm.smpa.api.parameter.seguridad.GetUsuarioParameter;
-import com.ospinternational.sm.smpa.api.parameter.seguridad.GetPermisosRolParameter;
-import com.ospinternational.sm.smpa.api.data.pojo.seguridad.PermisoDto;
-import com.ospinternational.sm.smpa.api.response.seguridad.PermisoDtoListResponse;
-import com.ospinternational.sm.smpa.api.parameter.seguridad.ValidarTokenParameter;
-import com.ospinternational.sm.smpa.api.data.pojo.seguridad.DatosToken;
-import com.ospinternational.sm.smpa.api.response.seguridad.DatosTokenResponse;
-import com.ospinternational.sm.smpa.api.parameter.seguridad.ConfigurarDominioParameter;
-import com.ospinternational.sm.api.response.StringResponse;
-import com.ospinternational.sm.api.parameter.StringParameter;
 import com.ospinternational.sm.smpa.api.parameter.seguridad.GetRolPermisoParameter;
+import com.ospinternational.sm.smpa.api.parameter.seguridad.GetPermisosRolParameter;
+import com.ospinternational.sm.smpa.api.parameter.seguridad.ConfigurarDominioParameter;
+import com.ospinternational.sm.smpa.api.parameter.seguridad.CambiarPasswordParameter;
+import com.ospinternational.sm.smpa.api.parameter.seguridad.AutenticacionParameter;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegUsuarioApi;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegRolApi;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegPermisoRolApi;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegPermisoApi;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegOrganizacionApi;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegDominioApi;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegCategoriaTallerApi;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegAuditoriaUsuariosApi;
+import com.ospinternational.sm.smpa.api.data.pojo.seguridad.PermisoDto;
+import com.ospinternational.sm.smpa.api.data.pojo.seguridad.DatosToken;
+import com.ospinternational.sm.json.common.JsonUtil;
+import com.ospinternational.sm.exception.codes.SmExceptionCodes;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.core.config.multitenant.async.TenantContext;
+import com.ospinternational.sm.core.business.common.SmBaseCoreBusiness;
+import com.ospinternational.sm.api.util.ResponseValues;
+import com.ospinternational.sm.api.response.StringResponse;
+import com.ospinternational.sm.api.response.SmBaseResponse;
+import com.ospinternational.sm.api.response.IdResponse;
+import com.ospinternational.sm.api.response.DataResponse;
+import com.ospinternational.sm.api.response.DataListResponse;
+import com.ospinternational.sm.api.response.CountResponse;
+import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
+import com.ospinternational.sm.api.parameter.StringParameter;
+import com.ospinternational.sm.api.parameter.SmBaseParameter;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.DataParameter;
+import com.ospinternational.sm.api.enums.manager.ManagerSetOptions;
+import com.ospinternational.sm.api.enums.manager.ManagerGetOptions;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 import com.ospinternational.sm.util.cipher.Cipher;
@@ -133,10 +111,12 @@ import com.ospinternational.sm.smpa.api.parameter.ot.SmpaotEntidadCreateParamete
 import com.ospinternational.sm.smpa.api.parameter.ot.SmpaotTallerCreateParameter;
 import com.ospinternational.sm.smpa.api.parameter.reportes.ActualizarSuscripcionesParameter;
 import com.ospinternational.sm.smpa.api.parameter.reportes.SmpadataTemaCreateParameter;
+import com.ospinternational.sm.smpa.api.parameter.repuestos.SmparepCategoriaTallerCreateParameter;
 import com.ospinternational.sm.smpa.api.data.pojo.reportes.SuscripcionData;
 import com.ospinternational.sm.smpa.api.data.pojo.reportes.SuscripcionesData;
 
 import com.ospinternational.sm.api.client.manager.ManagerClient;
+import com.ospinternational.sm.api.data.ApiHeader;
 
 //*** SM-APPBUILDER:USER-CONTENT:END ******************************************
 @Component("seguridadCoreBusiness")
@@ -150,7 +130,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	private SeguridadCoreConfig seguridadCoreConfig;	
 	
 	@Autowired
-	private SpringLiquibase liquibase;	
+	private SpringLiquibase liquibase;
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 	
 	@Autowired
@@ -261,7 +241,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
     @SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataResponse<SmpasegDominioApi> findDominio(LongParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findDominio:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findDominio: %s", parameter));
 		
 		SmpasegDominio dominio = seguridadService.getDominioById(parameter.getData());		
 		SmpasegDominioApi value = SeguridadModelApiUtil.bindSmpasegDominioDb2Api(dominio);		
@@ -275,7 +255,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public CountResponse countDominio(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("countDominio:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("countDominio: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:countDominio: ***
 
@@ -287,7 +267,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
    	@SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataListResponse<SmpasegDominioApi> findEntriesDominio(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findEntriesDominio:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesDominio: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesDominio: ***
 
@@ -295,10 +275,10 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 		List<SmpasegDominio> list = seguridadService.findEntriesDominio(parameter.getFilterList(), parameter.getPagination());
 		
 		//Agrega canDelete a POJO
-		List<SmpasegDominioApi> listApi = new ArrayList<SmpasegDominioApi>();
+		List<SmpasegDominioApi> listApi = new ArrayList<>();
 		for (SmpasegDominio itemDb : list) {
 			SmpasegDominioApi itemApi = SeguridadModelApiUtil.bindSmpasegDominioDb2Api(itemDb);
-			if(!parameter.getFastQuery()) {
+			if(Boolean.FALSE.equals(parameter.getFastQuery()) && parameter.getPagination().getPageSize() <= 100) {
 				itemApi.setCanDelete(seguridadService.canDeleteDominio(itemApi.getId()));
 			}			
 			listApi.add(itemApi);
@@ -313,7 +293,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public IdResponse saveDominio(DataParameter<SmpasegDominioApi> parameter) throws SmException  {
-		if(isDebug) logger.debug("saveDominio:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveDominio: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:save_Dominio: ***
 
@@ -329,7 +309,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public SmBaseResponse deleteDominio(LongParameter parameter) throws SmException {
-		if(isDebug) logger.debug("deleteDominio:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteDominio: %s", parameter));
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:deleteDominio: ***
 
@@ -345,7 +325,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 
 	@Override
 	public IdResponse createDominio(SmpasegDominioCreateParameter parameter) throws SmException {
-		if(isDebug) logger.debug("createDominio:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("createDominio: %s", parameter));
 		
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:create_Dominio: ***
@@ -361,16 +341,14 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 
 	@Override
 	public SmpasegDominioListResponse findAllDominio(SmBaseParameter parameter) throws SmException {
-		if(isDebug) logger.debug("findAllDominio:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findAllDominio: %s", parameter));
 		
 		List<SmpasegDominioApi> listApi = new ArrayList<>();
 
 		List<SmpasegDominio> list = dominioRepository.findAllByOrderByNombreAsc();
 		
-		if(list != null && list.size() > 0){
-			for(SmpasegDominio dominio: list){
-				listApi.add(SeguridadModelApiUtil.bindSmpasegDominioDb2Api(dominio));
-			}
+		for(SmpasegDominio dominio: list){
+			listApi.add(SeguridadModelApiUtil.bindSmpasegDominioDb2Api(dominio));
 		}	
 		
 
@@ -387,7 +365,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
     @SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataResponse<SmpasegRolApi> findRol(LongParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findRol:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findRol: %s", parameter));
 		
 		SmpasegRol rol = seguridadService.getRolById(parameter.getData());		
 		SmpasegRolApi value = SeguridadModelApiUtil.bindSmpasegRolDb2Api(rol);		
@@ -401,7 +379,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public CountResponse countRol(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("countRol:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("countRol: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:countRol: ***
 
@@ -413,7 +391,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
    	@SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataListResponse<SmpasegRolApi> findEntriesRol(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findEntriesRol:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesRol: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesRol: ***
 
@@ -421,10 +399,10 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 		List<SmpasegRol> list = seguridadService.findEntriesRol(parameter.getFilterList(), parameter.getPagination());
 		
 		//Agrega canDelete a POJO
-		List<SmpasegRolApi> listApi = new ArrayList<SmpasegRolApi>();
+		List<SmpasegRolApi> listApi = new ArrayList<>();
 		for (SmpasegRol itemDb : list) {
 			SmpasegRolApi itemApi = SeguridadModelApiUtil.bindSmpasegRolDb2Api(itemDb);
-			if(!parameter.getFastQuery()) {
+			if(Boolean.FALSE.equals(parameter.getFastQuery()) && parameter.getPagination().getPageSize() <= 100) {
 				itemApi.setCanDelete(seguridadService.canDeleteRol(itemApi.getId()));
 			}			
 			listApi.add(itemApi);
@@ -439,7 +417,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public IdResponse saveRol(DataParameter<SmpasegRolApi> parameter) throws SmException  {
-		if(isDebug) logger.debug("saveRol:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveRol: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:save_Rol: ***
 		SmpasegRol rol = SeguridadModelApiUtil.bindSmpasegRolApi2Db(parameter.getData());
@@ -477,7 +455,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public SmBaseResponse deleteRol(LongParameter parameter) throws SmException {
-		if(isDebug) logger.debug("deleteRol:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteRol: %s", parameter));
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:deleteRol: ***
 
@@ -494,16 +472,14 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 
 	@Override
 	public SmpasegRolListResponse findAllRol(SmBaseParameter parameter) throws SmException {
-		if(isDebug) logger.debug("findAllRol:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findAllRol: %s", parameter));
 		
 		List<SmpasegRolApi> listApi = new ArrayList<>();
 
 		List<SmpasegRol> list = rolRepository.findAllByOrderByNombreAsc();
 		
-		if(list != null && list.size() > 0){
-			for(SmpasegRol rol: list){
-				listApi.add(SeguridadModelApiUtil.bindSmpasegRolDb2Api(rol));
-			}
+		for(SmpasegRol rol: list){
+			listApi.add(SeguridadModelApiUtil.bindSmpasegRolDb2Api(rol));
 		}	
 		
 
@@ -520,7 +496,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
     @SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataResponse<SmpasegOrganizacionApi> findOrganizacion(LongParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findOrganizacion:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findOrganizacion: %s", parameter));
 		
 		SmpasegOrganizacion organizacion = seguridadService.getOrganizacionById(parameter.getData());		
 		SmpasegOrganizacionApi value = SeguridadModelApiUtil.bindSmpasegOrganizacionDb2Api(organizacion);		
@@ -534,7 +510,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public CountResponse countOrganizacion(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("countOrganizacion:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("countOrganizacion: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:countOrganizacion: ***
 
@@ -546,7 +522,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
    	@SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataListResponse<SmpasegOrganizacionApi> findEntriesOrganizacion(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findEntriesOrganizacion:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesOrganizacion: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesOrganizacion: ***
 
@@ -554,10 +530,10 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 		List<SmpasegOrganizacion> list = seguridadService.findEntriesOrganizacion(parameter.getFilterList(), parameter.getPagination());
 		
 		//Agrega canDelete a POJO
-		List<SmpasegOrganizacionApi> listApi = new ArrayList<SmpasegOrganizacionApi>();
+		List<SmpasegOrganizacionApi> listApi = new ArrayList<>();
 		for (SmpasegOrganizacion itemDb : list) {
 			SmpasegOrganizacionApi itemApi = SeguridadModelApiUtil.bindSmpasegOrganizacionDb2Api(itemDb);
-			if(!parameter.getFastQuery()) {
+			if(Boolean.FALSE.equals(parameter.getFastQuery()) && parameter.getPagination().getPageSize() <= 100) {
 				itemApi.setCanDelete(seguridadService.canDeleteOrganizacion(itemApi.getId()));
 			}			
 			listApi.add(itemApi);
@@ -572,7 +548,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public IdResponse saveOrganizacion(DataParameter<SmpasegOrganizacionApi> parameter) throws SmException  {
-		if(isDebug) logger.debug("saveOrganizacion:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveOrganizacion: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:save_Organizacion: ***
 
@@ -646,7 +622,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public SmBaseResponse deleteOrganizacion(LongParameter parameter) throws SmException {
-		if(isDebug) logger.debug("deleteOrganizacion:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteOrganizacion: %s", parameter));
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:deleteOrganizacion: ***
 
@@ -663,16 +639,14 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 
 	@Override
 	public SmpasegOrganizacionListResponse findAllOrganizacion(SmBaseParameter parameter) throws SmException {
-		if(isDebug) logger.debug("findAllOrganizacion:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findAllOrganizacion: %s", parameter));
 		
 		List<SmpasegOrganizacionApi> listApi = new ArrayList<>();
 
 		List<SmpasegOrganizacion> list = organizacionRepository.findAllByOrderByNombreAsc();
 		
-		if(list != null && list.size() > 0){
-			for(SmpasegOrganizacion organizacion: list){
-				listApi.add(SeguridadModelApiUtil.bindSmpasegOrganizacionDb2Api(organizacion));
-			}
+		for(SmpasegOrganizacion organizacion: list){
+			listApi.add(SeguridadModelApiUtil.bindSmpasegOrganizacionDb2Api(organizacion));
 		}	
 		
 
@@ -689,7 +663,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
     @SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataResponse<SmpasegUsuarioApi> findUsuario(LongParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findUsuario:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findUsuario: %s", parameter));
 		
 		SmpasegUsuario usuario = seguridadService.getUsuarioById(parameter.getData());		
 		SmpasegUsuarioApi value = SeguridadModelApiUtil.bindSmpasegUsuarioDb2Api(usuario);		
@@ -703,7 +677,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public CountResponse countUsuario(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("countUsuario:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("countUsuario: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:countUsuario: ***
 
@@ -715,7 +689,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
    	@SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataListResponse<SmpasegUsuarioApi> findEntriesUsuario(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findEntriesUsuario:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesUsuario: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesUsuario: ***
 
@@ -723,10 +697,10 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 		List<SmpasegUsuario> list = seguridadService.findEntriesUsuario(parameter.getFilterList(), parameter.getPagination());
 		
 		//Agrega canDelete a POJO
-		List<SmpasegUsuarioApi> listApi = new ArrayList<SmpasegUsuarioApi>();
+		List<SmpasegUsuarioApi> listApi = new ArrayList<>();
 		for (SmpasegUsuario itemDb : list) {
 			SmpasegUsuarioApi itemApi = SeguridadModelApiUtil.bindSmpasegUsuarioDb2Api(itemDb);
-			if(!parameter.getFastQuery()) {
+			if(Boolean.FALSE.equals(parameter.getFastQuery()) && parameter.getPagination().getPageSize() <= 100) {
 				itemApi.setCanDelete(seguridadService.canDeleteUsuario(itemApi.getId()));
 			}			
 			listApi.add(itemApi);
@@ -741,7 +715,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public IdResponse saveUsuario(DataParameter<SmpasegUsuarioApi> parameter) throws SmException  {
-		if(isDebug) logger.debug("saveUsuario:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveUsuario: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:save_Usuario: ***
 		
@@ -776,20 +750,25 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 			seguridadService.createAuditoriaUsuarios(SmpasegAccion.CAMBIO, usuarioEdita.getEmail(), "Cambio en usuario "+usuario.getEmail());
 		}
 		
-		
-		//Notificaciones
-		SuscripcionesData suscripcionesData = reportesClient.consultaSuscripcionesNotificaciones(new StringParameter(usuario.getRol().getCategoria().name(), parameter.getHeader()));
-		
-		for(int i=0; i <  suscripcionesData.getListaSuscripciones().size(); i++) {
-			suscripcionesData.getListaSuscripciones().get(i).setActiva(true);
+		//****************************************************
+		//Notificaciones si es usuario nuevo
+		//****************************************************
+		if(newUser) {
+			SuscripcionesData suscripcionesData = reportesClient.consultaSuscripcionesNotificaciones(new StringParameter(usuario.getRol().getCategoria().name(), parameter.getHeader()));
+			
+			if(suscripcionesData!=null) {
+				for(int i=0; i <  suscripcionesData.getListaSuscripciones().size(); i++) {
+					suscripcionesData.getListaSuscripciones().get(i).setActiva(true);
+				}
+				
+				ActualizarSuscripcionesParameter actualizarSuscripcionesParameter = new ActualizarSuscripcionesParameter();
+				actualizarSuscripcionesParameter.setHeader(parameter.getHeader());
+				actualizarSuscripcionesParameter.setListaSuscripciones(suscripcionesData.getListaSuscripciones());
+				reportesClient.actualizarSuscripciones(actualizarSuscripcionesParameter);
+				
+				logger.debug("actualiza suscripciones:"+suscripcionesData.getListaSuscripciones());
+			}
 		}
-		
-		ActualizarSuscripcionesParameter actualizarSuscripcionesParameter = new ActualizarSuscripcionesParameter();
-		actualizarSuscripcionesParameter.setHeader(parameter.getHeader());
-		actualizarSuscripcionesParameter.setListaSuscripciones(suscripcionesData.getListaSuscripciones());
-		reportesClient.actualizarSuscripciones(actualizarSuscripcionesParameter);
-		
-		logger.debug("actualiza suscripciones:"+suscripcionesData.getListaSuscripciones());
 		
 		
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -801,7 +780,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public SmBaseResponse deleteUsuario(LongParameter parameter) throws SmException {
-		if(isDebug) logger.debug("deleteUsuario:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteUsuario: %s", parameter));
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:deleteUsuario: ***
 
@@ -825,7 +804,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
     @SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataResponse<SmpasegPermisoApi> findPermiso(LongParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findPermiso:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findPermiso: %s", parameter));
 		
 		SmpasegPermiso permiso = seguridadService.getPermisoById(parameter.getData());		
 		SmpasegPermisoApi value = SeguridadModelApiUtil.bindSmpasegPermisoDb2Api(permiso);		
@@ -839,7 +818,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public CountResponse countPermiso(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("countPermiso:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("countPermiso: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:countPermiso: ***
 
@@ -851,7 +830,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
    	@SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataListResponse<SmpasegPermisoApi> findEntriesPermiso(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findEntriesPermiso:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesPermiso: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesPermiso: ***
 
@@ -859,10 +838,10 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 		List<SmpasegPermiso> list = seguridadService.findEntriesPermiso(parameter.getFilterList(), parameter.getPagination());
 		
 		//Agrega canDelete a POJO
-		List<SmpasegPermisoApi> listApi = new ArrayList<SmpasegPermisoApi>();
+		List<SmpasegPermisoApi> listApi = new ArrayList<>();
 		for (SmpasegPermiso itemDb : list) {
 			SmpasegPermisoApi itemApi = SeguridadModelApiUtil.bindSmpasegPermisoDb2Api(itemDb);
-			if(!parameter.getFastQuery()) {
+			if(Boolean.FALSE.equals(parameter.getFastQuery()) && parameter.getPagination().getPageSize() <= 100) {
 				itemApi.setCanDelete(seguridadService.canDeletePermiso(itemApi.getId()));
 			}			
 			listApi.add(itemApi);
@@ -877,7 +856,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public IdResponse savePermiso(DataParameter<SmpasegPermisoApi> parameter) throws SmException  {
-		if(isDebug) logger.debug("savePermiso:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("savePermiso: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:save_Permiso: ***
 
@@ -893,7 +872,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public SmBaseResponse deletePermiso(LongParameter parameter) throws SmException {
-		if(isDebug) logger.debug("deletePermiso:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("deletePermiso: %s", parameter));
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:deletePermiso: ***
 
@@ -910,16 +889,14 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 
 	@Override
 	public SmpasegPermisoListResponse findAllPermiso(SmBaseParameter parameter) throws SmException {
-		if(isDebug) logger.debug("findAllPermiso:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findAllPermiso: %s", parameter));
 		
 		List<SmpasegPermisoApi> listApi = new ArrayList<>();
 
 		List<SmpasegPermiso> list = permisoRepository.findAllByOrderByDescripcionAsc();
 		
-		if(list != null && list.size() > 0){
-			for(SmpasegPermiso permiso: list){
-				listApi.add(SeguridadModelApiUtil.bindSmpasegPermisoDb2Api(permiso));
-			}
+		for(SmpasegPermiso permiso: list){
+			listApi.add(SeguridadModelApiUtil.bindSmpasegPermisoDb2Api(permiso));
 		}	
 		
 
@@ -936,7 +913,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
     @SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataResponse<SmpasegPermisoRolApi> findPermisoRol(LongParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findPermisoRol:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findPermisoRol: %s", parameter));
 		
 		SmpasegPermisoRol permisoRol = seguridadService.getPermisoRolById(parameter.getData());		
 		SmpasegPermisoRolApi value = SeguridadModelApiUtil.bindSmpasegPermisoRolDb2Api(permisoRol);		
@@ -950,7 +927,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public CountResponse countPermisoRol(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("countPermisoRol:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("countPermisoRol: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:countPermisoRol: ***
 
@@ -962,7 +939,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
    	@SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataListResponse<SmpasegPermisoRolApi> findEntriesPermisoRol(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findEntriesPermisoRol:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesPermisoRol: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesPermisoRol: ***
 
@@ -970,10 +947,10 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 		List<SmpasegPermisoRol> list = seguridadService.findEntriesPermisoRol(parameter.getFilterList(), parameter.getPagination());
 		
 		//Agrega canDelete a POJO
-		List<SmpasegPermisoRolApi> listApi = new ArrayList<SmpasegPermisoRolApi>();
+		List<SmpasegPermisoRolApi> listApi = new ArrayList<>();
 		for (SmpasegPermisoRol itemDb : list) {
 			SmpasegPermisoRolApi itemApi = SeguridadModelApiUtil.bindSmpasegPermisoRolDb2Api(itemDb);
-			if(!parameter.getFastQuery()) {
+			if(Boolean.FALSE.equals(parameter.getFastQuery()) && parameter.getPagination().getPageSize() <= 100) {
 				itemApi.setCanDelete(seguridadService.canDeletePermisoRol(itemApi.getId()));
 			}			
 			listApi.add(itemApi);
@@ -988,7 +965,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public IdResponse savePermisoRol(DataParameter<SmpasegPermisoRolApi> parameter) throws SmException  {
-		if(isDebug) logger.debug("savePermisoRol:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("savePermisoRol: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:save_PermisoRol: ***
 
@@ -1007,7 +984,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public SmBaseResponse deletePermisoRol(LongParameter parameter) throws SmException {
-		if(isDebug) logger.debug("deletePermisoRol:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("deletePermisoRol: %s", parameter));
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:deletePermisoRol: ***
 
@@ -1031,7 +1008,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
     @SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataResponse<SmpasegAuditoriaUsuariosApi> findAuditoriaUsuarios(LongParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findAuditoriaUsuarios:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findAuditoriaUsuarios: %s", parameter));
 		
 		SmpasegAuditoriaUsuarios auditoriaUsuarios = seguridadService.getAuditoriaUsuariosById(parameter.getData());		
 		SmpasegAuditoriaUsuariosApi value = SeguridadModelApiUtil.bindSmpasegAuditoriaUsuariosDb2Api(auditoriaUsuarios);		
@@ -1045,7 +1022,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public CountResponse countAuditoriaUsuarios(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("countAuditoriaUsuarios:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("countAuditoriaUsuarios: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:countAuditoriaUsuarios: ***
 
@@ -1057,7 +1034,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
    	@SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public DataListResponse<SmpasegAuditoriaUsuariosApi> findEntriesAuditoriaUsuarios(ListPageParameter parameter) throws SmException  {
-		if(isDebug) logger.debug("findEntriesAuditoriaUsuarios:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesAuditoriaUsuarios: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesAuditoriaUsuarios: ***
 
@@ -1065,10 +1042,10 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 		List<SmpasegAuditoriaUsuarios> list = seguridadService.findEntriesAuditoriaUsuarios(parameter.getFilterList(), parameter.getPagination());
 		
 		//Agrega canDelete a POJO
-		List<SmpasegAuditoriaUsuariosApi> listApi = new ArrayList<SmpasegAuditoriaUsuariosApi>();
+		List<SmpasegAuditoriaUsuariosApi> listApi = new ArrayList<>();
 		for (SmpasegAuditoriaUsuarios itemDb : list) {
 			SmpasegAuditoriaUsuariosApi itemApi = SeguridadModelApiUtil.bindSmpasegAuditoriaUsuariosDb2Api(itemDb);
-			if(!parameter.getFastQuery()) {
+			if(Boolean.FALSE.equals(parameter.getFastQuery()) && parameter.getPagination().getPageSize() <= 100) {
 				itemApi.setCanDelete(seguridadService.canDeleteAuditoriaUsuarios(itemApi.getId()));
 			}			
 			listApi.add(itemApi);
@@ -1083,7 +1060,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public IdResponse saveAuditoriaUsuarios(DataParameter<SmpasegAuditoriaUsuariosApi> parameter) throws SmException  {
-		if(isDebug) logger.debug("saveAuditoriaUsuarios:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveAuditoriaUsuarios: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:save_AuditoriaUsuarios: ***
 
@@ -1098,7 +1075,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 
 	@Override
 	public IdResponse createAuditoriaUsuarios(SmpasegAuditoriaUsuariosCreateParameter parameter) throws SmException {
-		if(isDebug) logger.debug("createAuditoriaUsuarios:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("createAuditoriaUsuarios: %s", parameter));
 		
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:create_AuditoriaUsuarios: ***
@@ -1117,18 +1094,143 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 		return new IdResponse(id, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 	}
+	
+	/* **********************************************************************
+	 * Metodos CategoriaTaller
+	 * ******************************************************************* */
+
+	@Autowired
+	private SmpasegCategoriaTallerRepository categoriaTallerRepository;		
+	
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+	@Override
+	public DataResponse<SmpasegCategoriaTallerApi> findCategoriaTaller(LongParameter parameter) throws SmException  {
+		if(logger.isDebugEnabled())logger.debug(String.format("findCategoriaTaller: %s", parameter));
+		
+		SmpasegCategoriaTaller categoriaTaller = seguridadService.getCategoriaTallerById(parameter.getData());		
+		SmpasegCategoriaTallerApi value = SeguridadModelApiUtil.bindSmpasegCategoriaTallerDb2Api(categoriaTaller);		
+	
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:findCategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+		return new DataResponse(value, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}	
+	
+	@Override
+	public CountResponse countCategoriaTaller(ListPageParameter parameter) throws SmException  {
+		if(logger.isDebugEnabled())logger.debug(String.format("countCategoriaTaller: %s", parameter));
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:countCategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		Integer count = seguridadService.countCategoriaTaller(parameter.getFilterList());
+		return new CountResponse(count, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}	
+
+   	@SuppressWarnings({ "unchecked", "rawtypes" })
+	@Override
+	public DataListResponse<SmpasegCategoriaTallerApi> findEntriesCategoriaTaller(ListPageParameter parameter) throws SmException  {
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesCategoriaTaller: %s", parameter));
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesCategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		List<SmpasegCategoriaTaller> list = seguridadService.findEntriesCategoriaTaller(parameter.getFilterList(), parameter.getPagination());
+		
+		//Agrega canDelete a POJO
+		List<SmpasegCategoriaTallerApi> listApi = new ArrayList<>();
+		for (SmpasegCategoriaTaller itemDb : list) {
+			SmpasegCategoriaTallerApi itemApi = SeguridadModelApiUtil.bindSmpasegCategoriaTallerDb2Api(itemDb);
+			if(Boolean.FALSE.equals(parameter.getFastQuery()) && parameter.getPagination().getPageSize() <= 100) {
+				itemApi.setCanDelete(seguridadService.canDeleteCategoriaTaller(itemApi.getId()));
+			}			
+			listApi.add(itemApi);
+		}
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:findEntriesCategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+		return new DataListResponse(listApi, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}
+	
+	
+	@Override
+	public IdResponse saveCategoriaTaller(DataParameter<SmpasegCategoriaTallerApi> parameter) throws SmException  {
+		if(logger.isDebugEnabled())logger.debug(String.format("saveCategoriaTaller: %s", parameter));
+		
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:save_CategoriaTaller: ***
+		
+		
+		boolean isNew = false;
+		SmpasegCategoriaTaller categoriaTaller = SeguridadModelApiUtil.bindSmpasegCategoriaTallerApi2Db(parameter.getData());
+		if(categoriaTaller.getId() == null) isNew = true;
+		seguridadService.saveCategoriaTaller(categoriaTaller);	
+		
+		if(isNew) {
+			SmparepCategoriaTallerCreateParameter createCategoriaTallerParameter=new SmparepCategoriaTallerCreateParameter();
+			createCategoriaTallerParameter.setHeader(parameter.getHeader());
+			createCategoriaTallerParameter.setCodigo(categoriaTaller.getCodigo());
+			createCategoriaTallerParameter.setDescripcion(categoriaTaller.getDescripcion());
+			Long id = repuestosClient.createCategoriaTaller(createCategoriaTallerParameter);
+			logger.debug(String.format("createCategoriaTaller %s", id));
+		}
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+
+		return new IdResponse(categoriaTaller.getId(), ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}
+		
+
+	
+	@Override
+	public SmBaseResponse deleteCategoriaTaller(LongParameter parameter) throws SmException {
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteCategoriaTaller: %s", parameter));
+	
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:deleteCategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		seguridadService.deleteCategoriaTaller(parameter.getData());
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:postDeleteCategoriaTaller: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+		
+		return new SmBaseResponse(ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}	
+		
+
+
+	@Override
+	public SmpasegCategoriaTallerListResponse findAllCategoriaTaller(SmBaseParameter parameter) throws SmException {
+		if(logger.isDebugEnabled())logger.debug(String.format("findAllCategoriaTaller: %s", parameter));
+		
+		List<SmpasegCategoriaTallerApi> listApi = new ArrayList<>();
+
+		List<SmpasegCategoriaTaller> list = categoriaTallerRepository.findAllByOrderByCodigoAsc();
+		
+		for(SmpasegCategoriaTaller categoriaTaller: list){
+			listApi.add(SeguridadModelApiUtil.bindSmpasegCategoriaTallerDb2Api(categoriaTaller));
+		}	
+		
+
+		return new SmpasegCategoriaTallerListResponse(listApi, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+	}
 	@Override
 	public SmpasegUsuarioResponse autenticacion(AutenticacionParameter parameter) throws SmException {
-		if(isDebug) logger.debug("autenticacion:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("autenticacion:%s", parameter));
 		
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:func_autenticacion: ***
+		
+		if(parameter == null || parameter.getEmail()==null) {
+			throw new SmException(SmExceptionCodes.PARAMETER_NULL, "email null");
+		}
+		
+		parameter.setEmail(parameter.getEmail().toLowerCase().trim());
 		
 		SmpasegUsuario usuario = usuarioRepository.findByEmail(parameter.getEmail());
 		
 		if(usuario == null) {
 			throw new SmException(SmExceptionCodes.USERNAME_NOT_EXIST);
-			
 		}
 		
 		if (Boolean.FALSE.equals(usuario.getHabilitar())) {			 
@@ -1143,6 +1245,8 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 			throw new SmException(SmExceptionCodes.INVALID_PASSWORD);
 		}
 		
+		
+		
 		SmpasegUsuarioApi value = SeguridadModelApiUtil.bindSmpasegUsuarioDb2Api(usuario);
 		
 		seguridadService.createAuditoriaUsuarios(SmpasegAccion.LOGIN, usuario.getEmail(), null);
@@ -1154,7 +1258,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public SmBaseResponse cambiarPassword(CambiarPasswordParameter parameter) throws SmException {
-		if(isDebug) logger.debug("cambiarPassword:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("cambiarPassword:%s", parameter));
 		
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:func_cambiarPassword: ***
@@ -1201,7 +1305,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public SmBaseResponse resetPassword(ResetPasswordParameter parameter) throws SmException {
-		if(isDebug) logger.debug("resetPassword:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("resetPassword:%s", parameter));
 		
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:func_resetPassword: ***
@@ -1257,7 +1361,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public SmpasegUsuarioResponse getUsuario(GetUsuarioParameter parameter) throws SmException {
-		if(isDebug) logger.debug("getUsuario:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("getUsuario:%s", parameter));
 		
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:func_getUsuario: ***
@@ -1273,7 +1377,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 	
 	@Override
 	public PermisoDtoListResponse getPermisosRol(GetPermisosRolParameter parameter) throws SmException {
-		if(isDebug) logger.debug("getPermisosRol:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("getPermisosRol:%s", parameter));
 		
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:func_getPermisosRol: ***
@@ -1301,7 +1405,7 @@ return new PermisoDtoListResponse(data, ResponseValues.OK.getCode(), null, null,
 	
 	@Override
 	public DatosTokenResponse validarToken(ValidarTokenParameter parameter) throws SmException {
-		if(isDebug) logger.debug("validarToken:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("validarToken:%s", parameter));
 		
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:func_validarToken: ***
@@ -1324,7 +1428,7 @@ return new PermisoDtoListResponse(data, ResponseValues.OK.getCode(), null, null,
 	
 	@Override
 	public StringResponse configurarDominio(ConfigurarDominioParameter parameter) throws SmException {
-		if(isDebug) logger.debug("configurarDominio:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("configurarDominio:%s", parameter));
 		
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:func_configurarDominio: ***
@@ -1380,7 +1484,7 @@ return new PermisoDtoListResponse(data, ResponseValues.OK.getCode(), null, null,
 	
 	@Override
 	public SmpasegOrganizacionResponse getOrganizacionPorCodigo(StringParameter parameter) throws SmException {
-		if(isDebug) logger.debug("getOrganizacionPorCodigo:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("getOrganizacionPorCodigo:%s", parameter));
 		
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:func_getOrganizacionPorCodigo: ***
@@ -1396,13 +1500,15 @@ return new PermisoDtoListResponse(data, ResponseValues.OK.getCode(), null, null,
 	
 	@Override
 	public SmpasegPermisoRolResponse getPermisoRol(GetRolPermisoParameter parameter) throws SmException {
-		if(isDebug) logger.debug("getPermisoRol:"+parameter);
+		if(logger.isDebugEnabled())logger.debug(String.format("getPermisoRol:%s", parameter));
 		
 	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:func_getPermisoRol: ***
 		
 		SmpasegPermisoRol permisoRol = permisoRolRepository.findByRolIdAndPermisoId(parameter.getRolId(), parameter.getPermisoId());
-		SmpasegPermisoRolApi value = SeguridadModelApiUtil.bindSmpasegPermisoRolDb2Api(permisoRol);			
+		
+		SmpasegPermisoRolApi value = null;		
+		if(permisoRol != null) value = SeguridadModelApiUtil.bindSmpasegPermisoRolDb2Api(permisoRol);			
 
 		return new SmpasegPermisoRolResponse(value, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -1412,16 +1518,21 @@ return new PermisoDtoListResponse(data, ResponseValues.OK.getCode(), null, null,
 
 	@Async
 	@Override
-	public SmBaseResponse loadInitData(StringParameter parameter)  throws SmException, Exception{
-		if(isDebug) logger.debug("loadInitData:"+parameter);
+	public SmBaseResponse loadInitData(StringParameter parameter)  throws SmException{
+		if(logger.isDebugEnabled())logger.debug(String.format("loadInitData: %s", parameter));	
 		
-		if( ! seguridadCoreConfig.getTenantSmForced()) TenantContext.setCurrentTenant(parameter.getHeader().getTenantId());		
-		
+		if(Boolean.FALSE.equals(seguridadCoreConfig.getTenantSmForced())) TenantContext.setCurrentTenant(parameter.getHeader().getTenantId());
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:loadInitData: ***
 		
-		//if("defaults".equals(parameter.getData())){
+		if("INIT-DEF".equals(parameter.getData())){
 			loadDefaultDataDb();
-		//}
+		}
+		loadPermisosDataDb();
+		
+		//Crea datopor defecto (para primera vez)
+//		List<SmpasegPermiso> listaPermiso = permisoRepository.findByCodigoContains("tipomantenimiento");
+//		for (SmpasegPermiso permiso : listaPermiso) seguridadService.createPermisoRol("ADMINISTRADOR", permiso.getCodigo());		
+		
 				
 		return new SmBaseResponse(ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -1430,11 +1541,10 @@ return new PermisoDtoListResponse(data, ResponseValues.OK.getCode(), null, null,
 
 	@Async
 	@Override
-	public SmBaseResponse processTask(StringParameter parameter)  throws SmException, Exception{
-		if(isDebug) logger.debug("processTask:"+parameter);
-		
-		if( ! seguridadCoreConfig.getTenantSmForced()) TenantContext.setCurrentTenant(parameter.getHeader().getTenantId());
-		
+	public SmBaseResponse processTask(StringParameter parameter) throws SmException{
+		if(logger.isDebugEnabled())logger.debug(String.format("processTask: %s", parameter));
+				
+		if(Boolean.FALSE.equals(seguridadCoreConfig.getTenantSmForced())) TenantContext.setCurrentTenant(parameter.getHeader().getTenantId());
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:processTask: ***
 
 		ApiHeader header = parameter.getHeader();
@@ -1471,21 +1581,40 @@ return new PermisoDtoListResponse(data, ResponseValues.OK.getCode(), null, null,
 	}
 
 	@Override
-	public SmDataSetResponse saveEtlData(SmDataSetParameter parameter) throws SmException, Exception {
-		if(isDebug) logger.debug("saveEtlData:"+parameter);
+	public SmBaseResponse updateSchema(StringParameter parameter) throws SmException{
+		if(logger.isDebugEnabled())logger.debug(String.format("updateSchema:%s", parameter));
 		
-//*** SM-APPBUILDER:USER-CONTENT:START:BODY:sendSmDataSet: ***
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:updateSchema1: ***
 
-		//TODO
-		return new SmDataSetResponse(null, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
 //*** SM-APPBUILDER:USER-CONTENT:END ***
+		liquibase.setShouldRun(true);
+		try {
+			//Se reemplazan las variables
+			
+			Map<String, String> parameters = new HashMap<>();
+			parameters.put("smAuthor", parameter.getHeader().getSource());
+			parameters.put("smId", parameter.getHeader().getApiTraceId());
+			parameters.put("smSchema", parameter.getHeader().getTenantId()); 
+			
+			liquibase.setChangeLogParameters(parameters);
+			
+			liquibase.afterPropertiesSet();
+		} catch (LiquibaseException e) {
+			logger.error(String.format("Error updateSchema:%s", e));
+			String failedSchema = "sm";
+			if(parameter.getHeader() != null)
+				failedSchema = parameter.getHeader().getTenantId();			
+			throw new SmException(SmExceptionCodes.DATA_ERROR, "Fail Update of schema " + failedSchema + ":"+e);
+		}
+		return new SmBaseResponse(ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
+
 
 	}
 	@Override
 	public String smManagerGet(String option) throws SmException {
-		if(isDebug) logger.debug("smManagerGet:"+option);
+		if(logger.isDebugEnabled())logger.debug(String.format("smManagerGet: %s", option));
 		
-		Map<String, Object> map = new LinkedHashMap<String, Object>();
+		Map<String, Object> map = new LinkedHashMap<>();
 		
 		if(ManagerGetOptions.CONFIG.name().equals(option)) {			
 			map.put("coreName", seguridadCoreConfig.getCoreName());
@@ -1509,8 +1638,8 @@ return new PermisoDtoListResponse(data, ResponseValues.OK.getCode(), null, null,
 	}
 
 	@Override
-	public void smManagerSet(ManagerParameter parameter) throws SmException, Exception {
-		if(isDebug) logger.debug("smManagerSet:"+parameter.getAction());
+	public void smManagerSet(ManagerParameter parameter) throws SmException {
+		if(logger.isDebugEnabled())logger.debug(String.format("smManagerSet: %s", parameter));
 
 		if(ManagerSetOptions.SET_VAL.name().equals(parameter.getAction())) {				
 			seguridadCoreConfig.setMultiTenantMode(Boolean.valueOf(parameter.getParameters().getOrDefault("multiTenantMode", seguridadCoreConfig.getMultiTenantMode().toString())));		
@@ -1524,37 +1653,6 @@ return new PermisoDtoListResponse(data, ResponseValues.OK.getCode(), null, null,
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 
 		}
-
-	}
-
-	@Override
-	public SmBaseResponse updateSchema(StringParameter parameter)  throws SmException, Exception{
-		if(isDebug) logger.debug("updateSchema:"+parameter);
-		
-//*** SM-APPBUILDER:USER-CONTENT:START:BODY:updateSchema1: ***
-
-//*** SM-APPBUILDER:USER-CONTENT:END ***
-		liquibase.setShouldRun(true);
-		try {
-			//Se reemplazan las variables
-			
-			Map<String, String> parameters = new HashMap<>();
-			parameters.put("smAuthor", parameter.getHeader().getSource());
-			parameters.put("smId", parameter.getHeader().getApiTraceId());
-			parameters.put("smSchema", parameter.getHeader().getTenantId()); 
-			
-			liquibase.setChangeLogParameters(parameters);
-			
-			liquibase.afterPropertiesSet();
-		} catch (LiquibaseException e) {
-			logger.error("Error updateSchema:" + e);
-			String failedSchema = "sm";
-			if(parameter.getHeader() != null)
-				failedSchema = parameter.getHeader().getTenantId();			
-			throw new SmException(SmExceptionCodes.DATA_ERROR, "Fail Update of schema " + failedSchema + ":"+e);
-		}
-		return new SmBaseResponse(ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
-
 
 	}
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:endBussinesImpl: ***
@@ -1602,6 +1700,118 @@ return new PermisoDtoListResponse(data, ResponseValues.OK.getCode(), null, null,
 		if(usuario == null) {			
 			seguridadService.createUsuario("admin@ospinternational.com", "ADMINISTRADOR", "ESU", "Administrador", "SMPA", null, DateTimeUtils.now().plusMonths(6));
 		}
+		
+		loadPermisosDataDb();
+	
+		List<SmpasegPermiso> listaPermiso = permisoRepository.findAll();
+		for(int i=0;i<listaPermiso.size();i++) {
+			SmpasegPermiso permiso1 = (SmpasegPermiso) listaPermiso.get(i);
+			
+			//Permisos ADMIN_DOMINIO
+			if(	permiso1.getCodigo().startsWith("/dominio") ||
+				permiso1.getCodigo().startsWith("/usuario")	||	
+				permiso1.getCodigo().startsWith("/organizacion")	||	
+				permiso1.getCodigo().startsWith("/rol")	||	
+				permiso1.getCodigo().startsWith("/permiso")	||	
+				permiso1.getCodigo().startsWith("/auditoriausuarios") ||
+				permiso1.getCodigo().startsWith("/notificacion/notificacion")
+				) {
+				seguridadService.createPermisoRol("ADMIN_DOMINIO", permiso1.getCodigo());
+			}
+			
+			//Permisos ADMINISTRADOR
+			if(	! permiso1.getCodigo().startsWith("/dominio/dominio")) {
+				seguridadService.createPermisoRol("ADMINISTRADOR", permiso1.getCodigo());
+			}
+			
+			seguridadService.createPermiso("/usuario/usuario/change-password","Usuario Password");
+			seguridadService.createPermiso("/usuario/usuario/perfilusuario","Perfil Usuario");
+			seguridadService.createPermiso("/ordentrabajohistorico","Historico Orden Trabajo");
+			seguridadService.createPermiso("/forgot-password","Recuperar contraseña");				
+			
+			//Permisos SUPERVISOR					
+			if(		permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajo/show") ||
+					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoasignadas") ||
+					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoproceso") ||
+					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajonuevas") ||
+					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoaprobado") ||
+					permiso1.getCodigo().startsWith("/ordentrabajo/facturas") ||
+					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajopendienteaprobrar") ||
+					permiso1.getCodigo().startsWith("ordentrabajo/ordentrabajopendienteaprobrarentidad") ||
+					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajolistaentrega") ||
+					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajodiagnostico") ||
+					//permiso1.getCodigo().startsWith("/dashboard") ||
+					permiso1.getCodigo().startsWith("/vehiculo/vehiculo") ||
+					permiso1.getCodigo().startsWith("/repuesto/repuesto") ||
+					permiso1.getCodigo().startsWith("/servicio/servicio") ||
+					permiso1.getCodigo().startsWith("/presupuesto/presupuesto") ||
+					permiso1.getCodigo().startsWith("/notificacion/notificacion") ||
+					permiso1.getCodigo().startsWith("/usuario/usuario/perfilusuario")||
+					permiso1.getCodigo().startsWith("/usuario/usuario/change-password") ||
+					permiso1.getCodigo().equals("/forgot-password") ||
+					permiso1.getCodigo().startsWith("/parametrouser/parametrouser") ||
+					permiso1.getCodigo().startsWith("/ordentrabajohistorico") ||
+					permiso1.getCodigo().startsWith("/cotizacionrepuesto/cotizacionrepuesto") ||
+					permiso1.getCodigo().startsWith("/cotizacionservicio/cotizacionservicio")
+					) {
+				seguridadService.createPermisoRol("SUPERVISOR", permiso1.getCodigo());
+			}
+			
+			//Permisos ENTIDAD					
+			if(		//permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajo/show") ||
+					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajonuevas") )||
+					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajodiagnostico") && !(permiso1.getCodigo().contains("edit") || permiso1.getCodigo().contains("actualizarot"))) ||
+					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoproceso") && !(permiso1.getCodigo().contains("edit") || permiso1.getCodigo().contains("actualizarot"))) ||
+					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajopendienteaprobrar") && !(permiso1.getCodigo().contains("edit") || (permiso1.getCodigo().contains("actualizarot")) ) || permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajopendienteaprobrarentidad")&& !(permiso1.getCodigo().contains("edit") || permiso1.getCodigo().contains("actualizarot")))  ||
+					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoasignadas") && !(permiso1.getCodigo().contains("actualizarot"))) ||
+					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajolistaentrega") && !(permiso1.getCodigo().contains("edit") || permiso1.getCodigo().contains("actualizarot") || permiso1.getCodigo().contains("salida_formulario"))) ||
+					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoaprobado") ||
+					//permiso1.getCodigo().startsWith("/dashboard") ||
+					permiso1.getCodigo().startsWith("/vehiculo/vehiculo")  ||
+					permiso1.getCodigo().startsWith("/notificacion/notificacion") ||
+					permiso1.getCodigo().startsWith("/usuario/usuario/perfilusuario") ||
+					permiso1.getCodigo().startsWith("/usuario/usuario/change-password") ||
+					permiso1.getCodigo().equals("/forgot-password") ||
+					permiso1.getCodigo().startsWith("/ordentrabajohistorico")					
+					) {
+				
+				seguridadService.createPermisoRol("ENTIDAD", permiso1.getCodigo());
+			}
+			
+			//Permisos TALLER					
+			if(		//permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajo/show") ||
+					permiso1.getCodigo().contains("formulario") ||					
+					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoproceso") ||
+					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajopendienteaprobrar") && !(permiso1.getCodigo().contains("edit") || permiso1.getCodigo().contains("actualizarot") )) ||
+					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajolistaentrega") && !(permiso1.getCodigo().contains("edit") )) ||
+					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoasignadas") ||
+					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajodiagnostico") && !(permiso1.getCodigo().contains("edit_description_ot") ) ) ||
+					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoaprobado") ||
+					(permiso1.getCodigo().startsWith("ordentrabajo/ordentrabajopendienteaprobrarentidad") && !(permiso1.getCodigo().contains("edit") || permiso1.getCodigo().contains("actualizarot") ))||
+					permiso1.getCodigo().startsWith("/dashboard") ||
+					(permiso1.getCodigo().startsWith("/repuesto/repuesto") && !(permiso1.getCodigo().contains("edit")  || permiso1.getCodigo().contains("add")) ) ||
+					(permiso1.getCodigo().startsWith("/servicio/servicio") && !(permiso1.getCodigo().contains("edit") )) || 
+					(permiso1.getCodigo().startsWith("/tipovehiculo/tipovehiculo") && !(permiso1.getCodigo().contains("edit") )) || 
+					(permiso1.getCodigo().startsWith("/repuestosportipovehiculo/repuestosportipovehiculo") && !(permiso1.getCodigo().contains("edit") )) || 
+					(permiso1.getCodigo().startsWith("/serviciosportipovehiculo/serviciosportipovehiculo") && !(permiso1.getCodigo().contains("edit") )) || 
+					permiso1.getCodigo().startsWith("/notificacion/notificacion")||
+					permiso1.getCodigo().startsWith("/usuario/usuario/perfilusuario") ||
+					permiso1.getCodigo().startsWith("/usuario/usuario/change-password") ||
+					permiso1.getCodigo().equals("/forgot-password") ||
+					permiso1.getCodigo().startsWith("/parametrouser/parametrouser") ||
+					permiso1.getCodigo().startsWith("/ordentrabajohistorico") ||
+					permiso1.getCodigo().startsWith("/cotizacionrepuesto/cotizacionrepuesto") ||
+					permiso1.getCodigo().startsWith("/cotizacionservicio/cotizacionservicio")
+					) { 
+				seguridadService.createPermisoRol("TALLER", permiso1.getCodigo());
+			}
+			
+			logger.info("Datos Cargados");
+		}
+	}	
+	
+	private void loadPermisosDataDb() throws SmException {
+		logger.debug("loadPermisosDataDb");
 		
 		seguridadService.createPermiso("/usuario/usuario","Usuario List");
 		seguridadService.createPermiso("/usuario/usuario/show","Usuario Show");
@@ -1719,12 +1929,15 @@ return new PermisoDtoListResponse(data, ResponseValues.OK.getCode(), null, null,
 		seguridadService.createPermiso("/ordentrabajo/ordentrabajonuevas/actualizarot", "Orden Trabajo Nuevas Actualizar");
 		seguridadService.createPermiso("/ordentrabajo/ordentrabajonuevas", "Orden Trabajo Nuevas");
 		seguridadService.createPermiso("/ordentrabajo/ordentrabajonuevas/show","Orden Trabajo Nuevas Show");
+		seguridadService.createPermiso("/ordentrabajo/ordentrabajonuevas/edit", "Editar Orden Trabajo");
+		
 
 		seguridadService.createPermiso("/ordentrabajo/ordentrabajoasignadas/actualizarot", "Orden Trabajo Asignadas Actualizar");
 		seguridadService.createPermiso("/ordentrabajo/ordentrabajoasignadas", "Orden Trabajo Asignadas");
 		seguridadService.createPermiso("/ordentrabajo/ordentrabajoasignadas/ingreso_formulario", "Orden Trabajo Asignadas Ingreso Formulario");
 		seguridadService.createPermiso("/ordentrabajo/ordentrabajoasignadas/show","Orden Trabajo Asignadas Show");
 		seguridadService.createPermiso("/ordentrabajo/ordentrabajoasignadas/detail_formulario", "Detalle Formulario Orden Trabajo Asignadas Ingreso");
+		seguridadService.createPermiso("/ordentrabajo/ordentrabajoasignadas/edit", "Editar Orden Trabajo");
 
 		
 		seguridadService.createPermiso("/ordentrabajo/ordentrabajoproceso/actualizarot", "Orden Trabajo Proceso Actualizar");
@@ -1787,108 +2000,50 @@ return new PermisoDtoListResponse(data, ResponseValues.OK.getCode(), null, null,
 		seguridadService.createPermiso("/tema/tema/show","Tema Show");
 		seguridadService.createPermiso("/tema/tema/add","Tema Add");
 		seguridadService.createPermiso("/tema/tema/edit","Tema Edit");
+		
+		seguridadService.createPermiso("/cotizacionrepuesto/cotizacionrepuesto","Cotizacion Repuesto List");
+		seguridadService.createPermiso("/cotizacionrepuesto/cotizacionrepuesto/show","Cotizacion Repuesto Show");
+		seguridadService.createPermiso("/cotizacionrepuesto/cotizacionrepuesto/add","Cotizacion Repuesto Add");
+		seguridadService.createPermiso("/cotizacionrepuesto/cotizacionrepuesto/edit","Cotizacion Repuesto Edit");
+		
+		seguridadService.createPermiso("/cotizacionservicio/cotizacionservicio","Cotizacion Servicios List");
+		seguridadService.createPermiso("/cotizacionservicio/cotizacionservicio/show","Cotizacion Servicios Show");
+		seguridadService.createPermiso("/cotizacionservicio/cotizacionservicio/add","Cotizacion Servicios Add");
+		seguridadService.createPermiso("/cotizacionservicio/cotizacionservicio/edit","Cotizacion Servicios Edit");
 	
+		seguridadService.createPermiso("/categoriataller/categoriataller","Categoria Taller List");
+		seguridadService.createPermiso("/categoriataller/categoriataller/show","Categoria Taller Show");
+		seguridadService.createPermiso("/categoriataller/categoriataller/add","Categoria Taller Add");
+		seguridadService.createPermiso("/categoriataller/categoriataller/edit","Categoria Taller Edit");
+		
+		seguridadService.createPermiso("/categoriatallerrep/categoriatallerrep","Categoria Taller repuestos y servicios List");
+		seguridadService.createPermiso("/categoriatallerrep/categoriatallerrep/show","Categoria Taller repuestos y servicios Show");
+		seguridadService.createPermiso("/categoriatallerrep/categoriatallerrep/add","Categoria Taller repuestos y servicios Add");
+		seguridadService.createPermiso("/categoriatallerrep/categoriatallerrep/edit","Categoria Taller repuestos y servicios Edit");
+	
+		seguridadService.createPermiso("/contratos/contratos","Contratos List");
+		seguridadService.createPermiso("/contratos/contratos/show","Contratos Show");
+		seguridadService.createPermiso("/contratos/contratos/add","Contratos Add");
+		seguridadService.createPermiso("/contratos/contratos/edit","Contratos Edit");
+		
+		seguridadService.createPermiso("/tipomantenimiento/tipomantenimiento","Tipo Mantenimiento List");
+		seguridadService.createPermiso("/tipomantenimiento/tipomantenimiento/show","Tipo Mantenimiento Show");
+		seguridadService.createPermiso("/tipomantenimiento/tipomantenimiento/add","Tipo Mantenimiento Add");
+		seguridadService.createPermiso("/tipomantenimiento/tipomantenimiento/edit","Tipo Mantenimiento Edit");
+	
+		seguridadService.createPermiso("/diasfestivos/diasfestivos","Dias festivos List");
+		seguridadService.createPermiso("/diasfestivos/diasfestivos/show","Dias festivos Show");
+		seguridadService.createPermiso("/diasfestivos/diasfestivos/add","Dias festivos Add");
+		seguridadService.createPermiso("/diasfestivos/diasfestivos/edit","Dias festivos Edit");
+		
+		seguridadService.createPermiso("/ordentrabajo/ordentrabajopendienteaprobrarentidad/actualizarot", "Orden Trabajo Pendiente a Aprobar Entidad Actualizar");
+		seguridadService.createPermiso("/ordentrabajo/ordentrabajopendienteaprobrarentidad", "Orden Trabajo Pendiente a Aprobar Entidad");
+		seguridadService.createPermiso("/ordentrabajo/ordentrabajopendienteaprobrarentidad/edit", "Editar Orden Trabajo");
+		seguridadService.createPermiso("/ordentrabajo/ordentrabajopendienteaprobrarentidad/show","Orden Trabajo Pendiente Aprobar Entidad Show");
+		seguridadService.createPermiso("/ordentrabajo/ordentrabajopendienteaprobrarentidad/detail_formulario", "Detalle Formulario Orden Trabajo Pendiente Aprobar Entidad Ingreso");
 
-		List<SmpasegPermiso> listaPermiso = permisoRepository.findAll();
-		for(int i=0;i<listaPermiso.size();i++) {
-			SmpasegPermiso permiso1 = (SmpasegPermiso) listaPermiso.get(i);
-			
-			//Permisos ADMIN_DOMINIO
-			if(	permiso1.getCodigo().startsWith("/dominio") ||
-				permiso1.getCodigo().startsWith("/usuario")	||	
-				permiso1.getCodigo().startsWith("/organizacion")	||	
-				permiso1.getCodigo().startsWith("/rol")	||	
-				permiso1.getCodigo().startsWith("/permiso")	||	
-				permiso1.getCodigo().startsWith("/auditoriausuarios") ||
-				permiso1.getCodigo().startsWith("/notificacion/notificacion")
-				) {
-				seguridadService.createPermisoRol("ADMIN_DOMINIO", permiso1.getCodigo());
-			}
-			
-			//Permisos ADMINISTRADOR
-			if(	! permiso1.getCodigo().startsWith("/dominio/dominio")) {
-				seguridadService.createPermisoRol("ADMINISTRADOR", permiso1.getCodigo());
-			}
-			
-			seguridadService.createPermiso("/usuario/usuario/change-password","Usuario Password");
-			seguridadService.createPermiso("/usuario/usuario/perfilusuario","Perfil Usuario");
-			seguridadService.createPermiso("/ordentrabajohistorico","Historico Orden Trabajo");
-			seguridadService.createPermiso("/forgot-password","Recuperar contraseña");				
-			
-			//Permisos SUPERVISOR					
-			if(		permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajo/show") ||
-					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoasignadas") ||
-					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoproceso") ||
-					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajonuevas") ||
-					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoaprobado") ||
-					permiso1.getCodigo().startsWith("/ordentrabajo/facturas") ||
-					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajopendienteaprobrar") ||
-					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajolistaentrega") ||
-					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajodiagnostico") ||
-					//permiso1.getCodigo().startsWith("/dashboard") ||
-					permiso1.getCodigo().startsWith("/vehiculo/vehiculo") ||
-					permiso1.getCodigo().startsWith("/repuesto/repuesto") ||
-					permiso1.getCodigo().startsWith("/servicio/servicio") ||
-					permiso1.getCodigo().startsWith("/presupuesto/presupuesto") ||
-					permiso1.getCodigo().startsWith("/notificacion/notificacion") ||
-					permiso1.getCodigo().startsWith("/usuario/usuario/perfilusuario")||
-					permiso1.getCodigo().startsWith("/usuario/usuario/change-password") ||
-					permiso1.getCodigo().equals("/forgot-password") ||
-					permiso1.getCodigo().startsWith("/parametrouser/parametrouser") ||
-					permiso1.getCodigo().startsWith("/ordentrabajohistorico")
-					) {
-				seguridadService.createPermisoRol("SUPERVISOR", permiso1.getCodigo());
-			}
-			
-			//Permisos ENTIDAD					
-			if(		//permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajo/show") ||
-					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajonuevas") && !(permiso1.getCodigo().contains("edit") ))||
-					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajodiagnostico") && !(permiso1.getCodigo().contains("edit") || permiso1.getCodigo().contains("actualizarot"))) ||
-					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoproceso") && !(permiso1.getCodigo().contains("edit") || permiso1.getCodigo().contains("actualizarot"))) ||
-					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajopendienteaprobrar") && !(permiso1.getCodigo().contains("edit") || permiso1.getCodigo().contains("actualizarot")) ) ||
-					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoasignadas") && !(permiso1.getCodigo().contains("edit") || permiso1.getCodigo().contains("actualizarot"))) ||
-					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajolistaentrega") && !(permiso1.getCodigo().contains("edit") || permiso1.getCodigo().contains("actualizarot") || permiso1.getCodigo().contains("salida_formulario"))) ||
-					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoaprobado") ||
-					//permiso1.getCodigo().startsWith("/dashboard") ||
-					permiso1.getCodigo().startsWith("/vehiculo/vehiculo")  ||
-					permiso1.getCodigo().startsWith("/notificacion/notificacion") ||
-					permiso1.getCodigo().startsWith("/usuario/usuario/perfilusuario") ||
-					permiso1.getCodigo().startsWith("/usuario/usuario/change-password") ||
-					permiso1.getCodigo().equals("/forgot-password") ||
-					permiso1.getCodigo().startsWith("/ordentrabajohistorico")					
-					) {
-				
-				seguridadService.createPermisoRol("ENTIDAD", permiso1.getCodigo());
-			}
-			
-			//Permisos TALLER					
-			if(		//permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajo/show") ||
-					permiso1.getCodigo().contains("formulario") ||					
-					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoproceso") ||
-					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajopendienteaprobrar") && !(permiso1.getCodigo().contains("edit") || permiso1.getCodigo().contains("actualizarot") )) ||
-					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajolistaentrega") && !(permiso1.getCodigo().contains("edit") )) ||
-					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoasignadas") ||
-					(permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajodiagnostico") && !(permiso1.getCodigo().contains("edit_description_ot") ) ) ||
-					permiso1.getCodigo().startsWith("/ordentrabajo/ordentrabajoaprobado") ||
-					permiso1.getCodigo().startsWith("/dashboard") ||
-					(permiso1.getCodigo().startsWith("/repuesto/repuesto") && !(permiso1.getCodigo().contains("edit")  || permiso1.getCodigo().contains("add")) ) ||
-					(permiso1.getCodigo().startsWith("/servicio/servicio") && !(permiso1.getCodigo().contains("edit") )) || 
-					(permiso1.getCodigo().startsWith("/tipovehiculo/tipovehiculo") && !(permiso1.getCodigo().contains("edit") )) || 
-					(permiso1.getCodigo().startsWith("/repuestosportipovehiculo/repuestosportipovehiculo") && !(permiso1.getCodigo().contains("edit") )) || 
-					(permiso1.getCodigo().startsWith("/serviciosportipovehiculo/serviciosportipovehiculo") && !(permiso1.getCodigo().contains("edit") )) || 
-					permiso1.getCodigo().startsWith("/notificacion/notificacion")||
-					permiso1.getCodigo().startsWith("/usuario/usuario/perfilusuario") ||
-					permiso1.getCodigo().startsWith("/usuario/usuario/change-password") ||
-					permiso1.getCodigo().equals("/forgot-password") ||
-					permiso1.getCodigo().startsWith("/parametrouser/parametrouser") ||
-					permiso1.getCodigo().startsWith("/ordentrabajohistorico")		
-					) { 
-				seguridadService.createPermisoRol("TALLER", permiso1.getCodigo());
-			}
-			
-			logger.info("Datos Cargados");
-		}
-	}	
+		logger.info("Datos permisos Cargados");
+	}		
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 

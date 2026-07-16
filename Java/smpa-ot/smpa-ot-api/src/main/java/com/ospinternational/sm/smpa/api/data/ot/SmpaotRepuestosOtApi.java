@@ -1,8 +1,10 @@
 package com.ospinternational.sm.smpa.api.data.ot;
 
-import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.time.LocalDate;
+import java.io.Serializable;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -16,6 +18,12 @@ import java.time.LocalDate;
 public class SmpaotRepuestosOtApi implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	/** Id en DB del registro */
+	private Long id;
+
+	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
+	private Boolean canDelete;	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -260,13 +268,6 @@ public class SmpaotRepuestosOtApi implements Serializable {
 	 * Codigo comun
 	 * ********************************************************************************************
 	 */
-	 
-	 
-	/** Id en DB del registro */
-	private Long id;
-
-	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
-	private Boolean canDelete;
 
 
 	/**
@@ -337,6 +338,13 @@ public class SmpaotRepuestosOtApi implements Serializable {
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
 		builder.append("RepuestosOtApi [id=").append(id)
+		.append(", otId=").append(otId)
+		.append(", codigoRepuesto=").append(codigoRepuesto)
+		.append(", unidades=").append(unidades)
+		.append(", valorSinIva=").append(valorSinIva)
+		.append(", valorIva=").append(valorIva)
+		.append(", adicional=").append(adicional)
+		.append(", aprobado=").append(aprobado)
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:toString: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***

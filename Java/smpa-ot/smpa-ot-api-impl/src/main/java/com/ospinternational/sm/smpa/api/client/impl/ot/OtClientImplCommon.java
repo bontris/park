@@ -1,106 +1,88 @@
 package com.ospinternational.sm.smpa.api.client.impl.ot;
 
-import java.net.URI;
-import java.util.ArrayList;
-import java.util.List;
-
-import org.apache.commons.codec.binary.Base64;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.client.AsyncRestTemplate;
 import org.springframework.web.client.RestTemplate;
-import com.ospinternational.sm.api.parameter.ReorderParameter;
-
-import org.springframework.util.MultiValueMap;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.OutputStream;
-import org.apache.commons.io.IOUtils;
-import org.springframework.core.io.Resource;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import com.ospinternational.sm.exception.codes.SmExceptionCodes;
-
-import com.ospinternational.sm.api.data.ApiHeader;
-import com.ospinternational.sm.api.parameter.DataParameter;
-import com.ospinternational.sm.api.parameter.ListPageParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
-import com.ospinternational.sm.api.response.IntegerResponse;
-import com.ospinternational.sm.api.response.CountResponse;
-import com.ospinternational.sm.api.response.IdResponse;
-import com.ospinternational.sm.api.response.SmBaseResponse;
-import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
-import com.ospinternational.sm.api.response.ValidationFieldResponse;
-import com.ospinternational.sm.api.data.ValidationField;
-import com.ospinternational.sm.api.util.ApiValidationUtil;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.util.cipher.Cipher;
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotOrdenTrabajoApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotOrdenTrabajoListResponse;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotOrdenTrabajoResponse;
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotEntidadApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotEntidadListResponse;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotEntidadResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.SmpaotEntidadCreateParameter;
-
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotTallerApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotTallerListResponse;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotTallerResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.SmpaotTallerCreateParameter;
-
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotTrazabilidadOtApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotTrazabilidadOtListResponse;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpEntity;
+import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+import org.apache.commons.codec.binary.Base64;
+import java.util.List;
+import java.util.ArrayList;
+import java.net.URI;
 import com.ospinternational.sm.smpa.api.response.ot.SmpaotTrazabilidadOtResponse;
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotFormularioIngresoApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotFormularioIngresoListResponse;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotFormularioIngresoResponse;
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotFormularioSalidaApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotFormularioSalidaListResponse;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotFormularioSalidaResponse;
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotRepuestosOtApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotRepuestosOtListResponse;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotRepuestosOtResponse;
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotServiciosOtApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotServiciosOtListResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotTrazabilidadOtListResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotTipoMantenimientoResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotTipoMantenimientoListResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotTallerResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotTallerListResponse;
 import com.ospinternational.sm.smpa.api.response.ot.SmpaotServiciosOtResponse;
-import com.ospinternational.sm.smpa.api.data.ot.SmpaotPresupuestoApi;
-import com.ospinternational.sm.smpa.api.response.ot.SmpaotPresupuestoListResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotServiciosOtListResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotRepuestosOtResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotRepuestosOtListResponse;
 import com.ospinternational.sm.smpa.api.response.ot.SmpaotPresupuestoResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.CrearOtParameter;
-import com.ospinternational.sm.api.data.CreateItemData;
-import com.ospinternational.sm.api.response.CreateItemDataResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.EditarOtParameter;
-import com.ospinternational.sm.smpa.api.parameter.ot.ActualizarOtParameter;
-import com.ospinternational.sm.api.data.CreateItemData;
-import com.ospinternational.sm.api.response.CreateItemDataResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.CrearIngresoParameter;
-import com.ospinternational.sm.api.data.CreateItemData;
-import com.ospinternational.sm.api.response.CreateItemDataResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.AgregarRepuestoParameter;
-import com.ospinternational.sm.api.data.CreateItemData;
-import com.ospinternational.sm.api.response.CreateItemDataResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.AgregarServicioParameter;
-import com.ospinternational.sm.api.data.CreateItemData;
-import com.ospinternational.sm.api.response.CreateItemDataResponse;
-import com.ospinternational.sm.smpa.api.parameter.ot.CrearSalidaParameter;
-import com.ospinternational.sm.api.data.CreateItemData;
-import com.ospinternational.sm.api.response.CreateItemDataResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotPresupuestoListResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotOrdenTrabajoResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotOrdenTrabajoListResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotFormularioSalidaResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotFormularioSalidaListResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotFormularioIngresoResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotFormularioIngresoListResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotEntidadResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotEntidadListResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotContratoResponse;
+import com.ospinternational.sm.smpa.api.response.ot.SmpaotContratoListResponse;
+import com.ospinternational.sm.smpa.api.parameter.ot.SmpaotTallerCreateParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.SmpaotEntidadCreateParameter;
 import com.ospinternational.sm.smpa.api.parameter.ot.GetTrazabilidadOtParameter;
-import com.ospinternational.sm.smpa.api.parameter.ot.GetRepuestosOtParameter;
 import com.ospinternational.sm.smpa.api.parameter.ot.GetServiciosOtParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.response.ComboItemListResponse;
-import com.ospinternational.sm.api.data.ComboItem;
+import com.ospinternational.sm.smpa.api.parameter.ot.GetRepuestosOtParameter;
 import com.ospinternational.sm.smpa.api.parameter.ot.GetDataTableroControlParameter;
-import com.ospinternational.sm.api.data.SmDashboardData;
-import com.ospinternational.sm.api.response.SmDashboardDataResponse;
+import com.ospinternational.sm.smpa.api.parameter.ot.EditarOtParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.CrearSalidaParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.CrearOtParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.CrearIngresoParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.ConsultarContratosParameter;
 import com.ospinternational.sm.smpa.api.parameter.ot.CargaMasivaFacturasParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.AgregarServicioParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.AgregarRepuestoParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.ActualizarPresupuestoParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.ActualizarOtParameter;
+import com.ospinternational.sm.smpa.api.parameter.ot.ActualizarDatosVehiculoParameter;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotTrazabilidadOtApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotTipoMantenimientoApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotTallerApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotServiciosOtApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotRepuestosOtApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotPresupuestoApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotOrdenTrabajoApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotFormularioSalidaApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotFormularioIngresoApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotEntidadApi;
+import com.ospinternational.sm.smpa.api.data.ot.SmpaotContratoApi;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.util.ApiValidationUtil;
+import com.ospinternational.sm.api.response.ValidationFieldResponse;
 import com.ospinternational.sm.api.response.StringResponse;
+import com.ospinternational.sm.api.response.SmDashboardDataResponse;
+import com.ospinternational.sm.api.response.SmBaseResponse;
+import com.ospinternational.sm.api.response.IdResponse;
+import com.ospinternational.sm.api.response.CreateItemDataResponse;
+import com.ospinternational.sm.api.response.CountResponse;
+import com.ospinternational.sm.api.response.ComboItemListResponse;
+import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
+import com.ospinternational.sm.api.parameter.SmBaseParameter;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.DataParameter;
+import com.ospinternational.sm.api.data.ValidationField;
+import com.ospinternational.sm.api.data.SmDashboardData;
+import com.ospinternational.sm.api.data.CreateItemData;
+import com.ospinternational.sm.api.data.ComboItem;
+import com.ospinternational.sm.api.data.ApiHeader;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -114,18 +96,17 @@ import com.ospinternational.sm.api.response.StringResponse;
 public class OtClientImplCommon {
 
 	/** SLF4j */
-	private final static Logger logger = LoggerFactory.getLogger(OtClientImplCommon.class);
-	private final static boolean isDebug = logger.isDebugEnabled();	
-	
+	private static final Logger logger = LoggerFactory.getLogger(OtClientImplCommon.class);
+
 	/*
 	 * ********************************************************************************************
 	 * URL y Constantes
 	 * ********************************************************************************************
 	 */		
-	private final static String HTTPS = "https";
-	private final static String HTTP = "http";
-	private final static String STRING_FORMAT = "%s://%s:%s/%s%s";
-	private final static String STRING_URI = ",URI=";
+	private static final String HTTPS = "https";
+	private static final String HTTP = "http";
+	private static final String STRING_FORMAT = "%s://%s:%s/%s%s";
+	private static final String STRING_URI = ",URI=";
 	
 	/*
 	 * ********************************************************************************************
@@ -166,15 +147,10 @@ public class OtClientImplCommon {
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 
-	private final static String URI_REQUEST_SAVE_ORDEN_TRABAJO = "saveOrdenTrabajo";
-	private final static String URI_REQUEST_VALIDATEFIELD_ORDEN_TRABAJO = "validateFieldOrdenTrabajo";
-	private final static String URI_REQUEST_DELETE_ORDEN_TRABAJO = "deleteOrdenTrabajo";
-	private final static String URI_REQUEST_FIND_ORDEN_TRABAJO = "findOrdenTrabajo";
-	private final static String URI_REQUEST_COUNT_ORDEN_TRABAJO = "countOrdenTrabajo";
-	private final static String URI_REQUEST_FIND_ENTRIES_ORDEN_TRABAJO = "findEntriesOrdenTrabajo";	
-	private final static String URI_REQUEST_FIND_ALL_ORDEN_TRABAJO = "findAllOrdenTrabajo";
-	
-	
+	private static final String URI_REQUEST_FIND_ORDEN_TRABAJO = "findOrdenTrabajo";
+	private static final String URI_REQUEST_COUNT_ORDEN_TRABAJO = "countOrdenTrabajo";
+	private static final String URI_REQUEST_FIND_ENTRIES_ORDEN_TRABAJO = "findEntriesOrdenTrabajo";		
+	private static final String URI_REQUEST_VALIDATEFIELD_ORDEN_TRABAJO = "validateFieldOrdenTrabajo";
 	
 	/* **********************************************************************
 	 * Metodos OrdenTrabajo
@@ -183,11 +159,11 @@ public class OtClientImplCommon {
 	public static SmpaotOrdenTrabajoApi findOrdenTrabajo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ORDEN_TRABAJO));		
-		if(isDebug) logger.debug("findOrdenTrabajo:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findOrdenTrabajo:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotOrdenTrabajoResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotOrdenTrabajoResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findOrdenTrabajo");
@@ -200,11 +176,11 @@ public class OtClientImplCommon {
 	public static List<SmpaotOrdenTrabajoApi> findEntriesOrdenTrabajo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_ORDEN_TRABAJO));		
-		if(isDebug) logger.debug("findEntriesOrdenTrabajo:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesOrdenTrabajo:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotOrdenTrabajoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotOrdenTrabajoListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findEntriesOrdenTrabajo");
@@ -221,11 +197,11 @@ public class OtClientImplCommon {
 	public static int countOrdenTrabajo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_ORDEN_TRABAJO));		
-		if(isDebug) logger.debug("countOrdenTrabajo:"+parameter+STRING_URI+url);
+		logger.debug("countOrdenTrabajo:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.countOrdenTrabajo");
@@ -233,16 +209,29 @@ public class OtClientImplCommon {
 		
 		return response.getBody().getCount();					
 	}	
+	
+	public static ValidationField validateFieldOrdenTrabajo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ValidateFieldParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_VALIDATEFIELD_ORDEN_TRABAJO));		
+		if(logger.isDebugEnabled())logger.debug(String.format("validateFieldOrdenTrabajo:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<ValidationFieldResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, ValidationFieldResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.validateFieldOrdenTrabajo");
+		ApiValidationUtil.checkError(response.getBody(), "ot.validateFieldOrdenTrabajo");
+		
+		return response.getBody().getData();	
+	}	
 
-	private final static String URI_REQUEST_SAVE_ENTIDAD = "saveEntidad";
-	private final static String URI_REQUEST_VALIDATEFIELD_ENTIDAD = "validateFieldEntidad";
-	private final static String URI_REQUEST_DELETE_ENTIDAD = "deleteEntidad";
-	private final static String URI_REQUEST_FIND_ENTIDAD = "findEntidad";
-	private final static String URI_REQUEST_COUNT_ENTIDAD = "countEntidad";
-	private final static String URI_REQUEST_FIND_ENTRIES_ENTIDAD = "findEntriesEntidad";	
-	private final static String URI_REQUEST_FIND_ALL_ENTIDAD = "findAllEntidad";
-	
-	
+	private static final String URI_REQUEST_FIND_ENTIDAD = "findEntidad";
+	private static final String URI_REQUEST_COUNT_ENTIDAD = "countEntidad";
+	private static final String URI_REQUEST_FIND_ENTRIES_ENTIDAD = "findEntriesEntidad";		
+	private static final String URI_REQUEST_SAVE_ENTIDAD = "saveEntidad";
+	private static final String URI_REQUEST_DELETE_ENTIDAD = "deleteEntidad";
+	private static final String URI_REQUEST_FIND_ALL_ENTIDAD = "findAllEntidad";	
 	
 	/* **********************************************************************
 	 * Metodos Entidad
@@ -251,11 +240,11 @@ public class OtClientImplCommon {
 	public static SmpaotEntidadApi findEntidad(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTIDAD));		
-		if(isDebug) logger.debug("findEntidad:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findEntidad:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotEntidadResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotEntidadResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findEntidad");
@@ -268,11 +257,11 @@ public class OtClientImplCommon {
 	public static List<SmpaotEntidadApi> findEntriesEntidad(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_ENTIDAD));		
-		if(isDebug) logger.debug("findEntriesEntidad:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesEntidad:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotEntidadListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotEntidadListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findEntriesEntidad");
@@ -289,11 +278,11 @@ public class OtClientImplCommon {
 	public static int countEntidad(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_ENTIDAD));		
-		if(isDebug) logger.debug("countEntidad:"+parameter+STRING_URI+url);
+		logger.debug("countEntidad:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.countEntidad");
@@ -305,11 +294,11 @@ public class OtClientImplCommon {
 	public static Long saveEntidad(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmpaotEntidadApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_ENTIDAD));		
-		if(isDebug) logger.debug("saveEntidad:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveEntidad:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.saveEntidad");
@@ -321,27 +310,27 @@ public class OtClientImplCommon {
 	public static void deleteEntidad(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_ENTIDAD));		
-		if(isDebug) logger.debug("deleteEntidad:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteEntidad:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.deleteEntidad");
 		ApiValidationUtil.checkError(response.getBody(), "ot.deleteEntidad");
 	}
 
-	private final static String URI_REQUEST_CREATE_ENTIDAD = "createEntidad";
+	private static final String URI_REQUEST_CREATE_ENTIDAD = "createEntidad";
 	
 	public static Long createEntidad(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, SmpaotEntidadCreateParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_CREATE_ENTIDAD));		
-		if(isDebug) logger.debug("createEntidad:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug("createEntidad:"+parameter+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.createEntidad");
@@ -354,11 +343,11 @@ public class OtClientImplCommon {
 	public static List<SmpaotEntidadApi> findAllEntidad(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, SmBaseParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ALL_ENTIDAD));		
-		if(isDebug) logger.debug("findAllEntidad:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findAllEntidad:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotEntidadListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotEntidadListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findAllEntidad");
@@ -372,15 +361,12 @@ public class OtClientImplCommon {
 		return response.getBody().getData();					
 	}
 
-	private final static String URI_REQUEST_SAVE_TALLER = "saveTaller";
-	private final static String URI_REQUEST_VALIDATEFIELD_TALLER = "validateFieldTaller";
-	private final static String URI_REQUEST_DELETE_TALLER = "deleteTaller";
-	private final static String URI_REQUEST_FIND_TALLER = "findTaller";
-	private final static String URI_REQUEST_COUNT_TALLER = "countTaller";
-	private final static String URI_REQUEST_FIND_ENTRIES_TALLER = "findEntriesTaller";	
-	private final static String URI_REQUEST_FIND_ALL_TALLER = "findAllTaller";
-	
-	
+	private static final String URI_REQUEST_FIND_TALLER = "findTaller";
+	private static final String URI_REQUEST_COUNT_TALLER = "countTaller";
+	private static final String URI_REQUEST_FIND_ENTRIES_TALLER = "findEntriesTaller";		
+	private static final String URI_REQUEST_SAVE_TALLER = "saveTaller";
+	private static final String URI_REQUEST_DELETE_TALLER = "deleteTaller";
+	private static final String URI_REQUEST_FIND_ALL_TALLER = "findAllTaller";	
 	
 	/* **********************************************************************
 	 * Metodos Taller
@@ -389,11 +375,11 @@ public class OtClientImplCommon {
 	public static SmpaotTallerApi findTaller(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_TALLER));		
-		if(isDebug) logger.debug("findTaller:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findTaller:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotTallerResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotTallerResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findTaller");
@@ -406,11 +392,11 @@ public class OtClientImplCommon {
 	public static List<SmpaotTallerApi> findEntriesTaller(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_TALLER));		
-		if(isDebug) logger.debug("findEntriesTaller:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesTaller:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotTallerListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotTallerListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findEntriesTaller");
@@ -427,11 +413,11 @@ public class OtClientImplCommon {
 	public static int countTaller(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_TALLER));		
-		if(isDebug) logger.debug("countTaller:"+parameter+STRING_URI+url);
+		logger.debug("countTaller:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.countTaller");
@@ -443,11 +429,11 @@ public class OtClientImplCommon {
 	public static Long saveTaller(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmpaotTallerApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_TALLER));		
-		if(isDebug) logger.debug("saveTaller:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveTaller:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.saveTaller");
@@ -459,27 +445,27 @@ public class OtClientImplCommon {
 	public static void deleteTaller(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_TALLER));		
-		if(isDebug) logger.debug("deleteTaller:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteTaller:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.deleteTaller");
 		ApiValidationUtil.checkError(response.getBody(), "ot.deleteTaller");
 	}
 
-	private final static String URI_REQUEST_CREATE_TALLER = "createTaller";
+	private static final String URI_REQUEST_CREATE_TALLER = "createTaller";
 	
 	public static Long createTaller(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, SmpaotTallerCreateParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_CREATE_TALLER));		
-		if(isDebug) logger.debug("createTaller:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug("createTaller:"+parameter+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.createTaller");
@@ -492,11 +478,11 @@ public class OtClientImplCommon {
 	public static List<SmpaotTallerApi> findAllTaller(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, SmBaseParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ALL_TALLER));		
-		if(isDebug) logger.debug("findAllTaller:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findAllTaller:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotTallerListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotTallerListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findAllTaller");
@@ -510,15 +496,125 @@ public class OtClientImplCommon {
 		return response.getBody().getData();					
 	}
 
-	private final static String URI_REQUEST_SAVE_TRAZABILIDAD_OT = "saveTrazabilidadOt";
-	private final static String URI_REQUEST_VALIDATEFIELD_TRAZABILIDAD_OT = "validateFieldTrazabilidadOt";
-	private final static String URI_REQUEST_DELETE_TRAZABILIDAD_OT = "deleteTrazabilidadOt";
-	private final static String URI_REQUEST_FIND_TRAZABILIDAD_OT = "findTrazabilidadOt";
-	private final static String URI_REQUEST_COUNT_TRAZABILIDAD_OT = "countTrazabilidadOt";
-	private final static String URI_REQUEST_FIND_ENTRIES_TRAZABILIDAD_OT = "findEntriesTrazabilidadOt";	
-	private final static String URI_REQUEST_FIND_ALL_TRAZABILIDAD_OT = "findAllTrazabilidadOt";
+	private static final String URI_REQUEST_FIND_TIPO_MANTENIMIENTO = "findTipoMantenimiento";
+	private static final String URI_REQUEST_COUNT_TIPO_MANTENIMIENTO = "countTipoMantenimiento";
+	private static final String URI_REQUEST_FIND_ENTRIES_TIPO_MANTENIMIENTO = "findEntriesTipoMantenimiento";		
+	private static final String URI_REQUEST_SAVE_TIPO_MANTENIMIENTO = "saveTipoMantenimiento";
+	private static final String URI_REQUEST_DELETE_TIPO_MANTENIMIENTO = "deleteTipoMantenimiento";
+	private static final String URI_REQUEST_FIND_ALL_TIPO_MANTENIMIENTO = "findAllTipoMantenimiento";	
+	
+	/* **********************************************************************
+	 * Metodos TipoMantenimiento
+	 * ******************************************************************* */
+
+	public static SmpaotTipoMantenimientoApi findTipoMantenimiento(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_TIPO_MANTENIMIENTO));		
+		if(logger.isDebugEnabled())logger.debug(String.format("findTipoMantenimiento:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmpaotTipoMantenimientoResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotTipoMantenimientoResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.findTipoMantenimiento");
+		ApiValidationUtil.checkError(response.getBody(), "ot.findTipoMantenimiento");
+		
+		return (SmpaotTipoMantenimientoApi) response.getBody().getData();				
+	}	
 	
 	
+	public static List<SmpaotTipoMantenimientoApi> findEntriesTipoMantenimiento(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_TIPO_MANTENIMIENTO));		
+		logger.debug("findEntriesTipoMantenimiento:"+parameter+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmpaotTipoMantenimientoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotTipoMantenimientoListResponse.class);
+		logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.findEntriesTipoMantenimiento");
+		ApiValidationUtil.checkError(response.getBody(), "ot.findEntriesTipoMantenimiento");
+		
+		//si no llegan datos crea el objeto sin datos
+		if(response.getBody().getData() == null){
+			return new ArrayList<SmpaotTipoMantenimientoApi>();
+		}
+		
+		return response.getBody().getData();					
+	}	
+	
+	public static int countTipoMantenimiento(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_TIPO_MANTENIMIENTO));		
+		logger.debug("countTipoMantenimiento:"+parameter+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
+		logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.countTipoMantenimiento");
+		ApiValidationUtil.checkError(response.getBody(), "ot.countTipoMantenimiento");
+		
+		return response.getBody().getCount();					
+	}	
+	 
+	public static Long saveTipoMantenimiento(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmpaotTipoMantenimientoApi> parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_TIPO_MANTENIMIENTO));		
+		if(logger.isDebugEnabled())logger.debug(String.format("saveTipoMantenimiento:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.saveTipoMantenimiento");
+		ApiValidationUtil.checkError(response.getBody(), "ot.saveTipoMantenimiento");
+		
+		return response.getBody().getId();	
+	}
+	
+	public static void deleteTipoMantenimiento(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_TIPO_MANTENIMIENTO));		
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteTipoMantenimiento:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.deleteTipoMantenimiento");
+		ApiValidationUtil.checkError(response.getBody(), "ot.deleteTipoMantenimiento");
+	}
+	
+	public static List<SmpaotTipoMantenimientoApi> findAllTipoMantenimiento(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, SmBaseParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ALL_TIPO_MANTENIMIENTO));		
+		if(logger.isDebugEnabled())logger.debug(String.format("findAllTipoMantenimiento:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmpaotTipoMantenimientoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotTipoMantenimientoListResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.findAllTipoMantenimiento");
+		ApiValidationUtil.checkError(response.getBody(), "ot.findAllTipoMantenimiento");
+		
+		//si no llegan datos crea el objeto sin datos
+		if(response.getBody().getData() == null){
+			return new ArrayList<SmpaotTipoMantenimientoApi>();
+		}
+		
+		return response.getBody().getData();					
+	}
+
+	private static final String URI_REQUEST_FIND_TRAZABILIDAD_OT = "findTrazabilidadOt";
+	private static final String URI_REQUEST_COUNT_TRAZABILIDAD_OT = "countTrazabilidadOt";
+	private static final String URI_REQUEST_FIND_ENTRIES_TRAZABILIDAD_OT = "findEntriesTrazabilidadOt";		
 	
 	/* **********************************************************************
 	 * Metodos TrazabilidadOt
@@ -527,11 +623,11 @@ public class OtClientImplCommon {
 	public static SmpaotTrazabilidadOtApi findTrazabilidadOt(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_TRAZABILIDAD_OT));		
-		if(isDebug) logger.debug("findTrazabilidadOt:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findTrazabilidadOt:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotTrazabilidadOtResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotTrazabilidadOtResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findTrazabilidadOt");
@@ -544,11 +640,11 @@ public class OtClientImplCommon {
 	public static List<SmpaotTrazabilidadOtApi> findEntriesTrazabilidadOt(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_TRAZABILIDAD_OT));		
-		if(isDebug) logger.debug("findEntriesTrazabilidadOt:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesTrazabilidadOt:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotTrazabilidadOtListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotTrazabilidadOtListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findEntriesTrazabilidadOt");
@@ -565,11 +661,11 @@ public class OtClientImplCommon {
 	public static int countTrazabilidadOt(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_TRAZABILIDAD_OT));		
-		if(isDebug) logger.debug("countTrazabilidadOt:"+parameter+STRING_URI+url);
+		logger.debug("countTrazabilidadOt:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.countTrazabilidadOt");
@@ -578,15 +674,10 @@ public class OtClientImplCommon {
 		return response.getBody().getCount();					
 	}	
 
-	private final static String URI_REQUEST_SAVE_FORMULARIO_INGRESO = "saveFormularioIngreso";
-	private final static String URI_REQUEST_VALIDATEFIELD_FORMULARIO_INGRESO = "validateFieldFormularioIngreso";
-	private final static String URI_REQUEST_DELETE_FORMULARIO_INGRESO = "deleteFormularioIngreso";
-	private final static String URI_REQUEST_FIND_FORMULARIO_INGRESO = "findFormularioIngreso";
-	private final static String URI_REQUEST_COUNT_FORMULARIO_INGRESO = "countFormularioIngreso";
-	private final static String URI_REQUEST_FIND_ENTRIES_FORMULARIO_INGRESO = "findEntriesFormularioIngreso";	
-	private final static String URI_REQUEST_FIND_ALL_FORMULARIO_INGRESO = "findAllFormularioIngreso";
-	
-	
+	private static final String URI_REQUEST_FIND_FORMULARIO_INGRESO = "findFormularioIngreso";
+	private static final String URI_REQUEST_COUNT_FORMULARIO_INGRESO = "countFormularioIngreso";
+	private static final String URI_REQUEST_FIND_ENTRIES_FORMULARIO_INGRESO = "findEntriesFormularioIngreso";		
+	private static final String URI_REQUEST_SAVE_FORMULARIO_INGRESO = "saveFormularioIngreso";
 	
 	/* **********************************************************************
 	 * Metodos FormularioIngreso
@@ -595,11 +686,11 @@ public class OtClientImplCommon {
 	public static SmpaotFormularioIngresoApi findFormularioIngreso(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_FORMULARIO_INGRESO));		
-		if(isDebug) logger.debug("findFormularioIngreso:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findFormularioIngreso:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotFormularioIngresoResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotFormularioIngresoResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findFormularioIngreso");
@@ -612,11 +703,11 @@ public class OtClientImplCommon {
 	public static List<SmpaotFormularioIngresoApi> findEntriesFormularioIngreso(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_FORMULARIO_INGRESO));		
-		if(isDebug) logger.debug("findEntriesFormularioIngreso:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesFormularioIngreso:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotFormularioIngresoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotFormularioIngresoListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findEntriesFormularioIngreso");
@@ -633,11 +724,11 @@ public class OtClientImplCommon {
 	public static int countFormularioIngreso(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_FORMULARIO_INGRESO));		
-		if(isDebug) logger.debug("countFormularioIngreso:"+parameter+STRING_URI+url);
+		logger.debug("countFormularioIngreso:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.countFormularioIngreso");
@@ -649,11 +740,11 @@ public class OtClientImplCommon {
 	public static Long saveFormularioIngreso(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmpaotFormularioIngresoApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_FORMULARIO_INGRESO));		
-		if(isDebug) logger.debug("saveFormularioIngreso:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveFormularioIngreso:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.saveFormularioIngreso");
@@ -662,15 +753,10 @@ public class OtClientImplCommon {
 		return response.getBody().getId();	
 	}
 
-	private final static String URI_REQUEST_SAVE_FORMULARIO_SALIDA = "saveFormularioSalida";
-	private final static String URI_REQUEST_VALIDATEFIELD_FORMULARIO_SALIDA = "validateFieldFormularioSalida";
-	private final static String URI_REQUEST_DELETE_FORMULARIO_SALIDA = "deleteFormularioSalida";
-	private final static String URI_REQUEST_FIND_FORMULARIO_SALIDA = "findFormularioSalida";
-	private final static String URI_REQUEST_COUNT_FORMULARIO_SALIDA = "countFormularioSalida";
-	private final static String URI_REQUEST_FIND_ENTRIES_FORMULARIO_SALIDA = "findEntriesFormularioSalida";	
-	private final static String URI_REQUEST_FIND_ALL_FORMULARIO_SALIDA = "findAllFormularioSalida";
-	
-	
+	private static final String URI_REQUEST_FIND_FORMULARIO_SALIDA = "findFormularioSalida";
+	private static final String URI_REQUEST_COUNT_FORMULARIO_SALIDA = "countFormularioSalida";
+	private static final String URI_REQUEST_FIND_ENTRIES_FORMULARIO_SALIDA = "findEntriesFormularioSalida";		
+	private static final String URI_REQUEST_SAVE_FORMULARIO_SALIDA = "saveFormularioSalida";
 	
 	/* **********************************************************************
 	 * Metodos FormularioSalida
@@ -679,11 +765,11 @@ public class OtClientImplCommon {
 	public static SmpaotFormularioSalidaApi findFormularioSalida(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_FORMULARIO_SALIDA));		
-		if(isDebug) logger.debug("findFormularioSalida:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findFormularioSalida:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotFormularioSalidaResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotFormularioSalidaResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findFormularioSalida");
@@ -696,11 +782,11 @@ public class OtClientImplCommon {
 	public static List<SmpaotFormularioSalidaApi> findEntriesFormularioSalida(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_FORMULARIO_SALIDA));		
-		if(isDebug) logger.debug("findEntriesFormularioSalida:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesFormularioSalida:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotFormularioSalidaListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotFormularioSalidaListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findEntriesFormularioSalida");
@@ -717,11 +803,11 @@ public class OtClientImplCommon {
 	public static int countFormularioSalida(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_FORMULARIO_SALIDA));		
-		if(isDebug) logger.debug("countFormularioSalida:"+parameter+STRING_URI+url);
+		logger.debug("countFormularioSalida:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.countFormularioSalida");
@@ -733,11 +819,11 @@ public class OtClientImplCommon {
 	public static Long saveFormularioSalida(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmpaotFormularioSalidaApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_FORMULARIO_SALIDA));		
-		if(isDebug) logger.debug("saveFormularioSalida:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveFormularioSalida:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.saveFormularioSalida");
@@ -746,15 +832,11 @@ public class OtClientImplCommon {
 		return response.getBody().getId();	
 	}
 
-	private final static String URI_REQUEST_SAVE_REPUESTOS_OT = "saveRepuestosOt";
-	private final static String URI_REQUEST_VALIDATEFIELD_REPUESTOS_OT = "validateFieldRepuestosOt";
-	private final static String URI_REQUEST_DELETE_REPUESTOS_OT = "deleteRepuestosOt";
-	private final static String URI_REQUEST_FIND_REPUESTOS_OT = "findRepuestosOt";
-	private final static String URI_REQUEST_COUNT_REPUESTOS_OT = "countRepuestosOt";
-	private final static String URI_REQUEST_FIND_ENTRIES_REPUESTOS_OT = "findEntriesRepuestosOt";	
-	private final static String URI_REQUEST_FIND_ALL_REPUESTOS_OT = "findAllRepuestosOt";
-	
-	
+	private static final String URI_REQUEST_FIND_REPUESTOS_OT = "findRepuestosOt";
+	private static final String URI_REQUEST_COUNT_REPUESTOS_OT = "countRepuestosOt";
+	private static final String URI_REQUEST_FIND_ENTRIES_REPUESTOS_OT = "findEntriesRepuestosOt";		
+	private static final String URI_REQUEST_SAVE_REPUESTOS_OT = "saveRepuestosOt";
+	private static final String URI_REQUEST_DELETE_REPUESTOS_OT = "deleteRepuestosOt";
 	
 	/* **********************************************************************
 	 * Metodos RepuestosOt
@@ -763,11 +845,11 @@ public class OtClientImplCommon {
 	public static SmpaotRepuestosOtApi findRepuestosOt(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_REPUESTOS_OT));		
-		if(isDebug) logger.debug("findRepuestosOt:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findRepuestosOt:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotRepuestosOtResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotRepuestosOtResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findRepuestosOt");
@@ -780,11 +862,11 @@ public class OtClientImplCommon {
 	public static List<SmpaotRepuestosOtApi> findEntriesRepuestosOt(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_REPUESTOS_OT));		
-		if(isDebug) logger.debug("findEntriesRepuestosOt:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesRepuestosOt:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotRepuestosOtListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotRepuestosOtListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findEntriesRepuestosOt");
@@ -801,11 +883,11 @@ public class OtClientImplCommon {
 	public static int countRepuestosOt(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_REPUESTOS_OT));		
-		if(isDebug) logger.debug("countRepuestosOt:"+parameter+STRING_URI+url);
+		logger.debug("countRepuestosOt:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.countRepuestosOt");
@@ -817,11 +899,11 @@ public class OtClientImplCommon {
 	public static Long saveRepuestosOt(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmpaotRepuestosOtApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_REPUESTOS_OT));		
-		if(isDebug) logger.debug("saveRepuestosOt:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveRepuestosOt:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.saveRepuestosOt");
@@ -833,26 +915,22 @@ public class OtClientImplCommon {
 	public static void deleteRepuestosOt(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_REPUESTOS_OT));		
-		if(isDebug) logger.debug("deleteRepuestosOt:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteRepuestosOt:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.deleteRepuestosOt");
 		ApiValidationUtil.checkError(response.getBody(), "ot.deleteRepuestosOt");
 	}
 
-	private final static String URI_REQUEST_SAVE_SERVICIOS_OT = "saveServiciosOt";
-	private final static String URI_REQUEST_VALIDATEFIELD_SERVICIOS_OT = "validateFieldServiciosOt";
-	private final static String URI_REQUEST_DELETE_SERVICIOS_OT = "deleteServiciosOt";
-	private final static String URI_REQUEST_FIND_SERVICIOS_OT = "findServiciosOt";
-	private final static String URI_REQUEST_COUNT_SERVICIOS_OT = "countServiciosOt";
-	private final static String URI_REQUEST_FIND_ENTRIES_SERVICIOS_OT = "findEntriesServiciosOt";	
-	private final static String URI_REQUEST_FIND_ALL_SERVICIOS_OT = "findAllServiciosOt";
-	
-	
+	private static final String URI_REQUEST_FIND_SERVICIOS_OT = "findServiciosOt";
+	private static final String URI_REQUEST_COUNT_SERVICIOS_OT = "countServiciosOt";
+	private static final String URI_REQUEST_FIND_ENTRIES_SERVICIOS_OT = "findEntriesServiciosOt";		
+	private static final String URI_REQUEST_SAVE_SERVICIOS_OT = "saveServiciosOt";
+	private static final String URI_REQUEST_DELETE_SERVICIOS_OT = "deleteServiciosOt";
 	
 	/* **********************************************************************
 	 * Metodos ServiciosOt
@@ -861,11 +939,11 @@ public class OtClientImplCommon {
 	public static SmpaotServiciosOtApi findServiciosOt(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_SERVICIOS_OT));		
-		if(isDebug) logger.debug("findServiciosOt:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findServiciosOt:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotServiciosOtResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotServiciosOtResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findServiciosOt");
@@ -878,11 +956,11 @@ public class OtClientImplCommon {
 	public static List<SmpaotServiciosOtApi> findEntriesServiciosOt(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_SERVICIOS_OT));		
-		if(isDebug) logger.debug("findEntriesServiciosOt:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesServiciosOt:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotServiciosOtListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotServiciosOtListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findEntriesServiciosOt");
@@ -899,11 +977,11 @@ public class OtClientImplCommon {
 	public static int countServiciosOt(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_SERVICIOS_OT));		
-		if(isDebug) logger.debug("countServiciosOt:"+parameter+STRING_URI+url);
+		logger.debug("countServiciosOt:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.countServiciosOt");
@@ -915,11 +993,11 @@ public class OtClientImplCommon {
 	public static Long saveServiciosOt(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmpaotServiciosOtApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_SERVICIOS_OT));		
-		if(isDebug) logger.debug("saveServiciosOt:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveServiciosOt:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.saveServiciosOt");
@@ -931,26 +1009,138 @@ public class OtClientImplCommon {
 	public static void deleteServiciosOt(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_SERVICIOS_OT));		
-		if(isDebug) logger.debug("deleteServiciosOt:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteServiciosOt:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.deleteServiciosOt");
 		ApiValidationUtil.checkError(response.getBody(), "ot.deleteServiciosOt");
 	}
 
-	private final static String URI_REQUEST_SAVE_PRESUPUESTO = "savePresupuesto";
-	private final static String URI_REQUEST_VALIDATEFIELD_PRESUPUESTO = "validateFieldPresupuesto";
-	private final static String URI_REQUEST_DELETE_PRESUPUESTO = "deletePresupuesto";
-	private final static String URI_REQUEST_FIND_PRESUPUESTO = "findPresupuesto";
-	private final static String URI_REQUEST_COUNT_PRESUPUESTO = "countPresupuesto";
-	private final static String URI_REQUEST_FIND_ENTRIES_PRESUPUESTO = "findEntriesPresupuesto";	
-	private final static String URI_REQUEST_FIND_ALL_PRESUPUESTO = "findAllPresupuesto";
+	private static final String URI_REQUEST_FIND_CONTRATO = "findContrato";
+	private static final String URI_REQUEST_COUNT_CONTRATO = "countContrato";
+	private static final String URI_REQUEST_FIND_ENTRIES_CONTRATO = "findEntriesContrato";		
+	private static final String URI_REQUEST_SAVE_CONTRATO = "saveContrato";
+	private static final String URI_REQUEST_DELETE_CONTRATO = "deleteContrato";
+	private static final String URI_REQUEST_FIND_ALL_CONTRATO = "findAllContrato";	
+	
+	/* **********************************************************************
+	 * Metodos Contrato
+	 * ******************************************************************* */
+
+	public static SmpaotContratoApi findContrato(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_CONTRATO));		
+		if(logger.isDebugEnabled())logger.debug(String.format("findContrato:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmpaotContratoResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotContratoResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.findContrato");
+		ApiValidationUtil.checkError(response.getBody(), "ot.findContrato");
+		
+		return (SmpaotContratoApi) response.getBody().getData();				
+	}	
 	
 	
+	public static List<SmpaotContratoApi> findEntriesContrato(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_CONTRATO));		
+		logger.debug("findEntriesContrato:"+parameter+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmpaotContratoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotContratoListResponse.class);
+		logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.findEntriesContrato");
+		ApiValidationUtil.checkError(response.getBody(), "ot.findEntriesContrato");
+		
+		//si no llegan datos crea el objeto sin datos
+		if(response.getBody().getData() == null){
+			return new ArrayList<SmpaotContratoApi>();
+		}
+		
+		return response.getBody().getData();					
+	}	
+	
+	public static int countContrato(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_CONTRATO));		
+		logger.debug("countContrato:"+parameter+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
+		logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.countContrato");
+		ApiValidationUtil.checkError(response.getBody(), "ot.countContrato");
+		
+		return response.getBody().getCount();					
+	}	
+	 
+	public static Long saveContrato(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmpaotContratoApi> parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_CONTRATO));		
+		if(logger.isDebugEnabled())logger.debug(String.format("saveContrato:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.saveContrato");
+		ApiValidationUtil.checkError(response.getBody(), "ot.saveContrato");
+		
+		return response.getBody().getId();	
+	}
+	
+	public static void deleteContrato(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_CONTRATO));		
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteContrato:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.deleteContrato");
+		ApiValidationUtil.checkError(response.getBody(), "ot.deleteContrato");
+	}
+	
+	public static List<SmpaotContratoApi> findAllContrato(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, SmBaseParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ALL_CONTRATO));		
+		if(logger.isDebugEnabled())logger.debug(String.format("findAllContrato:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmpaotContratoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotContratoListResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.findAllContrato");
+		ApiValidationUtil.checkError(response.getBody(), "ot.findAllContrato");
+		
+		//si no llegan datos crea el objeto sin datos
+		if(response.getBody().getData() == null){
+			return new ArrayList<SmpaotContratoApi>();
+		}
+		
+		return response.getBody().getData();					
+	}
+
+	private static final String URI_REQUEST_FIND_PRESUPUESTO = "findPresupuesto";
+	private static final String URI_REQUEST_COUNT_PRESUPUESTO = "countPresupuesto";
+	private static final String URI_REQUEST_FIND_ENTRIES_PRESUPUESTO = "findEntriesPresupuesto";		
+	private static final String URI_REQUEST_SAVE_PRESUPUESTO = "savePresupuesto";
+	private static final String URI_REQUEST_DELETE_PRESUPUESTO = "deletePresupuesto";
 	
 	/* **********************************************************************
 	 * Metodos Presupuesto
@@ -959,11 +1149,11 @@ public class OtClientImplCommon {
 	public static SmpaotPresupuestoApi findPresupuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_PRESUPUESTO));		
-		if(isDebug) logger.debug("findPresupuesto:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findPresupuesto:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotPresupuestoResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotPresupuestoResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findPresupuesto");
@@ -976,11 +1166,11 @@ public class OtClientImplCommon {
 	public static List<SmpaotPresupuestoApi> findEntriesPresupuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_PRESUPUESTO));		
-		if(isDebug) logger.debug("findEntriesPresupuesto:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesPresupuesto:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotPresupuestoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotPresupuestoListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.findEntriesPresupuesto");
@@ -997,11 +1187,11 @@ public class OtClientImplCommon {
 	public static int countPresupuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_PRESUPUESTO));		
-		if(isDebug) logger.debug("countPresupuesto:"+parameter+STRING_URI+url);
+		logger.debug("countPresupuesto:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.countPresupuesto");
@@ -1013,11 +1203,11 @@ public class OtClientImplCommon {
 	public static Long savePresupuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmpaotPresupuestoApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_PRESUPUESTO));		
-		if(isDebug) logger.debug("savePresupuesto:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("savePresupuesto:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.savePresupuesto");
@@ -1029,27 +1219,27 @@ public class OtClientImplCommon {
 	public static void deletePresupuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_PRESUPUESTO));		
-		if(isDebug) logger.debug("deletePresupuesto:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deletePresupuesto:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.deletePresupuesto");
 		ApiValidationUtil.checkError(response.getBody(), "ot.deletePresupuesto");
 	}
 
-	private final static String URI_REQUEST_CREAROT = "crearOT";
+	private static final String URI_REQUEST_CREAROT = "crearOT";
 
 	public static CreateItemData crearOT(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, CrearOtParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_CREAROT));		
-		if(isDebug) logger.debug("crearOT:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("crearOT:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CreateItemDataResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CreateItemDataResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.crearOT");
@@ -1060,16 +1250,16 @@ public class OtClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_EDITAROT = "editarOt";
+	private static final String URI_REQUEST_EDITAROT = "editarOt";
 
 	public static void editarOt(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, EditarOtParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_EDITAROT));		
-		if(isDebug) logger.debug("editarOt:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("editarOt:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.editarOt");
@@ -1080,16 +1270,16 @@ public class OtClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_ACTUALIZAROT = "actualizarOT";
+	private static final String URI_REQUEST_ACTUALIZAROT = "actualizarOT";
 
 	public static CreateItemData actualizarOT(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ActualizarOtParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_ACTUALIZAROT));		
-		if(isDebug) logger.debug("actualizarOT:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("actualizarOT:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CreateItemDataResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CreateItemDataResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.actualizarOT");
@@ -1100,16 +1290,16 @@ public class OtClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_CREARINGRESO = "crearIngreso";
+	private static final String URI_REQUEST_CREARINGRESO = "crearIngreso";
 
 	public static CreateItemData crearIngreso(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, CrearIngresoParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_CREARINGRESO));		
-		if(isDebug) logger.debug("crearIngreso:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("crearIngreso:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CreateItemDataResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CreateItemDataResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.crearIngreso");
@@ -1120,16 +1310,16 @@ public class OtClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_AGREGARREPUESTO = "agregarRepuesto";
+	private static final String URI_REQUEST_AGREGARREPUESTO = "agregarRepuesto";
 
 	public static CreateItemData agregarRepuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, AgregarRepuestoParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_AGREGARREPUESTO));		
-		if(isDebug) logger.debug("agregarRepuesto:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("agregarRepuesto:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CreateItemDataResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CreateItemDataResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.agregarRepuesto");
@@ -1140,16 +1330,16 @@ public class OtClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_AGREGARSERVICIO = "agregarServicio";
+	private static final String URI_REQUEST_AGREGARSERVICIO = "agregarServicio";
 
 	public static CreateItemData agregarServicio(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, AgregarServicioParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_AGREGARSERVICIO));		
-		if(isDebug) logger.debug("agregarServicio:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("agregarServicio:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CreateItemDataResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CreateItemDataResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.agregarServicio");
@@ -1160,16 +1350,16 @@ public class OtClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_CREARSALIDA = "crearSalida";
+	private static final String URI_REQUEST_CREARSALIDA = "crearSalida";
 
 	public static CreateItemData crearSalida(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, CrearSalidaParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_CREARSALIDA));		
-		if(isDebug) logger.debug("crearSalida:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("crearSalida:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CreateItemDataResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CreateItemDataResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.crearSalida");
@@ -1180,16 +1370,16 @@ public class OtClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_GETTRAZABILIDADOT = "getTrazabilidadOt";
+	private static final String URI_REQUEST_GETTRAZABILIDADOT = "getTrazabilidadOt";
 
 	public static List<SmpaotTrazabilidadOtApi> getTrazabilidadOt(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, GetTrazabilidadOtParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_GETTRAZABILIDADOT));		
-		if(isDebug) logger.debug("getTrazabilidadOt:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("getTrazabilidadOt:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotTrazabilidadOtListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotTrazabilidadOtListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.getTrazabilidadOt");
@@ -1200,16 +1390,16 @@ public class OtClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_GETREPUESTOSOT = "getRepuestosOT";
+	private static final String URI_REQUEST_GETREPUESTOSOT = "getRepuestosOT";
 
 	public static List<SmpaotRepuestosOtApi> getRepuestosOT(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, GetRepuestosOtParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_GETREPUESTOSOT));		
-		if(isDebug) logger.debug("getRepuestosOT:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("getRepuestosOT:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotRepuestosOtListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotRepuestosOtListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.getRepuestosOT");
@@ -1220,16 +1410,16 @@ public class OtClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_GETSERVICIOSOT = "getServiciosOT";
+	private static final String URI_REQUEST_GETSERVICIOSOT = "getServiciosOT";
 
 	public static List<SmpaotServiciosOtApi> getServiciosOT(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, GetServiciosOtParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_GETSERVICIOSOT));		
-		if(isDebug) logger.debug("getServiciosOT:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("getServiciosOT:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpaotServiciosOtListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotServiciosOtListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.getServiciosOT");
@@ -1240,16 +1430,16 @@ public class OtClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_GETNUEVOSESTADOVALIDOS = "getNuevosEstadoValidos";
+	private static final String URI_REQUEST_GETNUEVOSESTADOVALIDOS = "getNuevosEstadoValidos";
 
 	public static List<ComboItem> getNuevosEstadoValidos(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_GETNUEVOSESTADOVALIDOS));		
-		if(isDebug) logger.debug("getNuevosEstadoValidos:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("getNuevosEstadoValidos:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<ComboItemListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, ComboItemListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.getNuevosEstadoValidos");
@@ -1260,16 +1450,16 @@ public class OtClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_GETDATATABLEROCONTROL = "getDataTableroControl";
+	private static final String URI_REQUEST_GETDATATABLEROCONTROL = "getDataTableroControl";
 
 	public static SmDashboardData getDataTableroControl(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, GetDataTableroControlParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_GETDATATABLEROCONTROL));		
-		if(isDebug) logger.debug("getDataTableroControl:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("getDataTableroControl:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmDashboardDataResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmDashboardDataResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.getDataTableroControl");
@@ -1280,22 +1470,82 @@ public class OtClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_CARGAMASIVAFACTURAS = "cargaMasivaFacturas";
+	private static final String URI_REQUEST_CARGAMASIVAFACTURAS = "cargaMasivaFacturas";
 
 	public static String cargaMasivaFacturas(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, CargaMasivaFacturasParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_CARGAMASIVAFACTURAS));		
-		if(isDebug) logger.debug("cargaMasivaFacturas:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("cargaMasivaFacturas:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<StringResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, StringResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "ot.cargaMasivaFacturas");
 		ApiValidationUtil.checkError(response.getBody(), "ot.cargaMasivaFacturas");
 		
 		return response.getBody().getData();					
+	}
+	
+
+
+	private static final String URI_REQUEST_ACTUALIZARDATOSVEHICULO = "actualizarDatosVehiculo";
+
+	public static void actualizarDatosVehiculo(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ActualizarDatosVehiculoParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_ACTUALIZARDATOSVEHICULO));		
+		if(logger.isDebugEnabled())logger.debug(String.format("actualizarDatosVehiculo:%s", parameter)+STRING_URI+url);
+		 
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.actualizarDatosVehiculo");
+		ApiValidationUtil.checkError(response.getBody(), "ot.actualizarDatosVehiculo");
+		
+							
+	}
+	
+
+
+	private static final String URI_REQUEST_CONSULTARCONTRATOS = "consultarContratos";
+
+	public static List<SmpaotContratoApi> consultarContratos(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ConsultarContratosParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_CONSULTARCONTRATOS));		
+		if(logger.isDebugEnabled())logger.debug(String.format("consultarContratos:%s", parameter)+STRING_URI+url);
+		 
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmpaotContratoListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpaotContratoListResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.consultarContratos");
+		ApiValidationUtil.checkError(response.getBody(), "ot.consultarContratos");
+		
+		return response.getBody().getData();					
+	}
+	
+
+
+	private static final String URI_REQUEST_ACTUALIZAPRESUPUESTO = "actualizaPresupuesto";
+
+	public static void actualizaPresupuesto(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ActualizarPresupuestoParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_ACTUALIZAPRESUPUESTO));		
+		if(logger.isDebugEnabled())logger.debug(String.format("actualizaPresupuesto:%s", parameter)+STRING_URI+url);
+		 
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "ot.actualizaPresupuesto");
+		ApiValidationUtil.checkError(response.getBody(), "ot.actualizaPresupuesto");
+		
+							
 	}
 	
 

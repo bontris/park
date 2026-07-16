@@ -1,7 +1,9 @@
 package com.ospinternational.sm.smpa.api.data.ot;
 
-import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.io.Serializable;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -15,6 +17,12 @@ import java.time.LocalDateTime;
 public class SmpaotServiciosOtApi implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	/** Id en DB del registro */
+	private Long id;
+
+	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
+	private Boolean canDelete;	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -47,6 +55,9 @@ public class SmpaotServiciosOtApi implements Serializable {
 
 	/** Aprobado */
 	private Boolean aprobado;
+
+	/** Unidades del servicio */
+	private Integer unidades;
 
 	/** Evidencia */
 	private String evidencia;
@@ -204,6 +215,21 @@ public class SmpaotServiciosOtApi implements Serializable {
 	}
 	/**
 	 * Get Value
+	 * @return {@link SmpaotServiciosOtApi#unidades}
+	 */
+	public Integer getUnidades() {
+		return unidades;
+	}
+
+	/**
+	 * Set Value
+	 * @param unidades {@link SmpaotServiciosOtApi#unidades}
+	 */
+	public void setUnidades(Integer unidades) {
+		this.unidades = unidades;
+	}
+	/**
+	 * Get Value
 	 * @return {@link SmpaotServiciosOtApi#evidencia}
 	 */
 	public String getEvidencia() {
@@ -223,13 +249,6 @@ public class SmpaotServiciosOtApi implements Serializable {
 	 * Codigo comun
 	 * ********************************************************************************************
 	 */
-	 
-	 
-	/** Id en DB del registro */
-	private Long id;
-
-	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
-	private Boolean canDelete;
 
 
 	/**
@@ -300,6 +319,14 @@ public class SmpaotServiciosOtApi implements Serializable {
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
 		builder.append("ServiciosOtApi [id=").append(id)
+		.append(", otId=").append(otId)
+		.append(", codigoServicio=").append(codigoServicio)
+		.append(", valorSinIva=").append(valorSinIva)
+		.append(", valorIva=").append(valorIva)
+		.append(", adicional=").append(adicional)
+		.append(", aprobado=").append(aprobado)
+		.append(", unidades=").append(unidades)
+		.append(", evidencia=").append(evidencia)
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:toString: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***

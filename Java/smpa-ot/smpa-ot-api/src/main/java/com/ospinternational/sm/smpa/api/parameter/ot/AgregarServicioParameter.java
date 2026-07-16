@@ -30,6 +30,7 @@ public class AgregarServicioParameter extends SmBaseParameter {
 	
 	private Boolean adicional;
 	
+	private Integer unidades;
 	
 
 	@Override
@@ -37,7 +38,7 @@ public class AgregarServicioParameter extends SmBaseParameter {
 		StringBuilder builder = new StringBuilder();
 		builder.append("AgregarServicioParameter [otId=").append(otId).append(", idServicio=").append(idServicio)
 				.append(", codigoServicio=").append(codigoServicio).append(", nombreServicio=").append(nombreServicio)
-				.append(", notas=").append(notas).append(", adicional=").append(adicional).append("]");
+				.append(", notas=").append(notas).append(", adicional=").append(adicional).append(", unidades=").append(unidades).append("]");
 		return builder.toString();
 	}
 
@@ -87,6 +88,14 @@ public class AgregarServicioParameter extends SmBaseParameter {
 
 	public void setAdicional(Boolean adicional) {
 		this.adicional = adicional;
+	}
+
+	public Integer getUnidades() {
+		return unidades;
+	}
+
+	public void setUnidades(Integer unidades) {
+		this.unidades = unidades;
 	}
 	
 	

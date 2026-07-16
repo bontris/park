@@ -1,37 +1,22 @@
 package com.ospinternational.sm.smpa.api.client.impl.entidades;
 
-import java.util.List;
-import java.util.concurrent.Future;
-
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.AsyncResult;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
-import org.springframework.web.client.AsyncRestTemplate;
 import org.springframework.web.client.RestTemplate;
-import com.ospinternational.sm.api.parameter.ReorderParameter;
-
-import org.springframework.util.MultiValueMap;
-
-import com.ospinternational.sm.api.client.impl.SmBaseApiClientRestImpl;
-import com.ospinternational.sm.api.exception.SmApiException;
-import com.ospinternational.sm.api.parameter.DataParameter;
-import com.ospinternational.sm.api.parameter.ListPageParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
-import com.ospinternational.sm.api.data.ValidationField;
-import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
-import com.ospinternational.sm.api.util.ApiValidationUtil;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.smpa.api.client.entidades.EntidadesClient;
-
-
-import com.ospinternational.sm.smpa.api.data.entidades.SmpaentEntidadApi;
+import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
+import java.util.List;
 import com.ospinternational.sm.smpa.api.parameter.entidades.SmpaentEntidadCreateParameter;
-
 import com.ospinternational.sm.smpa.api.data.entidades.SmpaentVehiculoApi;
+import com.ospinternational.sm.smpa.api.data.entidades.SmpaentEntidadApi;
+import com.ospinternational.sm.smpa.api.client.entidades.EntidadesClient;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.util.ApiValidationUtil;
 import com.ospinternational.sm.api.parameter.StringParameter;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.DataParameter;
+import com.ospinternational.sm.api.client.impl.SmBaseApiClientRestImpl;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -64,10 +49,6 @@ public class EntidadesClientImpl extends SmBaseApiClientRestImpl  implements  En
 	public void setSmRestTemplate(RestTemplate restTemplate){
 	    this.smRestTemplate = restTemplate;				
 	}	
-	
-	private AsyncRestTemplate getAsyncRestTemplate(){		
-	    return new AsyncRestTemplate();				
-	}	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -77,8 +58,8 @@ public class EntidadesClientImpl extends SmBaseApiClientRestImpl  implements  En
 	 * ******************************************************************* */
 	
 	@Override
-	public SmpaentEntidadApi findEntidad(LongParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("findEntidad:"+parameter);
+	public SmpaentEntidadApi findEntidad(LongParameter parameter) throws SmException {
+		logger.info(String.format("findEntidad:%s", parameter));
 		try {
 			return EntidadesClientImplCommon.findEntidad(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -91,8 +72,8 @@ public class EntidadesClientImpl extends SmBaseApiClientRestImpl  implements  En
 	
 		
 	@Override
-	public Integer countEntidad(ListPageParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("countEntidad"+parameter);
+	public Integer countEntidad(ListPageParameter parameter) throws SmException {
+		logger.info(String.format("countEntidad:%s", parameter));
 		try {
 			return EntidadesClientImplCommon.countEntidad(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -104,9 +85,8 @@ public class EntidadesClientImpl extends SmBaseApiClientRestImpl  implements  En
 	}
 
 	@Override
-	public List<SmpaentEntidadApi> findEntriesEntidad(ListPageParameter parameter)
-			throws SmApiException, SmException {
-		if(isInfo)logger.info("findEntriesEntidad:"+parameter);
+	public List<SmpaentEntidadApi> findEntriesEntidad(ListPageParameter parameter) throws SmException {
+		logger.info("findEntriesEntidad:"+parameter);
 		try {
 			return EntidadesClientImplCommon.findEntriesEntidad(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -119,8 +99,8 @@ public class EntidadesClientImpl extends SmBaseApiClientRestImpl  implements  En
 		
 
 	@Override
-	public Long saveEntidad(DataParameter<SmpaentEntidadApi> parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("saveEntidad:"+parameter);
+	public Long saveEntidad(DataParameter<SmpaentEntidadApi> parameter) throws SmException {
+		logger.info(String.format("saveEntidad:%s", parameter));
 		try {
 			return EntidadesClientImplCommon.saveEntidad(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -133,8 +113,8 @@ public class EntidadesClientImpl extends SmBaseApiClientRestImpl  implements  En
 	
 
 	@Override
-	public void deleteEntidad(LongParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("deleteEntidad:"+parameter);
+	public void deleteEntidad(LongParameter parameter) throws SmException {
+		logger.info(String.format("deleteEntidad:%s", parameter));
 		try {
 			EntidadesClientImplCommon.deleteEntidad(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -146,8 +126,8 @@ public class EntidadesClientImpl extends SmBaseApiClientRestImpl  implements  En
 	}	
 
 	@Override
-	public Long createEntidad(SmpaentEntidadCreateParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("createEntidad:"+parameter);
+	public Long createEntidad(SmpaentEntidadCreateParameter parameter) throws SmException {
+		logger.info(String.format("createEntidad:%s", parameter));
 		try {
 			return EntidadesClientImplCommon.createEntidad(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -164,8 +144,8 @@ public class EntidadesClientImpl extends SmBaseApiClientRestImpl  implements  En
 	 * ******************************************************************* */
 	
 	@Override
-	public SmpaentVehiculoApi findVehiculo(LongParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("findVehiculo:"+parameter);
+	public SmpaentVehiculoApi findVehiculo(LongParameter parameter) throws SmException {
+		logger.info(String.format("findVehiculo:%s", parameter));
 		try {
 			return EntidadesClientImplCommon.findVehiculo(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -178,8 +158,8 @@ public class EntidadesClientImpl extends SmBaseApiClientRestImpl  implements  En
 	
 		
 	@Override
-	public Integer countVehiculo(ListPageParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("countVehiculo"+parameter);
+	public Integer countVehiculo(ListPageParameter parameter) throws SmException {
+		logger.info(String.format("countVehiculo:%s", parameter));
 		try {
 			return EntidadesClientImplCommon.countVehiculo(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -191,9 +171,8 @@ public class EntidadesClientImpl extends SmBaseApiClientRestImpl  implements  En
 	}
 
 	@Override
-	public List<SmpaentVehiculoApi> findEntriesVehiculo(ListPageParameter parameter)
-			throws SmApiException, SmException {
-		if(isInfo)logger.info("findEntriesVehiculo:"+parameter);
+	public List<SmpaentVehiculoApi> findEntriesVehiculo(ListPageParameter parameter) throws SmException {
+		logger.info("findEntriesVehiculo:"+parameter);
 		try {
 			return EntidadesClientImplCommon.findEntriesVehiculo(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -206,8 +185,8 @@ public class EntidadesClientImpl extends SmBaseApiClientRestImpl  implements  En
 		
 
 	@Override
-	public Long saveVehiculo(DataParameter<SmpaentVehiculoApi> parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("saveVehiculo:"+parameter);
+	public Long saveVehiculo(DataParameter<SmpaentVehiculoApi> parameter) throws SmException {
+		logger.info(String.format("saveVehiculo:%s", parameter));
 		try {
 			return EntidadesClientImplCommon.saveVehiculo(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -220,8 +199,8 @@ public class EntidadesClientImpl extends SmBaseApiClientRestImpl  implements  En
 	
 
 	@Override
-	public void deleteVehiculo(LongParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("deleteVehiculo:"+parameter);
+	public void deleteVehiculo(LongParameter parameter) throws SmException {
+		logger.info(String.format("deleteVehiculo:%s", parameter));
 		try {
 			EntidadesClientImplCommon.deleteVehiculo(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -232,8 +211,8 @@ public class EntidadesClientImpl extends SmBaseApiClientRestImpl  implements  En
 		}	
 	}	
 	@Override
-	public SmpaentVehiculoApi getVehiculoPorPlaca(StringParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("getVehiculoPorPlaca:"+parameter);
+	public SmpaentVehiculoApi getVehiculoPorPlaca(StringParameter parameter) throws SmException {
+		logger.info(String.format("getVehiculoPorPlaca:%s", parameter));
 		try {
 			return  EntidadesClientImplCommon.getVehiculoPorPlaca(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {

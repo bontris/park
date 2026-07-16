@@ -27,7 +27,7 @@ import com.ospinternational.sm.smpa.service.test.SmparepRepuestosTestConfig;
 @RunWith(SpringJUnit4ClassRunner.class)
 @EnableAsync
 @ContextConfiguration(classes={SmparepRepuestosTestConfig.class})
-@Rollback(false) //Si true no guarda datos en db
+@Rollback(true) //Si true no guarda datos en db
 public class SmparepRepuestosServiceJunit 
 {
 
@@ -38,7 +38,7 @@ public class SmparepRepuestosServiceJunit
 	
 	@Test
 	public void test(){
-		logger.debug("Test:");
+		if(logger.isDebugEnabled())logger.debug("Test:");
 		Assert.assertTrue("Todo Bien", true);
 	}
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:custom: ***

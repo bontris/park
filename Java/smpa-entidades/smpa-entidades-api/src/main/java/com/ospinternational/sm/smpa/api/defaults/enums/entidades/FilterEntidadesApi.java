@@ -20,8 +20,6 @@ public interface FilterEntidadesApi {
 	public static String FILTER = "FILTER";
 	
 	public static final String FIELD_ID = "id";
-
-
 	public static final String FIELD_CLASEVEHICULO = "claseVehiculo"; 
 	public static final String FIELD_OBSERVACIONES = "observaciones"; 
 	public static final String FIELD_CODIGO = "codigo"; 

@@ -1,67 +1,54 @@
 package com.ospinternational.sm.smpa.api.client.impl.reportes;
 
-import java.net.URI;
-import java.util.ArrayList;
-import java.util.List;
-
-import org.apache.commons.codec.binary.Base64;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.client.AsyncRestTemplate;
 import org.springframework.web.client.RestTemplate;
-import com.ospinternational.sm.api.parameter.ReorderParameter;
-
-import org.springframework.util.MultiValueMap;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.OutputStream;
-import org.apache.commons.io.IOUtils;
-import org.springframework.core.io.Resource;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import com.ospinternational.sm.exception.codes.SmExceptionCodes;
-
-import com.ospinternational.sm.api.data.ApiHeader;
-import com.ospinternational.sm.api.parameter.DataParameter;
-import com.ospinternational.sm.api.parameter.ListPageParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
-import com.ospinternational.sm.api.response.IntegerResponse;
-import com.ospinternational.sm.api.response.CountResponse;
-import com.ospinternational.sm.api.response.IdResponse;
-import com.ospinternational.sm.api.response.SmBaseResponse;
-import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
-import com.ospinternational.sm.api.response.ValidationFieldResponse;
-import com.ospinternational.sm.api.data.ValidationField;
-import com.ospinternational.sm.api.util.ApiValidationUtil;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.util.cipher.Cipher;
-import com.ospinternational.sm.smpa.api.data.reportes.SmpadataTemaApi;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataTemaListResponse;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataTemaResponse;
-import com.ospinternational.sm.smpa.api.parameter.reportes.SmpadataTemaCreateParameter;
-
-import com.ospinternational.sm.smpa.api.data.reportes.SmpadataSuscripcionTemaApi;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataSuscripcionTemaListResponse;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataSuscripcionTemaResponse;
-import com.ospinternational.sm.smpa.api.data.reportes.SmpadataMensajeApi;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataMensajeListResponse;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataMensajeResponse;
-import com.ospinternational.sm.smpa.api.parameter.reportes.SmpadataMensajeCreateParameter;
-
-import com.ospinternational.sm.smpa.api.data.reportes.SmpadataNotificacionApi;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataNotificacionListResponse;
-import com.ospinternational.sm.smpa.api.response.reportes.SmpadataNotificacionResponse;
-import com.ospinternational.sm.api.parameter.StringParameter;
-import com.ospinternational.sm.smpa.api.data.pojo.reportes.SuscripcionesData;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpEntity;
+import org.slf4j.LoggerFactory;
+import org.slf4j.Logger;
+import org.apache.commons.codec.binary.Base64;
+import java.util.List;
+import java.util.ArrayList;
+import java.net.URI;
 import com.ospinternational.sm.smpa.api.response.reportes.SuscripcionesDataResponse;
-import com.ospinternational.sm.smpa.api.parameter.reportes.ActualizarSuscripcionesParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
+import com.ospinternational.sm.smpa.api.response.reportes.SmpadataTemaResponse;
+import com.ospinternational.sm.smpa.api.response.reportes.SmpadataTemaListResponse;
+import com.ospinternational.sm.smpa.api.response.reportes.SmpadataSuscripcionTemaResponse;
+import com.ospinternational.sm.smpa.api.response.reportes.SmpadataSuscripcionTemaListResponse;
+import com.ospinternational.sm.smpa.api.response.reportes.SmpadataReportesResponse;
+import com.ospinternational.sm.smpa.api.response.reportes.SmpadataReportesListResponse;
+import com.ospinternational.sm.smpa.api.response.reportes.SmpadataNotificacionResponse;
+import com.ospinternational.sm.smpa.api.response.reportes.SmpadataNotificacionListResponse;
+import com.ospinternational.sm.smpa.api.response.reportes.SmpadataMensajeResponse;
+import com.ospinternational.sm.smpa.api.response.reportes.SmpadataMensajeListResponse;
+import com.ospinternational.sm.smpa.api.response.reportes.GenerarReporteDataResponse;
+import com.ospinternational.sm.smpa.api.parameter.reportes.SmpadataTemaCreateParameter;
+import com.ospinternational.sm.smpa.api.parameter.reportes.SmpadataMensajeCreateParameter;
+import com.ospinternational.sm.smpa.api.parameter.reportes.GenerarReporteParameter;
+import com.ospinternational.sm.smpa.api.parameter.reportes.EnviarNotificacionEmailParameter;
 import com.ospinternational.sm.smpa.api.parameter.reportes.CambiarEstadoNotificacionesParameter;
+import com.ospinternational.sm.smpa.api.parameter.reportes.ActualizarSuscripcionesParameter;
+import com.ospinternational.sm.smpa.api.data.reportes.SmpadataTemaApi;
+import com.ospinternational.sm.smpa.api.data.reportes.SmpadataSuscripcionTemaApi;
+import com.ospinternational.sm.smpa.api.data.reportes.SmpadataReportesApi;
+import com.ospinternational.sm.smpa.api.data.reportes.SmpadataNotificacionApi;
+import com.ospinternational.sm.smpa.api.data.reportes.SmpadataMensajeApi;
+import com.ospinternational.sm.smpa.api.data.pojo.reportes.SuscripcionesData;
+import com.ospinternational.sm.smpa.api.data.pojo.reportes.GenerarReporteData;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.util.ApiValidationUtil;
+import com.ospinternational.sm.api.response.SmBaseResponse;
+import com.ospinternational.sm.api.response.IdResponse;
+import com.ospinternational.sm.api.response.CountResponse;
+import com.ospinternational.sm.api.parameter.StringParameter;
+import com.ospinternational.sm.api.parameter.SmBaseParameter;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.DataParameter;
+import com.ospinternational.sm.api.data.ApiHeader;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -75,18 +62,17 @@ import com.ospinternational.sm.smpa.api.parameter.reportes.CambiarEstadoNotifica
 public class ReportesClientImplCommon {
 
 	/** SLF4j */
-	private final static Logger logger = LoggerFactory.getLogger(ReportesClientImplCommon.class);
-	private final static boolean isDebug = logger.isDebugEnabled();	
-	
+	private static final Logger logger = LoggerFactory.getLogger(ReportesClientImplCommon.class);
+
 	/*
 	 * ********************************************************************************************
 	 * URL y Constantes
 	 * ********************************************************************************************
 	 */		
-	private final static String HTTPS = "https";
-	private final static String HTTP = "http";
-	private final static String STRING_FORMAT = "%s://%s:%s/%s%s";
-	private final static String STRING_URI = ",URI=";
+	private static final String HTTPS = "https";
+	private static final String HTTP = "http";
+	private static final String STRING_FORMAT = "%s://%s:%s/%s%s";
+	private static final String STRING_URI = ",URI=";
 	
 	/*
 	 * ********************************************************************************************
@@ -127,15 +113,11 @@ public class ReportesClientImplCommon {
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 
-	private final static String URI_REQUEST_SAVE_TEMA = "saveTema";
-	private final static String URI_REQUEST_VALIDATEFIELD_TEMA = "validateFieldTema";
-	private final static String URI_REQUEST_DELETE_TEMA = "deleteTema";
-	private final static String URI_REQUEST_FIND_TEMA = "findTema";
-	private final static String URI_REQUEST_COUNT_TEMA = "countTema";
-	private final static String URI_REQUEST_FIND_ENTRIES_TEMA = "findEntriesTema";	
-	private final static String URI_REQUEST_FIND_ALL_TEMA = "findAllTema";
-	
-	
+	private static final String URI_REQUEST_FIND_TEMA = "findTema";
+	private static final String URI_REQUEST_COUNT_TEMA = "countTema";
+	private static final String URI_REQUEST_FIND_ENTRIES_TEMA = "findEntriesTema";		
+	private static final String URI_REQUEST_SAVE_TEMA = "saveTema";
+	private static final String URI_REQUEST_DELETE_TEMA = "deleteTema";
 	
 	/* **********************************************************************
 	 * Metodos Tema
@@ -144,11 +126,11 @@ public class ReportesClientImplCommon {
 	public static SmpadataTemaApi findTema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_TEMA));		
-		if(isDebug) logger.debug("findTema:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findTema:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpadataTemaResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpadataTemaResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.findTema");
@@ -161,11 +143,11 @@ public class ReportesClientImplCommon {
 	public static List<SmpadataTemaApi> findEntriesTema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_TEMA));		
-		if(isDebug) logger.debug("findEntriesTema:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesTema:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpadataTemaListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpadataTemaListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.findEntriesTema");
@@ -182,11 +164,11 @@ public class ReportesClientImplCommon {
 	public static int countTema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_TEMA));		
-		if(isDebug) logger.debug("countTema:"+parameter+STRING_URI+url);
+		logger.debug("countTema:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.countTema");
@@ -198,11 +180,11 @@ public class ReportesClientImplCommon {
 	public static Long saveTema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmpadataTemaApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_TEMA));		
-		if(isDebug) logger.debug("saveTema:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveTema:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.saveTema");
@@ -214,27 +196,27 @@ public class ReportesClientImplCommon {
 	public static void deleteTema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_TEMA));		
-		if(isDebug) logger.debug("deleteTema:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteTema:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.deleteTema");
 		ApiValidationUtil.checkError(response.getBody(), "reportes.deleteTema");
 	}
 
-	private final static String URI_REQUEST_CREATE_TEMA = "createTema";
+	private static final String URI_REQUEST_CREATE_TEMA = "createTema";
 	
 	public static Long createTema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, SmpadataTemaCreateParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_CREATE_TEMA));		
-		if(isDebug) logger.debug("createTema:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug("createTema:"+parameter+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.createTema");
@@ -244,15 +226,9 @@ public class ReportesClientImplCommon {
 	}
 	
 
-	private final static String URI_REQUEST_SAVE_SUSCRIPCION_TEMA = "saveSuscripcionTema";
-	private final static String URI_REQUEST_VALIDATEFIELD_SUSCRIPCION_TEMA = "validateFieldSuscripcionTema";
-	private final static String URI_REQUEST_DELETE_SUSCRIPCION_TEMA = "deleteSuscripcionTema";
-	private final static String URI_REQUEST_FIND_SUSCRIPCION_TEMA = "findSuscripcionTema";
-	private final static String URI_REQUEST_COUNT_SUSCRIPCION_TEMA = "countSuscripcionTema";
-	private final static String URI_REQUEST_FIND_ENTRIES_SUSCRIPCION_TEMA = "findEntriesSuscripcionTema";	
-	private final static String URI_REQUEST_FIND_ALL_SUSCRIPCION_TEMA = "findAllSuscripcionTema";
-	
-	
+	private static final String URI_REQUEST_FIND_SUSCRIPCION_TEMA = "findSuscripcionTema";
+	private static final String URI_REQUEST_COUNT_SUSCRIPCION_TEMA = "countSuscripcionTema";
+	private static final String URI_REQUEST_FIND_ENTRIES_SUSCRIPCION_TEMA = "findEntriesSuscripcionTema";		
 	
 	/* **********************************************************************
 	 * Metodos SuscripcionTema
@@ -261,11 +237,11 @@ public class ReportesClientImplCommon {
 	public static SmpadataSuscripcionTemaApi findSuscripcionTema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_SUSCRIPCION_TEMA));		
-		if(isDebug) logger.debug("findSuscripcionTema:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findSuscripcionTema:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpadataSuscripcionTemaResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpadataSuscripcionTemaResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.findSuscripcionTema");
@@ -278,11 +254,11 @@ public class ReportesClientImplCommon {
 	public static List<SmpadataSuscripcionTemaApi> findEntriesSuscripcionTema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_SUSCRIPCION_TEMA));		
-		if(isDebug) logger.debug("findEntriesSuscripcionTema:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesSuscripcionTema:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpadataSuscripcionTemaListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpadataSuscripcionTemaListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.findEntriesSuscripcionTema");
@@ -299,11 +275,11 @@ public class ReportesClientImplCommon {
 	public static int countSuscripcionTema(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_SUSCRIPCION_TEMA));		
-		if(isDebug) logger.debug("countSuscripcionTema:"+parameter+STRING_URI+url);
+		logger.debug("countSuscripcionTema:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.countSuscripcionTema");
@@ -312,15 +288,11 @@ public class ReportesClientImplCommon {
 		return response.getBody().getCount();					
 	}	
 
-	private final static String URI_REQUEST_SAVE_MENSAJE = "saveMensaje";
-	private final static String URI_REQUEST_VALIDATEFIELD_MENSAJE = "validateFieldMensaje";
-	private final static String URI_REQUEST_DELETE_MENSAJE = "deleteMensaje";
-	private final static String URI_REQUEST_FIND_MENSAJE = "findMensaje";
-	private final static String URI_REQUEST_COUNT_MENSAJE = "countMensaje";
-	private final static String URI_REQUEST_FIND_ENTRIES_MENSAJE = "findEntriesMensaje";	
-	private final static String URI_REQUEST_FIND_ALL_MENSAJE = "findAllMensaje";
-	
-	
+	private static final String URI_REQUEST_FIND_MENSAJE = "findMensaje";
+	private static final String URI_REQUEST_COUNT_MENSAJE = "countMensaje";
+	private static final String URI_REQUEST_FIND_ENTRIES_MENSAJE = "findEntriesMensaje";		
+	private static final String URI_REQUEST_SAVE_MENSAJE = "saveMensaje";
+	private static final String URI_REQUEST_DELETE_MENSAJE = "deleteMensaje";
 	
 	/* **********************************************************************
 	 * Metodos Mensaje
@@ -329,11 +301,11 @@ public class ReportesClientImplCommon {
 	public static SmpadataMensajeApi findMensaje(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_MENSAJE));		
-		if(isDebug) logger.debug("findMensaje:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findMensaje:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpadataMensajeResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpadataMensajeResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.findMensaje");
@@ -346,11 +318,11 @@ public class ReportesClientImplCommon {
 	public static List<SmpadataMensajeApi> findEntriesMensaje(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_MENSAJE));		
-		if(isDebug) logger.debug("findEntriesMensaje:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesMensaje:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpadataMensajeListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpadataMensajeListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.findEntriesMensaje");
@@ -367,11 +339,11 @@ public class ReportesClientImplCommon {
 	public static int countMensaje(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_MENSAJE));		
-		if(isDebug) logger.debug("countMensaje:"+parameter+STRING_URI+url);
+		logger.debug("countMensaje:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.countMensaje");
@@ -383,11 +355,11 @@ public class ReportesClientImplCommon {
 	public static Long saveMensaje(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, DataParameter<SmpadataMensajeApi> parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_SAVE_MENSAJE));		
-		if(isDebug) logger.debug("saveMensaje:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("saveMensaje:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.saveMensaje");
@@ -399,27 +371,27 @@ public class ReportesClientImplCommon {
 	public static void deleteMensaje(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_MENSAJE));		
-		if(isDebug) logger.debug("deleteMensaje:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteMensaje:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.deleteMensaje");
 		ApiValidationUtil.checkError(response.getBody(), "reportes.deleteMensaje");
 	}
 
-	private final static String URI_REQUEST_CREATE_MENSAJE = "createMensaje";
+	private static final String URI_REQUEST_CREATE_MENSAJE = "createMensaje";
 	
 	public static Long createMensaje(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, SmpadataMensajeCreateParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_CREATE_MENSAJE));		
-		if(isDebug) logger.debug("createMensaje:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug("createMensaje:"+parameter+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<IdResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, IdResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.createMensaje");
@@ -429,15 +401,10 @@ public class ReportesClientImplCommon {
 	}
 	
 
-	private final static String URI_REQUEST_SAVE_NOTIFICACION = "saveNotificacion";
-	private final static String URI_REQUEST_VALIDATEFIELD_NOTIFICACION = "validateFieldNotificacion";
-	private final static String URI_REQUEST_DELETE_NOTIFICACION = "deleteNotificacion";
-	private final static String URI_REQUEST_FIND_NOTIFICACION = "findNotificacion";
-	private final static String URI_REQUEST_COUNT_NOTIFICACION = "countNotificacion";
-	private final static String URI_REQUEST_FIND_ENTRIES_NOTIFICACION = "findEntriesNotificacion";	
-	private final static String URI_REQUEST_FIND_ALL_NOTIFICACION = "findAllNotificacion";
-	
-	
+	private static final String URI_REQUEST_FIND_NOTIFICACION = "findNotificacion";
+	private static final String URI_REQUEST_COUNT_NOTIFICACION = "countNotificacion";
+	private static final String URI_REQUEST_FIND_ENTRIES_NOTIFICACION = "findEntriesNotificacion";		
+	private static final String URI_REQUEST_DELETE_NOTIFICACION = "deleteNotificacion";
 	
 	/* **********************************************************************
 	 * Metodos Notificacion
@@ -446,11 +413,11 @@ public class ReportesClientImplCommon {
 	public static SmpadataNotificacionApi findNotificacion(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_NOTIFICACION));		
-		if(isDebug) logger.debug("findNotificacion:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("findNotificacion:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpadataNotificacionResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpadataNotificacionResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.findNotificacion");
@@ -463,11 +430,11 @@ public class ReportesClientImplCommon {
 	public static List<SmpadataNotificacionApi> findEntriesNotificacion(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_NOTIFICACION));		
-		if(isDebug) logger.debug("findEntriesNotificacion:"+parameter+STRING_URI+url);
+		logger.debug("findEntriesNotificacion:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpadataNotificacionListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpadataNotificacionListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.findEntriesNotificacion");
@@ -484,11 +451,11 @@ public class ReportesClientImplCommon {
 	public static int countNotificacion(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_NOTIFICACION));		
-		if(isDebug) logger.debug("countNotificacion:"+parameter+STRING_URI+url);
+		logger.debug("countNotificacion:"+parameter+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.countNotificacion");
@@ -500,27 +467,104 @@ public class ReportesClientImplCommon {
 	public static void deleteNotificacion(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_NOTIFICACION));		
-		if(isDebug) logger.debug("deleteNotificacion:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteNotificacion:%s", parameter)+STRING_URI+url);
 		
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.deleteNotificacion");
 		ApiValidationUtil.checkError(response.getBody(), "reportes.deleteNotificacion");
 	}
 
-	private final static String URI_REQUEST_CONSULTASUSCRIPCIONESNOTIFICACIONES = "consultaSuscripcionesNotificaciones";
+	private static final String URI_REQUEST_FIND_REPORTES = "findReportes";
+	private static final String URI_REQUEST_COUNT_REPORTES = "countReportes";
+	private static final String URI_REQUEST_FIND_ENTRIES_REPORTES = "findEntriesReportes";		
+	private static final String URI_REQUEST_DELETE_REPORTES = "deleteReportes";
+	
+	/* **********************************************************************
+	 * Metodos Reportes
+	 * ******************************************************************* */
+
+	public static SmpadataReportesApi findReportes(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_REPORTES));		
+		if(logger.isDebugEnabled())logger.debug(String.format("findReportes:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmpadataReportesResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpadataReportesResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "reportes.findReportes");
+		ApiValidationUtil.checkError(response.getBody(), "reportes.findReportes");
+		
+		return (SmpadataReportesApi) response.getBody().getData();				
+	}	
+	
+	
+	public static List<SmpadataReportesApi> findEntriesReportes(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_FIND_ENTRIES_REPORTES));		
+		logger.debug("findEntriesReportes:"+parameter+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmpadataReportesListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpadataReportesListResponse.class);
+		logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "reportes.findEntriesReportes");
+		ApiValidationUtil.checkError(response.getBody(), "reportes.findEntriesReportes");
+		
+		//si no llegan datos crea el objeto sin datos
+		if(response.getBody().getData() == null){
+			return new ArrayList<SmpadataReportesApi>();
+		}
+		
+		return response.getBody().getData();					
+	}	
+	
+	public static int countReportes(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ListPageParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_COUNT_REPORTES));		
+		logger.debug("countReportes:"+parameter+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<CountResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, CountResponse.class);
+		logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "reportes.countReportes");
+		ApiValidationUtil.checkError(response.getBody(), "reportes.countReportes");
+		
+		return response.getBody().getCount();					
+	}	
+	
+	public static void deleteReportes(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, LongParameter parameter) throws SmException {
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_DELETE_REPORTES));		
+		if(logger.isDebugEnabled())logger.debug(String.format("deleteReportes:%s", parameter)+STRING_URI+url);
+		
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "reportes.deleteReportes");
+		ApiValidationUtil.checkError(response.getBody(), "reportes.deleteReportes");
+	}
+
+	private static final String URI_REQUEST_CONSULTASUSCRIPCIONESNOTIFICACIONES = "consultaSuscripcionesNotificaciones";
 
 	public static SuscripcionesData consultaSuscripcionesNotificaciones(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, StringParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_CONSULTASUSCRIPCIONESNOTIFICACIONES));		
-		if(isDebug) logger.debug("consultaSuscripcionesNotificaciones:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("consultaSuscripcionesNotificaciones:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SuscripcionesDataResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SuscripcionesDataResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.consultaSuscripcionesNotificaciones");
@@ -531,16 +575,16 @@ public class ReportesClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_ACTUALIZARSUSCRIPCIONES = "actualizarSuscripciones";
+	private static final String URI_REQUEST_ACTUALIZARSUSCRIPCIONES = "actualizarSuscripciones";
 
 	public static void actualizarSuscripciones(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, ActualizarSuscripcionesParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_ACTUALIZARSUSCRIPCIONES));		
-		if(isDebug) logger.debug("actualizarSuscripciones:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("actualizarSuscripciones:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.actualizarSuscripciones");
@@ -551,16 +595,16 @@ public class ReportesClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_CONSULTARNOTIFICACIONES = "consultarNotificaciones";
+	private static final String URI_REQUEST_CONSULTARNOTIFICACIONES = "consultarNotificaciones";
 
 	public static List<SmpadataNotificacionApi> consultarNotificaciones(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, SmBaseParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_CONSULTARNOTIFICACIONES));		
-		if(isDebug) logger.debug("consultarNotificaciones:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("consultarNotificaciones:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmpadataNotificacionListResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmpadataNotificacionListResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.consultarNotificaciones");
@@ -571,20 +615,60 @@ public class ReportesClientImplCommon {
 	
 
 
-	private final static String URI_REQUEST_CAMBIARESTADONOTIFICACIONES = "cambiarEstadoNotificaciones";
+	private static final String URI_REQUEST_CAMBIARESTADONOTIFICACIONES = "cambiarEstadoNotificaciones";
 
 	public static void cambiarEstadoNotificaciones(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, CambiarEstadoNotificacionesParameter parameter) throws SmException{
 		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
 		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_CAMBIARESTADONOTIFICACIONES));		
-		if(isDebug) logger.debug("cambiarEstadoNotificaciones:"+parameter+STRING_URI+url);
+		if(logger.isDebugEnabled())logger.debug(String.format("cambiarEstadoNotificaciones:%s", parameter)+STRING_URI+url);
 		 
 		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
 		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
-		if(isDebug) logger.debug("Response:"+response.getBody());
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
 		
 		//Valida respuesta del API para lanzar Excepciones
 		ApiValidationUtil.checkException(response.getBody(), "reportes.cambiarEstadoNotificaciones");
 		ApiValidationUtil.checkError(response.getBody(), "reportes.cambiarEstadoNotificaciones");
+		
+							
+	}
+	
+
+
+	private static final String URI_REQUEST_GENERARREPORTE = "generarReporte";
+
+	public static GenerarReporteData generarReporte(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, GenerarReporteParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_GENERARREPORTE));		
+		if(logger.isDebugEnabled())logger.debug(String.format("generarReporte:%s", parameter)+STRING_URI+url);
+		 
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<GenerarReporteDataResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, GenerarReporteDataResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "reportes.generarReporte");
+		ApiValidationUtil.checkError(response.getBody(), "reportes.generarReporte");
+		
+		return response.getBody().getData();					
+	}
+	
+
+
+	private static final String URI_REQUEST_ENVIARNOTIFICACIONEMAIL = "enviarNotificacionEmail";
+
+	public static void enviarNotificacionEmail(RestTemplate restTemplate, Boolean isSslEnabled, String host, Integer port, String user, String password, String urlPathPref, EnviarNotificacionEmailParameter parameter) throws SmException{
+		String URI_PROTOCOL = (isSslEnabled) ? HTTPS : HTTP;
+		URI url = URI.create(String.format(STRING_FORMAT, URI_PROTOCOL, host, port.toString(), urlPathPref, URI_REQUEST_ENVIARNOTIFICACIONEMAIL));		
+		if(logger.isDebugEnabled())logger.debug(String.format("enviarNotificacionEmail:%s", parameter)+STRING_URI+url);
+		 
+		HttpEntity<Object> request = new HttpEntity<Object>(parameter, getHttpHeader(user, password, parameter));
+		ResponseEntity<SmBaseResponse> response = restTemplate.exchange(url, HttpMethod.POST, request, SmBaseResponse.class);
+		if(logger.isDebugEnabled())logger.debug("Response:"+response.getBody());
+		
+		//Valida respuesta del API para lanzar Excepciones
+		ApiValidationUtil.checkException(response.getBody(), "reportes.enviarNotificacionEmail");
+		ApiValidationUtil.checkError(response.getBody(), "reportes.enviarNotificacionEmail");
 		
 							
 	}

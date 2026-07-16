@@ -20,10 +20,9 @@ public interface FilterRepuestosApi {
 	public static String FILTER = "FILTER";
 	
 	public static final String FIELD_ID = "id";
-
-
 	public static final String FIELD_UNIDAD = "unidad"; 
 	public static final String FIELD_PRECIO = "precio"; 
+	public static final String FIELD_CATEGORIATALLER = "categoriaTallerId"; 
 	public static final String FIELD_TIPOVEHICULO = "tipoVehiculoId"; 
 	public static final String FIELD_SISTEMA = "sistemaId"; 
 	public static final String FIELD_TIPOVEHICULO_SERIE = "tipoVehiculo.serieId"; 
@@ -31,6 +30,7 @@ public interface FilterRepuestosApi {
 	public static final String FIELD_REPUESTO_SUBSISTEMA = "repuesto.subsistemaId"; 
 	public static final String FIELD_SERIE = "serieId"; 
 	public static final String FIELD_SERVICIO_CODIGO = "servicio.codigo"; 
+	public static final String FIELD_APROBADO = "aprobado"; 
 	public static final String FIELD_TIPOVEHICULO_CODIGO = "tipoVehiculo.codigo"; 
 	public static final String FIELD_SERVICIO = "servicioId"; 
 	public static final String FIELD_SERVICIO_NOMBRE = "servicio.nombre"; 
@@ -45,14 +45,20 @@ public interface FilterRepuestosApi {
 	public static final String FIELD_PERIODOGARANTIA = "periodoGarantia"; 
 	public static final String FIELD_PRECIOUNIDAD = "precioUnidad"; 
 	public static final String FIELD_SERVICIO_SISTEMA = "servicio.sistemaId"; 
+	public static final String FIELD_DESCRIPCION = "descripcion"; 
 	public static final String FIELD_CODIGO = "codigo"; 
+	public static final String FIELD_SERVICIO_APROBADO = "servicio.aprobado"; 
+	public static final String FIELD_SERVICIO_CATEGORIATALLER = "servicio.categoriaTallerId"; 
 	public static final String FIELD_REPUESTO_TIPO = "repuesto.tipoId"; 
 	public static final String FIELD_TIPOVEHICULO_ID = "tipoVehiculo.id"; 
 	public static final String FIELD_NOMBRE = "nombre"; 
 	public static final String FIELD_TIPOVEHICULO_CLASE = "tipoVehiculo.clase"; 
+	public static final String FIELD_REPUESTO_CATEGORIATALLER = "repuesto.categoriaTallerId"; 
 	public static final String FIELD_TIPO = "tipoId"; 
 	public static final String FIELD_CLASE = "clase"; 
+	public static final String FIELD_NOTAS = "notas"; 
 	public static final String FIELD_PORCENTAJEIVA = "porcentajeIva"; 
+	public static final String FIELD_REPUESTO_APROBADO = "repuesto.aprobado"; 
 	public static final String FIELD_TIPOCOMBUSTIBLE = "tipoCombustible"; 
 	public static final String FIELD_REPUESTO_ID = "repuesto.id"; 
 	public static final String FIELD_REPUESTO_SISTEMA = "repuesto.sistemaId"; 
@@ -73,6 +79,10 @@ public interface FilterRepuestosApi {
 	public static final String TIPOREPUESTO_CODIGO = "codigo"; 
 /** TipoRepuesto.nombre: String*/
 	public static final String TIPOREPUESTO_NOMBRE = "nombre"; 
+/** CategoriaTaller.codigo: String*/
+	public static final String CATEGORIATALLER_CODIGO = "codigo"; 
+/** CategoriaTaller.descripcion: String*/
+	public static final String CATEGORIATALLER_DESCRIPCION = "descripcion"; 
 /** Marca.nombre: String*/
 	public static final String MARCA_NOMBRE = "nombre"; 
 /** Marca.codigo: String*/
@@ -103,6 +113,8 @@ public interface FilterRepuestosApi {
 	public static final String REPUESTO_SUBSISTEMA = "subsistemaId"; 
 /** Repuesto.tipo: Entity*/
 	public static final String REPUESTO_TIPO = "tipoId"; 
+/** Repuesto.categoriaTaller: Entity*/
+	public static final String REPUESTO_CATEGORIATALLER = "categoriaTallerId"; 
 /** Repuesto.unidad: Enum*/
 	public static final String REPUESTO_UNIDAD = "unidad"; 
 /** Repuesto.precioUnidad: Double*/
@@ -111,6 +123,10 @@ public interface FilterRepuestosApi {
 	public static final String REPUESTO_PORCENTAJEIVA = "porcentajeIva"; 
 /** Repuesto.periodoGarantia: Integer*/
 	public static final String REPUESTO_PERIODOGARANTIA = "periodoGarantia"; 
+/** Repuesto.notas: String*/
+	public static final String REPUESTO_NOTAS = "notas"; 
+/** Repuesto.aprobado: Boolean*/
+	public static final String REPUESTO_APROBADO = "aprobado"; 
 /** RepuestosPorTipoVehiculo.tipoVehiculo.id: Long*/
 	public static final String REPUESTOSPORTIPOVEHICULO_TIPOVEHICULO_ID = "tipoVehiculo.id"; 
 /** RepuestosPorTipoVehiculo.tipoVehiculo.codigo: String*/
@@ -135,6 +151,10 @@ public interface FilterRepuestosApi {
 	public static final String REPUESTOSPORTIPOVEHICULO_REPUESTO_SUBSISTEMA = "repuesto.subsistemaId"; 
 /** RepuestosPorTipoVehiculo.repuesto.tipo: Entity*/
 	public static final String REPUESTOSPORTIPOVEHICULO_REPUESTO_TIPO = "repuesto.tipoId"; 
+/** RepuestosPorTipoVehiculo.repuesto.aprobado: Boolean*/
+	public static final String REPUESTOSPORTIPOVEHICULO_REPUESTO_APROBADO = "repuesto.aprobado"; 
+/** RepuestosPorTipoVehiculo.repuesto.categoriaTaller: Entity*/
+	public static final String REPUESTOSPORTIPOVEHICULO_REPUESTO_CATEGORIATALLER = "repuesto.categoriaTallerId"; 
 /** Servicio.codigo: String*/
 	public static final String SERVICIO_CODIGO = "codigo"; 
 /** Servicio.nombre: String*/
@@ -143,10 +163,16 @@ public interface FilterRepuestosApi {
 	public static final String SERVICIO_SISTEMA = "sistemaId"; 
 /** Servicio.subsistema: Entity*/
 	public static final String SERVICIO_SUBSISTEMA = "subsistemaId"; 
+/** Servicio.categoriaTaller: Entity*/
+	public static final String SERVICIO_CATEGORIATALLER = "categoriaTallerId"; 
 /** Servicio.precio: Double*/
 	public static final String SERVICIO_PRECIO = "precio"; 
 /** Servicio.porcentajeIva: Double*/
 	public static final String SERVICIO_PORCENTAJEIVA = "porcentajeIva"; 
+/** Servicio.notas: String*/
+	public static final String SERVICIO_NOTAS = "notas"; 
+/** Servicio.aprobado: Boolean*/
+	public static final String SERVICIO_APROBADO = "aprobado"; 
 /** ServiciosPorTipoVehiculo.tipoVehiculo.id: Long*/
 	public static final String SERVICIOSPORTIPOVEHICULO_TIPOVEHICULO_ID = "tipoVehiculo.id"; 
 /** ServiciosPorTipoVehiculo.tipoVehiculo.codigo: String*/
@@ -169,6 +195,10 @@ public interface FilterRepuestosApi {
 	public static final String SERVICIOSPORTIPOVEHICULO_SERVICIO_SISTEMA = "servicio.sistemaId"; 
 /** ServiciosPorTipoVehiculo.servicio.subsistema: Entity*/
 	public static final String SERVICIOSPORTIPOVEHICULO_SERVICIO_SUBSISTEMA = "servicio.subsistemaId"; 
+/** ServiciosPorTipoVehiculo.servicio.aprobado: Boolean*/
+	public static final String SERVICIOSPORTIPOVEHICULO_SERVICIO_APROBADO = "servicio.aprobado"; 
+/** ServiciosPorTipoVehiculo.servicio.categoriaTaller: Entity*/
+	public static final String SERVICIOSPORTIPOVEHICULO_SERVICIO_CATEGORIATALLER = "servicio.categoriaTallerId"; 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***

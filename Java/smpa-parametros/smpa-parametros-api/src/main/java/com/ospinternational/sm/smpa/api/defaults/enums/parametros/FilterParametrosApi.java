@@ -20,11 +20,10 @@ public interface FilterParametrosApi {
 	public static String FILTER = "FILTER";
 	
 	public static final String FIELD_ID = "id";
-
-
 	public static final String FIELD_DESCRIPCION = "descripcion"; 
 	public static final String FIELD_CODIGO = "codigo"; 
 	public static final String FIELD_VALOR = "valor"; 
+	public static final String FIELD_FECHA = "fecha"; 
 
 /* Lista complementaria de filtros con key por tabla */
 
@@ -34,6 +33,12 @@ public interface FilterParametrosApi {
 	public static final String PARAMETRO_VALOR = "valor"; 
 /** Parametro.descripcion: String*/
 	public static final String PARAMETRO_DESCRIPCION = "descripcion"; 
+/** Festivos.codigo: String*/
+	public static final String FESTIVOS_CODIGO = "codigo"; 
+/** Festivos.fecha: LocalDate*/
+	public static final String FESTIVOS_FECHA = "fecha"; 
+/** Festivos.descripcion: String*/
+	public static final String FESTIVOS_DESCRIPCION = "descripcion"; 
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***

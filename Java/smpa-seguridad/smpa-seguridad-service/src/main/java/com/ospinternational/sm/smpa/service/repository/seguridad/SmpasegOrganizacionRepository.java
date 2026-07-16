@@ -18,6 +18,8 @@ public interface SmpasegOrganizacionRepository extends SmCrudRepository<SmpasegO
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
+	public int countByCategoriaTallerId(Long id);
+
 	/**
 	 * Equivalente a un findAll.Se utiliza para el listado en web
 	 * Como el findAll no soporta paginacion se utiliza este metodo para obtener todo
@@ -35,6 +37,7 @@ public interface SmpasegOrganizacionRepository extends SmCrudRepository<SmpasegO
 
 	public List<SmpasegOrganizacion> findAll();
 	
+	public boolean existsByCategoriaTallerId(Long id);
 
 
 	public SmpasegOrganizacion findByCodigo(String codigo);

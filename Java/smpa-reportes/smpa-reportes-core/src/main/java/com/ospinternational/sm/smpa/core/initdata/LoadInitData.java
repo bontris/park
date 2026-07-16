@@ -35,8 +35,8 @@ public class LoadInitData extends SmBaseCoreBusiness {
 	private ManagerClient selfManagerClient;	
 		
 
-	private void callLoadInitDataFunction(ApiHeader header) throws SmApiException, SmException{
-		logger.debug("callLoadInitDataFunction:"+header);
+	private void callLoadInitDataFunction(ApiHeader header) throws SmException{
+		if(logger.isDebugEnabled())logger.debug("callLoadInitDataFunction:"+header);
 		
 		StringParameter stringParameter = new StringParameter();
 		stringParameter.setHeader(header);
@@ -48,10 +48,10 @@ public class LoadInitData extends SmBaseCoreBusiness {
 	 * @param includeDevData true: crea registros de prueba para desarrollo
 	 */
 	public void loadInitData(boolean includeDevData){
-		if(isInfo)logger.info("loadInitData:"+includeDevData);
+		logger.info("loadInitData:"+includeDevData);
 		
 		try {
-			callLoadInitDataFunction(new ApiHeader(reportesCoreConfig.getCoreName(), reportesCoreConfig.getSystemUserId()));
+			callLoadInitDataFunction(new ApiHeader(reportesCoreConfig.getCoreName(), reportesCoreConfig.getSystemUserId(), reportesCoreConfig.getTenantId()));
 		} catch (Exception e) {
 			logger.error("Error loadInitData:"+e);
 			return;
@@ -60,5 +60,8 @@ public class LoadInitData extends SmBaseCoreBusiness {
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
-		}
 	}
+//*** SM-APPBUILDER:USER-CONTENT:START:BODY:LoadInitDataEnd: ***
+
+//*** SM-APPBUILDER:USER-CONTENT:END ***
+}

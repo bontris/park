@@ -1,62 +1,47 @@
 package com.ospinternational.sm.smpa.core.business;
 
-import com.ospinternational.sm.api.parameter.DataParameter;
-import com.ospinternational.sm.api.parameter.ListPageParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
-import com.ospinternational.sm.api.parameter.StringParameter;
-import com.ospinternational.sm.api.response.IntegerResponse;
-import com.ospinternational.sm.api.response.CountResponse;
-import com.ospinternational.sm.api.response.DataListResponse;
-import com.ospinternational.sm.api.response.DataResponse;
-import com.ospinternational.sm.api.response.IdResponse;
-import com.ospinternational.sm.api.response.SmBaseResponse;
-import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
-import com.ospinternational.sm.api.parameter.manager.SmDataSetParameter;
-import com.ospinternational.sm.api.response.manager.SmDataSetResponse;
-import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
-import com.ospinternational.sm.api.response.ValidationFieldResponse;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.api.parameter.ReorderParameter;
-
-import org.springframework.web.multipart.MultipartFile;
-
-
-
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepSistemaApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSistemaResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSistemaListResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepSubsistemaApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSubsistemaResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSubsistemaListResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepTipoRepuestoApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepTipoRepuestoResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepTipoRepuestoListResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepMarcaApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepMarcaResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepMarcaListResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepSerieApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSerieResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSerieListResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepTipoVehiculoApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepTipoVehiculoResponse;
 import com.ospinternational.sm.smpa.api.response.repuestos.SmparepTipoVehiculoListResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepRepuestoApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepRepuestoResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepRepuestoListResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepRepuestosPorTipoVehiculoApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepRepuestosPorTipoVehiculoResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepRepuestosPorTipoVehiculoListResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepServicioApi;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepTipoRepuestoListResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSubsistemaListResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSistemaListResponse;
 import com.ospinternational.sm.smpa.api.response.repuestos.SmparepServicioResponse;
 import com.ospinternational.sm.smpa.api.response.repuestos.SmparepServicioListResponse;
-import com.ospinternational.sm.smpa.api.data.repuestos.SmparepServiciosPorTipoVehiculoApi;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepServiciosPorTipoVehiculoResponse;
-import com.ospinternational.sm.smpa.api.response.repuestos.SmparepServiciosPorTipoVehiculoListResponse;
-import com.ospinternational.sm.smpa.api.parameter.repuestos.BuscarRepuestoParameter;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepSerieListResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepRepuestoResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepRepuestoListResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepMarcaListResponse;
+import com.ospinternational.sm.smpa.api.response.repuestos.SmparepCategoriaTallerListResponse;
+import com.ospinternational.sm.smpa.api.parameter.repuestos.SmparepCategoriaTallerCreateParameter;
+import com.ospinternational.sm.smpa.api.parameter.repuestos.BuscarSubsistemaPorSistemaParameter;
 import com.ospinternational.sm.smpa.api.parameter.repuestos.BuscarServicioParameter;
+import com.ospinternational.sm.smpa.api.parameter.repuestos.BuscarSeriesPorMarcaParameter;
+import com.ospinternational.sm.smpa.api.parameter.repuestos.BuscarRepuestoParameter;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepTipoVehiculoApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepTipoRepuestoApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepSubsistemaApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepSistemaApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepServiciosPorTipoVehiculoApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepServicioApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepSerieApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepRepuestosPorTipoVehiculoApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepRepuestoApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepMarcaApi;
+import com.ospinternational.sm.smpa.api.data.repuestos.SmparepCategoriaTallerApi;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.response.SmBaseResponse;
+import com.ospinternational.sm.api.response.IntegerResponse;
+import com.ospinternational.sm.api.response.IdResponse;
+import com.ospinternational.sm.api.response.DataResponse;
+import com.ospinternational.sm.api.response.DataListResponse;
+import com.ospinternational.sm.api.response.CountResponse;
+import com.ospinternational.sm.api.parameter.manager.ManagerParameter;
 import com.ospinternational.sm.api.parameter.StringParameter;
-import com.ospinternational.sm.api.parameter.StringParameter;
+import com.ospinternational.sm.api.parameter.SmBaseParameter;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.DataParameter;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -125,6 +110,26 @@ public interface RepuestosCoreBusiness {
 	public SmparepTipoRepuestoListResponse findAllTipoRepuesto(SmBaseParameter parameter) throws SmException ;
 
 	/* **********************************************************************
+	 * Metodos CategoriaTaller
+	 * ******************************************************************* */
+	
+	public DataResponse<SmparepCategoriaTallerApi> findCategoriaTaller(LongParameter parameter) throws SmException ;	
+	
+	public CountResponse countCategoriaTaller(ListPageParameter parameter) throws SmException ;
+	
+	public DataListResponse<SmparepCategoriaTallerApi> findEntriesCategoriaTaller(ListPageParameter parameter) throws SmException ;
+
+	public IdResponse saveCategoriaTaller(DataParameter<SmparepCategoriaTallerApi> parameter) throws SmException ;
+	
+
+	public SmBaseResponse deleteCategoriaTaller(LongParameter parameter) throws SmException;
+
+	public IdResponse createCategoriaTaller(SmparepCategoriaTallerCreateParameter parameter) throws SmException;
+	
+
+	public SmparepCategoriaTallerListResponse findAllCategoriaTaller(SmBaseParameter parameter) throws SmException ;
+
+	/* **********************************************************************
 	 * Metodos Marca
 	 * ******************************************************************* */
 	
@@ -170,6 +175,8 @@ public interface RepuestosCoreBusiness {
 	
 
 	public SmBaseResponse deleteTipoVehiculo(LongParameter parameter) throws SmException;
+
+	public SmparepTipoVehiculoListResponse findAllTipoVehiculo(SmBaseParameter parameter) throws SmException ;
 
 	/* **********************************************************************
 	 * Metodos Repuesto
@@ -238,15 +245,21 @@ public interface RepuestosCoreBusiness {
 	
 
 	/**
+	 * Retorna numero total de registros para consulta buscarRepuesto	
+	*/
+	public IntegerResponse countBuscarRepuesto(BuscarRepuestoParameter parameter) throws SmException;
+	
+
+	/**
 	 * Buscar Servicio	
 	*/
 	public SmparepServicioListResponse buscarServicio(BuscarServicioParameter parameter) throws SmException;
 	
 
 	/**
-	 * Obtiene registro de repuesto por codigo	
+	 * Retorna numero total de registros para consulta buscarServicio	
 	*/
-	public SmparepRepuestoResponse getRepuestoPorCodigo(StringParameter parameter) throws SmException;
+	public IntegerResponse countBuscarServicio(BuscarServicioParameter parameter) throws SmException;
 	
 
 	/**
@@ -254,6 +267,32 @@ public interface RepuestosCoreBusiness {
 	*/
 	public SmparepServicioResponse getServicioPorCodigo(StringParameter parameter) throws SmException;
 	
+
+	/**
+	 * Consulta las series por marca	
+	*/
+	public SmparepSerieListResponse buscarSeriesPorMarca(BuscarSeriesPorMarcaParameter parameter) throws SmException;
+	
+
+	/**
+	 * Consulta subsistemas por el sistema	
+	*/
+	public SmparepSubsistemaListResponse buscarSubsistemaPorSistema(BuscarSubsistemaPorSistemaParameter parameter) throws SmException;
+	
+
+	/**
+	 * Obtiene registro de repuesto por codigo	
+	*/
+	public SmparepRepuestoResponse getRepuestoPorCodigo(StringParameter parameter) throws SmException;
+	
+	
+	/**
+	 * Metodo que ejecuta script sql por demanda
+	 * @param parameter
+	 * @return
+	 * @throws SmException
+	 */
+	public SmBaseResponse updateSchema(StringParameter parameter) throws SmException;
 	/**
 	 * Retorna información de estado del microservicio: configuración, estado
 	 * @param option tipo de datos a retornar
@@ -265,16 +304,15 @@ public interface RepuestosCoreBusiness {
 	 * Cambia configuración o estado del microservicio
 	 * @param parameter parametros 
 	 */
-	public void smManagerSet(ManagerParameter parameter) throws SmException, Exception;
+	public void smManagerSet(ManagerParameter parameter) throws SmException;
 	
 	/**
 	 * Carga datos iniciales o por defecto
 	 * @param parameter
 	 * @return
 	 * @throws SmException
-	 * @throws Exception
 	 */
-	public SmBaseResponse loadInitData(StringParameter parameter) throws SmException, Exception;	
+	public SmBaseResponse loadInitData(StringParameter parameter) throws SmException;	
 	
 	
 	/**
@@ -282,26 +320,6 @@ public interface RepuestosCoreBusiness {
 	 * @param parameter
 	 * @return
 	 * @throws SmException
-	 * @throws Exception
 	 */
-	public SmBaseResponse processTask(StringParameter parameter) throws SmException, Exception;	
-	
-	/**
-	 * Guarda datos envisdos desde el componente ETL
-	 * @param parameter
-	 * @return
-	 * @throws SmException
-	 * @throws Exception
-	 */
-	public SmDataSetResponse saveEtlData(SmDataSetParameter parameter) throws SmException, Exception;
-	
-	/**
-	 * Metodo que ejecuta script sql por demanda
-	 * @param parameter
-	 * @return
-	 * @throws SmException
-	 * @throws Exception
-	 */
-	public SmBaseResponse updateSchema(StringParameter parameter) throws SmException, Exception;
-			
+	public SmBaseResponse processTask(StringParameter parameter) throws SmException;	
 }

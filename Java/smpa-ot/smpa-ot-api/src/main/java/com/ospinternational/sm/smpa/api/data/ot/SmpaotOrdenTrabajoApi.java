@@ -1,10 +1,10 @@
 package com.ospinternational.sm.smpa.api.data.ot;
 
-import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.io.Serializable;
 import com.ospinternational.sm.smpa.api.data.enums.ot.SmpaotPrioridadOtApi;
-
 import com.ospinternational.sm.smpa.api.data.enums.ot.SmpaotEstadoOtApi;
+
 
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
@@ -19,6 +19,12 @@ import com.ospinternational.sm.smpa.api.data.enums.ot.SmpaotEstadoOtApi;
 public class SmpaotOrdenTrabajoApi implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	/** Id en DB del registro */
+	private Long id;
+
+	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
+	private Boolean canDelete;	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -34,11 +40,17 @@ public class SmpaotOrdenTrabajoApi implements Serializable {
 	/** Serie */
 	private String serie;
 
+	/** Modelo */
+	private Integer modelo;
+
 	/** Clase Vehiculo */
 	private String claseVehiculo;
 
 	/** Datos Extra Vehiculo */
 	private String datosExtraVehiculo;
+
+	/** Tipo Mantenimiento */
+	private SmpaotTipoMantenimientoApi tipoMantenimiento;
 
 	/** Fecha Creación */
 	private LocalDateTime creacion;
@@ -60,6 +72,9 @@ public class SmpaotOrdenTrabajoApi implements Serializable {
 
 	/** Taller */
 	private SmpaotTallerApi taller;
+
+	/** Contrato */
+	private SmpaotContratoApi contrato;
 
 	/** Id Formulario Ingreso */
 	private Long formularioIngresoId;
@@ -93,6 +108,15 @@ public class SmpaotOrdenTrabajoApi implements Serializable {
 
 	/** Factura Servicios */
 	private String facturaServicios;
+
+	/**  Numero de oTs creadas a la misma placa en los ultimos 6 meses */
+	private Integer reincidente;
+
+	/** Fecha limite del ANS al estado actual */
+	private LocalDateTime fechaAnsEstado;
+
+	/** Fecha Ans Cancelación */
+	private LocalDateTime fechaAnsCancelacion;
 
 
 	/**
@@ -157,6 +181,21 @@ public class SmpaotOrdenTrabajoApi implements Serializable {
 	}
 	/**
 	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajoApi#modelo}
+	 */
+	public Integer getModelo() {
+		return modelo;
+	}
+
+	/**
+	 * Set Value
+	 * @param modelo {@link SmpaotOrdenTrabajoApi#modelo}
+	 */
+	public void setModelo(Integer modelo) {
+		this.modelo = modelo;
+	}
+	/**
+	 * Get Value
 	 * @return {@link SmpaotOrdenTrabajoApi#claseVehiculo}
 	 */
 	public String getClaseVehiculo() {
@@ -184,6 +223,21 @@ public class SmpaotOrdenTrabajoApi implements Serializable {
 	 */
 	public void setDatosExtraVehiculo(String datosExtraVehiculo) {
 		this.datosExtraVehiculo = datosExtraVehiculo;
+	}
+	/**
+	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajoApi#tipoMantenimiento}
+	 */
+	public SmpaotTipoMantenimientoApi getTipoMantenimiento() {
+		return tipoMantenimiento;
+	}
+
+	/**
+	 * Set Value
+	 * @param tipoMantenimiento {@link SmpaotOrdenTrabajoApi#tipoMantenimiento}
+	 */
+	public void setTipoMantenimiento(SmpaotTipoMantenimientoApi tipoMantenimiento) {
+		this.tipoMantenimiento = tipoMantenimiento;
 	}
 	/**
 	 * Get Value
@@ -289,6 +343,21 @@ public class SmpaotOrdenTrabajoApi implements Serializable {
 	 */
 	public void setTaller(SmpaotTallerApi taller) {
 		this.taller = taller;
+	}
+	/**
+	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajoApi#contrato}
+	 */
+	public SmpaotContratoApi getContrato() {
+		return contrato;
+	}
+
+	/**
+	 * Set Value
+	 * @param contrato {@link SmpaotOrdenTrabajoApi#contrato}
+	 */
+	public void setContrato(SmpaotContratoApi contrato) {
+		this.contrato = contrato;
 	}
 	/**
 	 * Get Value
@@ -455,19 +524,57 @@ public class SmpaotOrdenTrabajoApi implements Serializable {
 	public void setFacturaServicios(String facturaServicios) {
 		this.facturaServicios = facturaServicios;
 	}
+	/**
+	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajoApi#reincidente}
+	 */
+	public Integer getReincidente() {
+		return reincidente;
+	}
+
+	/**
+	 * Set Value
+	 * @param reincidente {@link SmpaotOrdenTrabajoApi#reincidente}
+	 */
+	public void setReincidente(Integer reincidente) {
+		this.reincidente = reincidente;
+	}
+	/**
+	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajoApi#fechaAnsEstado}
+	 */
+	public LocalDateTime getFechaAnsEstado() {
+		return fechaAnsEstado;
+	}
+
+	/**
+	 * Set Value
+	 * @param fechaAnsEstado {@link SmpaotOrdenTrabajoApi#fechaAnsEstado}
+	 */
+	public void setFechaAnsEstado(LocalDateTime fechaAnsEstado) {
+		this.fechaAnsEstado = fechaAnsEstado;
+	}
+	/**
+	 * Get Value
+	 * @return {@link SmpaotOrdenTrabajoApi#fechaAnsCancelacion}
+	 */
+	public LocalDateTime getFechaAnsCancelacion() {
+		return fechaAnsCancelacion;
+	}
+
+	/**
+	 * Set Value
+	 * @param fechaAnsCancelacion {@link SmpaotOrdenTrabajoApi#fechaAnsCancelacion}
+	 */
+	public void setFechaAnsCancelacion(LocalDateTime fechaAnsCancelacion) {
+		this.fechaAnsCancelacion = fechaAnsCancelacion;
+	}
 
 	/*
 	 * ********************************************************************************************
 	 * Codigo comun
 	 * ********************************************************************************************
 	 */
-	 
-	 
-	/** Id en DB del registro */
-	private Long id;
-
-	/** Indica si el registro puede ser eliminado. No es parte de la entidad. Es calculado por el service */
-	private Boolean canDelete;
 
 
 	/**
@@ -539,7 +646,11 @@ public class SmpaotOrdenTrabajoApi implements Serializable {
 		StringBuilder builder = new StringBuilder();
 		builder.append("OrdenTrabajoApi [id=").append(id)
 		.append(", placa=").append(placa)
+		.append(", marca=").append(marca)
+		.append(", serie=").append(serie)
+		.append(", claseVehiculo=").append(claseVehiculo)
 		.append(", creacion=").append(creacion)
+		.append(", entidad=").append(entidad)
 		.append(", estado=").append(estado)
 		.append(", formularioIngresoId=").append(formularioIngresoId)
 		.append(", formularioSalidaId=").append(formularioSalidaId)
@@ -549,6 +660,8 @@ public class SmpaotOrdenTrabajoApi implements Serializable {
 		.append(", subtotalServicios=").append(subtotalServicios)
 		.append(", totalCotizado=").append(totalCotizado)
 		.append(", totalCerrado=").append(totalCerrado)
+		.append(", facturaServicios=").append(facturaServicios)
+		.append(", reincidente=").append(reincidente)
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:toString: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***

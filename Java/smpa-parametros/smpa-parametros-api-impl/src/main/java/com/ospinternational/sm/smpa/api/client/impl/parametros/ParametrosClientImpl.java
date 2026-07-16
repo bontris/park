@@ -1,37 +1,24 @@
 package com.ospinternational.sm.smpa.api.client.impl.parametros;
 
-import java.util.List;
-import java.util.concurrent.Future;
-
-import org.springframework.scheduling.annotation.Async;
-import org.springframework.scheduling.annotation.AsyncResult;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
-import org.springframework.web.client.AsyncRestTemplate;
 import org.springframework.web.client.RestTemplate;
-import com.ospinternational.sm.api.parameter.ReorderParameter;
-
-import org.springframework.util.MultiValueMap;
-
-import com.ospinternational.sm.api.client.impl.SmBaseApiClientRestImpl;
-import com.ospinternational.sm.api.exception.SmApiException;
-import com.ospinternational.sm.api.parameter.DataParameter;
-import com.ospinternational.sm.api.parameter.ListPageParameter;
-import com.ospinternational.sm.api.parameter.LongParameter;
-import com.ospinternational.sm.api.parameter.SmBaseParameter;
-import com.ospinternational.sm.api.data.ValidationField;
-import com.ospinternational.sm.api.parameter.ValidateFieldParameter;
-import com.ospinternational.sm.api.util.ApiValidationUtil;
-import com.ospinternational.sm.exception.SmException;
-import com.ospinternational.sm.smpa.api.client.parametros.ParametrosClient;
-
-
-import com.ospinternational.sm.smpa.api.data.parametros.SmpaparParametroApi;
+import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
+import java.util.List;
+import java.time.LocalDateTime;
 import com.ospinternational.sm.smpa.api.parameter.parametros.SmpaparParametroCreateParameter;
-
+import com.ospinternational.sm.smpa.api.parameter.parametros.CalcularAnsParameter;
+import com.ospinternational.sm.smpa.api.data.parametros.SmpaparParametroApi;
+import com.ospinternational.sm.smpa.api.data.parametros.SmpaparFestivosApi;
+import com.ospinternational.sm.smpa.api.client.parametros.ParametrosClient;
+import com.ospinternational.sm.exception.SmException;
+import com.ospinternational.sm.api.util.ApiValidationUtil;
 import com.ospinternational.sm.api.parameter.StringParameter;
-import com.ospinternational.sm.api.response.StringResponse;
+import com.ospinternational.sm.api.parameter.LongParameter;
+import com.ospinternational.sm.api.parameter.ListPageParameter;
+import com.ospinternational.sm.api.parameter.DataParameter;
+import com.ospinternational.sm.api.client.impl.SmBaseApiClientRestImpl;
+
+
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
 
@@ -64,10 +51,6 @@ public class ParametrosClientImpl extends SmBaseApiClientRestImpl  implements  P
 	public void setSmRestTemplate(RestTemplate restTemplate){
 	    this.smRestTemplate = restTemplate;				
 	}	
-	
-	private AsyncRestTemplate getAsyncRestTemplate(){		
-	    return new AsyncRestTemplate();				
-	}	
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:1: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -77,8 +60,8 @@ public class ParametrosClientImpl extends SmBaseApiClientRestImpl  implements  P
 	 * ******************************************************************* */
 	
 	@Override
-	public SmpaparParametroApi findParametro(LongParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("findParametro:"+parameter);
+	public SmpaparParametroApi findParametro(LongParameter parameter) throws SmException {
+		logger.info(String.format("findParametro:%s", parameter));
 		try {
 			return ParametrosClientImplCommon.findParametro(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -91,8 +74,8 @@ public class ParametrosClientImpl extends SmBaseApiClientRestImpl  implements  P
 	
 		
 	@Override
-	public Integer countParametro(ListPageParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("countParametro"+parameter);
+	public Integer countParametro(ListPageParameter parameter) throws SmException {
+		logger.info(String.format("countParametro:%s", parameter));
 		try {
 			return ParametrosClientImplCommon.countParametro(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -104,9 +87,8 @@ public class ParametrosClientImpl extends SmBaseApiClientRestImpl  implements  P
 	}
 
 	@Override
-	public List<SmpaparParametroApi> findEntriesParametro(ListPageParameter parameter)
-			throws SmApiException, SmException {
-		if(isInfo)logger.info("findEntriesParametro:"+parameter);
+	public List<SmpaparParametroApi> findEntriesParametro(ListPageParameter parameter) throws SmException {
+		logger.info("findEntriesParametro:"+parameter);
 		try {
 			return ParametrosClientImplCommon.findEntriesParametro(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -119,8 +101,8 @@ public class ParametrosClientImpl extends SmBaseApiClientRestImpl  implements  P
 		
 
 	@Override
-	public Long saveParametro(DataParameter<SmpaparParametroApi> parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("saveParametro:"+parameter);
+	public Long saveParametro(DataParameter<SmpaparParametroApi> parameter) throws SmException {
+		logger.info(String.format("saveParametro:%s", parameter));
 		try {
 			return ParametrosClientImplCommon.saveParametro(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -133,8 +115,8 @@ public class ParametrosClientImpl extends SmBaseApiClientRestImpl  implements  P
 	
 
 	@Override
-	public void deleteParametro(LongParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("deleteParametro:"+parameter);
+	public void deleteParametro(LongParameter parameter) throws SmException {
+		logger.info(String.format("deleteParametro:%s", parameter));
 		try {
 			ParametrosClientImplCommon.deleteParametro(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -146,8 +128,8 @@ public class ParametrosClientImpl extends SmBaseApiClientRestImpl  implements  P
 	}	
 
 	@Override
-	public Long createParametro(SmpaparParametroCreateParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("createParametro:"+parameter);
+	public Long createParametro(SmpaparParametroCreateParameter parameter) throws SmException {
+		logger.info(String.format("createParametro:%s", parameter));
 		try {
 			return ParametrosClientImplCommon.createParametro(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
@@ -158,11 +140,96 @@ public class ParametrosClientImpl extends SmBaseApiClientRestImpl  implements  P
 		}	
 	}
 	
+	
+	/* **********************************************************************
+	 * Metodos Festivos 
+	 * ******************************************************************* */
+	
 	@Override
-	public String getValorParametroByCodigo(StringParameter parameter) throws SmApiException, SmException {
-		if(isInfo)logger.info("getValorParametroByCodigo:"+parameter);
+	public SmpaparFestivosApi findFestivos(LongParameter parameter) throws SmException {
+		logger.info(String.format("findFestivos:%s", parameter));
+		try {
+			return ParametrosClientImplCommon.findFestivos(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
+		} catch (SmException e) {
+			throw e;
+		} catch (Exception e) {
+			String[] exceptionData = {serviceId, ip, port.toString()};
+			throw ApiValidationUtil.requestExceptionToSmApiException(e, exceptionData);
+		}	
+	}
+	
+		
+	@Override
+	public Integer countFestivos(ListPageParameter parameter) throws SmException {
+		logger.info(String.format("countFestivos:%s", parameter));
+		try {
+			return ParametrosClientImplCommon.countFestivos(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
+		} catch (SmException e) {
+			throw e;
+		} catch (Exception e) {
+			String[] exceptionData = {serviceId, ip, port.toString()};
+			throw ApiValidationUtil.requestExceptionToSmApiException(e, exceptionData);
+		}	
+	}
+
+	@Override
+	public List<SmpaparFestivosApi> findEntriesFestivos(ListPageParameter parameter) throws SmException {
+		logger.info("findEntriesFestivos:"+parameter);
+		try {
+			return ParametrosClientImplCommon.findEntriesFestivos(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
+		} catch (SmException e) {
+			throw e;
+		} catch (Exception e) {
+			String[] exceptionData = {serviceId, ip, port.toString()};
+			throw ApiValidationUtil.requestExceptionToSmApiException(e, exceptionData);
+		}	
+	}
+		
+
+	@Override
+	public Long saveFestivos(DataParameter<SmpaparFestivosApi> parameter) throws SmException {
+		logger.info(String.format("saveFestivos:%s", parameter));
+		try {
+			return ParametrosClientImplCommon.saveFestivos(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
+		} catch (SmException e) {
+			throw e;
+		} catch (Exception e) {
+			String[] exceptionData = {serviceId, ip, port.toString()};
+			throw ApiValidationUtil.requestExceptionToSmApiException(e, exceptionData);
+		}	
+	}
+	
+
+	@Override
+	public void deleteFestivos(LongParameter parameter) throws SmException {
+		logger.info(String.format("deleteFestivos:%s", parameter));
+		try {
+			ParametrosClientImplCommon.deleteFestivos(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
+		} catch (SmException e) {
+			throw e;
+		} catch (Exception e) {
+			String[] exceptionData = {serviceId, ip, port.toString()};
+			throw ApiValidationUtil.requestExceptionToSmApiException(e, exceptionData);
+		}	
+	}	
+	@Override
+	public String getValorParametroByCodigo(StringParameter parameter) throws SmException {
+		logger.info(String.format("getValorParametroByCodigo:%s", parameter));
 		try {
 			return  ParametrosClientImplCommon.getValorParametroByCodigo(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
+		} catch (SmException e) {
+			throw e;
+		} catch (Exception e) {
+			String[] exceptionData = {serviceId, ip, port.toString()};
+			throw ApiValidationUtil.requestExceptionToSmApiException(e, exceptionData);
+		}	
+	}
+	
+	@Override
+	public LocalDateTime calcularAns(CalcularAnsParameter parameter) throws SmException {
+		logger.info(String.format("calcularAns:%s", parameter));
+		try {
+			return  ParametrosClientImplCommon.calcularAns(getRestTemplate(), isSslEnabled, ip, port, user, password, urlPathPref, parameter);
 		} catch (SmException e) {
 			throw e;
 		} catch (Exception e) {

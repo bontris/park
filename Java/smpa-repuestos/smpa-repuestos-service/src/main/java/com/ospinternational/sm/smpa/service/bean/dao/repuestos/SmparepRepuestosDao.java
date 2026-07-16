@@ -9,6 +9,7 @@ import com.ospinternational.sm.exception.SmException;
 import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepSistema;
 import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepSubsistema;
 import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepTipoRepuesto;
+import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepCategoriaTaller;
 import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepMarca;
 import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepSerie;
 import com.ospinternational.sm.smpa.service.domain.repuestos.SmparepTipoVehiculo;
@@ -79,6 +80,24 @@ public interface SmparepRepuestosDao {
 	 * @return Entero que indica el conteo de la entidad segun los parametros del filtro ingresado
 	 */
 	public int countTipoRepuesto(List<FilterItem> filterList) throws SmException;
+
+	/* **********************************************************************
+	/* Metodos SmparepCategoriaTaller
+	/* ******************************************************************* */
+
+	/**
+	 * Realiza busquedas en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList lista de los parametros por los que se va a hacer el filtro
+	 * @param pageable permite paginacion de registros.
+	 * @return lista de la entidad segun el filtro ingresado
+	 */
+	public List<SmparepCategoriaTaller> findEntriesCategoriaTaller(List<FilterItem> filterList, Pageable pageable) throws SmException;
+	/**
+	 * Realiza el conteo de datos en base de datos para visualizacion. Usa como entrada un filtro compuesto
+	 * @param filterList lista de los parametros por los que se va a hacer el conteo.
+	 * @return Entero que indica el conteo de la entidad segun los parametros del filtro ingresado
+	 */
+	public int countCategoriaTaller(List<FilterItem> filterList) throws SmException;
 
 	/* **********************************************************************
 	/* Metodos SmparepMarca

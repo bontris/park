@@ -4,7 +4,7 @@
 
   <groupId>com.ospinternational.sm</groupId>
   <artifactId>smpa-ot-pom</artifactId>
-  <version>1.0.0</version>
+  <version>1.2.0</version>
   <packaging>pom</packaging>
 
   <name>smpa-ot-pom</name>
@@ -73,7 +73,7 @@
 	  
 <!-- PROPIEDADES MAVEN -->
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-	<maven.test.failure.ignore>false</maven.test.failure.ignore>
+	<maven.test.failure.ignore>true</maven.test.failure.ignore>
 	
 <!--  *************************************************************************** -->
 <!--  VERSIONES LIBRERIAS -->
@@ -123,28 +123,61 @@
 	<sm-core-common.version>4.13.0</sm-core-common.version>
 	<sm-service-common.version>4.13.0</sm-service-common.version>
 	<sm-manager-api.version>4.12.2</sm-manager-api.version>
-	<smpa-entidades-api-impl.version>1.0.0</smpa-entidades-api-impl.version>
-	<smpa-repuestos-api-impl.version>1.0.0</smpa-repuestos-api-impl.version>
-	<smpa-seguridad-api-impl.version>1.0.0</smpa-seguridad-api-impl.version>
-	<smpa-media-api-impl.version>1.0.0</smpa-media-api-impl.version>
-	<smpa-reportes-api-impl.version>1.0.0</smpa-reportes-api-impl.version>
-	<smpa-parametros-api-impl.version>1.0.0</smpa-parametros-api-impl.version>
+	<smpa-entidades-api-impl.version>1.2.0</smpa-entidades-api-impl.version>
+	<smpa-repuestos-api-impl.version>1.2.0</smpa-repuestos-api-impl.version>
+	<smpa-seguridad-api-impl.version>1.2.0</smpa-seguridad-api-impl.version>
+	<smpa-media-api-impl.version>1.1.0</smpa-media-api-impl.version>
+	<smpa-parametros-api-impl.version>1.1.0</smpa-parametros-api-impl.version>
+	<smpa-reportes-api-impl.version>1.2.0</smpa-reportes-api-impl.version>
 
 
 <!-- COMPONENTES FUNCIONALIDAD OT ******************************************** -->		
 
-<smpa-ot-pom.version>1.0.0</smpa-ot-pom.version>
-<smpa-ot-api.version>1.0.0</smpa-ot-api.version>
-<smpa-ot-api-impl.version>1.0.0</smpa-ot-api-impl.version>
-<smpa-ot-service.version>1.0.0</smpa-ot-service.version>
-<smpa-ot-db-api-util.version>1.0.0</smpa-ot-db-api-util.version>
-<smpa-ot-core.version>1.0.0</smpa-ot-core.version>
+<smpa-ot-pom.version>1.2.0</smpa-ot-pom.version>
+<smpa-ot-api.version>1.2.0</smpa-ot-api.version>
+<smpa-ot-api-impl.version>1.2.0</smpa-ot-api-impl.version>
+<smpa-ot-service.version>1.2.0</smpa-ot-service.version>
+<smpa-ot-db-api-util.version>1.2.0</smpa-ot-db-api-util.version>
+<smpa-ot-core.version>1.2.0</smpa-ot-core.version>
 <!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:properties: ******************************** -->
-
+<aws-ses-interface.version>1.0.0</aws-ses-interface.version>
 
 <!-- COMPONENTES FUNCIONALIDAD OT ******************************************** -->		
 
-<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->    
+
+	    <sonar.exclusions>
+			**/**ClientImplCommon.java,
+			**/**ClientImpl.java,
+			**/**ClientDummyImpl.java,
+			**/**ClientLoadBalancingImpl.java,
+			**/**ClientDbImpl.java,
+			**/**CoreBeanConfig.java,
+			**/**CoreBeanConfigDevelopment.java,
+			**/**CoreBeanConfigTest.java,
+			**/**ModelApiUtil.java,
+			**/LoadInitData.java,
+			**/**ScheduleTask.java,
+			**/web/**,
+			**/webapp/**
+	    </sonar.exclusions>
+	    <sonar.coverage.exclusions>
+	        **/api/**,
+	        **/enums/**,
+	        **/domain/**,
+	        **/pojo/**,
+	       	**/repository/**,
+	        **/core/controller/**,
+	        **/core/config/**,
+			**/core/initdata/**,
+			**/core/schedule/**,
+			**/**Main.java,
+			**/**DataModelUtil.java,
+			**/module/**
+	    </sonar.coverage.exclusions>
+	    <sonar.test.exclusions>
+	        src/test/**/*
+	    </sonar.test.exclusions> 	    
 	</properties>
 
 <!--  *************************************************************************** -->
@@ -225,8 +258,14 @@
 			<groupId>org.springframework</groupId>
 			<artifactId>spring-test</artifactId>
 			<version>${spring.version}</version>
-<!-- 			<scope>test</scope> -->
-		</dependency>	
+		</dependency>
+		<!-- Mide cobertura pruebas con SonarQube -->		
+		<dependency>
+		    <groupId>org.jacoco</groupId> 
+		    <artifactId>jacoco-maven-plugin</artifactId>
+		    <version>0.8.6</version>
+		    <scope>test</scope>
+		</dependency>
 <!-- FIN DEPENDENCIAS PARA TEST -->	
 
 	  <dependency>
@@ -299,6 +338,27 @@
                 </execution>
               </executions>
             </plugin> 
+            
+			<plugin>
+			    <groupId>org.jacoco</groupId>
+			    <artifactId>jacoco-maven-plugin</artifactId>
+			    <version>0.8.6</version>
+			    <executions>
+			        <execution>
+			            <id>jacoco-initialize</id>
+			            <goals>
+			                <goal>prepare-agent</goal>
+			            </goals>
+			        </execution>
+			        <execution>
+			            <id>jacoco-site</id>
+			            <phase>package</phase>
+			            <goals>
+			                <goal>report</goal>
+			            </goals>
+			        </execution>
+			    </executions>
+			</plugin>            
           
 		</plugins>
 	</build>

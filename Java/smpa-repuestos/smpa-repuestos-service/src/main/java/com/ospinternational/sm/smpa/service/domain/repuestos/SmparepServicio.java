@@ -1,21 +1,19 @@
 package com.ospinternational.sm.smpa.service.domain.repuestos;
 
-import java.io.Serializable;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.SequenceGenerator;
-import javax.persistence.Table;
-
-import com.ospinternational.sm.util.date.DateTimeUtils;
-import com.ospinternational.sm.util.date.DateUtils;
 import org.hibernate.annotations.Where;
-import javax.persistence.JoinColumn;
+import javax.persistence.Table;
+import javax.persistence.SequenceGenerator;
 import javax.persistence.ManyToOne;
-import javax.persistence.FetchType;
+import javax.persistence.JoinColumn;
 import javax.persistence.Index;
+import javax.persistence.Id;
+import javax.persistence.GenerationType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.FetchType;
+import javax.persistence.Entity;
+import javax.persistence.Column;
+import java.io.Serializable;
+
 
 //*** SM-APPBUILDER:USER-CONTENT:START:HEAD ***********************************
 //*** SM-APPBUILDER:OPTIONS:ENABLE ############################################
@@ -31,6 +29,7 @@ import javax.persistence.Index;
 			@Index(columnList = "s_codigo",name="smparep_servicio_codigo")
 			,@Index(columnList = "n_sistema_id",name="smparep_servicio_sistema")
 			,@Index(columnList = "n_subsistema_id",name="smparep_servicio_subsistema")
+			,@Index(columnList = "n_categoriataller_id",name="smparep_servicio_categoriataller")
 })
 @SequenceGenerator(name = "seq_id", sequenceName = "smparep_servicio_seq", allocationSize = 1)
 @Where(clause="b_deleted='false'")
@@ -71,6 +70,14 @@ public class SmparepServicio implements Serializable {
 	@JoinColumn (name="n_subsistema_id", referencedColumnName="n_id", insertable=false, updatable=false)
 	private SmparepSubsistema subsistema;
 
+	/** Relaciona servicio a un taller determinado */
+	@Column (name="n_categoriataller_id", nullable = true)
+	private Long categoriaTallerId;
+
+	@ManyToOne (fetch=FetchType.EAGER)
+	@JoinColumn (name="n_categoriataller_id", referencedColumnName="n_id", insertable=false, updatable=false)
+	private SmparepCategoriaTaller categoriaTaller;
+
 	/** Precio Unidad */
 	@Column (name="n_precio", nullable = true)
 	private Double precio;
@@ -78,6 +85,14 @@ public class SmparepServicio implements Serializable {
 	/** Porcentaje IVA */
 	@Column (name="n_porcentajeiva", nullable = true)
 	private Double porcentajeIva;
+
+	/** Campo para notas del servicio */
+	@Column (name="s_notas", nullable = true)
+	private String notas;
+
+	/** Muestra si el servicio se encuentra en estado aprobado. */
+	@Column (name="b_aprobado", nullable = true)
+	private Boolean aprobado;
 
 	/** Borrado logico. Si es verdadero el registro fue borrado */
 	@Column(name = "b_deleted")
@@ -95,6 +110,7 @@ public class SmparepServicio implements Serializable {
 	public String toString() {
 		StringBuilder builder = new StringBuilder();
 		builder.append("Servicio [id=").append(id)
+		.append(", aprobado=").append(aprobado)
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:toString: ***
 
 //*** SM-APPBUILDER:USER-CONTENT:END ***
@@ -239,6 +255,37 @@ public class SmparepServicio implements Serializable {
 
 	/**
 	 * Get Value
+	 * @return {@link SmparepServicio#categoriaTallerId}
+	 */
+	public Long getCategoriaTallerId() {
+		return categoriaTallerId;
+	}
+
+	/**
+	 * Set Value
+	 * @param categoriaTallerId {@link SmparepServicio#categoriaTallerId}
+	 */
+	public void setCategoriaTallerId(Long categoriaTallerId) {
+		this.categoriaTallerId = categoriaTallerId;
+	}
+	/**
+	 * Get Value
+	 * @return {@link SmparepServicio#categoriaTaller}
+	 */
+	public SmparepCategoriaTaller getCategoriaTaller() {
+		return categoriaTaller;
+	}
+
+	/**
+	 * Set Value
+	 * @param categoriaTaller {@link SmparepServicio#categoriaTaller}
+	 */
+	public void setCategoriaTaller(SmparepCategoriaTaller categoriaTaller) {
+		this.categoriaTaller = categoriaTaller;
+	}
+
+	/**
+	 * Get Value
 	 * @return {@link SmparepServicio#precio}
 	 */
 	public Double getPrecio() {
@@ -267,6 +314,38 @@ public class SmparepServicio implements Serializable {
 	 */
 	public void setPorcentajeIva(Double porcentajeIva) {
 		this.porcentajeIva = porcentajeIva;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmparepServicio#notas}
+	 */
+	public String getNotas() {
+		return notas;
+	}
+
+	/**
+	 * Set Value
+	 * @param notas {@link SmparepServicio#notas}
+	 */
+	public void setNotas(String notas) {
+		this.notas = notas;
+	}
+
+	/**
+	 * Get Value
+	 * @return {@link SmparepServicio#aprobado}
+	 */
+	public Boolean getAprobado() {
+		return aprobado;
+	}
+
+	/**
+	 * Set Value
+	 * @param aprobado {@link SmparepServicio#aprobado}
+	 */
+	public void setAprobado(Boolean aprobado) {
+		this.aprobado = aprobado;
 	}
 
 	/**
