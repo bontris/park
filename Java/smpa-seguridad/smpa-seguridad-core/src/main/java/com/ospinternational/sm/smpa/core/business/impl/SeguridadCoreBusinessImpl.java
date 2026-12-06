@@ -739,6 +739,14 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 			if(usuario.getDominioId() == null) {
 				usuario.setDominioId(usuarioEdita.getDominioId());
 			}
+		} else {
+			// R-03 (seguridad): el API ya no devuelve el hash de contraseña, así que al editar
+			// un usuario existente no debe depender del valor enviado por el cliente. Se conserva
+			// SIEMPRE la contraseña actual almacenada en BD. El cambio de clave va por change-password.
+			SmpasegUsuario usuarioActual = usuarioRepository.findOne(usuario.getId());
+			if(usuarioActual != null) {
+				usuario.setPassword(usuarioActual.getPassword());
+			}
 		}
 		
 		seguridadService.saveUsuario(usuario);		

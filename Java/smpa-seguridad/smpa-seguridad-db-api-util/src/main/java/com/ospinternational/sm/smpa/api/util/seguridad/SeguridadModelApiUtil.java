@@ -355,7 +355,10 @@ public class SeguridadModelApiUtil {
 		if(itemDb.getOrganizacion() != null){
 			itemApi.setOrganizacion(bindSmpasegOrganizacionDb2Api(itemDb.getOrganizacion(), level));
 		}
-		itemApi.setPassword(itemDb.getPassword());
+		// R-03 (seguridad): NO exponer el hash de contraseña en las respuestas del API.
+		// La edición de usuario conserva la clave en el lado del servidor (ver SeguridadCoreBusinessImpl.saveUsuario);
+		// el cambio de clave va por el flujo dedicado change-password.
+		itemApi.setPassword(null);
 		itemApi.setHabilitar(itemDb.getHabilitar());
 		itemApi.setNombre(itemDb.getNombre());
 		itemApi.setApellidos(itemDb.getApellidos());
