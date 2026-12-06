@@ -1237,20 +1237,20 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 		
 		SmpasegUsuario usuario = usuarioRepository.findByEmail(parameter.getEmail());
 		
-		if(usuario == null) {
-			throw new SmException(SmExceptionCodes.USERNAME_NOT_EXIST);
+		// R-10 (seguridad): respuesta unificada para usuario inexistente y contraseña incorrecta
+		// (evita enumeración de usuarios). Se computa siempre el hash para igualar el tiempo de respuesta.
+		String hashEntrante = Cipher.encryptSHA256(parameter.getPassword());
+		if(usuario == null || !hashEntrante.equals(usuario.getPassword())) {
+			throw new SmException(SmExceptionCodes.AUTHENTICATION_ERROR, "Usuario o contraseña inválidos");
 		}
 		
-		if (Boolean.FALSE.equals(usuario.getHabilitar())) {			 
+		// Credenciales correctas: solo ahora se revela el estado de la cuenta.
+		if (Boolean.FALSE.equals(usuario.getHabilitar())) {
 			throw new SmException(SmExceptionCodes.ACCOUNT_DISABLED);
 		}
 		
 		if(usuario.getExpiraPassword().isBefore(DateTimeUtils.now())) {
 			throw new SmException(SmExceptionCodes.PASSWORD_EXPIRED);
-		}
-		
-		if(!usuario.getPassword().equals(Cipher.encryptSHA256(parameter.getPassword()))) {
-			throw new SmException(SmExceptionCodes.INVALID_PASSWORD);
 		}
 		
 		
