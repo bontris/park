@@ -1222,6 +1222,44 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 
 		return new SmpasegCategoriaTallerListResponse(listApi, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
 	}
+	// R-11 (seguridad): bloqueo temporal por intentos fallidos (anti fuerza bruta).
+	// Se cuenta por el username ENVIADO (exista o no) para no reintroducir enumeracion (R-10).
+	// En memoria, sin cambios de BD. long[]{intentos, ventanaInicioMs, bloqueadoHastaMs}.
+	private static final int R11_MAX_INTENTOS = 5;
+	private static final long R11_VENTANA_MS = 15L * 60L * 1000L;
+	private static final long R11_BLOQUEO_MS = 15L * 60L * 1000L;
+	private static final java.util.concurrent.ConcurrentHashMap<String, long[]> r11Intentos = new java.util.concurrent.ConcurrentHashMap<String, long[]>();
+
+	private void r11VerificarBloqueo(String key) throws SmException {
+		long now = System.currentTimeMillis();
+		long[] st = r11Intentos.get(key);
+		if (st != null && st[2] > now) {
+			throw new SmException(SmExceptionCodes.AUTHENTICATION_ERROR, "Demasiados intentos fallidos. Intente de nuevo en unos minutos.");
+		}
+	}
+
+	private void r11RegistrarFallo(final String key) {
+		final long now = System.currentTimeMillis();
+		r11Intentos.compute(key, (k, st) -> {
+			if (st == null || now - st[1] > R11_VENTANA_MS) {
+				return new long[]{1L, now, 0L};
+			}
+			st[0] += 1L;
+			if (st[0] >= R11_MAX_INTENTOS) {
+				st[2] = now + R11_BLOQUEO_MS;
+			}
+			return st;
+		});
+		if (r11Intentos.size() > 10000) {
+			r11Intentos.entrySet().removeIf(e -> e.getValue()[2] < now && now - e.getValue()[1] > R11_VENTANA_MS);
+		}
+	}
+
+	private void r11RegistrarExito(String key) {
+		r11Intentos.remove(key);
+	}
+
+
 	@Override
 	public SmpasegUsuarioResponse autenticacion(AutenticacionParameter parameter) throws SmException {
 		if(logger.isDebugEnabled())logger.debug(String.format("autenticacion:%s", parameter));
@@ -1234,6 +1272,9 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 		}
 		
 		parameter.setEmail(parameter.getEmail().toLowerCase().trim());
+
+		String r11Key = parameter.getEmail();
+		r11VerificarBloqueo(r11Key); // R-11: si esta bloqueado, corta aqui (identico exista o no)
 		
 		SmpasegUsuario usuario = usuarioRepository.findByEmail(parameter.getEmail());
 		
@@ -1241,9 +1282,11 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 		// (evita enumeración de usuarios). Se computa siempre el hash para igualar el tiempo de respuesta.
 		String hashEntrante = Cipher.encryptSHA256(parameter.getPassword());
 		if(usuario == null || !hashEntrante.equals(usuario.getPassword())) {
+			r11RegistrarFallo(r11Key); // R-11
 			throw new SmException(SmExceptionCodes.AUTHENTICATION_ERROR, "Usuario o contraseña inválidos");
 		}
 		
+		r11RegistrarExito(r11Key); // R-11: credenciales validas, limpia contador
 		// Credenciales correctas: solo ahora se revela el estado de la cuenta.
 		if (Boolean.FALSE.equals(usuario.getHabilitar())) {
 			throw new SmException(SmExceptionCodes.ACCOUNT_DISABLED);
