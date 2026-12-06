@@ -161,6 +161,10 @@ import com.ospinternational.sm.smpa.service.domain.enums.ot.SmpaotPrioridadOt;
 import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegOrganizacionApi;
 import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegUsuarioApi;
 import com.ospinternational.sm.smpa.api.defaults.enums.ot.FilterOtApi;
+import com.ospinternational.sm.smpa.api.defaults.enums.seguridad.FilterSeguridadApi;
+import com.ospinternational.sm.smpa.core.config.UserIdentityContext;
+import com.ospinternational.sm.api.util.FindEntriesUtil.FilterConditionStringEnum;
+import com.ospinternational.sm.api.util.FindEntriesUtil.FilterConditionEntityEnum;
 import com.ospinternational.sm.smpa.api.defaults.enums.repuestos.FilterRepuestosApi;
 import com.ospinternational.sm.smpa.api.data.repuestos.SmparepRepuestoApi;
 import com.ospinternational.sm.smpa.api.data.repuestos.SmparepRepuestosPorTipoVehiculoApi;
@@ -238,12 +242,76 @@ public class OtCoreBusinessImpl extends SmBaseCoreBusiness implements OtCoreBusi
 		return new DataResponse(value, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
 	}	
 	
+	/**
+	 * R-02: fuerza el aislamiento por organizacion en los listados de ordenes de trabajo.
+	 * Resuelve la organizacion del USUARIO AUTENTICADO (username del token via
+	 * UserIdentityContext) consultando a seguridad, mapea su codigo al taller/entidad en el
+	 * espacio de ids de OT y reemplaza cualquier filtro de taller/entidad enviado por el
+	 * cliente por el de su propia organizacion. Roles amplios (ADMIN_DOMINIO/ADMINISTRADOR/
+	 * SUPERVISOR) no se restringen. Si no hay identidad o no se puede resolver, no fuerza
+	 * nada (fail-open) para no romper el trafico interno core-&gt;core ni la operacion.
+	 */
+	private void enforceOrganizacionScope(ListPageParameter parameter) {
+		try {
+			String username = UserIdentityContext.getUsername();
+			if (username == null || username.isEmpty()) {
+				return;
+			}
+			List<FilterItem> q = new ArrayList<>();
+			q.add(FindEntriesUtil.getFilterItemString(FilterSeguridadApi.FIELD_EMAIL, username, FilterConditionStringEnum.FIRST_EQUAL));
+			ListPageParameter up = new ListPageParameter(new SmPagination(0, 5, 0), q, parameter.getHeader());
+			List<SmpasegUsuarioApi> us = seguridadClient.findEntriesUsuario(up);
+			if (us == null || us.isEmpty() || us.get(0).getOrganizacion() == null
+					|| us.get(0).getOrganizacion().getCategoria() == null) {
+				return;
+			}
+			String cat = us.get(0).getOrganizacion().getCategoria().name();
+			String codigo = us.get(0).getOrganizacion().getCodigo();
+			String scopeField;
+			Long scopeId;
+			if ("TALLER".equals(cat)) {
+				SmpaotTaller t = tallerRepository.findByCodigo(codigo);
+				if (t == null || t.getId() == null) {
+					return;
+				}
+				scopeField = FilterOtApi.FIELD_TALLER;
+				scopeId = t.getId();
+			} else if ("ENTIDAD".equals(cat)) {
+				SmpaotEntidad e = entidadRepository.findByCodigo(codigo);
+				if (e == null || e.getId() == null) {
+					return;
+				}
+				scopeField = FilterOtApi.FIELD_ENTIDAD;
+				scopeId = e.getId();
+			} else {
+				return;
+			}
+			List<FilterItem> fl = new ArrayList<>();
+			if (parameter.getFilterList() != null) {
+				for (FilterItem fi : parameter.getFilterList()) {
+					if (!scopeField.equals(fi.getField())) {
+						fl.add(fi);
+					}
+				}
+			}
+			fl.add(FindEntriesUtil.getFilterItemEntityId(scopeField, scopeId, FilterConditionEntityEnum.FIRST_ONE_OR_MORE));
+			parameter.setFilterList(fl);
+			if (logger.isInfoEnabled()) {
+				logger.info("R-02 scope OT: {}={} cat={} user={}", scopeField, scopeId, cat, username);
+			}
+		} catch (Exception ex) {
+			if (logger.isWarnEnabled()) {
+				logger.warn("R-02 scope OT: no se pudo resolver organizacion (fail-open): {}", ex.getClass().getSimpleName());
+			}
+		}
+	}
+
 	@Override
 	public CountResponse countOrdenTrabajo(ListPageParameter parameter) throws SmException  {
 		if(logger.isDebugEnabled())logger.debug(String.format("countOrdenTrabajo: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:countOrdenTrabajo: ***
-
+		enforceOrganizacionScope(parameter);
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		Integer count = otService.countOrdenTrabajo(parameter.getFilterList());
 		return new CountResponse(count, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
@@ -255,7 +323,7 @@ public class OtCoreBusinessImpl extends SmBaseCoreBusiness implements OtCoreBusi
 		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesOrdenTrabajo: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesOrdenTrabajo: ***
-
+		enforceOrganizacionScope(parameter);
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		List<SmpaotOrdenTrabajo> list = otService.findEntriesOrdenTrabajo(parameter.getFilterList(), parameter.getPagination());
 		

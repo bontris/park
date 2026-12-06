@@ -118,7 +118,13 @@ public class AuthenticateTokenFilter extends OncePerRequestFilter {
 			return;
 		}
 
-		chain.doFilter(request, response);
+		// R-04: publica la identidad del usuario (del token ya validado) para el scoping server-side.
+		UserIdentityContext.setUsername(jwtService().getUsernameFromToken(token));
+		try {
+			chain.doFilter(request, response);
+		} finally {
+			UserIdentityContext.clear();
+		}
 	}
 
 	private void deny(HttpServletResponse response) throws IOException {

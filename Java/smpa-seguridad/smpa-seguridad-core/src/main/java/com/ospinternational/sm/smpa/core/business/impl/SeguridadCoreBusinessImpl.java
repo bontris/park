@@ -11,6 +11,14 @@ import java.util.List;
 import java.util.LinkedHashMap;
 import java.util.HashMap;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+import com.ospinternational.sm.api.data.list.FilterItem;
+import com.ospinternational.sm.api.util.FindEntriesUtil;
+import com.ospinternational.sm.api.util.FindEntriesUtil.FilterConditionEntityEnum;
+import com.ospinternational.sm.smpa.api.defaults.enums.seguridad.FilterSeguridadApi;
+import com.ospinternational.sm.smpa.core.config.UserIdentityContext;
 import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegUsuarioRepository;
 import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegRolRepository;
 import com.ospinternational.sm.smpa.service.repository.seguridad.SmpasegPermisoRolRepository;
@@ -675,12 +683,55 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 		return new DataResponse(value, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
 	}	
 	
+	/**
+	 * R-04: fuerza el aislamiento por organizacion en los listados de usuarios.
+	 * Deriva la organizacion del USUARIO AUTENTICADO (del token, via UserIdentityContext)
+	 * y, para roles de alcance local (organizacion categoria ENTIDAD/TALLER), reemplaza
+	 * cualquier filtro de organizacion enviado por el cliente por el de su propia
+	 * organizacion. Los roles amplios (ADMIN_DOMINIO/ADMINISTRADOR/SUPERVISOR) no se tocan.
+	 * Si no hay identidad (llamada interna core-&gt;core) no se fuerza nada.
+	 */
+	private static final Set<String> SCOPED_CATEGORIAS =
+			new HashSet<>(Arrays.asList("ENTIDAD", "TALLER"));
+
+	private void enforceOrganizacionScope(ListPageParameter parameter) {
+		String username = UserIdentityContext.getUsername();
+		if (username == null || username.isEmpty()) {
+			return;
+		}
+		SmpasegUsuario caller = usuarioRepository.findByEmail(username);
+		if (caller == null || caller.getOrganizacion() == null
+				|| caller.getOrganizacion().getCategoria() == null
+				|| caller.getOrganizacion().getId() == null) {
+			return;
+		}
+		if (!SCOPED_CATEGORIAS.contains(caller.getOrganizacion().getCategoria().name())) {
+			return;
+		}
+		Long orgId = caller.getOrganizacion().getId();
+		List<FilterItem> filterList = new ArrayList<>();
+		if (parameter.getFilterList() != null) {
+			for (FilterItem fi : parameter.getFilterList()) {
+				if (!FilterSeguridadApi.FIELD_ORGANIZACION.equals(fi.getField())) {
+					filterList.add(fi);
+				}
+			}
+		}
+		filterList.add(FindEntriesUtil.getFilterItemEntityId(
+				FilterSeguridadApi.FIELD_ORGANIZACION, orgId, FilterConditionEntityEnum.FIRST_ONE_OR_MORE));
+		parameter.setFilterList(filterList);
+		if (logger.isInfoEnabled()) {
+			logger.info("R-04 scope usuarios: org={} rolCat={} user={}", orgId,
+					caller.getOrganizacion().getCategoria().name(), username);
+		}
+	}
+
 	@Override
 	public CountResponse countUsuario(ListPageParameter parameter) throws SmException  {
 		if(logger.isDebugEnabled())logger.debug(String.format("countUsuario: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:countUsuario: ***
-
+		enforceOrganizacionScope(parameter);
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		Integer count = seguridadService.countUsuario(parameter.getFilterList());
 		return new CountResponse(count, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
@@ -692,7 +743,7 @@ public class SeguridadCoreBusinessImpl extends SmBaseCoreBusiness implements Seg
 		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesUsuario: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesUsuario: ***
-
+		enforceOrganizacionScope(parameter);
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		List<SmpasegUsuario> list = seguridadService.findEntriesUsuario(parameter.getFilterList(), parameter.getPagination());
 		

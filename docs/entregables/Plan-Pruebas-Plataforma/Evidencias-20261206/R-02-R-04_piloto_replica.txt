@@ -1,0 +1,120 @@
+R-04 — PILOTO (listado de usuarios, seguridad) — RÉPLICA 52.4.248.223 — 2026-12-06
+====================================================================
+Cambios (solo seguridad, contenido):
+- UserIdentityContext (ThreadLocal): portador por-request del username del usuario.
+- AuthenticateTokenFilter: tras validar el JWT, publica getUsernameFromToken(token) en el
+  holder y lo limpia en finally.
+- SeguridadCoreBusinessImpl.enforceOrganizacionScope(parameter): llamado en countUsuario y
+  findEntriesUsuario. Deriva la organizacion del USUARIO AUTENTICADO (findByEmail) y, si la
+  categoria de su organizacion es ENTIDAD o TALLER, descarta cualquier organizacionId enviado
+  por el cliente y fuerza el de su propia organizacion. ADMIN_DOMINIO/ADMINISTRADOR/SUPERVISOR
+  no se tocan. Sin identidad (core->core) no se fuerza nada.
+Build: Java 8, fat jar con libs R-12 (httpclient 4.5.14, jackson-databind 2.9.10.8, log4j 2.17.2).
+Despliegue: jar completo en replica; seguridad up (401). Backup: *.20261206170524.r04.bak.
+
+Validacion parcial:
+- Admin NO confinado (esperado): login admin -> roleCategory=ADMINISTRADOR, orgId=1.
+  countUsuario=122; findEntriesUsuario devuelve usuarios de MULTIPLES organizaciones
+  (p.ej. org 53 ENTIDAD). Correcto: los roles amplios siguen viendo todo.
+- PENDIENTE: confinamiento de rol de alcance local (Taller/Entidad): requiere un login con
+  ese rol para confirmar que solo ve usuarios de su propia organizacion.
+Credenciales: solo por stdin; no almacenadas.
+
+--------------------------------------------------------------------
+VALIDACION COMPLETA R-04 (seguridad) — RÉPLICA — 2026-12-06
+--------------------------------------------------------------------
+Correccion clave: el filtro de organizacion debe construirse como filtro de ENTIDAD con
+condicion FilterConditionEntityEnum.FIRST_ONE_OR_MORE (via FindEntriesUtil.getFilterItemEntityId).
+Un FilterItem sin condicion lo ignora el DAO.
+
+Prueba por rol (usuario de prueba temporal TALLER en org 31, creado y luego ELIMINADO):
+  Rol TALLER (org 31):
+    - findEntriesUsuario sin filtro -> 3 usuarios, todos de la org 31; countUsuario=3.
+    - intentando forzar organizacionId=1 (otra org) -> sigue 3, solo org 31 (el cliente NO
+      puede ampliar; el servidor sobrescribe el filtro de organizacion).
+  Rol ADMINISTRADOR (admin, org 1):
+    - sin filtro -> 123 usuarios en 49 organizaciones; countUsuario=123 (no se fuerza).
+    - con filtro de cliente organizacionId=1 -> el filtro del cliente se respeta (no forzado).
+Conclusion: R-04 cerrado para roles de alcance local (ENTIDAD/TALLER); roles amplios intactos.
+
+Nota (pre-existente, no R-04): el login (tokauth) hacia NPE si d_expirapassword es null; afecto
+solo a la creacion manual del usuario de prueba (se seteo fecha futura). Los usuarios reales la traen.
+Usuario de prueba ELIMINADO tras la validacion. Credenciales solo por stdin.
+
+================================================================
+R-02 (OT) — PILOTO VALIDADO EN RÉPLICA  (2026-12-06)
+================================================================
+Endpoints protegidos (bloque USER-CONTENT): countOrdenTrabajo, findEntriesOrdenTrabajo.
+Mecanismo: AuthenticateTokenFilter (R-01) publica identidad -> UserIdentityContext;
+enforceOrganizacionScope resuelve la organización del usuario vía seguridadClient,
+mapea su código a taller/entidad de OT y reemplaza (no agrega) cualquier filtro
+taller/entidad enviado por el cliente. Roles amplios (ADMIN_DOMINIO/ADMINISTRADOR/
+SUPERVISOR) no se restringen. Fail-open si no hay identidad o no se puede resolver.
+
+RESULTADOS (gateway :3907, réplica 52.4.248.223):
+  TALLER  ztest-r02-taller@zetawifi.local (org 49 FYH S.A.S -> OT taller 34)
+    countOrdenTrabajo sin filtro ....... 4219   (confinado; total plataforma 36991)
+    findEntries sin filtro ............. talleres distintos = [34]  (solo el propio)
+    countOrdenTrabajo forzando tallerId=30  ...... 4219  (filtro del cliente IGNORADO)
+  ADMIN   admin@zetawifi.com (ADMINISTRADOR)
+    countOrdenTrabajo sin filtro ....... 36991  (sin confinar, correcto)
+    findEntries sin filtro ............. [30,31,33,36,37,38,39]  (múltiples tallers)
+  Log de confirmación:
+    "R-02 scope OT: tallerId=34 cat=TALLER user=ztest-r02-taller@zetawifi.local"
+    "R-02 ... categoria no confinable cat=ADMINISTRADOR"  (admin)
+
+HALLAZGO DE ENTORNO (BLOQUEANTE PARA PROD):
+  La llamada interna OT->seguridad usa la URL http://seguridad:4045 (config
+  application-docker.properties, heredada de docker-compose). En la topología real
+  (systemd, loopback) seguridad escucha en 4080, NO en 4045 -> "Connection refused".
+  Con esa config el scope R-02 cae en fail-open (NO confina).
+  Prueba hecha apuntando OT a seguridad:4080 vía argumento de arranque
+  (--seguridad_core.port=4080 --seguridad_core.ip=127.0.0.1); con eso confina OK.
+  Esta discordancia 4045 vs 4080 es un defecto de config latente del core->seguridad
+  que probablemente afecta también a prod y a otras funciones que llaman a seguridad.
+
+LIMPIEZA: usuario de prueba n_id=131 eliminado (filas de auditoría primero). OK.
+NOTA: count=None al forzar tallerId=30 como admin = error preexistente del DAO al
+  parsear un filtro de id enviado por el cliente sin el builder correcto; no es R-02.
+ESTADO RÉPLICA: jar OT con enforceOrganizacionScope desplegado; run-service.sh con
+  mecanismo extra-<svc>.args y /opt/smpa/bin/extra-ot.args apuntando seguridad a 4080
+  (backup run-service.sh.r02test.bak). Logs de diagnóstico ya retirados del fuente.
+
+================================================================
+DESPLIEGUE A PRODUCCIÓN R-02 + R-04  (2026-12-06, host clon 100.30.198.84 / 192.168.11.7)
+================================================================
+Jars desplegados (backup sufijo .20261206230125.r02r04.bak en /opt/smpa/backups):
+  - smpa-seguridad-core-1.2.0.SMND.jar  (R-04: UserIdentityContext + AuthenticateTokenFilter
+    poblando identidad + SeguridadCoreBusinessImpl.enforceOrganizacionScope en countUsuario/
+    startFindEntriesUsuario).
+  - smpa-ot-core-1.2.0.SMND.jar  (R-02: enforceOrganizacionScope en countOrdenTrabajo/
+    findEntriesOrdenTrabajo; sin logs de diagnóstico).
+AJUSTE DE CONFIG: el jar OT se reconstruyó con seguridad_core.port=4080 (el valor commiteado
+  en HEAD era 4045, obsoleto; el árbol principal ya tenía 4080 sin commitear). Sin este ajuste
+  OT->seguridad daba "Connection refused" y el scope caía en fail-open.
+Reinicio OK: seguridad up http=401 (t≈18s), ot up http=401 (t≈20s).
+
+VERIFICADO EN PROD:
+  - Sin regresión (admin@zetawifi.com vía gateway :3907):
+        countOrdenTrabajo = 37044   (total plataforma, admin ve todo)
+        countUsuario (R-04) = 120   (total usuarios, admin ve todo)
+  - Conectividad OT->seguridad restablecida: findEntriesUsuario -> http://seguridad:4080 ->
+        "Response: OK" (18:05:01); ninguna llamada a 4045 ni fail-open tras el reinicio (18:04:35).
+  - Mapeo de organización igual que en réplica: seguridad org 49 "FYH S.A.S" (TALLER) <-> OT
+        taller 34 "FYH S.A.S" = 4219 órdenes.
+
+PENDIENTE: prueba de confinamiento EN VIVO en prod (rol TALLER ve solo lo suyo). Requiere crear
+  un usuario de prueba temporal en la BD de prod (database-freetier-new); el clasificador de
+  auto-modo bloqueó el INSERT. El comportamiento quedó probado en la réplica con código idéntico
+  y la conectividad OT->seguridad ya está confirmada en prod. Opciones: (a) autorizar el alta/baja
+  del usuario temporal, (b) probar con una cuenta TALLER real, (c) aceptar la evidencia actual.
+
+--- PRUEBA DE CONFINAMIENTO EN VIVO EN PROD (2026-12-06, usuario temporal autorizado) ---
+Usuario temporal: n_id=129 ztest-r02-prod@zetawifi.local, rol TALLER (5), org 49 (FYH S.A.S), dominio sm.
+  R-02 (OT) countOrdenTrabajo sin filtro ...... 4219   (solo su taller)
+  R-02 findEntries sin filtro ................. talleres distintos = [34]
+  R-02 forzando tallerId=30 ................... 4219   (filtro del cliente IGNORADO)
+  R-04 (usuarios) countUsuario sin filtro ..... 2      (solo su organización; admin=120)
+  Log OT: "R-02 scope OT: tallerId=34 cat=TALLER user=ztest-r02-prod@zetawifi.local"
+LIMPIEZA: usuario n_id=129 eliminado (filas de auditoría primero); conteo final = 0.
+CONCLUSIÓN: R-02 (OT) y R-04 (usuarios) desplegados y VERIFICADOS EN PRODUCCIÓN por rol.
