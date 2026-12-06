@@ -1,0 +1,39 @@
+# ===== Sistema / editor =====
+.DS_Store
+**/.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# ===== Artefactos de build =====
+target/
+*.class
+
+# ===== Logs y bundles de despliegue (no versionar binarios) =====
+*.log
+Park/logs/
+Park.zip
+Park/*.jar.bak
+Park/*.jar.bak.*
+Park/*.jar.bak2
+*.jar.bak
+*.jar.bak.*
+
+# ===== Material sensible: NUNCA versionar (R-14 / SEG-22) =====
+# Las llaves/keystores y las credenciales no deben entrar al repo.
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.env
+*-credenciales.txt
+credentials*.json
+
+# ===== Insumos no-fuente / internos (docs, dumps, herramientas) =====
+.claude/
+BD/
+Informes/
+Docs Pruebas/
+Documentos Anteriores/
