@@ -251,6 +251,19 @@ public class MediaCoreBusinessImpl extends SmBaseCoreBusiness implements MediaCo
 	}
 	
 
+	// R-13 (seguridad): evita path traversal confinando la ruta resuelta a la base configurada.
+	private void validarRutaDentroDeBase(Path objetivo) throws SmException {
+		try {
+			String base = new File(mediaCoreConfig.getRutaBaseArchivos()).getCanonicalPath();
+			String canon = objetivo.toFile().getCanonicalPath();
+			if(!canon.equals(base) && !canon.startsWith(base + File.separator)) {
+				logger.warn("R-13: ruta fuera de la base rechazada: " + canon);
+				throw new SmException(SmExceptionCodes.FILE_PERM_FAIL);
+			}
+		} catch (java.io.IOException e) {
+			throw new SmException(SmExceptionCodes.INTERNAL_ERROR, "Error validando ruta de archivo");
+		}
+	}
 	@Override
 	public SmFileData getSmFileData(MultipartFile uploadedFile, SmUploadFileParameter parameter) throws SmException, Exception {
 		if(logger.isDebugEnabled())logger.debug(String.format("getSmFileData: %s", parameter));
@@ -282,6 +295,7 @@ public class MediaCoreBusinessImpl extends SmBaseCoreBusiness implements MediaCo
 		}    	
 		
 		Path dirPath = smFileSystemMng.getSmFinalFilePath(internalName);
+		validarRutaDentroDeBase(dirPath);
     	smFileData.setFilePath(dirPath.toString());		        	
 
 		return smFileData;
@@ -310,6 +324,7 @@ public class MediaCoreBusinessImpl extends SmBaseCoreBusiness implements MediaCo
 		
 		SmFileSystemMng smFileSystemMng = new SmFileSystemMng(mediaCoreConfig.getRutaBaseArchivos(),FILE_SYSTEM_OPTION, parameter.getHeader().getTenantId());
 		Path dirPath = smFileSystemMng.getSmFinalFilePath(archivo.getCodigo());
+		validarRutaDentroDeBase(dirPath);
 		
     	SmFileData smFileData = new SmFileData();
     	smFileData.setFilePath(dirPath.toString());
@@ -348,6 +363,7 @@ public class MediaCoreBusinessImpl extends SmBaseCoreBusiness implements MediaCo
 		
 		SmFileSystemMng smFileSystemMng = new SmFileSystemMng(mediaCoreConfig.getRutaBaseArchivos(),FILE_SYSTEM_OPTION, parameter.getHeader().getTenantId());
 		Path dirPath = smFileSystemMng.getSmFinalFilePath(archivo.getCodigo());
+		validarRutaDentroDeBase(dirPath);
 		
     	SmFileData smFileData = new SmFileData();
     	smFileData.setFilePath(dirPath.toString());
