@@ -1,0 +1,49 @@
+INCIDENTE PROD + HOTFIX — "El Repuesto ... no pertenece a la marca y serie del vehiculo de la OT"
+Fecha: 2026-12-07 (UTC). Entorno: PROD clon Ubuntu 100.30.198.84 (i-0e3afa53666e31bdf), tras ALB.
+
+SINTOMA
+  En "Editar Orden Trabajo", al agregar un repuesto (p.ej. JUEGO-PASTILLAS-FREN-MTC-SPO2024-3-69100-32830)
+  el sistema bloqueaba con: "El Repuesto de codigo=... No se puede agregar porque no pertenece a la
+  marca y serie del vehiculo de la OT".
+
+CAUSA RAIZ
+  smpa-ot-core, OtCoreBusinessImpl.agregarRepuesto(): validaba que el repuesto existiera en el catalogo
+  smparep_repuestosportipovehiculo para la marca+serie EXACTA del vehiculo (equals() caracter por caracter).
+  ~2302 de 3905 vehiculos activos tienen series que no coinciden letra por letra (p.ej. "DR 650" vs
+  "DR650"), por lo que bloqueaba agregar repuestos a esas OTs. Solo se disparaba cuando
+  repuesto.getCategoriaTaller()==null. La regla no debia estar en produccion.
+
+ALCANCE / VERIFICACION PREVIA (bytecode)
+  - Se confirmo que la clase viva en PROD == fuente HEAD (fdfa7a1) compilada localmente: diff de
+    desensamblado normalizado (javap -p -c, sin constant-pool refs) = 0 lineas. PROD tenia la validacion.
+  - La RÉPLICA (52.4.248.223) corre OTRO build (diff 1331 lineas) con BD de pruebas distinta.
+
+FIX (swap quirurgico de 1 clase, NO rebuild del core — preserva R-12)
+  - Se retiro UNICAMENTE el bloque de validacion en OtCoreBusinessImpl.agregarRepuesto (HEAD + esa quita).
+  - Se compilo SOLO esa clase (Temurin-8, -source/-target 8) contra el classpath del propio fat-jar vivo
+    (BOOT-INF/lib + BOOT-INF/classes), evitando Maven y las *-api-impl cross-proyecto ausentes en ~/.m2.
+  - Se intercambio OtCoreBusinessImpl.class dentro del fat-jar de PROD; libs anidadas intactas y STORED.
+  Verificacion del artefacto:
+    * diff HEAD-vs-FIXED: localizado SOLO en agregarRepuesto (desaparecen los opcodes del bloque).
+    * clase interna $1: PROD == FIXED (0 diff).
+    * String del error: presente en HEAD/PROD, ausente en FIXED.
+    * 244 entradas en ambos jars; libs BOOT-INF/lib todas STORED (Spring Boot OK).
+
+DESPLIEGUE
+  - Boot test en RÉPLICA (artefacto de PROD): arranca active, Tomcat 9.0.124 (R-12 OK), HTTP 401.
+    Los errores "column n_contrato_id does not exist" alli son desfase build-de-prod vs BD de pruebas,
+    NO los causa este cambio. Réplica restaurada luego a su jar original (md5 c9369f99).
+  - PROD: respaldo /opt/smpa/backups/smpa-ot-core-1.2.0.SMND.jar.20261207141602.otmarcaserie.bak.
+    Reemplazo + restart smpa@ot. Resultado: active, Tomcat 9.0.124, HTTP 401, SIN errores de esquema
+    ni NoClassDefFound. Flujo de agregar repuesto en vivo (09:16:51 UTC) pasa sin el throw:
+    RepuestosClient->RepuestoApi[id=3430415]->OtClient OK.
+
+ROLLBACK
+  sudo install -o smpa -g smpa -m 644 \
+    /opt/smpa/backups/smpa-ot-core-1.2.0.SMND.jar.20261207141602.otmarcaserie.bak \
+    /opt/smpa/jars/smpa-ot-core-1.2.0.SMND.jar && sudo systemctl restart smpa@ot
+
+PENDIENTE (durabilidad)
+  La quita de la validacion debe quedar COMMITEADA en la rama para que un rebuild futuro desde HEAD no
+  reintroduzca el bug. Hoy HEAD aun tiene la validacion; el working tree ya la retira (mezclada con
+  features en curso). Definir commit limpio de solo ese bloque.

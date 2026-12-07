@@ -1723,43 +1723,10 @@ public class OtCoreBusinessImpl extends SmBaseCoreBusiness implements OtCoreBusi
 		if(parameter.getIdRepuesto() != null) {
 			SmparepRepuestoApi repuesto = repuestosClient.findRepuesto(new LongParameter(parameter.getIdRepuesto(), parameter.getHeader()));	
 			
-			//* verificar que el repuesto corresponda a la marca y serie del vehiculo  *//
-		
-			if(repuesto.getCategoriaTaller()==null) {
-			
-			List<FilterItem> filterList=new ArrayList<FilterItem>();
-			filterList.add(FindEntriesUtil.getFilterItemNumber(FilterRepuestosApi.REPUESTOSPORTIPOVEHICULO_REPUESTO_ID, repuesto.getId(), FilterConditionNumberEnum.FIRST_EQUAL));
-			
-			String[] id = { "id" };
-			List<SmparepRepuestosPorTipoVehiculoApi> repuestosPorVehiculo = new ArrayList<>();
-			ListPageParameter listpagepagination= new ListPageParameter();
-			listpagepagination.setFilterList(filterList);
-			listpagepagination.setPagination(new SmPagination(0,100,0,id, "DESC"));
-			listpagepagination.setHeader(parameter.getHeader());
-			
-			repuestosPorVehiculo = repuestosClient.findEntriesRepuestosPorTipoVehiculo(listpagepagination);
-			boolean existeRepuesto = false;
-			
-			logger.debug("el listado de los repuestosPorVehiculo es de ::::::::: "+repuestosPorVehiculo.size());
-				for(SmparepRepuestosPorTipoVehiculoApi repuestoVehiculo:repuestosPorVehiculo) {
-				
-				 String marcaRepTipVehiculo = repuestoVehiculo.getTipoVehiculo().getMarca().getCodigo();
-				 String serieRepTipVehiculo = repuestoVehiculo.getTipoVehiculo().getSerie().getCodigo();
-				 
-				 if(marcaRepTipVehiculo.equals(ot.getMarca()) && serieRepTipVehiculo.equals(ot.getSerie())) {					 
-					 logger.debug("el repuestoVehiculo ::::::::: "+repuestoVehiculo.getRepuesto().getCodigo()+"-"+repuestoVehiculo.getRepuesto().getNombre()+" existe para la marca="+ot.getMarca() +"  y serie="+ot.getSerie()+" Continua el proceso...");
-					 existeRepuesto=true;
-				 }
-				}
-				
-				if(!existeRepuesto) {					
-						 logger.debug("el repuestoVehiculo ::::::::: "+repuesto.getCodigo()+" NO existe para esa marca y serie del vehiculo de la OT::::");
-						 throw new SmException(SmExceptionCodes.ACTION_NOT_ALLOWED, "El Repuesto de codigo="+repuesto.getCodigo()+ ". No se puede agregar porque no pertenece a la marca y serie del vehiculo de la OT ");
-								
-					 }
-			}
-			
-			//*fin*//
+			// Hotfix 2026-12-07 (UTC): se retira la validacion "marca y serie del vehiculo de la OT" contra el
+			// catalogo smparep_repuestosportipovehiculo. Comparaba codigos letra por letra y ~2302 de 3905
+			// vehiculos activos tienen series que no coinciden (p.ej. "DR 650" vs "DR650"), bloqueando agregar
+			// repuestos a esas OTs. Produccion no debia tener esta regla. Ver incidente pantalla Editar OT.
 			if(repuesto.getPrecioUnidad() != null && repuesto.getPorcentajeIva()!=null) {
 				valorSinIva = parameter.getUnidades() * repuesto.getPrecioUnidad();
 				valorIva = valorSinIva * (repuesto.getPorcentajeIva()/100.0);
