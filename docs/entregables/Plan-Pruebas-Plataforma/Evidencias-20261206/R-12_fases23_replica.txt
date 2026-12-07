@@ -1,0 +1,19 @@
+R-12 FASES 2/3 - VALIDACION EN REPLICA (2026-12-07T01:44:36Z UTC)
+Host: 52.4.248.223 (i-0eae21f2edc309543, cuenta parqueautomotor/esu); BD smpa-replica-pruebas-db.
+Despliegue: cores por swap de 11 libs sobre el jar VIVO (log4j 2.24.3, snakeyaml 1.33, postgresql 42.2.28, tomcat 9.0.124); gateway por jar recompilado (SB 3.3.13 + SC 2023.0.6 + bcprov 1.85 + netty 4.1.141).
+
+== SMOKE ==
+- 7 cores: swap verificado 11 nuevas / 0 viejas / 11 STORED; systemd active; HTTP 401 (loopback).
+- gateway: active; HTTP 404 (arriba); Spring-Boot-Version 3.3.13 confirmado en el jar desplegado.
+- 0 errores de BD/driver (PSQLException/ClassNotFound/Connection refused) en los 7 cores; manager central respondiendo OK.
+
+== FUNCIONAL (login end-to-end por gateway + consulta BD, re-ejecucion del test R-02) ==
+USUARIO B (ENTIDAD org2, entidad.pruebas.zw): login 200 con token; countVehiculo=2299 (solo su entidad, no 10510);
+  findEntriesVehiculo entidades_distintas=[28]; forzar entidadId ajeno 20/8 -> sigue 2299 (R-02 confina); countEntidad=1.
+USUARIO A (TALLER org9, taller.pruebas.zw): login 200; fail-open en entidades segun diseno (count 3909).
+=> Resultados IDENTICOS al baseline pre-R12: sin regresion. Gateway SB3.3.13 enruta, filtro JWT R-01 valida,
+   cores con tomcat 9.0.124/log4j 2.24.3/driver pg 42.2.28 consultan RDS, aislamiento R-02 intacto.
+
+== ROLLBACK ==
+Respaldos en /opt/smpa/backups/*.20261207013833.r12f23.bak (8 jars).
+Pendiente: swap a PROD + push (ambos bajo aprobacion del usuario).

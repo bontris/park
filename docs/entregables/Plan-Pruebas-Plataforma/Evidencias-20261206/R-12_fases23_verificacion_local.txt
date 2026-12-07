@@ -1,0 +1,17 @@
+R-12 FASES 2/3 - VERIFICACION LOCAL DE ARRANQUE (2026-12-07T01:10:21Z UTC)
+Objetivo: probar que el cambio de dependencias no rompe classloading/wiring (riesgo principal de un upgrade).
+Nota: la validacion en replica/prod (consultas BD reales, login end-to-end, TLS/ALB) requiere acceso SSH al host, no disponible en esta sesion (clave fuera del scratchpad; SSM denegado).
+
+== GATEWAY (rebuild SB 3.3.13 + SC 2023.0.6 + bcprov 1.85 + netty 4.1.141) ==
+- Manifest: Spring-Boot-Version 3.3.13, JarLauncher 3.3.x
+- Arranque Java 17: 'Netty started on port 18080' + 'Started ApigatewayCoreMain in 1.23 s'
+- '/' -> 404 (arriba); rutas /api/v1/seg/ y /api/v1/ot/ -> 500 (proxy a backend dummy: enrutamiento+filtros OK)
+- Runtime netty-resolver-dns-4.1.141.Final confirmado en logs; sin NoClassDefFound/NoSuchMethod/LinkageError
+
+== CORES (swap: log4j 2.24.3, snakeyaml 1.33, postgresql 42.2.28, tomcat 9.0.124) ==
+Set de swap identico en los 7; verificados por arranque 2 representativos:
+- OT  (Java 8): 'Starting Servlet engine: [Apache Tomcat/9.0.124]', 'Started OtCoreMain in 19.4 s', HTTP 401, log4j2Metrics + HikariPool OK, sin linkage
+- SEG (Java 8): 'Apache Tomcat/9.0.124', 'Started SeguridadCoreMain in 18.2 s', HTTP 401, sin linkage
+- Estructura: 11 libs nuevas / 0 viejas / 11 STORED en los 7 jars (verificado)
+
+VEREDICTO: los 8 artefactos arrancan limpio y sirven trafico con las dependencias nuevas. Pendiente validacion funcional en replica (requiere clave SSH).

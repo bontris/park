@@ -1,0 +1,7 @@
+R-12 FASES 2/3 - DESPLIEGUE EN PRODUCCION (2026-12-07T01:58:38Z UTC)
+Host: clon Ubuntu 100.30.198.84 (i-0e3afa53666e31bdf, priv 192.168.11.7) detras del ALB; TS deploy=20261207015504.
+Cores: swap de 11 libs sobre jar vivo (log4j 2.24.3, snakeyaml 1.33, postgresql 42.2.28, tomcat 9.0.124) 7/7: 11 nuevas/0 viejas/11 STORED, active, HTTP 401.
+Gateway: jar recompilado (SB 3.3.13 + SC 2023.0.6 + bcprov 1.85 + netty 4.1.141), active, HTTP 404, Spring-Boot-Version 3.3.13; sha256 c3052a4e... identico al validado en replica.
+Salud ALB: ambos target groups HEALTHY (TG 1e51e0e00998a53e:31945, TG dd9d459207c1b357:31556).
+0 errores de BD/driver (PSQLException/ClassNotFound/Connection refused/FATAL) en los 7 cores tras el restart.
+Rollback: /opt/smpa/backups/*.20261207015504.r12f23.bak (8 jars).

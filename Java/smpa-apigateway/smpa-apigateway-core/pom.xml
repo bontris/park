@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.3.0</version>
+		<version>3.3.13</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<artifactId>smpa-apigateway-core</artifactId>
@@ -14,7 +14,10 @@
 	<packaging>jar</packaging>
 	<properties>
 		<java.version>17</java.version>
-		<spring-cloud.version>2023.0.2</spring-cloud.version>
+		<spring-cloud.version>2023.0.6</spring-cloud.version>
+		<bouncycastle.version>1.85</bouncycastle.version>
+		<!-- R-12: netty al ultimo 4.1.x (mismo minor) para cerrar CVE cuyo fix es >4.1.122 -->
+		<netty.version>4.1.141.Final</netty.version>
 	</properties>
 	<dependencies>
 	<dependency>
@@ -55,6 +58,12 @@
 				<version>${spring-cloud.version}</version>
 				<type>pom</type>
 				<scope>import</scope>
+			</dependency>
+			<!-- R-12: fuerza BouncyCastle (transitivo, no gestionado por SB 3.3) al fix de los CVE -->
+			<dependency>
+				<groupId>org.bouncycastle</groupId>
+				<artifactId>bcprov-jdk18on</artifactId>
+				<version>${bouncycastle.version}</version>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
