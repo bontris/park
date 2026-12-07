@@ -1,0 +1,30 @@
+R-10 (SEG-09 enumeración de usuarios) y R-13 (SEG-23 path traversal en media)
+CONFIRMACIÓN DE DESPLIEGUE EN PRODUCCIÓN — 2026-12-07 (UTC)
+Servidor prod (clon Ubuntu): i-0e3afa53666e31bdf / 100.30.198.84 (ip-192-168-11-7), tras el ALB.
+
+MÉTODO: comparación de bytecode. Se compiló cada core desde HEAD (rama fix/reportes-y-ans-20260716,
+árbol limpio en los módulos seguridad y media) con Temurin-8 y se comparó la desensamblación
+(javap -p -c, normalizada sin índices de pool) de la clase del fix contra la clase VIVA en el jar de prod.
+
+RESULTADO:
+- SeguridadCoreBusinessImpl (R-10): bytecode vivo en prod IDÉNTICO al de HEAD  => R-10 YA desplegado.
+- MediaCoreBusinessImpl   (R-13): bytecode vivo en prod IDÉNTICO al de HEAD  => R-13 YA desplegado.
+  (Ambos entraron con despliegues previos: seguridad al desplegar R-11; media al desplegar R-05.
+   Las notas previas "No desplegado en prod" de R-10_/R-13_verificacion_replica.txt quedan corregidas por esta evidencia.)
+
+SMOKE FUNCIONAL R-10 en prod (gateway localhost:3907, usuarios INEXISTENTES, 1 intento c/u; sin riesgo de bloqueo):
+  U1 inexistente  -> HTTP 200 {"response":"ERROR","errorCode":"AUTH_ERROR","errordescription":"Usuario o contraseña inválidos"}
+  U2 inexistente  -> HTTP 200 {"response":"ERROR","errorCode":"AUTH_ERROR","errordescription":"Usuario o contraseña inválidos"}
+  Respuestas IDÉNTICAS => respuesta de login unificada (no enumeración). Prueba existente-vs-inexistente queda en réplica (R-10_verificacion_replica.txt) para no arriesgar cuentas reales en prod.
+
+R-13: verificado por presencia de validarRutaDentroDeBase (confina la ruta canónica a getRutaBaseArchivos y rechaza salidas) + prueba funcional previa en réplica (R-13_verificacion_replica.txt, vector real por código envenenado: "ruta fuera de la base rechazada").
+
+SALUD: 8/8 servicios active (seguridad, entidades, repuestos, media, ot, parametros, reportes, apigateway).
+Pendiente para dar por "Solucionado" pleno: validación por el pentest del D9 (requiere firma del anexo A por la ESU).
+
+--- RE-PRUEBAS SEGURAS ADICIONALES EN PROD (07/12/2026 UTC, vía gateway localhost:3907) ---
+R-01 (exigir JWT de usuario): POST /api/v1/ot/countOrdenTrabajo SIN token -> HTTP 401 (rechazado). OK.
+     (POST /api/v1/entidad/countEntidad -> HTTP 404: diferencia de nombre de ruta, no hueco de seguridad.)
+R-09 (errores sin detalle): POST /api/v2/seg/tokauth cuerpo inválido ->
+     {"status":400,"error":"Bad Request","message":"Solicitud no válida","path":"/tokauth"} (sin exception/trace). OK.
+R-05 (endpoints de gestión): /actuator/env y /actuator/health por localhost -> HTTP 404 (no expuestos). OK.
