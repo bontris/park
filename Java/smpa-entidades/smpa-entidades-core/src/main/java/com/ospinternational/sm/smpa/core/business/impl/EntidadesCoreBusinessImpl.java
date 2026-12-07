@@ -52,6 +52,15 @@ import com.ospinternational.sm.smpa.api.parameter.ot.ActualizarDatosVehiculoPara
 import com.ospinternational.sm.smpa.api.parameter.seguridad.SmpasegAuditoriaUsuariosCreateParameter;
 import com.ospinternational.sm.smpa.api.data.enums.seguridad.SmpasegAccionApi;
 import com.ospinternational.sm.util.string.SmStringUtils;
+import com.ospinternational.sm.smpa.core.config.UserIdentityContext;
+import com.ospinternational.sm.smpa.api.defaults.enums.seguridad.FilterSeguridadApi;
+import com.ospinternational.sm.smpa.api.defaults.enums.entidades.FilterEntidadesApi;
+import com.ospinternational.sm.smpa.api.data.seguridad.SmpasegUsuarioApi;
+import com.ospinternational.sm.api.data.list.FilterItem;
+import com.ospinternational.sm.api.data.list.SmPagination;
+import com.ospinternational.sm.api.util.FindEntriesUtil;
+import com.ospinternational.sm.api.util.FindEntriesUtil.FilterConditionStringEnum;
+import com.ospinternational.sm.api.util.FindEntriesUtil.FilterConditionEntityEnum;
 
 //*** SM-APPBUILDER:USER-CONTENT:END ******************************************
 @Component("entidadesCoreBusiness")
@@ -98,12 +107,60 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 		return new DataResponse(value, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
 	}	
 	
+	private void enforceEntidadScope(ListPageParameter parameter, String scopeField, boolean scopeAsEntityId) {
+		try {
+			String username = UserIdentityContext.getUsername();
+			if (username == null || username.isEmpty()) {
+				return;
+			}
+			List<FilterItem> q = new ArrayList<>();
+			q.add(FindEntriesUtil.getFilterItemString(FilterSeguridadApi.FIELD_EMAIL, username, FilterConditionStringEnum.FIRST_EQUAL));
+			ListPageParameter up = new ListPageParameter(new SmPagination(0, 5, 0), q, parameter.getHeader());
+			List<SmpasegUsuarioApi> us = seguridadClient.findEntriesUsuario(up);
+			if (us == null || us.isEmpty() || us.get(0).getOrganizacion() == null
+					|| us.get(0).getOrganizacion().getCategoria() == null) {
+				return;
+			}
+			String cat = us.get(0).getOrganizacion().getCategoria().name();
+			String codigo = us.get(0).getOrganizacion().getCodigo();
+			// Este core no modela talleres: solo se acota a usuarios de organizacion ENTIDAD.
+			if (!"ENTIDAD".equals(cat)) {
+				return;
+			}
+			List<FilterItem> fl = new ArrayList<>();
+			if (parameter.getFilterList() != null) {
+				for (FilterItem fi : parameter.getFilterList()) {
+					if (!scopeField.equals(fi.getField())) {
+						fl.add(fi);
+					}
+				}
+			}
+			if (scopeAsEntityId) {
+				SmpaentEntidad e = entidadRepository.findByCodigo(codigo);
+				if (e == null || e.getId() == null) {
+					return;
+				}
+				fl.add(FindEntriesUtil.getFilterItemEntityId(scopeField, e.getId(), FilterConditionEntityEnum.FIRST_ONE_OR_MORE));
+			} else {
+				fl.add(FindEntriesUtil.getFilterItemString(scopeField, codigo, FilterConditionStringEnum.FIRST_EQUAL));
+			}
+			parameter.setFilterList(fl);
+			if (logger.isInfoEnabled()) {
+				logger.info("R-02 scope ENT: {} cat={} user={}", scopeField, cat, username);
+			}
+		} catch (Exception ex) {
+			if (logger.isWarnEnabled()) {
+				logger.warn("R-02 scope ENT: no se pudo resolver organizacion (fail-open): {}", ex.getClass().getSimpleName());
+			}
+		}
+	}
+
 	@Override
 	public CountResponse countEntidad(ListPageParameter parameter) throws SmException  {
 		if(logger.isDebugEnabled())logger.debug(String.format("countEntidad: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:countEntidad: ***
-
+		enforceEntidadScope(parameter, FilterEntidadesApi.FIELD_CODIGO, false);
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		Integer count = entidadesService.countEntidad(parameter.getFilterList());
 		return new CountResponse(count, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
@@ -115,7 +172,7 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesEntidad: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesEntidad: ***
-
+		enforceEntidadScope(parameter, FilterEntidadesApi.FIELD_CODIGO, false);
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		List<SmpaentEntidad> list = entidadesService.findEntriesEntidad(parameter.getFilterList(), parameter.getPagination());
 		
@@ -210,7 +267,7 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 		if(logger.isDebugEnabled())logger.debug(String.format("countVehiculo: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:countVehiculo: ***
-
+		enforceEntidadScope(parameter, FilterEntidadesApi.FIELD_ENTIDAD, true);
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		Integer count = entidadesService.countVehiculo(parameter.getFilterList());
 		return new CountResponse(count, ResponseValues.OK.getCode(), null, null, parameter.getHeader().getApiTraceId());
@@ -222,7 +279,7 @@ public class EntidadesCoreBusinessImpl extends SmBaseCoreBusiness implements Ent
 		if(logger.isDebugEnabled())logger.debug(String.format("findEntriesVehiculo: %s", parameter));
 		
 //*** SM-APPBUILDER:USER-CONTENT:START:BODY:startFindEntriesVehiculo: ***
-
+		enforceEntidadScope(parameter, FilterEntidadesApi.FIELD_ENTIDAD, true);
 //*** SM-APPBUILDER:USER-CONTENT:END ***
 		List<SmpaentVehiculo> list = entidadesService.findEntriesVehiculo(parameter.getFilterList(), parameter.getPagination());
 		

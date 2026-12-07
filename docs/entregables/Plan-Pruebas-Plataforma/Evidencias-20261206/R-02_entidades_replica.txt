@@ -1,0 +1,20 @@
+R-02 — Aislamiento por organización extendido al core ENTIDADES
+Validado en réplica (52.4.248.223 / ip-192-168-5-108) el 2026-12-07 UTC.
+
+Verdad de BD (tenant sm): 10.510 vehículos en total; por entidad (top): id20=4678, id28=2299, id8=1010, id1=883, id22=585, id32=261, id21=148, id23=93.
+
+Usuario ENTIDAD de prueba (roleCategory=ENTIDAD, org 2 -> entidad 28):
+  countVehiculo sin filtro        => 2299   (SOLO su entidad; NO 10510)  OK
+  findEntriesVehiculo sin filtro  => entidades_distintas=[28]            OK
+  countVehiculo entidadId=20 (ajeno, 4678) forzado por cliente => 2299 (ignorado)  OK
+  countVehiculo entidadId=8  (ajeno, 1010) forzado por cliente => 2299 (ignorado)  OK
+  countEntidad sin filtro         => 1      (solo su propia entidad)     OK
+
+Usuario TALLER de prueba (roleCategory=TALLER, org 9):
+  Este core no modela talleres => fail-open por diseño (no se fuerza filtro).
+  Visibilidad previa intacta (countVehiculo=3909; entidades [28,30,31,32]); sin regresión.
+
+Implementación: EntidadesCoreBusinessImpl.enforceEntidadScope en countEntidad/startFindEntriesEntidad
+(por FIELD_CODIGO) y countVehiculo/startFindEntriesVehiculo (por FIELD_ENTIDAD/entidadId); resuelve la
+organización del usuario autenticado vía seguridadClient y solo acota categoría ENTIDAD. AuthenticateTokenFilter
+publica la identidad en UserIdentityContext (nuevo) tras validar el JWT. Fail-open ante error o identidad ausente.
