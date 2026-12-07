@@ -1,0 +1,31 @@
+R-13 — MediaController/MediaCoreBusiness: ruta de archivo derivada de datos (path traversal)
+Verificación en RÉPLICA (testparqueautomotor.esu.com.co) — 2026-12-06
+
+CONTEXTO
+  descargaArchivo, descargaArchivoPublico (ESTE es /public/, sin autenticación) y cargaArchivo
+  construyen la ruta con SmFileSystemMng.getSmFinalFilePath(...), que hace Paths.get(base, arg)
+  SIN normalizar. Si el componente (codigo de BD, o tenantId) contiene "../", la ruta escapa del
+  directorio base => lectura/escritura de archivos arbitrarios. El endpoint público agrava el riesgo.
+
+CAMBIO DE CÓDIGO (MediaCoreBusinessImpl)
+  - Nuevo helper validarRutaDentroDeBase(Path): canonicaliza la ruta resuelta y exige que quede
+    dentro de getRutaBaseArchivos() canónico; si no, lanza FILE_PERM_FAIL y lo registra.
+  - Se invoca tras getSmFinalFilePath(...) en los 3 puntos: getSmFileData (subida), descargaArchivo
+    y descargaArchivoPublico.
+  Compilado (mvn -Pall) BUILD SUCCESS. Desplegado SOLO en réplica (respaldo del jar previo en
+  /opt/smpa/backups), smpa@media reiniciado (arranque OK, health 401=arriba).
+
+PRUEBA 1 — descarga legítima intacta
+  GET /api/v1/media/public/descargaArchivoPublico/cod/d67e91bc-...?tenantId=sm
+  => HTTP 200, PNG válido 929x1061, 59148 bytes.  [PASA]
+
+PRUEBA 2 — path traversal bloqueado (vector real: codigo envenenado en BD)
+  Se insertó en la réplica un archivo público de prueba (n_id 9999001) con
+  s_codigo = "../../../../../../../../etc/hosts".
+  GET /api/v1/media/public/descargaArchivoPublico/id/9999001?tenantId=sm
+  => HTTP 404, 0 bytes (NO devolvió /etc/hosts).
+  Log media: "R-13: ruta fuera de la base rechazada: /etc/hosts".
+  Sin el guard, el endpoint público (sin auth) habría entregado /etc/hosts.  [PASA]
+  Fila de prueba 9999001 ELIMINADA tras la prueba (verificado: 0 filas).
+
+PENDIENTE: aplicar en PRODUCCIÓN solo con autorización explícita. No desplegado en prod.

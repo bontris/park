@@ -1,0 +1,32 @@
+REN-03 — Prueba de RESISTENCIA (soak) — 2026-12-07 (UTC)
+Ambiente: réplica de pruebas aislada 52.4.248.223 (BD smpa-replica-pruebas-db). Solo lectura.
+Herramienta: k6, script docs/entregables/D03-desempeno/pruebas-carga/smpa-carga.js, perfil "resistencia".
+Carga: 49 usuarios virtuales (META_USUARIOS=70 => 70%), 5 min de subida + 2 h sostenidas + bajada.
+Usuario de prueba: temporal ADMINISTRADOR (creado y ELIMINADO al terminar, con sus filas de auditoría).
+
+RESULTADO GLOBAL:
+  Iteraciones completadas: 13022   Solicitudes HTTP: 95027   Interrumpidas: 0
+  checks OK: 99.04% (1825 fallos de 189597)
+  http_req_failed: 0.965%  -> CUMPLE (umbral < 1%)
+  Estabilidad: sin degradación progresiva ni caída; corrió las 2 h completas (no hay fuga evidente de memoria/conexiones).
+
+p95 POR TRANSACCIÓN (umbral < 2000 ms):
+  T1 Inicio de sesión ........ p50=124   p95=149    p99=201     -> OK
+  T2 Bandeja de OT ........... p50=229   p95=343    p99=642     -> OK
+  T3 Detalle de OT ........... p50=100   p95=1086   p99=1347    -> OK
+  T4 Catálogo de repuestos ... p50=1351  p95=4096   p99=4792    -> SUPERA (2.0x el umbral)
+  T5 Vehículos ............... p50=221   p95=310    p99=433     -> OK
+  T6 Tablero ................. p50=99    p95=115    p99=283     -> OK
+
+VEREDICTO: NO CUMPLE por T4 (búsqueda en catálogo de repuestos), p95 ≈ 4.1 s > 2 s.
+  Resto de transacciones holgadas; errores por debajo del 1%.
+
+OBSERVACIONES:
+  - ~0.97% de solicitudes cerraron con EOF bajo carga sostenida, concentradas en OT/repuestos;
+    coherente con el tamaño del nodo de la réplica (tope de pool/keepalive). Hubo máximos atípicos
+    (~16 min) en pocas solicitudes colgadas, que no afectan el p95 salvo en T4.
+  - T4 es el cuello de botella de rendimiento: la búsqueda de repuestos por tipo de vehículo.
+    Consistente con el hallazgo SC-03 (falta de índices / consultas sin optimizar). Candidato a
+    índice en la tabla de repuestos y/o revisión de la consulta de findEntriesRepuestosPorTipoVehiculo.
+  - Es rendimiento del AMBIENTE DE PRUEBA (réplica pequeña), no de producción; sirve como línea base.
+Evidencia de métricas: resultado-resistencia-replica-20261207.json (export de k6).

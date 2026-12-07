@@ -1,0 +1,25 @@
+R-10 — Enumeración de usuarios en el login (SEG-09)
+Verificación en RÉPLICA (testparqueautomotor.esu.com.co) — 2026-12-06
+
+PROBLEMA
+  El login distinguía "usuario no existe" (USERNAME_NOT_EXIST) de "clave errada" (INVALID_PASSWORD),
+  permitiendo enumerar correos válidos. Además el orden (habilitar/expira antes de la clave) revelaba
+  la existencia de la cuenta, y el no-existe respondía más rápido (sin cómputo de hash) => canal por tiempo.
+
+CAMBIO DE CÓDIGO (SeguridadCoreBusinessImpl.autenticacion)
+  - Respuesta UNIFICADA para usuario inexistente y contraseña incorrecta:
+    SmException(AUTHENTICATION_ERROR, "Usuario o contraseña inválidos").
+  - Se computa SIEMPRE el hash de la clave entrante (aunque el usuario no exista) para igualar el tiempo.
+  - ACCOUNT_DISABLED / PASSWORD_EXPIRED solo se devuelven DESPUÉS de validar la clave (ya no filtran existencia).
+  Compilado (mvn -Pall) BUILD SUCCESS; desplegado SOLO en réplica (respaldo del jar previo), smpa@seguridad reiniciado.
+
+PRUEBAS (POST /api/v2/seg/tokauth)
+  1) Login válido (usuario 129, clave correcta)        => response=OK, userId=129.                 [PASA]
+  2) Usuario inexistente                               => response=ERROR, errorCode=AUTH_ERROR.    [PASA]
+  3) Usuario existente + clave errada                  => response=ERROR, errorCode=AUTH_ERROR.    [PASA]
+     => Casos 2 y 3 IDÉNTICOS: no se puede distinguir si el usuario existe.
+  4) Tiempo (promedio de 5 req): inexistente 0.2744s vs clave errada 0.2716s (~1%, dentro del ruido). [PASA]
+
+NOTA: el endpoint v2/tokauth no propaga el detalle del mensaje (errorDescription=null); el front muestra
+  el código unificado. Si se quiere un texto amable, mapear AUTH_ERROR en el front (cambio de front aparte).
+PENDIENTE: aplicar en PRODUCCIÓN solo con autorización explícita. No desplegado en prod.

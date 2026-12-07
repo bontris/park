@@ -1,0 +1,341 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "T1 Inicio de sesión": {
+                "groups": {},
+                "checks": {
+                    "T1_login: token recibido": {
+                        "id": "c5e3165f1993b2304bd54261f87df030",
+                        "passes": 448,
+                        "fails": 9,
+                        "name": "T1_login: token recibido",
+                        "path": "::T1 Inicio de sesión::T1_login: token recibido"
+                    }
+                },
+                "name": "T1 Inicio de sesión",
+                "path": "::T1 Inicio de sesión",
+                "id": "8ac78feb924f4d06214748be2ca5ac31"
+            },
+            "T2 Bandeja de órdenes de trabajo": {
+                "path": "::T2 Bandeja de órdenes de trabajo",
+                "id": "f1fae22948a75abea5210dc73672a59f",
+                "groups": {},
+                "checks": {
+                    "T2_bandeja_ot: HTTP 200": {
+                        "fails": 223,
+                        "name": "T2_bandeja_ot: HTTP 200",
+                        "path": "::T2 Bandeja de órdenes de trabajo::T2_bandeja_ot: HTTP 200",
+                        "id": "2cf8f15e8c0eceb3e7751e6be5bba595",
+                        "passes": 12793
+                    },
+                    "T2_bandeja_ot: respuesta OK": {
+                        "passes": 12793,
+                        "fails": 223,
+                        "name": "T2_bandeja_ot: respuesta OK",
+                        "path": "::T2 Bandeja de órdenes de trabajo::T2_bandeja_ot: respuesta OK",
+                        "id": "335c61cfc65a005acfb0437081508903"
+                    }
+                },
+                "name": "T2 Bandeja de órdenes de trabajo"
+            },
+            "T3 Detalle de orden de trabajo": {
+                "checks": {
+                    "T3_detalle_ot: HTTP 200": {
+                        "id": "3ce82ef7fe410f87fcd7bc5f0d4992ed",
+                        "passes": 50966,
+                        "fails": 206,
+                        "name": "T3_detalle_ot: HTTP 200",
+                        "path": "::T3 Detalle de orden de trabajo::T3_detalle_ot: HTTP 200"
+                    },
+                    "T3_detalle_ot: respuesta OK": {
+                        "fails": 206,
+                        "name": "T3_detalle_ot: respuesta OK",
+                        "path": "::T3 Detalle de orden de trabajo::T3_detalle_ot: respuesta OK",
+                        "id": "359983235aa32289de28c1c8ac24984c",
+                        "passes": 50966
+                    }
+                },
+                "name": "T3 Detalle de orden de trabajo",
+                "path": "::T3 Detalle de orden de trabajo",
+                "id": "73da469e5e45e91774c8fcd30c320eb9",
+                "groups": {}
+            },
+            "T4 Búsqueda en catálogo de repuestos": {
+                "name": "T4 Búsqueda en catálogo de repuestos",
+                "path": "::T4 Búsqueda en catálogo de repuestos",
+                "id": "5b0d0894728ab3f8e3384571a8b45f74",
+                "groups": {},
+                "checks": {
+                    "T4_catalogo_repuestos: HTTP 200": {
+                        "passes": 12798,
+                        "fails": 218,
+                        "name": "T4_catalogo_repuestos: HTTP 200",
+                        "path": "::T4 Búsqueda en catálogo de repuestos::T4_catalogo_repuestos: HTTP 200",
+                        "id": "8a7c1c3d956958299a521da6a8392aa5"
+                    },
+                    "T4_catalogo_repuestos: respuesta OK": {
+                        "fails": 218,
+                        "name": "T4_catalogo_repuestos: respuesta OK",
+                        "path": "::T4 Búsqueda en catálogo de repuestos::T4_catalogo_repuestos: respuesta OK",
+                        "id": "67d02d43775a9b9daf1191c488bd2d1d",
+                        "passes": 12798
+                    }
+                }
+            },
+            "T5 Consulta de vehículos": {
+                "path": "::T5 Consulta de vehículos",
+                "id": "a6172ab74c7aa5920764bbc32eb9f9e9",
+                "groups": {},
+                "checks": {
+                    "T5_vehiculos: HTTP 200": {
+                        "path": "::T5 Consulta de vehículos::T5_vehiculos: HTTP 200",
+                        "id": "7bc6b2de8dbd7634ddcffa3f525a1969",
+                        "passes": 12814,
+                        "fails": 202,
+                        "name": "T5_vehiculos: HTTP 200"
+                    },
+                    "T5_vehiculos: respuesta OK": {
+                        "name": "T5_vehiculos: respuesta OK",
+                        "path": "::T5 Consulta de vehículos::T5_vehiculos: respuesta OK",
+                        "id": "712c04897efcadae8e6b1cda6366a6d1",
+                        "passes": 12814,
+                        "fails": 202
+                    }
+                },
+                "name": "T5 Consulta de vehículos"
+            },
+            "T6 Tablero de control": {
+                "id": "28a12279e8ccd88ff81bd1bdb976c408",
+                "groups": {},
+                "checks": {
+                    "T6_tablero: HTTP 200": {
+                        "passes": 4291,
+                        "fails": 59,
+                        "name": "T6_tablero: HTTP 200",
+                        "path": "::T6 Tablero de control::T6_tablero: HTTP 200",
+                        "id": "046e5f20795ef5a7e2e96ff5ac8cca66"
+                    },
+                    "T6_tablero: respuesta OK": {
+                        "name": "T6_tablero: respuesta OK",
+                        "path": "::T6 Tablero de control::T6_tablero: respuesta OK",
+                        "id": "8850d1bcaae8e55c831eb3a9afc9ba9f",
+                        "passes": 4291,
+                        "fails": 59
+                    }
+                },
+                "name": "T6 Tablero de control",
+                "path": "::T6 Tablero de control"
+            }
+        },
+        "checks": {}
+    },
+    "metrics": {
+        "vus_max": {
+            "value": 49,
+            "min": 49,
+            "max": 49
+        },
+        "http_req_duration{tx:T5_vehiculos}": {
+            "min": 1.075,
+            "med": 220.79649999999998,
+            "p(90)": 280.11100000000005,
+            "p(95)": 310.3905,
+            "p(99)": 433.3676499999999,
+            "max": 59986.888,
+            "avg": 256.69392332513763,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_req_duration{tx:T4_catalogo_repuestos}": {
+            "med": 1351.2725,
+            "p(90)": 3638.193,
+            "p(95)": 4096.2432499999995,
+            "p(99)": 4791.78575,
+            "max": 957468.554,
+            "avg": 2155.7622314074993,
+            "min": 0.538,
+            "thresholds": {
+                "p(95)<2000": true
+            }
+        },
+        "vus": {
+            "min": 0,
+            "max": 49,
+            "value": 2
+        },
+        "http_req_receiving": {
+            "p(95)": 5.596,
+            "p(99)": 14.302059999999985,
+            "max": 159.076,
+            "avg": 3.055527839456157,
+            "min": 0,
+            "med": 3.019,
+            "p(90)": 4.219
+        },
+        "http_req_duration": {
+            "p(95)": 2264.940399999995,
+            "p(99)": 3875.0357,
+            "max": 957630.586,
+            "avg": 578.5830147747452,
+            "min": 0.365,
+            "med": 176.971,
+            "p(90)": 1118.7166000000002
+        },
+        "http_req_blocked": {
+            "p(95)": 174.1154,
+            "p(99)": 185.09635999999998,
+            "max": 1942.842,
+            "avg": 61.09753677375749,
+            "min": 0.001,
+            "med": 0.01,
+            "p(90)": 170.154
+        },
+        "iteration_duration": {
+            "avg": 27925.813411138533,
+            "min": 5008.234042,
+            "med": 27357.0113125,
+            "p(90)": 34205.4930548,
+            "p(95)": 36394.4786583,
+            "p(99)": 41029.081436889996,
+            "max": 99639.324958
+        },
+        "data_received": {
+            "count": 581914664,
+            "rate": 68103.95446136301
+        },
+        "iterations": {
+            "count": 13022,
+            "rate": 1.52402018691158
+        },
+        "http_req_duration{tx:T6_tablero}": {
+            "med": 99.14500000000001,
+            "p(90)": 108.03529999999999,
+            "p(95)": 114.81714999999998,
+            "p(99)": 282.76119,
+            "max": 957630.188,
+            "avg": 580.4626960919537,
+            "min": 6.792,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 917,
+            "fails": 94110,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0.00964988897892178
+        },
+        "http_reqs": {
+            "rate": 11.121415013181286,
+            "count": 95027
+        },
+        "http_req_waiting": {
+            "avg": 575.4753614656869,
+            "min": 0.288,
+            "med": 174.387,
+            "p(90)": 1116.0694,
+            "p(95)": 2261.3748999999993,
+            "p(99)": 3871.6593199999993,
+            "max": 957630.572
+        },
+        "http_req_duration{tx:T1_login}": {
+            "avg": 123.27479868708973,
+            "min": 7.038,
+            "med": 123.634,
+            "p(90)": 135.119,
+            "p(95)": 149.02259999999998,
+            "p(99)": 201.06607999999997,
+            "max": 650.297,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_req_duration{tx:T2_bandeja_ot}": {
+            "avg": 328.78834864781726,
+            "min": 1.36,
+            "med": 229.2115,
+            "p(90)": 298.7805,
+            "p(95)": 342.67674999999997,
+            "p(99)": 641.6474999999999,
+            "max": 957470.782,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_req_duration{tx:T3_detalle_ot}": {
+            "med": 99.837,
+            "p(90)": 942.3080000000001,
+            "p(95)": 1086.11795,
+            "p(99)": 1346.8515799999998,
+            "max": 957630.586,
+            "avg": 326.7337680372087,
+            "min": 0.365,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 89.3367,
+            "p(99)": 95.29848,
+            "max": 467.562,
+            "avg": 31.335434276573803,
+            "min": 0,
+            "med": 0,
+            "p(90)": 87.2744
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(99)": 3849.93306,
+            "max": 6458.197,
+            "avg": 464.610516236316,
+            "min": 34.297,
+            "med": 180.0085,
+            "p(90)": 1122.2949,
+            "p(95)": 2266.4666499999958
+        },
+        "data_sent": {
+            "rate": 14219.82576392388,
+            "count": 121501390
+        },
+        "group_duration": {
+            "med": 426.265125,
+            "p(90)": 2028.5902250000001,
+            "p(95)": 3030.25050845,
+            "p(99)": 4299.719775239999,
+            "max": 60875.066709,
+            "avg": 915.2855065739853,
+            "min": 0.863125
+        },
+        "http_req_connecting": {
+            "min": 0,
+            "med": 0,
+            "p(90)": 82.579,
+            "p(95)": 84.6707,
+            "p(99)": 91.00917999999999,
+            "max": 1841.283,
+            "avg": 29.70065819188238
+        },
+        "http_req_sending": {
+            "p(95)": 0.106,
+            "p(99)": 0.241,
+            "max": 9.475,
+            "avg": 0.052125469603373845,
+            "min": 0.004,
+            "med": 0.042,
+            "p(90)": 0.075
+        },
+        "checks": {
+            "passes": 187772,
+            "fails": 1825,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 0.9903743202687806
+        }
+    }
+}

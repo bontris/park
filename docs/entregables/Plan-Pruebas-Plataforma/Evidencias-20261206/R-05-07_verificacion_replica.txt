@@ -1,0 +1,23 @@
+R-05 / R-07 aplicados y verificados en la RÉPLICA (testparqueautomotor.esu.com.co) 2026-12-06.
+Archivo: /etc/apache2/conf-available/zzz-remediacion.conf (a2enconf + reload). configtest Syntax OK.
+Resultado:
+  seg/smmng/env       403 (antes 200, exponía *_core.pwd)
+  seg/smmng/metrics   403 (antes 200)
+  seg/v3/api-docs     403 (antes 200)
+  seg/swagger-ui.html 403 (antes 302)
+  ot/smmng/env        403
+  seg/smmng/health    200 (se conserva para el balanceador)
+  front               200
+  api tokauth         400 (normal sin parámetros)
+  Cabecera Server: "Apache" (antes "Apache/2.4.58 (Ubuntu)")
+Pendiente: aplicar el mismo snippet en producción (clon i-0e3afa53666e31bdf) con autorización, y cambiar las *_core.pwd.
+
+--- PRODUCCIÓN (clon i-0e3afa53666e31bdf / parqueautomotor.esu.com.co) 2026-12-06 12:20 (-05)
+Respaldo Apache: /opt/smpa/backups/apache-conf-20261206-121959.tgz
+Conf aplicada: /etc/apache2/conf-available/zzz-remediacion.conf (a2enconf + reload suave). configtest Syntax OK.
+Antes: seg/smmng/env 200, metrics 200, v3/api-docs 200, Server "Apache/2.4.58 (Ubuntu)".
+Después:
+  seg/smmng/env 403, seg/smmng/metrics 403, seg/v3/api-docs 403, seg/swagger-ui.html 403,
+  ot/smmng/env 403, rep/smmng/env 403
+  seg/smmng/health 200 (balanceador OK), front 200, api tokauth 400 (normal), Server "Apache"
+PENDIENTE: cambiar las contraseñas internas *_core.pwd (estuvieron expuestas). Regla SSH temporal sgr-0bb51a5f19fca69bb por retirar.

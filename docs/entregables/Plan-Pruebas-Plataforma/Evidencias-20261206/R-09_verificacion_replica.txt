@@ -1,0 +1,32 @@
+R-09 — Las respuestas de error exponían detalle interno (SEG-05)
+Verificación en RÉPLICA (testparqueautomotor.esu.com.co) — 2026-12-06
+
+PROBLEMA (antes)
+  La respuesta de error por defecto de Spring Boot incluía el mensaje interno con nombres de clase
+  y detalle de la excepción, p. ej.:
+   - "JSON parse error: Unexpected character... nested exception is com.fasterxml.jackson.core.JsonParseException... at [Source:...] line 1 column 3"
+   - "Required String parameter 'username' is not present"
+
+CAMBIO DE CÓDIGO
+  - Los 7 microservicios core son Spring Boot 2.1.18 (no existe server.error.include-message).
+    Se añadió un bean SafeErrorAttributes (extiende DefaultErrorAttributes) en cada core
+    (com.ospinternational.sm.smpa.core.config), que elimina exception/trace/errors y fija
+    message="Solicitud no válida".
+  - El lanzador /opt/smpa/bin/run-service.sh ahora pasa
+    --server.error.include-message=never --server.error.include-stacktrace=never
+    --server.error.include-binding-errors=never --server.error.include-exception=false
+    (cubre el apigateway, Spring Boot 3.3; inofensivo para los cores 2.1).
+  Compilado los 7 (mvn -Pall) BUILD SUCCESS; desplegado SOLO en réplica (respaldo de cada jar y del
+  script en /opt/smpa/backups), flota reiniciada (los 8 servicios active, health 401).
+
+PRUEBAS (vía gateway)
+  1) POST JSON malformado a /api/v1/ot/findEntriesOrdenTrabajo
+     => {"status":400,"error":"Bad Request","message":"Solicitud no válida","path":"/findEntriesOrdenTrabajo"}  [PASA]
+  2) /api/v2/seg/tokauth sin username
+     => {"status":400,"message":"Solicitud no válida","path":"/tokauth"}  [PASA]
+  3) ruta inexistente /api/v1/ot/no-existe-xyz
+     => {"status":404,"message":"Solicitud no válida","path":"/no-existe-xyz"}  [PASA]
+  4) login válido (usuario 129) => response=OK  [flujo normal intacto]
+
+PENDIENTE PRODUCCIÓN: requiere desplegar los 7 jars + run-service.sh y REINICIAR TODA LA FLOTA
+  (breve interrupción, nodo único tras el ALB). Solo con autorización explícita.

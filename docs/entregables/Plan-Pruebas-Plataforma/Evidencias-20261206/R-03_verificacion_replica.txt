@@ -1,0 +1,41 @@
+R-03 — findEntriesUsuario devolvía el hash de contraseña
+Verificación en RÉPLICA (testparqueautomotor.esu.com.co) — 2026-12-06
+
+CAMBIO DE CÓDIGO
+  1) smpa-seguridad-db-api-util / SeguridadModelApiUtil.bindSmpasegUsuarioDb2Api:
+     - itemApi.setPassword(itemDb.getPassword())  ->  itemApi.setPassword(null)
+       (el API deja de exponer el hash en TODA respuesta: findEntries/find/getUsuario)
+  2) smpa-seguridad-core / SeguridadCoreBusinessImpl.saveUsuario (rama edición):
+     - al editar un usuario existente se conserva SIEMPRE la contraseña de BD
+       (usuarioRepository.findOne(id).getPassword()), sin depender de lo que envíe el cliente.
+     - el cambio de clave sigue por el flujo dedicado change-password (no por saveUsuario).
+
+COMPILACIÓN: mvn -Pall -DskipTests clean install => BUILD SUCCESS.
+DESPLIEGUE: solo réplica. Respaldo del jar previo en /opt/smpa/backups/. Servicio smpa@seguridad reiniciado OK.
+
+PRUEBA 1 — el hash ya no se expone
+  POST /api/v1/seg/findEntriesUsuario (10 usuarios)
+  Resultado: campo "password" = null en los 10 registros. Usuarios con hash no-nulo: 0/10.  [PASA]
+
+PRUEBA 2 — editar usuario NO borra la contraseña
+  Se reenvía el objeto del usuario 129 tal como lo entrega el listado (password=null) a
+  POST /api/v1/seg/saveUsuario  =>  response=OK, id=129.
+  Re-login con la clave original del usuario 129 (POST /api/v2/seg/tokauth) => response=OK, userId=129.
+  Conclusión: la contraseña se conservó. (Sin el guard de guardado, el re-login habría fallado.)  [PASA]
+
+PENDIENTE: aplicar en PRODUCCIÓN solo con autorización explícita (regla vigente). No desplegado en prod.
+
+-----------------------------------------------------------------------
+VERIFICACIÓN REFORZADA A NIVEL DE BASE DE DATOS (2026-12-06, réplica)
+Se compara una HUELLA md5 del hash (no se revela el valor) antes/después.
+
+BD seguridad, tabla sm.smpaseg_usuario, usuario n_id=129 (taller.pruebas):
+  ANTES de editar:   tiene_hash=t  len=64  md5(hash)=a8b46f43f63920fefe3be56135c08099
+  API findEntriesUsuario: password=null en 122/122 usuarios (el hash SÍ está en BD, el API lo enmascara).
+  saveUsuario(129) reenviando el objeto con password=null  =>  response=OK.
+  DESPUÉS de editar: tiene_hash=t  len=64  md5(hash)=a8b46f43f63920fefe3be56135c08099  (IDÉNTICO: no se borró ni cambió)
+  Re-login con la clave original                       => response=OK, userId=129.
+  Control negativo: login con clave equivocada         => ERROR INVALID_PASSWORD (la autenticación sí valida).
+
+CONCLUSIÓN: R-03 funciona. El API ya no expone el hash (122/122), y editar un usuario
+conserva la contraseña byte a byte. Verificado solo en RÉPLICA; producción pendiente de autorización.
