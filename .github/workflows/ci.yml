@@ -1,0 +1,99 @@
+# CI Parque Automotor (SC-07): compila backend, gateway y front sin VPN ni Artifactory de OSP.
+# El framework SM (binario de OSP) se instala desde Java/library con scripts/ci/install-sm-framework.sh.
+name: CI
+
+on:
+  push:
+    branches: [main, 'fix/**', 'feat/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (7 servicios core, Java 8)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: '8'
+          cache: maven
+      - name: Instalar framework SM desde Java/library
+        run: scripts/ci/install-sm-framework.sh
+      - name: Compilar servicios (fase api + fase all)
+        run: scripts/ci/build-backend.sh
+      - name: Publicar jars
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-jars
+          path: |
+            Java/smpa-*/smpa-*-core/target/*.SMND.jar
+          retention-days: 7
+
+  gateway:
+    name: API Gateway (Spring Boot 3, Java 17)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Compilar gateway
+        run: scripts/ci/build-gateway.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gateway-jar
+          path: Java/smpa-apigateway/smpa-apigateway-core/target/*.SMND.jar
+          retention-days: 7
+
+  frontend:
+    name: Front (Angular 13, Node 16)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar que el front este versionado
+        id: front
+        run: |
+          if [ -f Front/package.json ]; then echo "ok=true" >> "$GITHUB_OUTPUT";
+          else echo "::warning::Front/ no esta versionado en este repositorio (solo referencia de submodulo); se omite el build del front."; echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.front.outputs.ok == 'true'
+        with:
+          node-version: '16'
+          cache: npm
+          cache-dependency-path: Front/package-lock.json
+      - name: Instalar dependencias
+        if: steps.front.outputs.ok == 'true'
+        working-directory: Front
+        run: npm ci --no-audit --no-fund
+      - name: Auditoria de dependencias (falla si hay criticas)
+        if: steps.front.outputs.ok == 'true'
+        working-directory: Front
+        run: |
+          npm audit --omit=dev || true
+          npm audit --omit=dev --audit-level=critical
+      - name: Build produccion
+        if: steps.front.outputs.ok == 'true'
+        working-directory: Front
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: npx ng build --configuration production
+      - uses: actions/upload-artifact@v4
+        if: steps.front.outputs.ok == 'true'
+        with:
+          name: front-dist
+          path: Front/dist/fuse
+          retention-days: 7

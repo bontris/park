@@ -1,0 +1,31 @@
+SC-07 (item #9 matriz) - COMPILACION REPRODUCIBLE SIN VPN + PIPELINE CI
+Fecha: 2026-12-08 (UTC).
+
+PROBLEMA
+  Los POM apuntan al Artifactory de OSP (http://192.168.10.20:8082, solo por VPN y fuera de servicio).
+  La compilacion dependia de ~/.m2 del desarrollador (728 MB de artefactos OSP instalados a mano).
+
+SOLUCION (scripts/ci/)
+  maven-settings.xml       espejo * -> Maven Central (ignora el Artifactory).
+  install-sm-framework.sh  instala el framework SM versionado en el repo: 7 super-POM 4.13.0 (+ sm-core-pom),
+                           15 jars Java/library (con su pom embebido), 3 POM padre 4.12.2 (Java/library/poms-4.12.2)
+                           y aws-ses-interface 1.0.0 (Java/library/extra). Los 4 ultimos se agregaron al repo:
+                           eran los unicos artefactos OSP que solo existian en el ~/.m2 del desarrollador.
+  build-backend.sh         7 servicios en 2 fases (APIs publicas -Papi de todos, luego -Pall), por las
+                           dependencias cruzadas entre servicios (ej. ot <-> seguridad). Omite javadoc.
+  build-gateway.sh         gateway Spring Boot 3 / Java 17 solo con Maven Central.
+  .github/workflows/ci.yml jobs backend (Corretto 8), gateway (Temurin 17), frontend (Node 16: npm ci,
+                           npm audit que falla con criticas, ng build produccion); publica jars y dist como artefactos.
+
+VERIFICACION LOCAL (repositorio Maven vacio, -Dmaven.repo.local=<vacio>, sin VPN ni ~/.m2)
+  install-sm-framework.sh + build-backend.sh: 14/14 BUILD SUCCESS (7 servicios x 2 fases), exit 0.
+  build-gateway.sh (JDK 17): BUILD SUCCESS, smpa-apigateway-core-1.0.0.SMND.jar (39 MB).
+  ci.yml: YAML valido (3 jobs). Pendiente: primera ejecucion real en GitHub Actions (requiere commit + push).
+
+HALLAZGOS
+  1) Front/ NO esta versionado: en git es una referencia de submodulo (modo 160000) sin .gitmodules ni repo
+     propio; el codigo del front solo existe en el equipo del desarrollador. El job frontend se omite con
+     aviso hasta que se versione.
+  2) El repositorio GitHub bontris/park es PUBLICO. Recomendado pasarlo a privado (lo hace el propietario)
+     antes de versionar el front: environment.prod.ts contiene credenciales del gateway (ya visibles hoy en
+     el JS publico de produccion; ver item de secretos).

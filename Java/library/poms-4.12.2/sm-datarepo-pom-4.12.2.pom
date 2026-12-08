@@ -1,0 +1,289 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.ospinternational.sm</groupId>
+  <artifactId>sm-datarepo-pom</artifactId>
+  <version>4.12.2</version>
+  <packaging>pom</packaging>
+
+  <name>sm-datarepo-pom</name>
+  <description>SUPER-POM SIPLEX MANAGEMENT</description>
+  <url>http://www.ospinternational.com</url>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:HEAD *********************************** -->
+<!--  *** SM-APPBUILDER:OPTIONS:ENABLE ############################################ -->
+
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+
+<!--  *************************************************************************** -->
+<!--   REPOSITORIOS -->
+<!--  *************************************************************************** -->
+  <distributionManagement>
+	   <repository>
+          <id>central</id>
+          <name>libs-release</name>
+          <url>http://192.168.10.20:8082/artifactory/libs-release-local</url>
+        </repository>
+ 	  <snapshotRepository>
+    	    <id>snapshots</id>
+        	<name>libs-snapshot</name>
+    		<url>http://192.168.10.20:8082/artifactory/libs-snapshot-local</url>
+  	  </snapshotRepository>
+  </distributionManagement>
+  
+  <repositories>
+  		<repository>
+            <id>snapshots</id>
+      	  <name>libs-snapshot</name>
+            <url>http://192.168.10.20:8082/artifactory/libs-snapshot-local</url>
+        </repository>
+		 <repository>
+            <id>ext-snapshots</id>
+      	  <name>ext-snapshots-local</name>
+            <url>http://192.168.10.20:8082/artifactory/ext-snapshot-local</url>
+        </repository>
+		<repository>
+            <id>jcenter</id>
+      	  <name>jcenter</name>
+            <url>http://192.168.10.20:8082/artifactory/jcenter</url>
+        </repository>
+  		<repository>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+			<id>central</id>
+			<name>libs-release</name>
+			<url>http://192.168.10.20:8082/artifactory/libs-release-local</url>
+      	</repository>
+		<repository>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+			<id>ext-release</id>
+			<name>ext-release</name>
+			<url>http://192.168.10.20:8082/artifactory/ext-release-local</url>
+      	</repository>
+    </repositories>
+ 
+	<properties>
+
+<!-- PROPIEDADES JAVA -->
+	<java.version>1.8</java.version>
+	  
+<!-- PROPIEDADES MAVEN -->
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	<maven.test.failure.ignore>false</maven.test.failure.ignore>
+	
+<!--  *************************************************************************** -->
+<!--  VERSIONES LIBRERIAS -->
+<!--  *************************************************************************** -->
+
+<!-- Logging -->
+	<log4j.version>2.17.1</log4j.version>
+	<slf4j.version>1.7.26</slf4j.version>
+
+<!-- SPRING -->
+	<spring.version>5.1.19.RELEASE</spring.version>
+	<spring-security.version>5.1.13.RELEASE</spring-security.version>
+	<spring-boot.version>2.1.18.RELEASE</spring-boot.version>
+	<spring-cloud-starter-eureka.version>2.1.6.RELEASE</spring-cloud-starter-eureka.version>
+	<spring-cloud-starter-ribbon.version>2.1.5.RELEASE</spring-cloud-starter-ribbon.version>
+		
+<!-- Hibernate - JPA - Acceso a base de datos -->
+	<liquibase-core.version>3.6.3</liquibase-core.version>	
+
+<!-- Other -->
+	<junit.version>4.12</junit.version>	
+	<aspectj.version>1.8.9</aspectj.version>
+	<json.version>20190722</json.version>
+	<gson.version>2.8.5</gson.version>
+	<jackson-databind.version>2.9.9</jackson-databind.version>
+	<jackson-mapper-asl.version>1.9.13</jackson-mapper-asl.version>
+	<jackson-datatype.version>2.9.9</jackson-datatype.version>
+	<commons-codec.version>1.10</commons-codec.version>
+	<httpcore.version>4.4.12</httpcore.version>
+	
+<!-- Version de JSF -->
+	<primefaces.version>6.2</primefaces.version>
+	<jsf.version>2.2.14</jsf.version>
+	<spring-faces.version>2.5.1.RELEASE</spring-faces.version>
+	<primefaces-extensions.version>6.2.10</primefaces-extensions.version>
+	
+<!-- Librerias auxiliares utilizadas en WEB -->
+	<commons-fileupload.version>1.3.3</commons-fileupload.version>
+    <commons-io.version>2.6</commons-io.version>
+    <guava.version>16.0</guava.version>
+    <httpclient.version>4.5.10</httpclient.version>
+    
+	<sm-api-common.version>4.13.0</sm-api-common.version>
+	<sm-api-rest-impl-common.version>4.13.0</sm-api-rest-impl-common.version>
+	<sm-application-common.version>4.13.0</sm-application-common.version>
+
+
+<!-- COMPONENTES FUNCIONALIDAD DATAREPO ******************************************** -->		
+
+<sm-datarepo-pom.version>4.13.0</sm-datarepo-pom.version>
+<sm-datarepo-api.version>4.13.0</sm-datarepo-api.version>
+<sm-datarepo-api-impl.version>4.13.0</sm-datarepo-api-impl.version>
+<sm-datarepo-lb-api-impl.version>4.13.0</sm-datarepo-lb-api-impl.version>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:properties: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+	</properties>
+
+<!--  *************************************************************************** -->
+<!--   PROFILES CON MODULOS DE LA APLICACION -->
+<!--   MODO DE USO: mvn goals -P<profileId> -->
+<!--  *************************************************************************** -->
+
+	<profiles>
+	  <profile>
+	    <!-- Build All: mvn clean install -Pall -->
+	    <id>all</id> 
+	   		<modules>	
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:all-extra-profile-module-1: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+			<module>../sm-datarepo-api</module>
+			<module>../sm-datarepo-api-impl</module>
+			<module>../sm-datarepo-lb-api-impl</module>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:all-extra-profile-module-2: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+	    </modules>
+	  </profile>
+	  <profile>
+	    <!-- Build Only API dependencies artifacts -->
+	    <id>api</id>
+	    <modules>
+			<module>../sm-datarepo-api</module>
+			<module>../sm-datarepo-api-impl</module>
+			<module>../sm-datarepo-lb-api-impl</module>
+	    </modules>
+	  </profile>
+	  <profile>
+	    <!-- Build Only public dependencies artifacts -->
+	    <id>pub</id>
+	    <modules>
+			<module>../sm-datarepo-api</module>
+			<module>../sm-datarepo-api-impl</module>
+			<module>../sm-datarepo-lb-api-impl</module>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:pub-extra-profile-module: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+	    </modules>
+	  </profile>
+	  <profile>
+	    <!-- Build database dependencies artifacts -->
+	    <id>serv</id>
+	    <modules>
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:serv-extra-profile-module-1: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:serv-extra-profile-module-2: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+	    </modules>	  	    
+	  </profile>	  
+<!--  *** SM-APPBUILDER:USER-CONTENT:START:BODY:extra-profiles: ******************************** -->
+
+<!--  *** SM-APPBUILDER:USER-CONTENT:END ****************************************** -->
+	</profiles> 
+
+<!--  *************************************************************************** -->
+<!--   DEPENDENCIAS GENERALES -->
+<!--  *************************************************************************** -->	
+
+  <dependencies>
+
+<!-- DEPENDENCIAS PARA TEST. SE DEBEN COPIAR EN CADA PROYECTO -->
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>${junit.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-test</artifactId>
+			<version>${spring.version}</version>
+<!-- 			<scope>test</scope> -->
+		</dependency>	
+<!-- FIN DEPENDENCIAS PARA TEST -->	
+
+	  <dependency>
+	    <groupId>org.slf4j</groupId>
+	    <artifactId>slf4j-api</artifactId>
+	    <version>${slf4j.version}</version>
+	  </dependency>
+	  <!-- Binding for Log4J -->
+	  <dependency>
+	    <groupId>org.apache.logging.log4j</groupId>
+	    <artifactId>log4j-slf4j-impl</artifactId>
+	    <version>${log4j.version}</version>
+	  </dependency>
+	
+	
+	 <!-- Log4j API and Core implementation required for binding -->
+	  <dependency>
+	    <groupId>org.apache.logging.log4j</groupId>
+	    <artifactId>log4j-api</artifactId>
+	    <version>${log4j.version}</version>
+	  </dependency>
+	  <dependency>
+	    <groupId>org.apache.logging.log4j</groupId>
+	    <artifactId>log4j-core</artifactId>
+	    <version>${log4j.version}</version>
+	  </dependency>
+  </dependencies>
+  
+
+<!--  *************************************************************************** -->
+<!--   PLUGINS -->
+<!--  *************************************************************************** -->
+  
+	<build>
+		<plugins>		
+			<plugin>
+			  <groupId>org.apache.maven.plugins</groupId>
+			  <artifactId>maven-compiler-plugin</artifactId>
+			  <version>3.1</version>
+			  <configuration>
+			    <source>${java.version}</source>
+			    <target>${java.version}</target>
+			    <encoding>${project.build.sourceEncoding}</encoding>
+			  </configuration>
+			</plugin>
+			
+			<!-- Plugin para generar JAR con codigo fuente -->
+            <plugin>
+              <groupId>org.apache.maven.plugins</groupId>
+              <artifactId>maven-source-plugin</artifactId>
+              <executions>
+                <execution>
+                  <id>attach-sources</id>
+                  <goals>
+                    <goal>jar</goal>
+                  </goals>
+                </execution>
+              </executions>
+            </plugin>
+           
+            <plugin>
+              <groupId>org.apache.maven.plugins</groupId>
+              <artifactId>maven-javadoc-plugin</artifactId>
+              <executions>
+                <execution>
+                  <id>attach-javadocs</id>
+                  <goals>
+                    <goal>jar</goal>
+                  </goals>
+                </execution>
+              </executions>
+            </plugin> 
+          
+		</plugins>
+	</build>
+	
+</project>
