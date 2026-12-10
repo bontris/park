@@ -1,0 +1,107 @@
+# Controles automaticos de seguridad (item #11 / D11 §4.1): SAST, secretos y dependencias.
+# Fase 1 = INFORMATIVO: reportan en "Security > Code scanning" y en los artefactos sin bloquear el build,
+# hasta corregir la linea base (ver docs/.../Evidencias-20261206/SC11_linea_base_seguridad.txt).
+# Para volverlos bloqueantes: quitar continue-on-error de cada paso.
+name: Seguridad
+
+on:
+  push:
+    branches: [main, 'fix/**', 'feat/**']
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'   # lunes 06:00 UTC: re-evalua dependencias contra vulnerabilidades nuevas
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    name: Secretos (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks (arbol actual + commits del push/PR)
+        continue-on-error: true
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks dir . --redact --no-banner --report-format sarif --report-path gitleaks-dir.sarif
+          RANGE="${{ github.event.before }}..${{ github.sha }}"
+          if [ "${{ github.event_name }}" = "push" ] && git cat-file -e "${{ github.event.before }}" 2>/dev/null; then
+            ./gitleaks git . --redact --no-banner --log-opts="$RANGE" --report-format sarif --report-path gitleaks-new.sarif
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gitleaks
+          path: gitleaks-*.sarif
+          if-no-files-found: ignore
+
+  semgrep:
+    name: SAST (Semgrep)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - name: Semgrep Java/TypeScript/OWASP
+        continue-on-error: true
+        run: >
+          semgrep scan --metrics=off
+          --config p/java --config p/typescript --config p/owasp-top-ten --config p/secrets
+          --exclude Java/library --exclude docs
+          --sarif --output semgrep.sarif
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always() && hashFiles('semgrep.sarif') != ''
+        continue-on-error: true
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
+
+  codeql:
+    name: SAST (CodeQL Java)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: java-kotlin
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v3
+        continue-on-error: true
+        with:
+          category: codeql-java
+
+  osv:
+    name: Dependencias (OSV-Scanner)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: '8'
+          cache: maven
+      - name: Compilar (para escanear las librerias reales empaquetadas)
+        run: scripts/ci/install-sm-framework.sh && scripts/ci/build-backend.sh
+      - name: OSV-Scanner sobre los jars y lockfiles
+        continue-on-error: true
+        run: |
+          curl -sSL -o osv-scanner https://github.com/google/osv-scanner/releases/latest/download/osv-scanner_linux_amd64 && chmod +x osv-scanner
+          python3 scripts/ci/osv-jars.py Java > osv-jars.json
+          ./osv-scanner scan source -r --format table . || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: osv
+          path: osv-jars.json
+          if-no-files-found: ignore
