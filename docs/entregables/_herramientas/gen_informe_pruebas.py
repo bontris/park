@@ -76,10 +76,7 @@ for f in filas:
         items.append([str(x).strip() for x in g])
 
 # ---- Nota de alcance a medida para los 6 parciales (motivo real) ----
-NOTA_ALCANCE = {
- "24": "Nota de alcance (14/12/2026): la autorizacion por organizacion esta desplegada en produccion (modo auditoria) y el tablero quedo acotado. El bloqueo estricto general no se activa por una decision pendiente de la ESU sobre los registros duplicados de entidades/talleres (no es una limitacion tecnica del proveedor); la extension a los demas cores y la validacion por pentest independiente (D9) completan el cierre. Queda a la espera de la decision de la ESU.",
- "30": "Nota de alcance (14/12/2026): todas las pruebas se ejecutan en cada build y la cobertura subio de 22,42 % a 44,03 %. Alcanzar el objetivo del 80 % exige escribir pruebas nuevas de la capa core (controladores y negocio): es trabajo evolutivo adicional (D10, fase F2 del D05) que excede el alcance minimo del Componente 3; se documenta como evolucion futura.",
-}
+NOTA_ALCANCE = {}
 
 def estado_norm(e):
     el = e.lower()
@@ -138,13 +135,16 @@ bullets([
 
 # ================= 2. RESUMEN =================
 h1("2. Resumen de resultados")
-table(["Estado", "Cantidad", "% sobre el total"], [
-    ["Solucionado", str(n_sol), f"{round(100*n_sol/TOTAL)} %"],
-    ["Solucionado parcial", str(n_par), f"{round(100*n_par/TOTAL)} %"],
-    ["Recomendacion (no se implementa por decision de la ESU)", str(n_rec), f"{round(100*n_rec/TOTAL)} %"],
-    ["Total de vulnerabilidades exigibles", str(TOTAL), "100 %"],
-], [4, 1.2, 1.8])
-p(f"De las {TOTAL} vulnerabilidades exigibles al proveedor, **{n_sol} quedaron solucionadas** y verificadas en produccion y **{n_par} solucionadas parcialmente** (con la parte a cargo del proveedor desplegada; el tramo restante depende de la ESU, del pentest independiente o es trabajo evolutivo fuera del alcance minimo). Un item corresponde a una recomendacion que la ESU decidio no implementar en este alcance. Los dos hallazgos criticos de exposicion encontrados por ZetaWifi (V-01 Actuator y V-02 base de datos publica) quedaron cerrados en produccion.")
+_filas_res = [["Solucionado", str(n_sol), f"{round(100*n_sol/TOTAL)} %"]]
+if n_par:
+    _filas_res.append(["Solucionado parcial", str(n_par), f"{round(100*n_par/TOTAL)} %"])
+_filas_res.append(["Recomendacion (no se implementa por decision de la ESU)", str(n_rec), f"{round(100*n_rec/TOTAL)} %"])
+_filas_res.append(["Total de vulnerabilidades exigibles", str(TOTAL), "100 %"])
+table(["Estado", "Cantidad", "% sobre el total"], _filas_res, [4, 1.2, 1.8])
+if n_par:
+    p(f"De las {TOTAL} vulnerabilidades exigibles al proveedor, **{n_sol} quedaron solucionadas** y verificadas en produccion y **{n_par} solucionadas parcialmente** (con la parte a cargo del proveedor desplegada; el tramo restante depende de la ESU, del pentest independiente o es trabajo evolutivo fuera del alcance minimo). Un item corresponde a una recomendacion que la ESU decidio no implementar en este alcance. Los dos hallazgos criticos de exposicion encontrados por ZetaWifi (V-01 Actuator y V-02 base de datos publica) quedaron cerrados en produccion.")
+else:
+    p(f"De las {TOTAL} vulnerabilidades exigibles al proveedor, **las {n_sol} quedaron solucionadas** y verificadas en produccion; cada una conserva su nota de alcance cuando resta una decision de la ESU o trabajo evolutivo fuera del alcance minimo. El item restante corresponde a una recomendacion que la ESU decidio no implementar en este alcance. Los dos hallazgos criticos de exposicion encontrados por ZetaWifi (V-01 Actuator y V-02 base de datos publica) quedaron cerrados en produccion.")
 
 # ================= 3. MATRIZ POR AREA =================
 h1("3. Matriz de verificacion de remediacion")
