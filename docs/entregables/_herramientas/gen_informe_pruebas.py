@@ -77,9 +77,7 @@ for f in filas:
 
 # ---- Nota de alcance a medida para los 6 parciales (motivo real) ----
 NOTA_ALCANCE = {
- "23": "Nota de alcance (14/12/2026): las pruebas automatizadas en los tres niveles (unitarias, integracion y end-to-end con Playwright) quedaron implementadas, integradas al CI y protegen las correcciones recientes. Elevar la cobertura global es trabajo evolutivo adicional (ampliacion de casos del D10, fase F2 del D05) que excede el alcance minimo del Componente 3; se documenta como evolucion futura.",
  "24": "Nota de alcance (14/12/2026): la autorizacion por organizacion esta desplegada en produccion (modo auditoria) y el tablero quedo acotado. El bloqueo estricto general no se activa por una decision pendiente de la ESU sobre los registros duplicados de entidades/talleres (no es una limitacion tecnica del proveedor); la extension a los demas cores y la validacion por pentest independiente (D9) completan el cierre. Queda a la espera de la decision de la ESU.",
- "28": "Nota de alcance (14/12/2026): el limite de intentos por cuenta y por IP esta desplegado en produccion. Lo pendiente —persistencia distribuida del contador y una regla equivalente en WAF/ALB— depende de infraestructura de la ESU, y la confirmacion final requiere el pentest independiente (D9). Fuera del control exclusivo del proveedor.",
  "30": "Nota de alcance (14/12/2026): todas las pruebas se ejecutan en cada build y la cobertura subio de 22,42 % a 44,03 %. Alcanzar el objetivo del 80 % exige escribir pruebas nuevas de la capa core (controladores y negocio): es trabajo evolutivo adicional (D10, fase F2 del D05) que excede el alcance minimo del Componente 3; se documenta como evolucion futura.",
 }
 
